@@ -5,10 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#f1f5f9" />
+  <meta name="theme-color" content="#f1f5f9" id="metaThemeColor" />
   <title>Math_PUzz - Solo, 1v1, 1v2, Team-Up & Rewards</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
+    /* =========================================================
+       CSS VARIABLES FOR EYE-PROTECTION LIGHT & NIGHT MODES
+       ========================================================= */
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-vignette: radial-gradient(circle at center, rgba(248, 250, 252, 0.25) 0%, rgba(226, 232, 240, 0.65) 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: #cbd5e1;
+      --card-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+      --surface-muted: #f8fafc;
+      --surface-tile: #f8fafc;
+      --surface-tile-hover: #e2e8f0;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-blue: #0284c7;
+      --accent-blue-bg: #e0f2fe;
+      --accent-green: #16a34a;
+      --accent-green-bg: #dcfce7;
+      --accent-amber: #d97706;
+      --accent-purple: #7c3aed;
+      --accent-red: #dc2626;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --numpad-bg: #e2e8f0;
+      --numpad-active: #cbd5e1;
+      --modal-backdrop: rgba(15, 23, 42, 0.58);
+      --modal-bg: #ffffff;
+    }
+
+    body.night-mode {
+      --bg-body: #090d16;
+      --bg-vignette: radial-gradient(circle at center, rgba(9, 13, 22, 0.25) 0%, rgba(2, 6, 23, 0.82) 100%);
+      --card-bg: rgba(15, 23, 42, 0.90);
+      --card-border: rgba(148, 163, 184, 0.24);
+      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+      --surface-muted: rgba(15, 23, 42, 0.92);
+      --surface-tile: #1e293b;
+      --surface-tile-hover: #334155;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-blue-bg: rgba(14, 165, 233, 0.2);
+      --accent-green: #4ade80;
+      --accent-green-bg: rgba(34, 197, 94, 0.16);
+      --accent-amber: #fbbf24;
+      --accent-purple: #a78bfa;
+      --accent-red: #f87171;
+      --input-bg: #020617;
+      --input-border: #334155;
+      --numpad-bg: #1e293b;
+      --numpad-active: #334155;
+      --modal-backdrop: rgba(2, 6, 23, 0.88);
+      --modal-bg: #0f172a;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -26,8 +83,8 @@
     }
 
     body {
-      background: #f1f5f9;
-      color: #1e293b;
+      background: var(--bg-body);
+      color: var(--text-main);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -37,6 +94,7 @@
       overflow-x: hidden;
       position: relative;
       touch-action: manipulation;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
     .bg-video-layer {
@@ -47,7 +105,7 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: #f1f5f9;
+      background: var(--bg-body);
     }
 
     #bgCanvas {
@@ -60,7 +118,7 @@
     .bg-vignette {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(248, 250, 252, 0.25) 0%, rgba(226, 232, 240, 0.65) 100%);
+      background: var(--bg-vignette);
       pointer-events: none;
       z-index: 0;
     }
@@ -68,17 +126,18 @@
     .game-container {
       width: 100%;
       max-width: 430px;
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--card-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-radius: 20px;
       padding: 14px;
-      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
-      border: 1px solid #cbd5e1;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--card-border);
       text-align: center;
       position: relative;
       z-index: 1;
       margin: auto 0;
+      transition: background 0.3s ease, border-color 0.3s ease;
     }
 
     .top-header {
@@ -90,9 +149,9 @@
     }
 
     .app-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
-      color: #0284c7;
+      color: var(--accent-blue);
       letter-spacing: 0.4px;
       white-space: nowrap;
     }
@@ -106,38 +165,45 @@
     .combo-pill {
       background: linear-gradient(135deg, #f97316, #eab308);
       color: #ffffff;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
-      padding: 4px 7px;
+      padding: 4px 6px;
       border-radius: 999px;
     }
 
     .icon-btn {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      color: #334155;
+      background: var(--surface-tile);
+      border: 1px solid var(--card-border);
+      color: var(--text-secondary);
       border-radius: 10px;
       padding: 6px 7px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       min-height: 33px;
-      transition: background 0.15s;
+      transition: background 0.15s, transform 0.1s;
     }
 
-    .icon-btn:hover { background: #e2e8f0; }
+    .icon-btn:hover { background: var(--surface-tile-hover); }
     .icon-btn:active { transform: scale(0.94); }
 
+    .theme-toggle-btn {
+      background: var(--accent-blue-bg);
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+      font-weight: 800;
+    }
+
     /* Home Screen & Selectable Mode Icons */
-    .overlay { padding: 6px 2px; }
-    .overlay h1 { font-size: 1.72rem; margin-bottom: 2px; color: #0284c7; }
-    .overlay p { color: #475569; font-size: 0.82rem; line-height: 1.35; margin-bottom: 9px; }
+    .overlay { padding: 4px 2px; }
+    .overlay h1 { font-size: 1.68rem; margin-bottom: 2px; color: var(--accent-blue); }
+    .overlay p { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.35; margin-bottom: 9px; }
 
     .wallet-summary-strip {
       display: flex;
       justify-content: space-around;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
       border-radius: 12px;
       padding: 8px;
       margin-bottom: 10px;
@@ -147,7 +213,7 @@
     .wallet-summary-strip div span {
       display: block;
       font-size: 0.62rem;
-      color: #64748b;
+      color: var(--text-muted);
       text-transform: uppercase;
       font-weight: 700;
     }
@@ -157,7 +223,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: #475569;
+      color: var(--text-secondary);
       margin-bottom: 6px;
       text-align: left;
     }
@@ -170,22 +236,21 @@
     }
 
     .mode-tile {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
+      background: var(--surface-tile);
+      border: 1.5px solid var(--card-border);
       border-radius: 12px;
       padding: 8px 4px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.1s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
       position: relative;
     }
 
     .mode-tile:active { transform: scale(0.95); }
 
     .mode-tile.selected {
-      border-color: #0284c7;
-      background: #e0f2fe;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18);
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-bg);
     }
 
     .mode-tile.selected::after {
@@ -195,11 +260,11 @@
       right: 5px;
       font-size: 0.68rem;
       font-weight: 900;
-      color: #0284c7;
+      color: var(--accent-blue);
     }
 
     .mode-tile .m-icon { font-size: 1.25rem; display: block; margin-bottom: 2px; }
-    .mode-tile .m-title { font-size: 0.72rem; font-weight: 800; color: #1e293b; display: block; }
+    .mode-tile .m-title { font-size: 0.72rem; font-weight: 800; color: var(--text-main); display: block; }
 
     .primary-btn {
       width: 100%;
@@ -218,14 +283,14 @@
     /* Highlighted Share Button */
     .share-highlight-btn {
       width: 100%;
-      padding: 13px;
+      padding: 12px;
       background: linear-gradient(135deg, #16a34a, #059669, #ca8a04);
       background-size: 200% 200%;
       animation: gradientPulse 3.5s ease infinite;
       color: #ffffff;
       border: 1.5px solid #4ade80;
       border-radius: 13px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 4px 15px rgba(22, 163, 74, 0.28);
@@ -242,10 +307,10 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Inline End-to-End Encrypted Account Section on Home Page */
+    /* Inline End-to-End Encrypted Account & Google Link Section */
     .inline-auth-card {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 11px;
       margin-bottom: 9px;
@@ -264,15 +329,15 @@
     .inline-auth-title {
       font-size: 0.78rem;
       font-weight: 800;
-      color: #6d28d9;
+      color: var(--accent-purple);
     }
 
     .e2e-badge {
       font-size: 0.64rem;
       font-weight: 800;
-      color: #15803d;
-      background: #dcfce7;
-      border: 1px solid #86efac;
+      color: var(--accent-green);
+      background: var(--accent-green-bg);
+      border: 1px solid var(--accent-green);
       padding: 2px 7px;
       border-radius: 999px;
     }
@@ -285,9 +350,9 @@
 
     .mini-tab-btn {
       flex: 1;
-      background: #e2e8f0;
-      color: #334155;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-tile);
+      color: var(--text-secondary);
+      border: 1px solid var(--card-border);
       border-radius: 8px;
       padding: 6px 4px;
       font-size: 0.74rem;
@@ -309,16 +374,16 @@
 
     .inline-input {
       width: 100%;
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
       border-radius: 9px;
       padding: 9px 11px;
-      color: #1e293b;
+      color: var(--text-main);
       font-size: 16px;
       outline: none;
     }
 
-    .inline-input:focus { border-color: #7c3aed; }
+    .inline-input:focus { border-color: var(--accent-purple); }
 
     .two-col-grid {
       display: grid;
@@ -342,12 +407,16 @@
       width: 100%;
       padding: 10px 6px;
       background: #ffffff;
-      color: #1e293b;
+      color: #0f172a;
       border: 1.5px solid #cbd5e1;
       border-radius: 9px;
       font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
     }
 
     .leader-btn {
@@ -365,9 +434,9 @@
     .info-nav-btn {
       width: 100%;
       padding: 11px 6px;
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #7dd3fc;
+      background: var(--accent-blue-bg);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
       border-radius: 12px;
       font-size: 0.85rem;
       font-weight: 800;
@@ -389,8 +458,8 @@
 
     /* VS Match Live Scoreboard Banner */
     .vs-scoreboard {
-      background: linear-gradient(135deg, #ffe4e6, #e0f2fe);
-      border: 1px solid #fda4af;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.14), rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(244, 63, 94, 0.4);
       border-radius: 12px;
       padding: 7px 10px;
       margin-bottom: 8px;
@@ -407,17 +476,17 @@
       min-width: 92px;
     }
 
-    .vs-side strong { font-size: 1rem; color: #0284c7; }
-    .vs-side.opp strong { color: #e11d48; }
-    .vs-mid { font-weight: 900; color: #b45309; font-size: 0.82rem; }
+    .vs-side strong { font-size: 1rem; color: var(--accent-blue); }
+    .vs-side.opp strong { color: #f43f5e; }
+    .vs-mid { font-weight: 900; color: var(--accent-amber); font-size: 0.82rem; }
 
     /* Stats Bar with Skips Counter */
     .stats-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
       padding: 8px 10px;
       border-radius: 14px;
       margin-bottom: 8px;
@@ -426,34 +495,33 @@
     }
 
     .stat-box { display: flex; flex-direction: column; align-items: center; }
-    .stat-label { font-size: 0.6rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px; }
-    .level-val { color: #0284c7; font-size: 1.02rem; }
-    .tier-sub { font-size: 0.58rem; color: #7c3aed; font-weight: 700; }
-    .coins-val { color: #d97706; font-size: 1.02rem; }
-    .skips-val { color: #059669; font-size: 1.02rem; }
+    .stat-label { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .level-val { color: var(--accent-blue); font-size: 1.02rem; }
+    .tier-sub { font-size: 0.58rem; color: var(--accent-purple); font-weight: 700; }
+    .coins-val { color: var(--accent-amber); font-size: 1.02rem; }
+    .skips-val { color: var(--accent-green); font-size: 1.02rem; }
     .lives-val { font-size: 0.92rem; letter-spacing: 1px; }
 
     .timer-wrapper { margin-bottom: 8px; }
-    .timer-text { display: flex; justify-content: space-between; font-size: 0.74rem; color: #475569; margin-bottom: 4px; font-weight: 600; }
-    .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .timer-text { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 4px; font-weight: 600; }
+    .progress-track { width: 100%; height: 8px; background: var(--numpad-bg); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #16a34a, #0284c7); transition: width 0.25s linear; }
 
     .question-card {
-      background: #ffffff;
+      background: var(--surface-muted);
       border-radius: 16px;
       padding: 14px 12px 12px;
       margin-bottom: 8px;
-      border: 2px solid #cbd5e1;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      transition: border-color 0.18s, transform 0.15s;
+      border: 2px solid var(--card-border);
+      transition: border-color 0.18s, transform 0.15s, background 0.2s;
       min-height: 140px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .question-card.correct-flash { border-color: #16a34a; background: #f0fdf4; transform: scale(1.015); }
-    .question-card.wrong-flash { border-color: #dc2626; background: #fef2f2; animation: shake 0.3s; }
+    .question-card.correct-flash { border-color: #16a34a; background: rgba(22, 163, 74, 0.12); transform: scale(1.015); }
+    .question-card.wrong-flash { border-color: #dc2626; background: rgba(220, 38, 38, 0.12); animation: shake 0.3s; }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -467,25 +535,25 @@
       letter-spacing: 0.2px;
       line-height: 1.38;
       margin-bottom: 10px;
-      color: #0f172a;
+      color: var(--text-main);
       word-break: break-word;
     }
 
-    .question-text .q-highlight { color: #0284c7; font-weight: 800; }
-    .question-text sup { font-size: 0.85rem; color: #d97706; }
-    .question-text sub { font-size: 0.78rem; color: #64748b; }
+    .question-text .q-highlight { color: var(--accent-blue); font-weight: 800; }
+    .question-text sup { font-size: 0.85rem; color: var(--accent-amber); }
+    .question-text sub { font-size: 0.78rem; color: var(--text-muted); }
 
     /* Answer Box */
     .answer-slots {
       min-height: 48px;
-      background: #f8fafc;
+      background: var(--input-bg);
       border-radius: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       padding: 6px 10px;
-      border: 1.5px solid #0284c7;
+      border: 1.5px solid var(--accent-blue);
     }
 
     .answer-value-box {
@@ -494,7 +562,7 @@
       font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: 2px;
-      color: #0f172a;
+      color: var(--text-main);
       min-height: 32px;
       display: flex;
       align-items: center;
@@ -505,7 +573,7 @@
       font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 0.2px;
-      color: #64748b;
+      color: var(--text-muted);
     }
 
     .submit-ans-btn {
@@ -530,8 +598,8 @@
 
     /* 90-Second Level Up Pause Screen */
     .level-breather {
-      background: linear-gradient(135deg, #e0f2fe, #ede9fe);
-      border: 2px solid #0284c7;
+      background: var(--accent-blue-bg);
+      border: 2px solid var(--accent-blue);
       border-radius: 16px;
       padding: 18px 14px;
       margin-bottom: 8px;
@@ -539,9 +607,9 @@
 
     .breather-timer-badge {
       display: inline-block;
-      background: #ffffff;
-      color: #0284c7;
-      border: 2px solid #0284c7;
+      background: var(--input-bg);
+      color: var(--accent-blue);
+      border: 2px solid var(--accent-blue);
       font-size: 1.5rem;
       font-weight: 900;
       padding: 8px 20px;
@@ -562,9 +630,9 @@
     }
 
     .pause-banner {
-      background: #fef3c7;
+      background: rgba(245, 158, 11, 0.18);
       border: 1px solid #f59e0b;
-      color: #b45309;
+      color: var(--accent-amber);
       border-radius: 10px;
       padding: 6px;
       font-size: 0.78rem;
@@ -577,7 +645,7 @@
       font-size: 0.79rem;
       font-weight: 700;
       margin-bottom: 7px;
-      color: #15803d;
+      color: var(--accent-green);
     }
 
     .numpad {
@@ -587,9 +655,9 @@
     }
 
     .num-btn {
-      background: #e2e8f0;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+      background: var(--numpad-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
       border-radius: 13px;
       min-height: 47px;
       font-size: 1.32rem;
@@ -599,19 +667,19 @@
       touch-action: manipulation;
     }
 
-    .num-btn:active, .num-btn.pressed { background: #cbd5e1; transform: scale(0.94); }
-    .btn-backspace { background: #fef3c7; color: #b45309; border-color: #fcd34d; font-size: 1.2rem; }
-    .btn-clear { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; font-size: 0.92rem; }
+    .num-btn:active, .num-btn.pressed { background: var(--numpad-active); transform: scale(0.94); }
+    .btn-backspace { background: rgba(245, 158, 11, 0.22); color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.45); font-size: 1.2rem; }
+    .btn-clear { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); border-color: rgba(239, 68, 68, 0.45); font-size: 0.92rem; }
 
     .rules-list {
       text-align: left;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
       padding: 11px 13px;
       border-radius: 12px;
       margin-bottom: 10px;
       font-size: 0.81rem;
-      color: #334155;
+      color: var(--text-secondary);
       line-height: 1.58;
     }
 
@@ -619,14 +687,14 @@
       width: 100%;
       max-width: 430px;
       min-height: 48px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #cbd5e1;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 12px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      color: #64748b;
+      color: var(--text-muted);
       font-size: 0.72rem;
       overflow: hidden;
       padding: 4px;
@@ -638,7 +706,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: var(--modal-backdrop);
       backdrop-filter: blur(4px);
       display: flex;
       justify-content: center;
@@ -649,9 +717,9 @@
     }
 
     .modal-box {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+      background: var(--modal-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
       border-radius: 18px;
       padding: 18px;
       max-width: 400px;
@@ -668,12 +736,12 @@
       margin-bottom: 12px;
     }
 
-    .modal-header h2 { font-size: 1.06rem; color: #0284c7; }
+    .modal-header h2 { font-size: 1.06rem; color: var(--accent-blue); }
 
     .close-modal {
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-tile);
+      color: var(--text-secondary);
+      border: 1px solid var(--card-border);
       border-radius: 8px;
       padding: 5px 10px;
       cursor: pointer;
@@ -684,23 +752,23 @@
     .form-group label {
       display: block;
       font-size: 0.78rem;
-      color: #334155;
+      color: var(--text-secondary);
       margin-bottom: 5px;
       font-weight: 600;
     }
 
     .form-control {
       width: 100%;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
       border-radius: 10px;
       padding: 10px 12px;
-      color: #0f172a;
+      color: var(--text-main);
       font-size: 16px;
       outline: none;
     }
 
-    .form-control:focus { border-color: #0284c7; background: #ffffff; }
+    .form-control:focus { border-color: var(--accent-blue); }
     textarea.form-control { resize: vertical; min-height: 75px; }
 
     .auth-tabs {
@@ -712,9 +780,9 @@
 
     .tab-btn {
       flex: 1;
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-tile);
+      color: var(--text-secondary);
+      border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 8px 6px;
       font-size: 0.75rem;
@@ -741,25 +809,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 9px 12px;
       font-size: 0.84rem;
     }
 
     .lb-row.me {
-      border-color: #16a34a;
-      background: #f0fdf4;
+      border-color: var(--accent-green);
+      background: var(--accent-green-bg);
     }
 
-    .lb-rank { font-weight: 900; width: 30px; color: #d97706; }
-    .lb-name { flex: 1; font-weight: 700; color: #1e293b; }
-    .lb-pts { font-weight: 800; color: #0284c7; }
+    .lb-rank { font-weight: 900; width: 30px; color: var(--accent-amber); }
+    .lb-name { flex: 1; font-weight: 700; color: var(--text-main); }
+    .lb-pts { font-weight: 800; color: var(--accent-blue); }
 
     .conv-progress-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
       border-radius: 12px;
       padding: 11px;
       margin-bottom: 10px;
@@ -768,7 +836,7 @@
     .conv-bar-track {
       width: 100%;
       height: 10px;
-      background: #e2e8f0;
+      background: var(--numpad-bg);
       border-radius: 999px;
       overflow: hidden;
       margin: 7px 0;
@@ -782,32 +850,32 @@
 
     .tab-panel {
       font-size: 0.82rem;
-      color: #334155;
+      color: var(--text-secondary);
       line-height: 1.55;
       max-height: 62vh;
       overflow-y: auto;
     }
 
-    .tab-panel h3 { color: #0284c7; font-size: 0.94rem; margin-bottom: 6px; }
+    .tab-panel h3 { color: var(--accent-blue); font-size: 0.94rem; margin-bottom: 6px; }
     .tab-panel ul { padding-left: 18px; margin-bottom: 8px; }
 
     .rating-row { display: flex; gap: 6px; }
     .star-btn {
       flex: 1;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      color: #d97706;
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
+      color: var(--accent-amber);
       border-radius: 8px;
       padding: 8px 0;
       font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .star-btn.selected { background: #fef3c7; border-color: #f59e0b; }
+    .star-btn.selected { background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; }
 
     .ref-code-box {
-      background: #f0fdf4;
-      border: 1.5px dashed #16a34a;
+      background: var(--accent-green-bg);
+      border: 1.5px dashed var(--accent-green);
       border-radius: 12px;
       padding: 9px 11px;
       display: flex;
@@ -815,7 +883,7 @@
       align-items: center;
       margin-bottom: 10px;
     }
-    .ref-code-text { font-size: 1.05rem; font-weight: 800; color: #15803d; letter-spacing: 1px; }
+    .ref-code-text { font-size: 1.05rem; font-weight: 800; color: var(--accent-green); letter-spacing: 1px; }
     .copy-btn {
       background: #16a34a;
       color: #ffffff;
@@ -834,22 +902,22 @@
       margin-bottom: 10px;
     }
     .ref-stat-card {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 8px;
       text-align: center;
     }
-    .ref-stat-card span { display: block; font-size: 0.66rem; color: #64748b; }
-    .ref-stat-card strong { font-size: 0.94rem; color: #d97706; }
+    .ref-stat-card span { display: block; font-size: 0.66rem; color: var(--text-muted); }
+    .ref-stat-card strong { font-size: 0.94rem; color: var(--accent-amber); }
 
     .ref-split-info {
-      background: #e0f2fe;
-      border: 1px solid #bae6fd;
+      background: var(--accent-blue-bg);
+      border: 1px solid var(--accent-blue);
       border-radius: 10px;
       padding: 9px 11px;
       font-size: 0.76rem;
-      color: #0c4a6e;
+      color: var(--text-main);
       line-height: 1.5;
       margin-bottom: 10px;
     }
@@ -883,11 +951,12 @@
   <div class="bg-vignette"></div>
 
   <div class="game-container">
-    <!-- TOP BAR -->
+    <!-- TOP BAR WITH EYE-PROTECTION LIGHT/NIGHT MODE SWITCHER -->
     <div class="top-header">
       <span class="app-title">⚡ Math_PUzz</span>
       <div class="header-actions">
         <span class="combo-pill hidden" id="comboBadge">🔥 2x</span>
+        <button class="icon-btn theme-toggle-btn" id="themeToggleBtn" onclick="toggleEyeTheme()" title="Switch Light / Night Eye Protection Mode">🌙 Night</button>
         <button class="icon-btn" onclick="openLeaderboardModal()" title="Live Points Leaderboard">🏆</button>
         <button class="icon-btn" onclick="openInfoModal('convert')" title="Information & Point Conversion">ℹ️ Info</button>
         <button class="icon-btn hidden" id="pauseBtn" onclick="togglePause()" title="Pause / Resume">⏸️</button>
@@ -904,15 +973,15 @@
       <div class="wallet-summary-strip">
         <div>
           <span>Total Points</span>
-          <b style="color:#d97706;" id="homePointsDisplay">0.00</b>
+          <b style="color:var(--accent-amber);" id="homePointsDisplay">0.00</b>
         </div>
         <div>
           <span>Value (0.005x)</span>
-          <b style="color:#16a34a;" id="homeInrDisplay">₹0.00</b>
+          <b style="color:var(--accent-green);" id="homeInrDisplay">₹0.00</b>
         </div>
         <div>
           <span>Rank</span>
-          <b style="color:#0284c7;" id="homeRankDisplay">#12</b>
+          <b style="color:var(--accent-blue);" id="homeRankDisplay">#12</b>
         </div>
       </div>
 
@@ -950,40 +1019,45 @@
         📲 Share Math_PUzz & Earn (+1.0 Pt/Refer)
       </button>
 
-      <!-- INLINE END-TO-END ENCRYPTED ACCOUNT SECTION -->
+      <!-- INLINE ACCOUNT CREATION & GOOGLE ACCOUNT LINK SECTION -->
       <div class="inline-auth-card" id="homeAuthSection">
         <div class="inline-auth-header">
           <span class="inline-auth-title" id="authCardTitle">🔐 Player Account</span>
           <span class="e2e-badge">🔒 E2E SHA-256 Encrypted</span>
         </div>
 
-        <!-- Logged-In View -->
+        <!-- Logged-In View (Includes Option to Link Google Account Anytime) -->
         <div id="inlineLoggedInView" class="hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; gap:6px;">
             <div>
-              <b style="color:#16a34a;" id="inlineUserLabel">@player</b>
-              <span style="display:block; font-size:0.68rem; color:#64748b;" id="inlineProviderLabel">Encrypted Account</span>
+              <b style="color:var(--accent-green);" id="inlineUserLabel">@player</b>
+              <span style="display:block; font-size:0.68rem; color:var(--text-muted);" id="inlineProviderLabel">Encrypted Account</span>
             </div>
-            <button type="button" class="icon-btn" style="color:#dc2626; border-color:#fca5a5; background:#fef2f2;" onclick="logoutAccount()">Logout</button>
+            <div style="display:flex; gap:5px;">
+              <button type="button" id="linkGoogleLoggedBtn" class="google-mini-btn" style="padding:5px 8px; font-size:0.72rem;" onclick="connectGoogleAccount()">
+                G Link Google
+              </button>
+              <button type="button" class="icon-btn" style="color:var(--accent-red); border-color:var(--accent-red);" onclick="logoutAccount()">Logout</button>
+            </div>
           </div>
         </div>
 
-        <!-- Create Account / Login Form -->
+        <!-- Create New Account / Login / Google Sign-In Form -->
         <div id="inlineAuthFormsView">
           <div class="mini-tabs">
-            <button type="button" class="mini-tab-btn active" id="miniTabSignup" onclick="switchInlineAuthTab('signup')">✨ Create Account</button>
+            <button type="button" class="mini-tab-btn active" id="miniTabSignup" onclick="switchInlineAuthTab('signup')">✨ New Account</button>
             <button type="button" class="mini-tab-btn" id="miniTabLogin" onclick="switchInlineAuthTab('login')">🔑 Login</button>
           </div>
 
           <div class="inline-fields">
-            <input type="text" id="authUsernameInput" class="inline-input" placeholder="Enter Username (min 3 chars)" autocomplete="username" />
-            <input type="password" id="authPasswordInput" class="inline-input" placeholder="Enter Password (E2E Encrypted)" autocomplete="current-password" />
+            <input type="text" id="authUsernameInput" class="inline-input" placeholder="New Username (min 3 chars)" autocomplete="username" />
+            <input type="password" id="authPasswordInput" class="inline-input" placeholder="Password (E2E Encrypted)" autocomplete="current-password" />
             <div class="two-col-grid">
               <button type="button" class="auth-submit-btn" id="inlineAuthSubmitBtn" onclick="submitInlineAuth()">
                 ✅ Create Account
               </button>
               <button type="button" class="google-mini-btn" onclick="connectGoogleAccount()">
-                G Link Google
+                <b style="color:#ea4335;">G</b> Link Google
               </button>
             </div>
           </div>
@@ -1005,12 +1079,12 @@
     <div id="gameScreen" class="hidden">
       <div id="vsScoreboard" class="vs-scoreboard hidden">
         <div class="vs-side">
-          <span style="font-size:0.64rem; color:#64748b;" id="vsMyLabel">YOU</span>
+          <span style="font-size:0.64rem; color:var(--text-muted);" id="vsMyLabel">YOU</span>
           <strong id="vsMyScore">0.0</strong>
         </div>
         <div class="vs-mid" id="vsRoundLabel">⚔️ 1 vs 1 (Q1/5)</div>
         <div class="vs-side opp">
-          <span style="font-size:0.64rem; color:#64748b;" id="vsOppLabel">@opponent</span>
+          <span style="font-size:0.64rem; color:var(--text-muted);" id="vsOppLabel">@opponent</span>
           <strong id="vsOppScore">0.0</strong>
         </div>
       </div>
@@ -1051,14 +1125,14 @@
 
       <!-- 90-SECOND LEVEL UP PAUSE BOX -->
       <div id="levelBreatherBox" class="level-breather hidden">
-        <div style="font-size:1.15rem; font-weight:800; color:#0284c7; margin-bottom:4px;" id="breatherTitle">
+        <div style="font-size:1.15rem; font-weight:800; color:var(--accent-blue); margin-bottom:4px;" id="breatherTitle">
           🎉 Level 2 Unlocked!
         </div>
-        <div style="font-size:0.82rem; color:#334155; margin-bottom:4px;" id="breatherBonusText">
+        <div style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:4px;" id="breatherBonusText">
           90 Seconds Rest Pause Before Next Level Starts!
         </div>
         <div class="breather-timer-badge" id="breatherCountdown">90s</div>
-        <div style="font-size:0.74rem; color:#475569;">
+        <div style="font-size:0.74rem; color:var(--text-muted);">
           Next level automatically starts after 90 seconds.
         </div>
         <button type="button" class="skip-pause-btn" onclick="finishBreatherEarly()">
@@ -1094,15 +1168,15 @@
 
     <!-- GAME OVER / MATCH RESULT SCREEN -->
     <div id="gameOverScreen" class="overlay hidden">
-      <h1 id="resultHeading" style="color: #dc2626;">Game Over!</h1>
+      <h1 id="resultHeading" style="color: var(--accent-red);">Game Over!</h1>
       <p id="gameOverSubtitle">Aapke 3 tries khatam ho gaye hain.</p>
       <div class="rules-list" style="text-align: center;">
-        <div id="vsMatchResultLine" class="hidden" style="font-weight:800; color:#0284c7; margin-bottom:4px;"></div>
-        <div>Reached Level: <b id="finalLevel" style="color:#0284c7;">1</b></div>
-        <div>Wallet Points: <b id="finalCoins" style="color:#d97706;">0.00</b> (≈ <b id="finalInrValue" style="color:#16a34a;">₹0.00</b>)</div>
-        <div>Best Level: <b id="bestLevel" style="color:#16a34a;">1</b></div>
-        <div>Max Fast Streak: <b id="maxStreakDisplay" style="color:#ea580c;">0</b> 🔥</div>
-        <div id="weakTopicSummary" style="margin-top:6px; font-size:0.78rem; color:#475569;"></div>
+        <div id="vsMatchResultLine" class="hidden" style="font-weight:800; color:var(--accent-blue); margin-bottom:4px;"></div>
+        <div>Reached Level: <b id="finalLevel" style="color:var(--accent-blue);">1</b></div>
+        <div>Wallet Points: <b id="finalCoins" style="color:var(--accent-amber);">0.00</b> (≈ <b id="finalInrValue" style="color:var(--accent-green);">₹0.00</b>)</div>
+        <div>Best Level: <b id="bestLevel" style="color:var(--accent-green);">1</b></div>
+        <div>Max Fast Streak: <b id="maxStreakDisplay" style="color:#f97316;">0</b> 🔥</div>
+        <div id="weakTopicSummary" style="margin-top:6px; font-size:0.78rem; color:var(--text-muted);"></div>
       </div>
 
       <button class="reward-btn" id="watchAdBtn" onclick="triggerRewardedAd()">
@@ -1155,13 +1229,13 @@
       <div id="tab-convert" class="tab-panel">
         <div class="conv-progress-box">
           <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700;">
-            <span>Your Points: <b style="color:#d97706;" id="walletPointsText">0.00</b></span>
-            <span>Goal: <b style="color:#0284c7;">10,000 Pts</b></span>
+            <span>Your Points: <b style="color:var(--accent-amber);" id="walletPointsText">0.00</b></span>
+            <span>Goal: <b style="color:var(--accent-blue);">10,000 Pts</b></span>
           </div>
           <div class="conv-bar-track">
             <div class="conv-bar-fill" id="walletProgressBar" style="width:0%;"></div>
           </div>
-          <div style="font-size:0.74rem; color:#475569;" id="walletThresholdNote">
+          <div style="font-size:0.74rem; color:var(--text-secondary);" id="walletThresholdNote">
             10,000 Points complete hone par 0.005 value rate unlock hoga.
           </div>
         </div>
@@ -1169,15 +1243,15 @@
         <div class="ref-stats-grid">
           <div class="ref-stat-card">
             <span>Conversion Rate</span>
-            <strong style="color:#0284c7;">0.005 / Point</strong>
+            <strong style="color:var(--accent-blue);">0.005 / Point</strong>
           </div>
           <div class="ref-stat-card">
             <span>10,000 Pts Value</span>
-            <strong style="color:#16a34a;">₹50.00</strong>
+            <strong style="color:var(--accent-green);">₹50.00</strong>
           </div>
           <div class="ref-stat-card">
             <span>Current Value</span>
-            <strong style="color:#d97706;" id="walletCashValue">₹0.00</strong>
+            <strong style="color:var(--accent-amber);" id="walletCashValue">₹0.00</strong>
           </div>
           <div class="ref-stat-card">
             <span>Total Redeemed</span>
@@ -1192,7 +1266,7 @@
         <div class="form-group">
           <label>Points to Convert (Min 10,000 Points)</label>
           <input type="number" id="convertPointsInput" class="form-control" placeholder="10000" min="10000" step="100" oninput="updateLiveConversionPreview()" />
-          <div style="font-size:0.74rem; color:#16a34a; margin-top:4px; font-weight:700;" id="liveConvertPreview">
+          <div style="font-size:0.74rem; color:var(--accent-green); margin-top:4px; font-weight:700;" id="liveConvertPreview">
             Redeemable Amount (0.005x): ₹50.00
           </div>
         </div>
@@ -1209,13 +1283,13 @@
 
       <!-- TAB 2: GAME RULES & SCORING -->
       <div id="tab-rules" class="tab-panel hidden">
-        <h3>Scoring, 5 Free Skips & 90s Level Pause</h3>
+        <h3>Eye Protection, 5 Free Skips & 90s Pause</h3>
         <ul>
+          <li><b>☀️ Light & 🌙 Night Mode:</b> Top bar me diye gaye theme button se aap apni aankhon ke aaram ke hisab se Light ya Night mode select kar sakte hain.</li>
           <li><b>5 Free Question Skips:</b> User kisi bhi level aur kisi bhi time par <b>5 questions</b> ke answer box ko empty (blank) rakh kar skip kar sakta hai. <b>5 se zyada</b> questions blank rakhne par har blank skip par <b>1 Life kam</b> ho jayegi.</li>
           <li><b>90-Second Level-Up Pause:</b> Har Level Up hone ke baad agla level shuru hone se pehle <b>90 seconds ka pause</b> milta hai.</li>
           <li><b>Timer & Point Scoring:</b> Har sawal ke liye <b>75 seconds</b> milte hain. 35s se pehle sahi jawab par <b>+0.2 Points</b>, 35–55s par <b>+0.1 Points</b>, aur 55–75s par <b>+0.05 Points</b> milte hain.</li>
-          <li><b>Level-Up Milestones:</b> Pehla <b>1.0 Point</b> complete hote hi Level Up hota hai, aur uske baad har <b>50 Points</b> par Level Up hota hai.</li>
-          <li><b>Level 3+ Reasoning:</b> Level 1–2 me Class 9–12 Math aati hai, aur <b>Level 3</b> se Competitive Reasoning questions shuru ho jaate hain.</li>
+          <li><b>Account & Google Link:</b> User naya E2E encrypted account bana sakta hai ya apne account ko Google Gmail se link kar sakta hai.</li>
         </ul>
       </div>
 
@@ -1267,7 +1341,7 @@
         <h2>🏆 Live Points Leaderboard</h2>
         <button class="close-modal" onclick="closeLeaderboardModal()">✕</button>
       </div>
-      <p style="font-size:0.78rem; color:#475569; margin-bottom:10px;">
+      <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:10px;">
         Top players ke points aur ₹ value (10,000 Pts = 0.005x):
       </p>
       <div class="lb-list" id="leaderboardList"></div>
@@ -1318,17 +1392,54 @@
 
   <div id="rewardAdModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
-      <h2 style="color:#d97706; margin-bottom:10px;">🎬 Sponsored Ad</h2>
-      <p style="color:#334155; font-size:0.9rem; margin-bottom:16px;">
+      <h2 style="color:var(--accent-amber); margin-bottom:10px;">🎬 Sponsored Ad</h2>
+      <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:16px;">
         Ad chal raha hai... Reward milne me <b id="adCountdown">5</b> seconds bache hain.
       </p>
-      <div id="rewardAdContainer" style="background:#f8fafc; border:1px solid #cbd5e1; padding:20px; border-radius:10px; color:#64748b; font-size:0.85rem;">
+      <div id="rewardAdContainer" style="background:var(--surface-muted); border:1px solid var(--card-border); padding:20px; border-radius:10px; color:var(--text-muted); font-size:0.85rem;">
         [Ad Network Video / Interstitial Yahan Load Hoga]
       </div>
     </div>
   </div>
 
   <script>
+    // =========================================================
+    // EYE-PROTECTION LIGHT & NIGHT MODE CONTROLLER
+    // =========================================================
+    let isNightMode = localStorage.getItem("mathPuzzEyeTheme") === "night";
+
+    function applyEyeTheme() {
+      const btn = document.getElementById("themeToggleBtn");
+      const metaTheme = document.getElementById("metaThemeColor");
+      if (isNightMode) {
+        document.body.classList.add("night-mode");
+        if (btn) btn.textContent = "☀️ Light";
+        if (metaTheme) metaTheme.setAttribute("content", "#090d16");
+        if (tgWebApp && tgWebApp.setHeaderColor) {
+          try {
+            tgWebApp.setHeaderColor("#090d16");
+            tgWebApp.setBackgroundColor("#090d16");
+          } catch (e) {}
+        }
+      } else {
+        document.body.classList.remove("night-mode");
+        if (btn) btn.textContent = "🌙 Night";
+        if (metaTheme) metaTheme.setAttribute("content", "#f1f5f9");
+        if (tgWebApp && tgWebApp.setHeaderColor) {
+          try {
+            tgWebApp.setHeaderColor("#f1f5f9");
+            tgWebApp.setBackgroundColor("#f1f5f9");
+          } catch (e) {}
+        }
+      }
+    }
+
+    function toggleEyeTheme() {
+      isNightMode = !isNightMode;
+      localStorage.setItem("mathPuzzEyeTheme", isNightMode ? "night" : "light");
+      applyEyeTheme();
+    }
+
     // =========================================================
     // CONFIG & SCORING / CONVERSION CONSTANTS
     // =========================================================
@@ -1361,10 +1472,10 @@
       try {
         tgWebApp.ready();
         tgWebApp.expand();
-        if (tgWebApp.setHeaderColor) tgWebApp.setHeaderColor("#f1f5f9");
-        if (tgWebApp.setBackgroundColor) tgWebApp.setBackgroundColor("#f1f5f9");
       } catch (e) {}
     }
+
+    applyEyeTheme();
 
     // =========================================================
     // END-TO-END CRYPTOGRAPHIC PASSWORD HASHER (SHA-256 + SALT)
@@ -1387,7 +1498,7 @@
     }
 
     // =========================================================
-    // 0. EYE-FRIENDLY LIGHT ANIMATED BACKGROUND ENGINE
+    // 0. ADAPTIVE LIGHT & NIGHT ANIMATED BACKGROUND ENGINE
     // =========================================================
     const BackgroundVideoEngine = (() => {
       const canvas = document.getElementById("bgCanvas");
@@ -1462,9 +1573,15 @@
         ctx.clearRect(0, 0, width, height);
 
         const grad = ctx.createLinearGradient(0, 0, width, height);
-        grad.addColorStop(0, "#f8fafc");
-        grad.addColorStop(0.5, "#eff6ff");
-        grad.addColorStop(1, "#f0fdf4");
+        if (isNightMode) {
+          grad.addColorStop(0, "#090d16");
+          grad.addColorStop(0.5, "#0f172a");
+          grad.addColorStop(1, "#020617");
+        } else {
+          grad.addColorStop(0, "#f8fafc");
+          grad.addColorStop(0.5, "#eff6ff");
+          grad.addColorStop(1, "#f0fdf4");
+        }
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
 
@@ -1475,7 +1592,7 @@
               p.y += p.vy;
               if (p.x < 0 || p.x > width) p.vx *= -1;
               if (p.y < 0 || p.y > height) p.vy *= -1;
-              ctx.fillStyle = "rgba(14, 165, 233, 0.25)";
+              ctx.fillStyle = isNightMode ? "rgba(56, 189, 248, 0.45)" : "rgba(14, 165, 233, 0.25)";
               ctx.beginPath();
               ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
               ctx.fill();
@@ -1484,7 +1601,9 @@
               for (let j = i + 1; j < particles.length; j++) {
                 const dist = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
                 if (dist < 110) {
-                  ctx.strokeStyle = `rgba(2, 132, 199, ${(1 - dist / 110) * 0.14})`;
+                  ctx.strokeStyle = isNightMode
+                    ? `rgba(56, 189, 248, ${(1 - dist / 110) * 0.22})`
+                    : `rgba(2, 132, 199, ${(1 - dist / 110) * 0.14})`;
                   ctx.beginPath();
                   ctx.moveTo(particles[i].x, particles[i].y);
                   ctx.lineTo(particles[j].x, particles[j].y);
@@ -1504,7 +1623,9 @@
               }
               ctx.lineTo(width, height);
               ctx.closePath();
-              const colors = ["rgba(186, 230, 253, 0.35)", "rgba(167, 243, 208, 0.3)", "rgba(221, 214, 254, 0.28)"];
+              const colors = isNightMode
+                ? ["rgba(14, 165, 233, 0.14)", "rgba(16, 185, 129, 0.12)", "rgba(139, 92, 246, 0.14)"]
+                : ["rgba(186, 230, 253, 0.35)", "rgba(167, 243, 208, 0.3)", "rgba(221, 214, 254, 0.28)"];
               ctx.fillStyle = colors[w];
               ctx.fill();
             }
@@ -1514,7 +1635,11 @@
             ctx.font = "bold 15px monospace";
             particles.forEach((p, idx) => {
               const x = idx * 22;
-              ctx.fillStyle = idx % 2 === 0 ? "rgba(2, 132, 199, 0.2)" : "rgba(22, 163, 74, 0.2)";
+              if (isNightMode) {
+                ctx.fillStyle = idx % 2 === 0 ? "rgba(56, 189, 248, 0.32)" : "rgba(74, 222, 128, 0.28)";
+              } else {
+                ctx.fillStyle = idx % 2 === 0 ? "rgba(2, 132, 199, 0.2)" : "rgba(22, 163, 74, 0.2)";
+              }
               ctx.fillText(p.char, x, p.y);
               p.y += 1.8 + (idx % 3) * 0.6;
               if (p.y > height) p.y = -10;
@@ -1526,7 +1651,9 @@
               p.y -= 0.9 + (idx % 3) * 0.3;
               p.x += Math.sin(tick + p.phase) * 0.5;
               if (p.y < -25) p.y = height + 25;
-              ctx.strokeStyle = idx % 2 === 0 ? "rgba(14, 165, 233, 0.22)" : "rgba(139, 92, 246, 0.2)";
+              ctx.strokeStyle = isNightMode
+                ? (idx % 2 === 0 ? "rgba(56, 189, 248, 0.28)" : "rgba(167, 139, 250, 0.28)")
+                : (idx % 2 === 0 ? "rgba(14, 165, 233, 0.22)" : "rgba(139, 92, 246, 0.2)");
               ctx.lineWidth = 1.6;
               ctx.beginPath();
               ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
@@ -1548,7 +1675,7 @@
     })();
 
     // =========================================================
-    // 1. PERSISTENT WALLET, E2E ENCRYPTED ACCOUNT & MODE SELECTOR
+    // 1. PERSISTENT WALLET, E2E ENCRYPTED ACCOUNT & GOOGLE LINKING
     // =========================================================
     let guestAttemptsUsed = parseInt(localStorage.getItem("mathRushGuestAttempts") || "0", 10);
     let currentUser = JSON.parse(localStorage.getItem("mathRushActiveUser") || "null");
@@ -1692,6 +1819,7 @@
         }
         accounts[key] = {
           username,
+          email: "",
           passwordHash: encryptedHash,
           provider: "E2E Encrypted Account",
           refCode: referralData.myCode,
@@ -1707,7 +1835,7 @@
         updateHomeAuthUI();
         syncWithGoogleSheet();
         playLevelUpTune();
-        alert(`🎉 Account Created (@${username}) with End-to-End SHA-256 Password Encryption!`);
+        alert(`🎉 New Account Created (@${username})! Aap chaho to ab 'G Link Google' dabakar apna Gmail bhi link kar sakte hain.`);
       } else {
         const record = accounts[key];
         if (!record || record.passwordHash !== encryptedHash) {
@@ -1716,7 +1844,7 @@
         }
         currentUser = {
           username: record.username,
-          email: "",
+          email: record.email || "",
           passwordHash: record.passwordHash,
           provider: record.provider
         };
@@ -1728,9 +1856,14 @@
       }
     }
 
+    // Create Account via Google OR Link Google Gmail to Existing Logged-In Account
     function connectGoogleAccount() {
-      const defaultHint = window.SERVER_GOOGLE_EMAIL || "";
-      const googleEmail = prompt("Apna Google Gmail ID dalein (e.g. player@gmail.com):", defaultHint);
+      const defaultHint = (currentUser && currentUser.email) || window.SERVER_GOOGLE_EMAIL || "";
+      const promptTitle = currentUser
+        ? `Apne account (@${currentUser.username}) ke saath Google Gmail link karein:`
+        : "Apna Google Gmail ID dalein (e.g. player@gmail.com):";
+
+      const googleEmail = prompt(promptTitle, defaultHint);
       if (!googleEmail) return;
       const cleanEmail = googleEmail.trim().toLowerCase();
       if (!cleanEmail.includes("@") || !cleanEmail.includes(".")) {
@@ -1738,15 +1871,29 @@
         return;
       }
 
-      const displayName = cleanEmail.split("@")[0];
-      currentUser = {
-        username: displayName,
-        email: cleanEmail,
-        passwordHash: "",
-        provider: `Google (${cleanEmail})`
-      };
-      localStorage.setItem("mathRushActiveUser", JSON.stringify(currentUser));
+      if (currentUser) {
+        // Link Google Gmail to existing account
+        currentUser.email = cleanEmail;
+        currentUser.provider = `Linked: @${currentUser.username} + ${cleanEmail}`;
+        const accounts = JSON.parse(localStorage.getItem("mathPuzzEncryptedAccounts") || "{}");
+        const key = currentUser.username.toLowerCase();
+        if (accounts[key]) {
+          accounts[key].email = cleanEmail;
+          accounts[key].provider = currentUser.provider;
+          localStorage.setItem("mathPuzzEncryptedAccounts", JSON.stringify(accounts));
+        }
+      } else {
+        // Direct Google Account Login/Create
+        const displayName = cleanEmail.split("@")[0];
+        currentUser = {
+          username: displayName,
+          email: cleanEmail,
+          passwordHash: "",
+          provider: `Google (${cleanEmail})`
+        };
+      }
 
+      localStorage.setItem("mathRushActiveUser", JSON.stringify(currentUser));
       saveWalletAndReferral();
       updateHomeAuthUI();
       syncWithGoogleSheet();
@@ -1765,6 +1912,7 @@
       const formsView = document.getElementById("inlineAuthFormsView");
       const authTitle = document.getElementById("authCardTitle");
       const playAgainBtn = document.getElementById("playAgainBtn");
+      const linkGoogleLoggedBtn = document.getElementById("linkGoogleLoggedBtn");
 
       updateHomeWalletSummary();
 
@@ -1774,6 +1922,9 @@
         authTitle.textContent = "✅ Active Player Account";
         document.getElementById("inlineUserLabel").textContent = `@${currentUser.username}`;
         document.getElementById("inlineProviderLabel").textContent = currentUser.provider;
+        if (linkGoogleLoggedBtn) {
+          linkGoogleLoggedBtn.textContent = currentUser.email ? "✅ Google Linked" : "G Link Google";
+        }
         if (playAgainBtn) playAgainBtn.textContent = "🔄 Play Again";
       } else {
         loggedInView.classList.add("hidden");
@@ -1781,7 +1932,7 @@
         const left = Math.max(0, MAX_GUEST_ATTEMPTS - guestAttemptsUsed);
         authTitle.textContent = left > 0
           ? `🔐 Account (Guest Demo: ${left} Left)`
-          : "🔒 Create Account / Login to Continue";
+          : "🔒 Create Account / Link Google";
         if (playAgainBtn) {
           playAgainBtn.textContent = left > 0 ? `🔄 Play Guest Demo (${left} Left)` : "🔐 Create Account on Home";
         }
@@ -1791,7 +1942,7 @@
     function handlePlayClick(mode = "solo") {
       if (!currentUser) {
         if (guestAttemptsUsed >= MAX_GUEST_ATTEMPTS) {
-          alert("⚠️ Aapke 2 Guest Demo attempts poore ho gaye hain! Aage khelne ke liye Home screen par apna Username & Password banayein ya Google Account link karein.");
+          alert("⚠️ Aapke 2 Guest Demo attempts poore ho gaye hain! Aage khelne ke liye Home screen par New Account banayein ya Google Account link karein.");
           goToHome();
           document.getElementById("authUsernameInput").focus();
           return;
@@ -1857,7 +2008,7 @@
         row.innerHTML = `
           <span class="lb-rank">${medal}</span>
           <span class="lb-name">${entry.name} ${entry.isMe ? "(You)" : ""}</span>
-          <span class="lb-pts">${Number(entry.points).toFixed(2)} Pts <small style="color:#16a34a;">(₹${inrVal})</small></span>
+          <span class="lb-pts">${Number(entry.points).toFixed(2)} Pts <small style="color:var(--accent-green);">(₹${inrVal})</small></span>
         `;
         listEl.appendChild(row);
       });
@@ -1884,11 +2035,11 @@
 
       const noteEl = document.getElementById("walletThresholdNote");
       if (coins >= MIN_REDEEM_POINTS) {
-        noteEl.style.color = "#16a34a";
+        noteEl.style.color = "var(--accent-green)";
         noteEl.textContent = `✅ Unlocked! Aapke ${coins.toFixed(2)} Points = ₹${cashVal} (0.005 rate) redeem ke liye ready hain.`;
       } else {
         const needed = roundPts(MIN_REDEEM_POINTS - coins);
-        noteEl.style.color = "#d97706";
+        noteEl.style.color = "var(--accent-amber)";
         noteEl.textContent = `⏳ Redeem unlock karne ke liye ${needed.toFixed(2)} Points aur chahiye (10,000 Pts min).`;
       }
 
@@ -1901,7 +2052,7 @@
       document.getElementById("refUserEarnedDisplay").textContent = `${referralData.referralPointsEarned.toFixed(2)} Pts`;
       const applySection = document.getElementById("applyRefSection");
       if (referralData.referredBy && applySection) {
-        applySection.innerHTML = `<div style="color:#16a34a; font-size:0.8rem; font-weight:700;">✅ Linked Referral Code: ${referralData.referredBy} (Active)</div>`;
+        applySection.innerHTML = `<div style="color:var(--accent-green); font-size:0.8rem; font-weight:700;">✅ Linked Referral Code: ${referralData.referredBy} (Active)</div>`;
       }
     }
 
@@ -2769,7 +2920,7 @@
       level = 1;
       runPointsEarned = 0;
       wrongTries = 0;
-      freeSkipsRemaining = MAX_FREE_BLANK_SKIPS; // Reset 5 skips on new game
+      freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
       usedAdReviveThisRun = false;
       speedStreak = 0;
       maxSpeedStreak = 0;
@@ -3002,7 +3153,6 @@
     function submitAnswer() {
       if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
 
-      // If answer box is EMPTY (Blank)
       if (userInput.trim().length === 0) {
         isEvaluatingAnswer = true;
         setTimeout(() => {
@@ -3016,7 +3166,6 @@
             updateTimerUI();
             generateQuestion();
           } else {
-            // More than 5 blank answers -> deduct 1 Life
             playBuzzSound();
             speedStreak = 0;
             wrongTries++;
@@ -3038,7 +3187,6 @@
         return;
       }
 
-      // If user entered an answer
       isEvaluatingAnswer = true;
       const isRight = parseInt(userInput, 10) === currentAnswer;
       setTimeout(() => {
@@ -3176,7 +3324,7 @@
 
       const heading = document.getElementById("resultHeading");
       heading.textContent = won ? "🏆 Victory!" : "⚔️ Match Complete!";
-      heading.style.color = won ? "#16a34a" : "#d97706";
+      heading.style.color = won ? "var(--accent-green)" : "var(--accent-amber)";
 
       document.getElementById("gameOverSubtitle").textContent = won
         ? `Aapne ${currentGameMode.toUpperCase()} match jeet liya! +${prizePts.toFixed(1)} Winner Points!`
@@ -3215,7 +3363,7 @@
 
       const heading = document.getElementById("resultHeading");
       heading.textContent = "Game Over!";
-      heading.style.color = "#dc2626";
+      heading.style.color = "var(--accent-red)";
       document.getElementById("vsMatchResultLine").classList.add("hidden");
 
       document.getElementById("finalLevel").textContent = level;
@@ -3231,7 +3379,7 @@
         const left = Math.max(0, MAX_GUEST_ATTEMPTS - guestAttemptsUsed);
         subEl.textContent = left > 0
           ? `Guest Demo Attempt ${guestAttemptsUsed}/${MAX_GUEST_ATTEMPTS} complete! (${left} demo attempt bacha hai)`
-          : `Aapke 2 Guest Demo attempts poore ho gaye hain! Home page par Account create karein.`;
+          : `Aapke 2 Guest Demo attempts poore ho gaye hain! Home page par New Account create karein ya Google link karein.`;
       } else {
         subEl.textContent = "Aapki saari lives khatam ho gayi hain.";
       }
@@ -3319,7 +3467,7 @@
       tierDisplay.textContent = level >= 3 ? "Reasoning" : "Math 9-12";
       coinsDisplay.textContent = coins.toFixed(2);
       skipsDisplay.textContent = `${freeSkipsRemaining} / ${MAX_FREE_BLANK_SKIPS}`;
-      skipsDisplay.style.color = freeSkipsRemaining > 0 ? "#059669" : "#dc2626";
+      skipsDisplay.style.color = freeSkipsRemaining > 0 ? "var(--accent-green)" : "var(--accent-red)";
 
       const remainingLives = Math.max(0, maxWrongTries - wrongTries);
       livesDisplay.textContent = "❤️".repeat(remainingLives) + "🖤".repeat(Math.min(maxWrongTries, wrongTries));
