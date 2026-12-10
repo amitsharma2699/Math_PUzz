@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f1f5f9" id="metaThemeColor" />
-  <title>Math_PUzz - 4-Option MCQ, Global Leaderboard & Rewards</title>
+  <title>Math_PUzz - Class-Wise, Competitive, English & Global Arena</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     /* =========================================================
@@ -15,7 +15,7 @@
     :root {
       --bg-body: #f1f5f9;
       --bg-vignette: radial-gradient(circle at center, rgba(248, 250, 252, 0.25) 0%, rgba(226, 232, 240, 0.65) 100%);
-      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-bg: rgba(255, 255, 255, 0.95);
       --card-border: #cbd5e1;
       --card-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
       --surface-muted: #f8fafc;
@@ -42,10 +42,10 @@
     body.night-mode {
       --bg-body: #090d16;
       --bg-vignette: radial-gradient(circle at center, rgba(9, 13, 22, 0.25) 0%, rgba(2, 6, 23, 0.82) 100%);
-      --card-bg: rgba(15, 23, 42, 0.90);
+      --card-bg: rgba(15, 23, 42, 0.92);
       --card-border: rgba(148, 163, 184, 0.24);
       --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
-      --surface-muted: rgba(15, 23, 42, 0.92);
+      --surface-muted: rgba(15, 23, 42, 0.94);
       --surface-tile: #1e293b;
       --surface-tile-hover: #334155;
       --text-main: #f1f5f9;
@@ -125,7 +125,7 @@
 
     .game-container {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       background: var(--card-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -194,126 +194,44 @@
       font-weight: 800;
     }
 
-    /* Home Screen & Selectable Mode Icons */
+    /* =========================================================
+       PAGE 1: INTRODUCTIVE WELCOME & LOGIN / GUEST PAGE
+       ========================================================= */
     .overlay { padding: 4px 2px; }
-    .overlay h1 { font-size: 1.68rem; margin-bottom: 2px; color: var(--accent-blue); }
-    .overlay p { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.35; margin-bottom: 9px; }
-
-    .wallet-summary-strip {
-      display: flex;
-      justify-content: space-around;
-      background: var(--surface-muted);
+    .welcome-hero {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(124, 58, 237, 0.12));
       border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 8px;
+      border-radius: 16px;
+      padding: 12px 10px;
       margin-bottom: 10px;
-      font-size: 0.82rem;
     }
+    .welcome-hero h1 { font-size: 1.65rem; margin-bottom: 3px; color: var(--accent-blue); }
+    .welcome-hero p { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.4; }
 
-    .wallet-summary-strip div span {
-      display: block;
-      font-size: 0.62rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .mode-select-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-      text-align: left;
-    }
-
-    .modes-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 9px;
-    }
-
-    .mode-tile {
-      background: var(--surface-tile);
-      border: 1.5px solid var(--card-border);
-      border-radius: 12px;
-      padding: 8px 4px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.1s, border-color 0.15s, background 0.15s;
-      position: relative;
-    }
-
-    .mode-tile:active { transform: scale(0.95); }
-
-    .mode-tile.selected {
-      border-color: var(--accent-blue);
-      background: var(--accent-blue-bg);
-    }
-
-    .mode-tile.selected::after {
-      content: "✓";
-      position: absolute;
-      top: 4px;
-      right: 5px;
-      font-size: 0.68rem;
-      font-weight: 900;
-      color: var(--accent-blue);
-    }
-
-    .mode-tile .m-icon { font-size: 1.25rem; display: block; margin-bottom: 2px; }
-    .mode-tile .m-title { font-size: 0.72rem; font-weight: 800; color: var(--text-main); display: block; }
-
-    .primary-btn {
-      width: 100%;
-      padding: 13px;
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #ffffff;
-      border: none;
-      border-radius: 13px;
-      font-size: 0.98rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
-      margin-bottom: 9px;
-    }
-
-    /* Highlighted Share Button */
-    .share-highlight-btn {
-      width: 100%;
-      padding: 12px;
-      background: linear-gradient(135deg, #16a34a, #059669, #ca8a04);
-      background-size: 200% 200%;
-      animation: gradientPulse 3.5s ease infinite;
-      color: #ffffff;
-      border: 1.5px solid #4ade80;
-      border-radius: 13px;
-      font-size: 0.94rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(22, 163, 74, 0.28);
-      margin-bottom: 10px;
+    .feature-pills {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      align-items: center;
-      gap: 7px;
+      gap: 5px;
+      margin-top: 8px;
     }
 
-    @keyframes gradientPulse {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .f-pill {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
-    /* Inline End-to-End Encrypted Account & Google Link Section */
     .inline-auth-card {
       background: var(--surface-muted);
       border: 1px solid var(--card-border);
       border-radius: 14px;
-      padding: 11px;
-      margin-bottom: 9px;
+      padding: 12px;
+      margin-bottom: 10px;
       text-align: left;
       user-select: text;
       -webkit-user-select: text;
@@ -327,7 +245,7 @@
     }
 
     .inline-auth-title {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--accent-purple);
     }
@@ -354,8 +272,8 @@
       color: var(--text-secondary);
       border: 1px solid var(--card-border);
       border-radius: 8px;
-      padding: 6px 4px;
-      font-size: 0.74rem;
+      padding: 7px 4px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -419,26 +337,264 @@
       gap: 5px;
     }
 
+    .guest-entry-box {
+      background: var(--surface-tile);
+      border: 1.5px dashed var(--accent-blue);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .guest-entry-btn {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       PAGE 2: QUIZ SECTIONS, CLASS-WISE & CHALLENGE ARENA
+       ========================================================= */
+    .user-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+    }
+
+    .wallet-summary-strip {
+      display: flex;
+      justify-content: space-around;
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 7px;
+      margin-bottom: 9px;
+      font-size: 0.8rem;
+    }
+
+    .wallet-summary-strip div span {
+      display: block;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .section-block {
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 9px;
+      margin-bottom: 9px;
+      text-align: left;
+    }
+
+    .mode-select-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Section Category Grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .cat-tile {
+      background: var(--input-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 11px;
+      padding: 8px 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.12s ease;
+      position: relative;
+    }
+
+    .cat-tile.selected {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-bg);
+    }
+
+    .cat-tile.selected::after {
+      content: "✓";
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: var(--accent-blue);
+    }
+
+    .cat-icon { font-size: 1.25rem; }
+    .cat-info strong { display: block; font-size: 0.76rem; color: var(--text-main); }
+    .cat-info span { display: block; font-size: 0.64rem; color: var(--text-muted); }
+
+    /* Sub-filter pills (Class 9/10/11/12 or English Chapters) */
+    .sub-filter-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--card-border);
+    }
+
+    .sub-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .sub-pill {
+      background: var(--surface-tile);
+      border: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sub-pill.active {
+      background: var(--accent-purple);
+      color: #ffffff;
+      border-color: var(--accent-purple);
+    }
+
+    /* Challenge Higher-Level Opponent Selector */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .mode-tile {
+      background: var(--input-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 10px;
+      padding: 7px 3px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .mode-tile.selected {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-bg);
+    }
+
+    .mode-tile .m-icon { font-size: 1.15rem; display: block; }
+    .mode-tile .m-title { font-size: 0.68rem; font-weight: 800; color: var(--text-main); display: block; }
+
+    .higher-tier-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .tier-chip {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .tier-chip.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #f59e0b;
+      color: var(--accent-amber);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border: none;
+      border-radius: 13px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+      margin-bottom: 8px;
+    }
+
+    .share-highlight-btn {
+      width: 100%;
+      padding: 11px;
+      background: linear-gradient(135deg, #16a34a, #059669, #ca8a04);
+      background-size: 200% 200%;
+      animation: gradientPulse 3.5s ease infinite;
+      color: #ffffff;
+      border: 1.5px solid #4ade80;
+      border-radius: 13px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+    }
+
+    @keyframes gradientPulse {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
     .leader-btn {
       width: 100%;
-      padding: 11px 6px;
+      padding: 10px 6px;
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #ffffff;
       border: none;
       border-radius: 12px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
     }
 
     .info-nav-btn {
       width: 100%;
-      padding: 11px 6px;
+      padding: 10px 6px;
       background: var(--accent-blue-bg);
       color: var(--accent-blue);
       border: 1px solid var(--accent-blue);
       border-radius: 12px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -456,7 +612,9 @@
       margin-bottom: 8px;
     }
 
-    /* VS Match Live Scoreboard Banner */
+    /* =========================================================
+       GAMEPLAY SCREEN STYLES
+       ========================================================= */
     .vs-scoreboard {
       background: linear-gradient(135deg, rgba(244, 63, 94, 0.14), rgba(56, 189, 248, 0.16));
       border: 1px solid rgba(244, 63, 94, 0.4);
@@ -466,21 +624,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
-    .vs-side {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 92px;
-    }
-
-    .vs-side strong { font-size: 1rem; color: var(--accent-blue); }
+    .vs-side { display: flex; flex-direction: column; align-items: center; min-width: 92px; }
+    .vs-side strong { font-size: 0.98rem; color: var(--accent-blue); }
     .vs-side.opp strong { color: #f43f5e; }
-    .vs-mid { font-weight: 900; color: var(--accent-amber); font-size: 0.82rem; }
+    .vs-mid { font-weight: 900; color: var(--accent-amber); font-size: 0.8rem; }
 
-    /* Stats Bar with Global Rank & Skips Counter */
     .stats-bar {
       display: flex;
       justify-content: space-between;
@@ -504,7 +655,7 @@
     .lives-val { font-size: 0.86rem; letter-spacing: 1px; }
 
     .timer-wrapper { margin-bottom: 8px; }
-    .timer-text { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 4px; font-weight: 600; }
+    .timer-text { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-secondary); margin-bottom: 4px; font-weight: 600; }
     .progress-track { width: 100%; height: 8px; background: var(--numpad-bg); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #16a34a, #0284c7); transition: width 0.25s linear; }
 
@@ -515,7 +666,7 @@
       margin-bottom: 8px;
       border: 2px solid var(--card-border);
       transition: border-color 0.18s, transform 0.15s, background 0.2s;
-      min-height: 122px;
+      min-height: 124px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -530,8 +681,20 @@
       75% { transform: translateX(6px); }
     }
 
+    .q-topic-chip {
+      display: inline-block;
+      align-self: center;
+      background: var(--accent-blue-bg);
+      color: var(--accent-blue);
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
     .question-text {
-      font-size: clamp(1.06rem, 4.1vw, 1.28rem);
+      font-size: clamp(1.02rem, 3.9vw, 1.24rem);
       font-weight: 700;
       letter-spacing: 0.2px;
       line-height: 1.38;
@@ -544,7 +707,6 @@
     .question-text sup { font-size: 0.85rem; color: var(--accent-amber); }
     .question-text sub { font-size: 0.78rem; color: var(--text-muted); }
 
-    /* Selected Answer Box + Submit / Blank Skip Button */
     .answer-slots {
       min-height: 46px;
       background: var(--input-bg);
@@ -560,9 +722,8 @@
     .answer-value-box {
       flex: 1;
       text-align: center;
-      font-size: 1.2rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
       color: var(--text-main);
       min-height: 30px;
       display: flex;
@@ -571,9 +732,8 @@
     }
 
     .answer-value-box.placeholder {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      letter-spacing: 0.1px;
       color: var(--text-muted);
     }
 
@@ -598,15 +758,11 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.25);
     }
 
     .submit-ans-btn.skip-mode {
       background: linear-gradient(135deg, #f59e0b, #d97706);
-      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.25);
     }
-
-    .submit-ans-btn:active { transform: scale(0.95); }
 
     /* 4 MULTIPLE-CHOICE OPTIONS GRID */
     .options-grid {
@@ -632,13 +788,8 @@
       touch-action: manipulation;
     }
 
-    .option-btn:hover {
-      border-color: var(--accent-blue);
-    }
-
-    .option-btn:active {
-      transform: scale(0.96);
-    }
+    .option-btn:hover { border-color: var(--accent-blue); }
+    .option-btn:active { transform: scale(0.96); }
 
     .option-btn.selected {
       border-color: var(--accent-blue);
@@ -668,10 +819,11 @@
     }
 
     .opt-val {
-      font-size: 1.12rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--text-main);
       word-break: break-word;
+      line-height: 1.25;
     }
 
     /* 90-Second Level Up Pause Screen */
@@ -740,8 +892,8 @@
 
     .ad-banner-slot {
       width: 100%;
-      max-width: 430px;
-      min-height: 48px;
+      max-width: 440px;
+      min-height: 46px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 12px;
@@ -1020,7 +1172,7 @@
   <div class="bg-vignette"></div>
 
   <div class="game-container">
-    <!-- TOP BAR WITH EYE-PROTECTION LIGHT/NIGHT MODE SWITCHER -->
+    <!-- TOP HEADER BAR -->
     <div class="top-header">
       <span class="app-title">⚡ Math_PUzz</span>
       <div class="header-actions">
@@ -1034,106 +1186,242 @@
       </div>
     </div>
 
-    <!-- CLEAN HOME SCREEN -->
-    <div id="startScreen" class="overlay">
-      <h1>Math_PUzz</h1>
-      <p>4-Option MCQ Math & Level 3+ Reasoning Global Arena</p>
+    <!-- =========================================================
+         PAGE 1: INTRODUCTIVE WELCOME & LOGIN / GUEST PAGE
+         ========================================================= -->
+    <div id="introAuthPage" class="overlay">
+      <div class="welcome-hero">
+        <h1>Welcome to Math_PUzz</h1>
+        <p>India's Smart Learning & Competitive Quiz Arena — Class 9–12, Competitive Maths, Reasoning & English Chapters!</p>
+        <div class="feature-pills">
+          <span class="f-pill">🏫 Class 9–12</span>
+          <span class="f-pill">📐 Comp. Maths</span>
+          <span class="f-pill">🧠 Reasoning</span>
+          <span class="f-pill">📖 English Topics</span>
+          <span class="f-pill">⚔️ Senior Challenge</span>
+        </div>
+      </div>
+
+      <!-- ACCOUNT LOGIN / SIGNUP / GOOGLE LINK -->
+      <div class="inline-auth-card" id="homeAuthSection">
+        <div class="inline-auth-header">
+          <span class="inline-auth-title" id="authCardTitle">🔐 Player Login / New Account</span>
+          <span class="e2e-badge">🔒 E2E SHA-256</span>
+        </div>
+
+        <!-- Already Logged-In Summary on Page 1 -->
+        <div id="inlineLoggedInView" class="hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; margin-bottom:10px;">
+            <div>
+              <b style="color:var(--accent-green); font-size:0.92rem;" id="inlineUserLabel">@player</b>
+              <span style="display:block; font-size:0.7rem; color:var(--text-muted);" id="inlineProviderLabel">Encrypted Account</span>
+            </div>
+            <button type="button" id="linkGoogleLoggedBtn" class="google-mini-btn" style="width:auto; padding:6px 10px; font-size:0.74rem;" onclick="connectGoogleAccount()">
+              G Link Google
+            </button>
+          </div>
+          <button type="button" class="primary-btn" style="margin-bottom:6px;" onclick="proceedToQuizHub()">
+            🚀 Enter Quiz Sections Arena ➔
+          </button>
+          <button type="button" class="icon-btn" style="width:100%; color:var(--accent-red); border-color:var(--accent-red);" onclick="logoutAccount()">
+            🚪 Logout / Switch Account
+          </button>
+        </div>
+
+        <!-- New Account / Login Form -->
+        <div id="inlineAuthFormsView">
+          <div class="mini-tabs">
+            <button type="button" class="mini-tab-btn active" id="miniTabSignup" onclick="switchInlineAuthTab('signup')">✨ Create Account</button>
+            <button type="button" class="mini-tab-btn" id="miniTabLogin" onclick="switchInlineAuthTab('login')">🔑 Login</button>
+          </div>
+
+          <div class="inline-fields">
+            <input type="text" id="authUsernameInput" class="inline-input" placeholder="Enter Username (min 3 chars)" autocomplete="username" />
+            <input type="password" id="authPasswordInput" class="inline-input" placeholder="Enter Password (E2E Encrypted)" autocomplete="current-password" />
+            <div class="two-col-grid">
+              <button type="button" class="auth-submit-btn" id="inlineAuthSubmitBtn" onclick="submitInlineAuth()">
+                ✅ Create & Enter
+              </button>
+              <button type="button" class="google-mini-btn" onclick="connectGoogleAccount()">
+                <b style="color:#ea4335;">G</b> Google Login
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUEST USER ENTRY DETAILS -->
+      <div class="guest-entry-box" id="guestEntryBox">
+        <div>
+          <strong style="font-size:0.82rem; color:var(--text-main); display:block;">👤 Guest User Mode</strong>
+          <span style="font-size:0.7rem; color:var(--text-muted);" id="guestStatusText">
+            Bina login ke 2 Free Demo attempts khelein (Points local save honge).
+          </span>
+        </div>
+        <button type="button" class="guest-entry-btn" onclick="enterAsGuest()">
+          Play as Guest ➔
+        </button>
+      </div>
+
+      <div class="two-col-grid">
+        <button class="info-nav-btn" onclick="openInfoModal('rules')">
+          📜 Rules & Rewards
+        </button>
+        <button class="leader-btn" onclick="openLeaderboardModal()">
+          🌍 Global Rank (<span id="introRankBadge">#16</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PAGE 2: CATEGORIZED QUIZ SECTIONS & HIGHER-LEVEL CHALLENGE HUB
+         ========================================================= -->
+    <div id="quizHubPage" class="overlay hidden">
+      <!-- Logged-In / Guest Profile Header on Page 2 -->
+      <div class="user-nav-bar">
+        <div style="text-align:left;">
+          <b style="color:var(--accent-blue);" id="hubUserDisplay">@player</b>
+          <span style="display:block; font-size:0.65rem; color:var(--text-muted);" id="hubRoleBadge">Verified Player</span>
+        </div>
+        <button type="button" class="icon-btn" onclick="backToIntroPage()">
+          ⬅️ Intro / Login
+        </button>
+      </div>
 
       <div class="wallet-summary-strip">
         <div>
-          <span>Total Points</span>
+          <span>Points</span>
           <b style="color:var(--accent-amber);" id="homePointsDisplay">0.00</b>
         </div>
         <div>
           <span>Value (0.005x)</span>
           <b style="color:var(--accent-green);" id="homeInrDisplay">₹0.00</b>
         </div>
-        <div onclick="openLeaderboardModal()" style="cursor:pointer;" title="Tap to view Global Leaderboard">
+        <div onclick="openLeaderboardModal()" style="cursor:pointer;">
           <span>Global Rank 🌍</span>
           <b style="color:var(--accent-blue);" id="homeRankDisplay">#16</b>
         </div>
       </div>
 
-      <!-- STEP 1: SELECT MODE ICON -->
-      <div class="mode-select-label">1️⃣ Select Game Mode Icon:</div>
-      <div class="modes-grid" id="modeSelectorGrid">
-        <div class="mode-tile selected" data-mode="solo" onclick="selectGameMode('solo', this)">
-          <span class="m-icon">🎮</span>
-          <span class="m-title">Solo Quiz</span>
+      <!-- SECTION 1: CHOOSE SUBJECT / CLASS / EXAM SECTION -->
+      <div class="section-block">
+        <div class="mode-select-label">
+          <span>1️⃣ Select Quiz Section:</span>
+          <span style="color:var(--accent-purple); font-size:0.64rem;" id="activeSectionTag">Class 9-12</span>
         </div>
 
-        <div class="mode-tile" data-mode="1v1" onclick="selectGameMode('1v1', this)">
-          <span class="m-icon">⚔️</span>
-          <span class="m-title">1 vs 1</span>
+        <div class="category-grid" id="categorySelectorGrid">
+          <div class="cat-tile selected" data-cat="classwise" onclick="selectQuizCategory('classwise', this)">
+            <span class="cat-icon">🏫</span>
+            <div class="cat-info">
+              <strong>Class-Wise</strong>
+              <span>Class 9, 10, 11, 12</span>
+            </div>
+          </div>
+
+          <div class="cat-tile" data-cat="comp_math" onclick="selectQuizCategory('comp_math', this)">
+            <span class="cat-icon">📐</span>
+            <div class="cat-info">
+              <strong>Comp. Maths</strong>
+              <span>SSC / Banking / RRB</span>
+            </div>
+          </div>
+
+          <div class="cat-tile" data-cat="reasoning" onclick="selectQuizCategory('reasoning', this)">
+            <span class="cat-icon">🧠</span>
+            <div class="cat-info">
+              <strong>Reasoning</strong>
+              <span>Series, Coding, Logic</span>
+            </div>
+          </div>
+
+          <div class="cat-tile" data-cat="english" onclick="selectQuizCategory('english', this)">
+            <span class="cat-icon">📖</span>
+            <div class="cat-info">
+              <strong>English Chapters</strong>
+              <span>Topic-Wise Grammar</span>
+            </div>
+          </div>
         </div>
 
-        <div class="mode-tile" data-mode="1v2" onclick="selectGameMode('1v2', this)">
-          <span class="m-icon">🔥</span>
-          <span class="m-title">1 vs 2</span>
+        <!-- SUB-SELECTOR FOR CLASS-WISE (Class 9, 10, 11, 12) -->
+        <div class="sub-filter-box" id="classSubFilterBox">
+          <div class="mode-select-label" style="margin-bottom:5px;">Select Your Class:</div>
+          <div class="sub-pills-row" id="classPillsRow">
+            <button type="button" class="sub-pill active" data-sub="class9" onclick="selectSubTopic('class9', this)">Class 9th</button>
+            <button type="button" class="sub-pill" data-sub="class10" onclick="selectSubTopic('class10', this)">Class 10th</button>
+            <button type="button" class="sub-pill" data-sub="class11" onclick="selectSubTopic('class11', this)">Class 11th</button>
+            <button type="button" class="sub-pill" data-sub="class12" onclick="selectSubTopic('class12', this)">Class 12th</button>
+          </div>
         </div>
 
-        <div class="mode-tile" data-mode="team2" onclick="selectGameMode('team2', this)">
-          <span class="m-icon">🤝</span>
-          <span class="m-title">2 Team-Up</span>
+        <!-- SUB-SELECTOR FOR ENGLISH TOPIC-WISE CHAPTERS -->
+        <div class="sub-filter-box hidden" id="englishSubFilterBox">
+          <div class="mode-select-label" style="margin-bottom:5px;">Select English Chapter:</div>
+          <div class="sub-pills-row" id="englishPillsRow">
+            <button type="button" class="sub-pill active" data-sub="eng_all" onclick="selectSubTopic('eng_all', this)">All Chapters</button>
+            <button type="button" class="sub-pill" data-sub="eng_tenses" onclick="selectSubTopic('eng_tenses', this)">Tenses & Verbs</button>
+            <button type="button" class="sub-pill" data-sub="eng_voice" onclick="selectSubTopic('eng_voice', this)">Active-Passive</button>
+            <button type="button" class="sub-pill" data-sub="eng_prep" onclick="selectSubTopic('eng_prep', this)">Prepositions & Articles</button>
+            <button type="button" class="sub-pill" data-sub="eng_vocab" onclick="selectSubTopic('eng_vocab', this)">Synonyms & Antonyms</button>
+            <button type="button" class="sub-pill" data-sub="eng_idioms" onclick="selectSubTopic('eng_idioms', this)">Idioms & One-Word</button>
+          </div>
         </div>
       </div>
 
-      <!-- STEP 2: PRESS START BUTTON -->
+      <!-- SECTION 2: PLAY MODE & CHALLENGE ABOVE YOUR LEVEL -->
+      <div class="section-block">
+        <div class="mode-select-label">
+          <span>2️⃣ Arena Mode & Senior Challenge:</span>
+        </div>
+
+        <div class="modes-grid" id="modeSelectorGrid">
+          <div class="mode-tile selected" data-mode="solo" onclick="selectGameMode('solo', this)">
+            <span class="m-icon">🎮</span>
+            <span class="m-title">Solo Quiz</span>
+          </div>
+          <div class="mode-tile" data-mode="1v1" onclick="selectGameMode('1v1', this)">
+            <span class="m-icon">⚔️</span>
+            <span class="m-title">1 vs 1</span>
+          </div>
+          <div class="mode-tile" data-mode="1v2" onclick="selectGameMode('1v2', this)">
+            <span class="m-icon">🔥</span>
+            <span class="m-title">1 vs 2</span>
+          </div>
+          <div class="mode-tile" data-mode="team2" onclick="selectGameMode('team2', this)">
+            <span class="m-icon">🤝</span>
+            <span class="m-title">2 Team-Up</span>
+          </div>
+        </div>
+
+        <!-- CHALLENGE USERS ABOVE YOUR LEVEL -->
+        <div id="higherLevelChallengeBox" class="hidden" style="margin-top:7px;">
+          <div style="font-size:0.66rem; font-weight:700; color:var(--text-muted); margin-bottom:4px;">
+            🎯 Challenge Higher-Level Opponent (Bonus Reward):
+          </div>
+          <div class="higher-tier-row" id="tierSelectorRow">
+            <div class="tier-chip active" data-boost="2" onclick="selectOpponentBoost(2, this)">
+              ⚡ +2 Lvls Senior
+            </div>
+            <div class="tier-chip" data-boost="5" onclick="selectOpponentBoost(5, this)">
+              🔥 +5 Lvls Pro
+            </div>
+            <div class="tier-chip" data-boost="10" onclick="selectOpponentBoost(10, this)">
+              👑 +10 Lvls Master
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- START SELECTED QUIZ BUTTON -->
       <button class="primary-btn" id="mainStartBtn" onclick="handleStartSelectedMode()">
-        🚀 Start Solo Quiz Mode
+        🚀 Start Class 9th Solo Quiz
       </button>
 
-      <!-- HIGHLIGHTED SHARE BUTTON -->
       <button class="share-highlight-btn" onclick="shareBotOrWebLink()">
-        📲 Share Math_PUzz & Earn (+1.0 Pt/Refer)
+        📲 Share & Earn (+1.0 Pt/Refer)
       </button>
 
-      <!-- INLINE ACCOUNT CREATION & GOOGLE ACCOUNT LINK SECTION -->
-      <div class="inline-auth-card" id="homeAuthSection">
-        <div class="inline-auth-header">
-          <span class="inline-auth-title" id="authCardTitle">🔐 Player Account</span>
-          <span class="e2e-badge">🔒 E2E SHA-256 Encrypted</span>
-        </div>
-
-        <!-- Logged-In View -->
-        <div id="inlineLoggedInView" class="hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; gap:6px;">
-            <div>
-              <b style="color:var(--accent-green);" id="inlineUserLabel">@player</b>
-              <span style="display:block; font-size:0.68rem; color:var(--text-muted);" id="inlineProviderLabel">Encrypted Account</span>
-            </div>
-            <div style="display:flex; gap:5px;">
-              <button type="button" id="linkGoogleLoggedBtn" class="google-mini-btn" style="padding:5px 8px; font-size:0.72rem;" onclick="connectGoogleAccount()">
-                G Link Google
-              </button>
-              <button type="button" class="icon-btn" style="color:var(--accent-red); border-color:var(--accent-red);" onclick="logoutAccount()">Logout</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Create New Account / Login / Google Sign-In Form -->
-        <div id="inlineAuthFormsView">
-          <div class="mini-tabs">
-            <button type="button" class="mini-tab-btn active" id="miniTabSignup" onclick="switchInlineAuthTab('signup')">✨ New Account</button>
-            <button type="button" class="mini-tab-btn" id="miniTabLogin" onclick="switchInlineAuthTab('login')">🔑 Login</button>
-          </div>
-
-          <div class="inline-fields">
-            <input type="text" id="authUsernameInput" class="inline-input" placeholder="New Username (min 3 chars)" autocomplete="username" />
-            <input type="password" id="authPasswordInput" class="inline-input" placeholder="Password (E2E Encrypted)" autocomplete="current-password" />
-            <div class="two-col-grid">
-              <button type="button" class="auth-submit-btn" id="inlineAuthSubmitBtn" onclick="submitInlineAuth()">
-                ✅ Create Account
-              </button>
-              <button type="button" class="google-mini-btn" onclick="connectGoogleAccount()">
-                <b style="color:#ea4335;">G</b> Link Google
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- BOTTOM INFO & GLOBAL LEADERBOARD BUTTONS -->
       <div class="two-col-grid">
         <button class="info-nav-btn" onclick="openInfoModal('convert')">
           ℹ️ Info & Point Convert
@@ -1144,7 +1432,9 @@
       </div>
     </div>
 
-    <!-- GAMEPLAY SCREEN -->
+    <!-- =========================================================
+         ACTIVE GAMEPLAY SCREEN
+         ========================================================= -->
     <div id="gameScreen" class="hidden">
       <div id="vsScoreboard" class="vs-scoreboard hidden">
         <div class="vs-side">
@@ -1162,7 +1452,7 @@
         <div class="stat-box">
           <span class="stat-label">Level</span>
           <span class="level-val" id="levelDisplay">1</span>
-          <span class="tier-sub" id="tierDisplay">Math 9-12</span>
+          <span class="tier-sub" id="tierDisplay">Class 9th</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">Points</span>
@@ -1214,6 +1504,7 @@
       </div>
 
       <div class="question-card" id="questionCard">
+        <span class="q-topic-chip" id="qTopicChip">Class 9th • Algebra</span>
         <div class="question-text" id="questionText">Loading...</div>
         <div class="answer-slots" id="answerDisplay">
           <div class="answer-value-box placeholder" id="answerValueBox">Select option or keep blank to Skip</div>
@@ -1245,7 +1536,9 @@
       </div>
     </div>
 
-    <!-- GAME OVER / MATCH RESULT SCREEN -->
+    <!-- =========================================================
+         GAME OVER / MATCH RESULT SCREEN
+         ========================================================= -->
     <div id="gameOverScreen" class="overlay hidden">
       <h1 id="resultHeading" style="color: var(--accent-red);">Game Over!</h1>
       <p id="gameOverSubtitle">Aapke 3 tries khatam ho gaye hain.</p>
@@ -1280,8 +1573,8 @@
         🔄 Play Again
       </button>
 
-      <button class="icon-btn" style="width:100%; padding:10px;" onclick="goToHome()">
-        🏠 Change Mode / Home
+      <button class="icon-btn" style="width:100%; padding:10px;" onclick="goToQuizHub()">
+        🏠 Change Section / Class / Mode
       </button>
     </div>
   </div>
@@ -1363,10 +1656,10 @@
 
       <!-- TAB 2: GAME RULES & SCORING -->
       <div id="tab-rules" class="tab-panel hidden">
-        <h3>4-Option MCQ, Global Rank & 5 Free Skips</h3>
+        <h3>Sections, Senior Challenges & Rules</h3>
         <ul>
-          <li><b>4 Multiple-Choice Options:</b> Har sawal ke liye A, B, C, D 4 options milenge. Option chunein aur <b>✓ OK</b> dabayein.</li>
-          <li><b>Global Live Leaderboard:</b> Jo bhi player questions attempt karta hai, uski Global Rank live update hoti rehti hai aur Home/Game screen par dikhti hai.</li>
+          <li><b>Dedicated Sections:</b> Class 9th, 10th, 11th, 12th, Competitive Maths, Competitive Reasoning aur English Topic-Wise Chapters me se apni pasand ka section chunein.</li>
+          <li><b>Challenge Above Your Level:</b> 1v1, 1v2 ya Team-Up mode me apne se +2, +5, ya +10 level upar ke senior players ko challenge karke extra bonus points jeetein.</li>
           <li><b>5 Free Question Skips:</b> Koi bhi option select kiye bina (blank rakh kar) <b>⏭️ SKIP</b> dabane par 5 questions tak free skip kar sakte hain. 5 se zyada blank skips par 1 Life kam hogi.</li>
           <li><b>90-Second Level-Up Pause:</b> Har Level Up hone ke baad agla level shuru hone se pehle <b>90 seconds ka pause</b> milta hai.</li>
           <li><b>Timer & Point Scoring:</b> 35s se pehle sahi jawab par <b>+0.2 Points</b>, 35–55s par <b>+0.1 Points</b>, aur 55–75s par <b>+0.05 Points</b> milte hain.</li>
@@ -1402,13 +1695,13 @@
 
       <!-- TAB 4: QUICK FORMULAS -->
       <div id="tab-formulas" class="tab-panel hidden">
-        <h3>Quick Exam Formulas</h3>
+        <h3>Quick Exam & Grammar Rules</h3>
         <ul>
           <li><b>AP n<sup>th</sup> Term:</b> <code>T<sub>n</sub> = a + (n − 1)d</code></li>
           <li><b>Quadratic Roots:</b> For <code>x² − Sx + P = 0</code>, sum = <code>S</code>, product = <code>P</code>.</li>
           <li><b>Ranking Total:</b> <code>Total = Left + Right − 1</code>.</li>
-          <li><b>Alphabet Reverse Pair:</b> Sum of opposite letters is always <code>27</code>.</li>
-          <li><b>Pythagorean Triplets:</b> <code>(3,4,5), (5,12,13), (8,15,17), (7,24,25)</code>.</li>
+          <li><b>Passive Voice:</b> Object + helping verb + <code>V3 (Past Participle)</code> + by + Subject.</li>
+          <li><b>Articles Rule:</b> Use <code>An</code> before vowel sounds (e.g., <i>an honest man, an hour</i>).</li>
         </ul>
       </div>
     </div>
@@ -1429,7 +1722,7 @@
         Duniya bhar ke active players ke live points aur rank:
       </p>
       <div class="lb-list" id="leaderboardList"></div>
-      <button type="button" class="primary-btn" onclick="closeLeaderboardModal(); handleStartSelectedMode();">
+      <button type="button" class="primary-btn" onclick="closeLeaderboardModal(); proceedToQuizHub(); handleStartSelectedMode();">
         🚀 Attempt Questions & Climb Rank
       </button>
     </div>
@@ -1759,32 +2052,155 @@
     })();
 
     // =========================================================
-    // 1. PERSISTENT WALLET, E2E ENCRYPTED ACCOUNT & GOOGLE LINKING
+    // 1. PERSISTENT WALLET, TWO-PAGE NAVIGATION & ACCOUNT SYSTEM
     // =========================================================
     let guestAttemptsUsed = parseInt(localStorage.getItem("mathRushGuestAttempts") || "0", 10);
     let currentUser = JSON.parse(localStorage.getItem("mathRushActiveUser") || "null");
     let bestLevel = parseInt(localStorage.getItem("mathRushBestLevel") || "1", 10);
 
-    let selectedHomeMode = "solo";
-    const MODE_BUTTON_LABELS = {
-      solo: "🚀 Start Solo Quiz Mode",
-      "1v1": "⚔️ Start 1 vs 1 Challenge",
-      "1v2": "🔥 Start 1 vs 2 Challenge",
-      team2: "🤝 Start 2-Player Team-Up"
+    // Selected Quiz Category, Sub-topic, Arena Mode & Higher-Level Opponent Boost
+    let selectedCategory = "classwise"; // 'classwise' | 'comp_math' | 'reasoning' | 'english'
+    let selectedSubTopic = "class9";    // 'class9'..'class12' or 'eng_all'..'eng_idioms'
+    let selectedHomeMode = "solo";      // 'solo' | '1v1' | '1v2' | 'team2'
+    let selectedOpponentBoost = 2;      // +2, +5, +10 Levels above player's level
+
+    const SUBTOPIC_DISPLAY_NAMES = {
+      class9: "Class 9th",
+      class10: "Class 10th",
+      class11: "Class 11th",
+      class12: "Class 12th",
+      eng_all: "English (All Chapters)",
+      eng_tenses: "English: Tenses & Verbs",
+      eng_voice: "English: Active-Passive",
+      eng_prep: "English: Prepositions & Articles",
+      eng_vocab: "English: Synonyms & Antonyms",
+      eng_idioms: "English: Idioms & One-Word"
     };
+
+    function getActiveSectionLabel() {
+      if (selectedCategory === "classwise") return SUBTOPIC_DISPLAY_NAMES[selectedSubTopic] || "Class 9th";
+      if (selectedCategory === "comp_math") return "Comp. Maths";
+      if (selectedCategory === "reasoning") return "Reasoning";
+      if (selectedCategory === "english") return SUBTOPIC_DISPLAY_NAMES[selectedSubTopic] || "English Chapters";
+      return "Quiz Arena";
+    }
+
+    function updateStartButtonLabel() {
+      const secName = getActiveSectionLabel();
+      const modeName = selectedHomeMode === "solo" ? "Solo Quiz" : selectedHomeMode.toUpperCase() + " Challenge";
+      const startBtn = document.getElementById("mainStartBtn");
+      if (startBtn) {
+        startBtn.textContent = `🚀 Start ${secName} (${modeName})`;
+      }
+      const tagEl = document.getElementById("activeSectionTag");
+      if (tagEl) tagEl.textContent = secName;
+    }
+
+    function selectQuizCategory(cat, tileEl) {
+      selectedCategory = cat;
+      document.querySelectorAll("#categorySelectorGrid .cat-tile").forEach((el) => el.classList.remove("selected"));
+      if (tileEl) tileEl.classList.add("selected");
+
+      const classBox = document.getElementById("classSubFilterBox");
+      const engBox = document.getElementById("englishSubFilterBox");
+
+      classBox.classList.toggle("hidden", cat !== "classwise");
+      engBox.classList.toggle("hidden", cat !== "english");
+
+      if (cat === "classwise" && !selectedSubTopic.startsWith("class")) {
+        selectedSubTopic = "class9";
+        document.querySelectorAll("#classPillsRow .sub-pill").forEach((p, idx) => p.classList.toggle("active", idx === 0));
+      } else if (cat === "english" && !selectedSubTopic.startsWith("eng_")) {
+        selectedSubTopic = "eng_all";
+        document.querySelectorAll("#englishPillsRow .sub-pill").forEach((p, idx) => p.classList.toggle("active", idx === 0));
+      }
+
+      updateStartButtonLabel();
+    }
+
+    function selectSubTopic(subKey, pillEl) {
+      selectedSubTopic = subKey;
+      const parentRow = pillEl ? pillEl.parentElement : null;
+      if (parentRow) {
+        parentRow.querySelectorAll(".sub-pill").forEach((el) => el.classList.remove("active"));
+      }
+      if (pillEl) pillEl.classList.add("active");
+      updateStartButtonLabel();
+    }
 
     function selectGameMode(mode, tileEl) {
       selectedHomeMode = mode;
-      document.querySelectorAll("#modeSelectorGrid .mode-tile").forEach((el) => {
-        el.classList.remove("selected");
-      });
+      document.querySelectorAll("#modeSelectorGrid .mode-tile").forEach((el) => el.classList.remove("selected"));
       if (tileEl) tileEl.classList.add("selected");
-      const startBtn = document.getElementById("mainStartBtn");
-      if (startBtn) startBtn.textContent = MODE_BUTTON_LABELS[mode] || "🚀 Start Game";
+
+      const higherBox = document.getElementById("higherLevelChallengeBox");
+      if (higherBox) {
+        higherBox.classList.toggle("hidden", mode === "solo");
+      }
+      updateStartButtonLabel();
+    }
+
+    function selectOpponentBoost(boostVal, chipEl) {
+      selectedOpponentBoost = boostVal;
+      document.querySelectorAll("#tierSelectorRow .tier-chip").forEach((el) => el.classList.remove("active"));
+      if (chipEl) chipEl.classList.add("active");
     }
 
     function handleStartSelectedMode() {
       handlePlayClick(selectedHomeMode);
+    }
+
+    // PAGE 1 <-> PAGE 2 NAVIGATION
+    function proceedToQuizHub() {
+      document.getElementById("introAuthPage").classList.add("hidden");
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("gameOverScreen").classList.add("hidden");
+      document.getElementById("quizHubPage").classList.remove("hidden");
+
+      const hubUserEl = document.getElementById("hubUserDisplay");
+      const hubRoleEl = document.getElementById("hubRoleBadge");
+      if (currentUser) {
+        hubUserEl.textContent = `@${currentUser.username}`;
+        hubRoleEl.textContent = currentUser.provider;
+      } else {
+        const left = Math.max(0, MAX_GUEST_ATTEMPTS - guestAttemptsUsed);
+        hubUserEl.textContent = `Guest (${referralData.myCode})`;
+        hubRoleEl.textContent = `Guest Demo (${left} attempts left)`;
+      }
+      updateHomeWalletSummary();
+      updateStartButtonLabel();
+    }
+
+    function backToIntroPage() {
+      clearInterval(timerInterval);
+      clearInterval(breatherInterval);
+      clearInterval(vsBotTimer);
+      pauseBtn.classList.add("hidden");
+      document.getElementById("quizHubPage").classList.add("hidden");
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("gameOverScreen").classList.add("hidden");
+      document.getElementById("introAuthPage").classList.remove("hidden");
+      updateHomeAuthUI();
+    }
+
+    function enterAsGuest() {
+      const left = Math.max(0, MAX_GUEST_ATTEMPTS - guestAttemptsUsed);
+      if (left <= 0 && !currentUser) {
+        alert("⚠️ Aapke 2 Guest Demo attempts poore ho gaye hain! Kripya upar apna Username/Password banayein ya Google Login karein.");
+        document.getElementById("authUsernameInput").focus();
+        return;
+      }
+      proceedToQuizHub();
+    }
+
+    function goToQuizHub() {
+      clearInterval(timerInterval);
+      clearInterval(breatherInterval);
+      clearInterval(vsBotTimer);
+      isPaused = false;
+      isBreatherPause = false;
+      pauseBtn.classList.add("hidden");
+      proceedToQuizHub();
     }
 
     if (!currentUser && window.SERVER_GOOGLE_EMAIL && window.SERVER_GOOGLE_EMAIL.includes("@")) {
@@ -1875,7 +2291,7 @@
       const isSignup = tab === "signup";
       document.getElementById("miniTabSignup").classList.toggle("active", isSignup);
       document.getElementById("miniTabLogin").classList.toggle("active", !isSignup);
-      document.getElementById("inlineAuthSubmitBtn").textContent = isSignup ? "✅ Create Account" : "🔓 Login Account";
+      document.getElementById("inlineAuthSubmitBtn").textContent = isSignup ? "✅ Create & Enter" : "🔓 Login & Enter";
     }
 
     async function submitInlineAuth() {
@@ -1919,7 +2335,7 @@
         updateHomeAuthUI();
         syncWithGoogleSheet();
         playLevelUpTune();
-        alert(`🎉 New Account Created (@${username})! Aap Global Leaderboard par live track ho rahe hain.`);
+        proceedToQuizHub();
       } else {
         const record = accounts[key];
         if (!record || record.passwordHash !== encryptedHash) {
@@ -1936,7 +2352,7 @@
         document.getElementById("authPasswordInput").value = "";
         updateHomeAuthUI();
         syncWithGoogleSheet();
-        alert(`✅ Welcome back, @${record.username}!`);
+        proceedToQuizHub();
       }
     }
 
@@ -1979,7 +2395,7 @@
       updateHomeAuthUI();
       syncWithGoogleSheet();
       playLevelUpTune();
-      alert(`✅ Google Account Linked (${cleanEmail})!`);
+      proceedToQuizHub();
     }
 
     function logoutAccount() {
@@ -1994,28 +2410,35 @@
       const authTitle = document.getElementById("authCardTitle");
       const playAgainBtn = document.getElementById("playAgainBtn");
       const linkGoogleLoggedBtn = document.getElementById("linkGoogleLoggedBtn");
+      const guestStatusText = document.getElementById("guestStatusText");
 
       updateHomeWalletSummary();
 
       if (currentUser) {
         loggedInView.classList.remove("hidden");
         formsView.classList.add("hidden");
-        authTitle.textContent = "✅ Active Player Account";
+        authTitle.textContent = "✅ Verified Player Account";
         document.getElementById("inlineUserLabel").textContent = `@${currentUser.username}`;
         document.getElementById("inlineProviderLabel").textContent = currentUser.provider;
         if (linkGoogleLoggedBtn) {
           linkGoogleLoggedBtn.textContent = currentUser.email ? "✅ Google Linked" : "G Link Google";
+        }
+        if (guestStatusText) {
+          guestStatusText.textContent = "Aap logged-in hain! Direct Quiz Sections par ja sakte hain.";
         }
         if (playAgainBtn) playAgainBtn.textContent = "🔄 Play Again";
       } else {
         loggedInView.classList.add("hidden");
         formsView.classList.remove("hidden");
         const left = Math.max(0, MAX_GUEST_ATTEMPTS - guestAttemptsUsed);
-        authTitle.textContent = left > 0
-          ? `🔐 Account (Guest Demo: ${left} Left)`
-          : "🔒 Create Account / Link Google";
+        authTitle.textContent = "🔐 Player Login / New Account";
+        if (guestStatusText) {
+          guestStatusText.textContent = left > 0
+            ? `Bina login ke ${left} Free Guest Demo attempts available hain.`
+            : "Guest demo khatam! Aage khelne ke liye upar Account banayein.";
+        }
         if (playAgainBtn) {
-          playAgainBtn.textContent = left > 0 ? `🔄 Play Guest Demo (${left} Left)` : "🔐 Create Account on Home";
+          playAgainBtn.textContent = left > 0 ? `🔄 Play Guest Demo (${left} Left)` : "🔐 Create Account on Intro Page";
         }
       }
     }
@@ -2023,8 +2446,8 @@
     function handlePlayClick(mode = "solo") {
       if (!currentUser) {
         if (guestAttemptsUsed >= MAX_GUEST_ATTEMPTS) {
-          alert("⚠️ Aapke 2 Guest Demo attempts poore ho gaye hain! Aage khelne ke liye Home screen par New Account banayein ya Google Account link karein.");
-          goToHome();
+          alert("⚠️ Aapke 2 Guest Demo attempts poore ho gaye hain! Aage khelne ke liye Intro page par New Account banayein ya Google Login karein.");
+          backToIntroPage();
           document.getElementById("authUsernameInput").focus();
           return;
         }
@@ -2092,11 +2515,13 @@
     function updateLeaderboardRankBadge() {
       const { rank, total } = getMyGlobalRankInfo();
       const homeRankEl = document.getElementById("homeRankDisplay");
+      const introRankEl = document.getElementById("introRankBadge");
       const gameRankEl = document.getElementById("gameGlobalRankDisplay");
       const finalRankEl = document.getElementById("finalGlobalRank");
       const bannerPosEl = document.getElementById("myGlobalPosText");
 
       if (homeRankEl) homeRankEl.textContent = `#${rank}`;
+      if (introRankEl) introRankEl.textContent = `#${rank}`;
       if (gameRankEl) gameRankEl.textContent = `#${rank}`;
       if (finalRankEl) finalRankEl.textContent = `#${rank} of ${total} Global Players`;
       if (bannerPosEl) bannerPosEl.textContent = `#${rank} / ${total} Players`;
@@ -2255,7 +2680,7 @@
     }
 
     // =========================================================
-    // 4. CHALLENGE MODES: SOLO, 1v1, 1v2 & 2-PLAYER TEAM-UP
+    // 4. CHALLENGE MODES & SENIOR (HIGHER-LEVEL) OPPONENTS
     // =========================================================
     let currentGameMode = "solo";
     let vsQuestionsTotal = 5;
@@ -2279,20 +2704,23 @@
       vsMyScore = 0;
       vsOppScore = 0;
 
+      const oppLevel = level + selectedOpponentBoost;
+
       if (mode === "1v1") {
         const rivals = ["@arjun_jee", "@kavya_ssc", "@rohit_nda", "@sneha_cuet"];
-        vsOppName = rivals[Math.floor(Math.random() * rivals.length)];
-        document.getElementById("vsMyLabel").textContent = "YOU (1)";
+        const baseName = rivals[Math.floor(Math.random() * rivals.length)];
+        vsOppName = `${baseName} (Lvl ${oppLevel})`;
+        document.getElementById("vsMyLabel").textContent = `YOU (Lvl ${level})`;
         document.getElementById("vsOppLabel").textContent = vsOppName;
         document.getElementById("vsRoundLabel").textContent = `⚔️ 1 vs 1 (Q1/${vsQuestionsTotal})`;
       } else if (mode === "1v2") {
-        vsOppName = "2 Rivals (@dev & @riya)";
-        document.getElementById("vsMyLabel").textContent = "YOU (SOLO)";
+        vsOppName = `2 Seniors (Lvl ${oppLevel})`;
+        document.getElementById("vsMyLabel").textContent = `YOU (Lvl ${level})`;
         document.getElementById("vsOppLabel").textContent = vsOppName;
         document.getElementById("vsRoundLabel").textContent = `🔥 1 vs 2 (Q1/${vsQuestionsTotal})`;
       } else if (mode === "team2") {
-        vsOppName = "Rival Duo (2)";
-        document.getElementById("vsMyLabel").textContent = "YOU + PARTNER (2)";
+        vsOppName = `Senior Duo (Lvl ${oppLevel})`;
+        document.getElementById("vsMyLabel").textContent = `YOU + PARTNER`;
         document.getElementById("vsOppLabel").textContent = vsOppName;
         document.getElementById("vsRoundLabel").textContent = `🤝 TEAM-UP (Q1/${vsQuestionsTotal})`;
       }
@@ -2309,7 +2737,8 @@
           document.getElementById("vsMyScore").textContent = vsMyScore.toFixed(1);
         }
 
-        const oppChance = mode === "1v2" ? 0.58 : mode === "team2" ? 0.48 : 0.36;
+        const boostFactor = selectedOpponentBoost >= 10 ? 0.14 : selectedOpponentBoost >= 5 ? 0.08 : 0.03;
+        const oppChance = (mode === "1v2" ? 0.54 : mode === "team2" ? 0.45 : 0.34) + boostFactor;
         if (Math.random() < oppChance) {
           vsOppScore = roundPts(vsOppScore + 0.2);
           document.getElementById("vsOppScore").textContent = vsOppScore.toFixed(1);
@@ -2510,12 +2939,10 @@
     });
 
     // =========================================================
-    // 6. CLASS 9-12 MATH (Lvl 1-2) & LEVEL 3+ REASONING + 4 OPTIONS
+    // 6. CLASS-WISE, COMPETITIVE MATHS, REASONING & ENGLISH CHAPTERS
     // =========================================================
-    const MATH_ARCHETYPES = [
-      "linear_eq", "quadratic_root", "ap_series", "algebra_id",
-      "percent_profit", "interest_ratio", "speed_work", "trig_log",
-      "mensuration_prob"
+    const COMP_MATH_ARCHETYPES = [
+      "percent_profit", "interest_ratio", "speed_work", "ap_series", "algebra_id", "mensuration_prob"
     ];
 
     const REASONING_ARCHETYPES = [
@@ -2523,9 +2950,54 @@
       "reason_odd_one", "reason_direction", "reason_ranking", "reason_clock"
     ];
 
-    const ALL_ARCHETYPES = [...MATH_ARCHETYPES, ...REASONING_ARCHETYPES];
+    const CLASS_ARCHETYPES = {
+      class9: ["c9_poly", "linear_eq", "mensuration_prob", "c9_lines_angles"],
+      class10: ["quadratic_root", "ap_series", "trig_log", "mensuration_prob"],
+      class11: ["c11_sets_perm", "ap_series", "trig_log", "algebra_id"],
+      class12: ["c12_calculus_det", "c11_sets_perm", "trig_log", "quadratic_root"]
+    };
+
+    const ENGLISH_QUESTION_BANK = {
+      eng_tenses: [
+        { q: "She _____ to school every morning by bus.", a: "goes", opts: ["go", "goes", "going", "gone"] },
+        { q: "By the time we reached the station, the train _____.", a: "had left", opts: ["left", "has left", "had left", "was leaving"] },
+        { q: "If it _____ tomorrow, we will cancel the picnic.", a: "rains", opts: ["rain", "rains", "rained", "will rain"] },
+        { q: "They _____ living in Delhi since 2018.", a: "have been", opts: ["are", "were", "have been", "had"] },
+        { q: "Neither Ravi nor his friends _____ present yesterday.", a: "were", opts: ["was", "were", "is", "has been"] }
+      ],
+      eng_voice: [
+        { q: "Passive Voice: 'He writes a letter.'", a: "A letter is written by him.", opts: ["A letter was written by him.", "A letter is written by him.", "A letter is wrote by him.", "A letter has written by him."] },
+        { q: "Passive Voice: 'She completed the project.'", a: "The project was completed by her.", opts: ["The project is completed by her.", "The project was completed by her.", "The project had completed by her.", "The project were completed by her."] },
+        { q: "Passive Voice: 'Open the door.'", a: "Let the door be opened.", opts: ["The door is opened.", "Let the door be opened.", "Door should open.", "Let door opened."] },
+        { q: "Passive Voice: 'Who broke this glass?'", a: "By whom was this glass broken?", opts: ["Who was broken this glass?", "By whom was this glass broken?", "By whom is this glass broke?", "Whom this glass was broken?"] }
+      ],
+      eng_prep: [
+        { q: "He is senior _____ me by two years.", a: "to", opts: ["than", "from", "to", "with"] },
+        { q: "My brother is _____ honest officer.", a: "an", opts: ["a", "an", "the", "no article"] },
+        { q: "The cat jumped _____ the table.", a: "upon", opts: ["in", "upon", "at", "between"] },
+        { q: "She has been suffering _____ fever since Monday.", a: "from", opts: ["with", "by", "from", "of"] },
+        { q: "He is _____ European citizen.", a: "a", opts: ["an", "a", "the", "no article"] }
+      ],
+      eng_vocab: [
+        { q: "Synonym of 'ABUNDANT':", a: "Plentiful", opts: ["Scarce", "Plentiful", "Empty", "Tiny"] },
+        { q: "Antonym of 'OPTIMISTIC':", a: "Pessimistic", opts: ["Hopeful", "Pessimistic", "Cheerful", "Bright"] },
+        { q: "Synonym of 'DILIGENT':", a: "Hardworking", opts: ["Lazy", "Hardworking", "Careless", "Weak"] },
+        { q: "Antonym of 'TRANSPARENT':", a: "Opaque", opts: ["Clear", "Glass", "Opaque", "Visible"] },
+        { q: "Synonym of 'BENEVOLENT':", a: "Kind", opts: ["Cruel", "Kind", "Selfish", "Angry"] }
+      ],
+      eng_idioms: [
+        { q: "Meaning of idiom 'A piece of cake':", a: "Very easy task", opts: ["Sweet dessert", "Very easy task", "Difficult work", "Expensive gift"] },
+        { q: "One word for 'One who knows everything':", a: "Omniscient", opts: ["Omnipotent", "Omniscient", "Omnipresent", "Optimist"] },
+        { q: "Meaning of idiom 'Once in a blue moon':", a: "Very rarely", opts: ["Every night", "Very rarely", "Always", "In daylight"] },
+        { q: "One word for 'A life history written by oneself':", a: "Autobiography", opts: ["Biography", "Autobiography", "Bibliography", "Calligraphy"] }
+      ]
+    };
 
     const ARCHETYPE_LABELS = {
+      c9_poly: "Class 9th • Polynomials",
+      c9_lines_angles: "Class 9th • Geometry",
+      c11_sets_perm: "Class 11th • Sets & P&C",
+      c12_calculus_det: "Class 12th • Calculus & Matrices",
       linear_eq: "Linear Equations",
       quadratic_root: "Quadratic Equations",
       ap_series: "Arithmetic Progression",
@@ -2535,17 +3007,22 @@
       speed_work: "Speed, Distance & Work",
       trig_log: "Trigonometry & Logs",
       mensuration_prob: "Mensuration & Probability",
-      reason_series: "Number Series (Reasoning)",
-      reason_coding: "Coding-Decoding (Reasoning)",
-      reason_analogy: "Number Analogy (Reasoning)",
-      reason_odd_one: "Odd One Out (Reasoning)",
-      reason_direction: "Direction & Distance",
-      reason_ranking: "Ranking & Order",
-      reason_clock: "Clock & Calendar Math"
+      reason_series: "Reasoning • Number Series",
+      reason_coding: "Reasoning • Coding-Decoding",
+      reason_analogy: "Reasoning • Number Analogy",
+      reason_odd_one: "Reasoning • Odd One Out",
+      reason_direction: "Reasoning • Direction",
+      reason_ranking: "Reasoning • Ranking",
+      reason_clock: "Reasoning • Clock Math",
+      eng_tenses: "English • Tenses & Verbs",
+      eng_voice: "English • Active-Passive",
+      eng_prep: "English • Prepositions & Articles",
+      eng_vocab: "English • Synonyms & Antonyms",
+      eng_idioms: "English • Idioms & One-Word"
     };
 
     let topicStats = JSON.parse(localStorage.getItem("mathPuzzTopicStats") || "{}");
-    let currentTopic = "linear_eq";
+    let currentTopic = "c9_poly";
 
     const MAX_RECENT_QUESTIONS = 60;
     let recentQuestionKeys = [];
@@ -2585,14 +3062,27 @@
       localStorage.setItem("mathPuzzTopicStats", JSON.stringify(topicStats));
     }
 
-    function getAllowedPoolForLevel(lvl) {
-      if (lvl <= 2) return MATH_ARCHETYPES;
-      if (lvl === 3) return REASONING_ARCHETYPES;
-      return ALL_ARCHETYPES;
+    function getActiveArchetypePool() {
+      if (selectedCategory === "classwise") {
+        return CLASS_ARCHETYPES[selectedSubTopic] || CLASS_ARCHETYPES.class9;
+      }
+      if (selectedCategory === "comp_math") {
+        return COMP_MATH_ARCHETYPES;
+      }
+      if (selectedCategory === "reasoning") {
+        return REASONING_ARCHETYPES;
+      }
+      if (selectedCategory === "english") {
+        if (selectedSubTopic === "eng_all") {
+          return ["eng_tenses", "eng_voice", "eng_prep", "eng_vocab", "eng_idioms"];
+        }
+        return [selectedSubTopic];
+      }
+      return COMP_MATH_ARCHETYPES;
     }
 
     function pickNextArchetype() {
-      const pool = getAllowedPoolForLevel(level);
+      const pool = getActiveArchetypePool();
       archetypeDeck = archetypeDeck.filter((item) => pool.includes(item));
 
       if (archetypeDeck.length === 0) {
@@ -2621,26 +3111,36 @@
       return weakest && maxScore >= 2 ? ARCHETYPE_LABELS[weakest] : null;
     }
 
-    // Generate 4 Multiple Choice Options (1 Correct + 3 Realistic Distractors)
-    function generateFourOptions(correctAns) {
-      const set = new Set([correctAns]);
+    // Generate 4 Multiple Choice Options (supports both Numeric & Text MCQ)
+    function generateFourOptions(correctAns, customOptions = null) {
+      if (Array.isArray(customOptions) && customOptions.length === 4) {
+        const copy = [...customOptions];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(cryptoRandomFloat() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      const numAns = Number(correctAns);
+      const set = new Set([numAns]);
       const offsets = [-12, -10, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 10, 12, 15, 20];
       let guard = 0;
 
       while (set.size < 4 && guard < 60) {
         guard++;
         const delta = offsets[Math.floor(cryptoRandomFloat() * offsets.length)];
-        let candidate = correctAns + delta;
-        if (correctAns > 0 && candidate <= 0) {
-          candidate = correctAns + Math.abs(delta) + guard;
+        let candidate = numAns + delta;
+        if (numAns > 0 && candidate <= 0) {
+          candidate = numAns + Math.abs(delta) + guard;
         }
-        if (candidate !== correctAns) {
+        if (candidate !== numAns) {
           set.add(candidate);
         }
       }
 
       while (set.size < 4) {
-        set.add(correctAns + set.size * 3);
+        set.add(numAns + set.size * 3);
       }
 
       const arr = Array.from(set);
@@ -2651,46 +3151,86 @@
       return arr;
     }
 
-    function buildAcademicOrReasoningQuestion(type, lvl) {
+    function buildQuestionByType(type, lvl) {
+      // English Chapter Questions
+      if (type.startsWith("eng_")) {
+        const bank = ENGLISH_QUESTION_BANK[type] || ENGLISH_QUESTION_BANK.eng_tenses;
+        const item = bank[randInt(0, bank.length - 1)];
+        return {
+          key: `eng:${item.q}`,
+          html: item.q,
+          answer: item.a,
+          options: item.opts
+        };
+      }
+
+      // Class 9th Specific Topics
+      if (type === "c9_poly") {
+        const a = randInt(2, 6);
+        const b = randInt(1, 9);
+        const x = randInt(2, 5);
+        const val = a * x * x + b * x - 4;
+        return {
+          key: `c9p:${a},${b},${x}`,
+          html: `If P(x) = ${a}x<sup>2</sup> + ${b}x − 4,<br>find <span class="q-highlight">P(${x})</span>`,
+          answer: val
+        };
+      }
+
+      if (type === "c9_lines_angles") {
+        const angle = randInt(25, 75);
+        return {
+          key: `c9ang:${angle}`,
+          html: `Two supplementary angles are in ratio, one is ${angle}°.<br>Find its <span class="q-highlight">Supplement (°)</span>`,
+          answer: 180 - angle
+        };
+      }
+
+      // Class 11th Specific Topics
+      if (type === "c11_sets_perm") {
+        const n = randInt(5, 9);
+        const r = 2;
+        const nCr = (n * (n - 1)) / 2;
+        return {
+          key: `c11ncr:${n}`,
+          html: `Evaluate Combination: <span class="q-highlight"><sup>${n}</sup>C<sub>${r}</sub></span> = ?`,
+          answer: nCr
+        };
+      }
+
+      // Class 12th Specific Topics
+      if (type === "c12_calculus_det") {
+        const a = randInt(2, 7);
+        const b = randInt(1, 5);
+        const c = randInt(2, 6);
+        const d = randInt(3, 9);
+        const det = a * d - b * c;
+        return {
+          key: `c12det:${a},${b},${c},${d}`,
+          html: `Find Determinant |A| of 2×2 matrix:<br>[ [${a}, ${b}], [${c}, ${d}] ]`,
+          answer: det
+        };
+      }
+
       const tier = lvl <= 3 ? 1 : lvl <= 7 ? 2 : 3;
 
       if (type === "linear_eq") {
-        if (tier === 1) {
-          const x = randInt(3, 18);
-          const a = randInt(2, 9);
-          const b = randInt(4, 25);
-          const rhs = a * x + b;
-          return { key: `lin1:${a}x+${b}=${rhs}`, html: `If ${a}x + ${b} = ${rhs}, find <span class="q-highlight">x</span>`, answer: x };
-        }
-        const x = randInt(4, 22);
-        const a = randInt(5, 14);
-        const c = randInt(2, a - 1);
-        const b = randInt(3, 20);
-        const d = (a - c) * x + b;
-        return { key: `lin2:${a}x+${b}=${c}x+${d}`, html: `Solve: ${a}x + ${b} = ${c}x + ${d}, <span class="q-highlight">x = ?</span>`, answer: x };
+        const x = randInt(3, 18);
+        const a = randInt(2, 9);
+        const b = randInt(4, 25);
+        const rhs = a * x + b;
+        return { key: `lin1:${a}x+${b}=${rhs}`, html: `If ${a}x + ${b} = ${rhs}, find <span class="q-highlight">x</span>`, answer: x };
       }
 
       if (type === "quadratic_root") {
-        if (tier === 1) {
-          const r1 = randInt(2, 9);
-          const r2 = randInt(r1 + 1, 13);
-          const sum = r1 + r2;
-          const prod = r1 * r2;
-          return {
-            key: `quad1:${sum},${prod}`,
-            html: `x<sup>2</sup> − ${sum}x + ${prod} = 0<br>Find <span class="q-highlight">larger root</span>`,
-            answer: r2
-          };
-        }
-        const a = randInt(1, 4);
-        const c = randInt(1, 6);
-        const minB = Math.ceil(Math.sqrt(4 * a * c)) + 1;
-        const b = randInt(minB, minB + 7);
-        const disc = b * b - 4 * a * c;
+        const r1 = randInt(2, 9);
+        const r2 = randInt(r1 + 1, 13);
+        const sum = r1 + r2;
+        const prod = r1 * r2;
         return {
-          key: `disc:${a},${b},${c}`,
-          html: `Find Discriminant (D) of<br>${a === 1 ? "" : a}x<sup>2</sup> + ${b}x + ${c} = 0`,
-          answer: disc
+          key: `quad1:${sum},${prod}`,
+          html: `x<sup>2</sup> − ${sum}x + ${prod} = 0<br>Find <span class="q-highlight">larger root</span>`,
+          answer: r2
         };
       }
 
@@ -2698,32 +3238,15 @@
         const a = randInt(2, 15);
         const d = randInt(2, tier === 1 ? 6 : 11);
         const n = randInt(5, tier === 1 ? 10 : 16);
-        if (tier <= 2) {
-          const tn = a + (n - 1) * d;
-          return {
-            key: `ap_tn:${a},${d},${n}`,
-            html: `In AP: ${a}, ${a + d}, ${a + 2 * d}, ...<br>Find <span class="q-highlight">${n}<sup>th</sup> term</span>`,
-            answer: tn
-          };
-        }
-        const sumN = (n * (2 * a + (n - 1) * d)) / 2;
+        const tn = a + (n - 1) * d;
         return {
-          key: `ap_sn:${a},${d},${n}`,
-          html: `AP: a = ${a}, d = ${d}<br>Sum of first <span class="q-highlight">${n} terms</span> = ?`,
-          answer: sumN
+          key: `ap_tn:${a},${d},${n}`,
+          html: `In AP: ${a}, ${a + d}, ${a + 2 * d}, ...<br>Find <span class="q-highlight">${n}<sup>th</sup> term</span>`,
+          answer: tn
         };
       }
 
       if (type === "algebra_id") {
-        if (tier === 1) {
-          const a = randInt(6, 16);
-          const b = randInt(2, 9);
-          return {
-            key: `alg1:${a},${b}`,
-            html: `(${a} + ${b})<sup>2</sup> − (${a} − ${b})<sup>2</sup> = ?`,
-            answer: 4 * a * b
-          };
-        }
         const k = randInt(3, 14);
         return {
           key: `alg2:${k}`,
@@ -2733,16 +3256,6 @@
       }
 
       if (type === "percent_profit") {
-        if (tier === 1) {
-          const pctOptions = [10, 15, 20, 25, 30, 40, 50];
-          const p = pctOptions[randInt(0, pctOptions.length - 1)];
-          const base = randInt(2, 18) * 20;
-          return {
-            key: `pct:${p}of${base}`,
-            html: `What is <span class="q-highlight">${p}%</span> of ${base}?`,
-            answer: (p * base) / 100
-          };
-        }
         const cp = randInt(4, 25) * 20;
         const profitPct = [10, 15, 20, 25, 30][randInt(0, 4)];
         const sp = cp + (cp * profitPct) / 100;
@@ -2754,17 +3267,6 @@
       }
 
       if (type === "interest_ratio") {
-        if (tier === 1) {
-          const r1 = randInt(2, 5);
-          const r2 = randInt(3, 7);
-          const k = randInt(10, 40);
-          const total = (r1 + r2) * k;
-          return {
-            key: `rat:${r1}:${r2}of${total}`,
-            html: `Divide ${total} in ratio ${r1} : ${r2}.<br>Find the <span class="q-highlight">larger share</span>`,
-            answer: Math.max(r1, r2) * k
-          };
-        }
         const p = randInt(5, 30) * 100;
         const r = randInt(4, 12);
         const t = randInt(2, 4);
@@ -2777,15 +3279,6 @@
       }
 
       if (type === "speed_work") {
-        if (tier === 1) {
-          const mult = randInt(2, 8);
-          const kmh = mult * 18;
-          return {
-            key: `spd:${kmh}`,
-            html: `Convert <span class="q-highlight">${kmh} km/h</span> into m/s`,
-            answer: mult * 5
-          };
-        }
         const pairs = [
           [6, 12, 4], [10, 15, 6], [12, 24, 8], [15, 30, 10],
           [20, 30, 12], [12, 4, 3], [8, 24, 6], [18, 9, 6]
@@ -2799,44 +3292,23 @@
       }
 
       if (type === "trig_log") {
-        if (tier === 1) {
-          const bases = [2, 3, 5, 10];
-          const b = bases[randInt(0, bases.length - 1)];
-          const exp = randInt(2, b === 2 ? 7 : 4);
-          const val = Math.pow(b, exp);
-          return {
-            key: `log:${b}^${exp}`,
-            html: `Evaluate: <span class="q-highlight">log<sub>${b}</sub>(${val})</span> = ?`,
-            answer: exp
-          };
-        }
         const trigBank = [
           { q: `2·sin(30°) + 4·cos(60°) = ?`, a: 3 },
           { q: `4·sin<sup>2</sup>(45°) + tan<sup>2</sup>(60°) = ?`, a: 5 },
           { q: `3·tan<sup>2</sup>(45°) + 2·cos(0°) = ?`, a: 5 },
           { q: `sec<sup>2</sup>(60°) + cosec<sup>2</sup>(30°) = ?`, a: 8 },
           { q: `6·sin(30°) + 5·tan(45°) = ?`, a: 8 },
-          { q: `4·cos<sup>2</sup>(30°) + 4·sin<sup>2</sup>(30°) = ?`, a: 4 },
-          { q: `2·sec<sup>2</sup>(45°) + 3·cot<sup>2</sup>(45°) = ?`, a: 7 }
+          { q: `4·cos<sup>2</sup>(30°) + 4·sin<sup>2</sup>(30°) = ?`, a: 4 }
         ];
         const pick = trigBank[randInt(0, trigBank.length - 1)];
         return { key: `trig:${pick.q}`, html: pick.q, answer: pick.a };
       }
 
       if (type === "mensuration_prob") {
-        if (tier === 1) {
-          const side = randInt(4, 15);
-          return {
-            key: `mens_sq:${side}`,
-            html: `Area of a square is ${side * side} cm<sup>2</sup>.<br>Find its <span class="q-highlight">Perimeter (cm)</span>`,
-            answer: 4 * side
-          };
-        }
         const cases = [
           { q: `From 52 cards, number of <span class="q-highlight">Face Cards</span> = ?`, a: 12 },
           { q: `Sum of two dice is 7. <span class="q-highlight">Favorable outcomes</span> = ?`, a: 6 },
           { q: `Radius of circle = 7 cm (π = 22/7).<br><span class="q-highlight">Circumference (cm)</span> = ?`, a: 44 },
-          { q: `Radius of circle = 7 cm (π = 22/7).<br><span class="q-highlight">Area (cm<sup>2</sup>)</span> = ?`, a: 154 },
           { q: `Diagonal of rectangle with sides 6 cm & 8 cm = <span class="q-highlight">? cm</span>`, a: 10 },
           { q: `Diagonal of rectangle with sides 5 cm & 12 cm = <span class="q-highlight">? cm</span>`, a: 13 }
         ];
@@ -2845,87 +3317,44 @@
       }
 
       if (type === "reason_series") {
-        const variant = randInt(1, 4);
-        if (variant === 1) {
-          const start = randInt(2, 15);
-          const step = randInt(2, 4);
-          const t1 = start;
-          const t2 = t1 + step;
-          const t3 = t2 + step * 2;
-          const t4 = t3 + step * 3;
-          const ans = t4 + step * 4;
-          return {
-            key: `ser1:${t1},${t2},${t3},${t4}`,
-            html: `Complete Series:<br>${t1}, ${t2}, ${t3}, ${t4}, <span class="q-highlight">?</span>`,
-            answer: ans
-          };
-        }
-        if (variant === 2) {
-          const start = randInt(2, 7);
-          const t1 = start;
-          const t2 = t1 * 2 + 1;
-          const t3 = t2 * 2 + 1;
-          const t4 = t3 * 2 + 1;
-          const ans = t4 * 2 + 1;
-          return {
-            key: `ser2:${t1},${t2}`,
-            html: `Find Missing Term:<br>${t1}, ${t2}, ${t3}, ${t4}, <span class="q-highlight">?</span>`,
-            answer: ans
-          };
-        }
-        if (variant === 3) {
-          const k = randInt(2, 7);
-          const s = [k, k + 1, k + 2, k + 3, k + 4].map((n) => n * n + 1);
-          return {
-            key: `ser3:${k}`,
-            html: `Next in Series:<br>${s[0]}, ${s[1]}, ${s[2]}, ${s[3]}, <span class="q-highlight">?</span>`,
-            answer: s[4]
-          };
-        }
-        const primes = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53];
-        const idx = randInt(0, primes.length - 5);
+        const start = randInt(2, 15);
+        const step = randInt(2, 4);
+        const t1 = start;
+        const t2 = t1 + step;
+        const t3 = t2 + step * 2;
+        const t4 = t3 + step * 3;
+        const ans = t4 + step * 4;
         return {
-          key: `ser4:${primes[idx]}`,
-          html: `Find Next Number:<br>${primes[idx]}, ${primes[idx + 1]}, ${primes[idx + 2]}, ${primes[idx + 3]}, <span class="q-highlight">?</span>`,
-          answer: primes[idx + 4]
+          key: `ser1:${t1},${t2},${t3},${t4}`,
+          html: `Complete Series:<br>${t1}, ${t2}, ${t3}, ${t4}, <span class="q-highlight">?</span>`,
+          answer: ans
         };
       }
 
       if (type === "reason_coding") {
         const words = [
           ["CAT", 24], ["DOG", 26], ["PEN", 35], ["SUN", 54], ["MAP", 30],
-          ["BOX", 41], ["RED", 27], ["SKY", 55], ["BAT", 23], ["JAM", 24],
-          ["GOLD", 38], ["MATH", 42], ["BOOK", 43], ["STAR", 58], ["EXAM", 43]
+          ["BOX", 41], ["RED", 27], ["SKY", 55], ["BAT", 23], ["JAM", 24]
         ];
         const i1 = randInt(0, words.length - 1);
         let i2 = randInt(0, words.length - 1);
         if (i2 === i1) i2 = (i1 + 1) % words.length;
         const [w1, v1] = words[i1];
         const [w2, v2] = words[i2];
-        const mult = lvl >= 5 ? 2 : 1;
         return {
-          key: `cod:${w1}->${w2}x${mult}`,
-          html: `If <span class="q-highlight">${w1} = ${v1 * mult}</span>,<br>then <span class="q-highlight">${w2} = ?</span>`,
-          answer: v2 * mult
+          key: `cod:${w1}->${w2}`,
+          html: `If <span class="q-highlight">${w1} = ${v1}</span>,<br>then <span class="q-highlight">${w2} = ?</span>`,
+          answer: v2
         };
       }
 
       if (type === "reason_analogy") {
-        if (lvl <= 4) {
-          const a = randInt(4, 11);
-          const b = randInt(5, 13);
-          return {
-            key: `ana1:${a}:${b}`,
-            html: `${a} : ${a * a + a} :: ${b} : <span class="q-highlight">?</span>`,
-            answer: b * b + b
-          };
-        }
-        const a = randInt(3, 6);
-        const b = randInt(4, 8);
+        const a = randInt(4, 11);
+        const b = randInt(5, 13);
         return {
-          key: `ana2:${a}:${b}`,
-          html: `${a} : ${a * a * a - a} :: ${b} : <span class="q-highlight">?</span>`,
-          answer: b * b * b - b
+          key: `ana1:${a}:${b}`,
+          html: `${a} : ${a * a + a} :: ${b} : <span class="q-highlight">?</span>`,
+          answer: b * b + b
         };
       }
 
@@ -2945,7 +3374,7 @@
 
       if (type === "reason_direction") {
         const triplets = [
-          [3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20]
+          [3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]
         ];
         const [d1, d2, hyp] = triplets[randInt(0, triplets.length - 1)];
         return {
@@ -2980,12 +3409,12 @@
     let selectedOptionIndex = null;
 
     function generateQuestion() {
-      const pool = getAllowedPoolForLevel(level);
+      const pool = getActiveArchetypePool();
       let chosenType = pickNextArchetype();
       let candidate = null;
 
       for (let attempt = 0; attempt < 30; attempt++) {
-        candidate = buildAcademicOrReasoningQuestion(chosenType, level);
+        candidate = buildQuestionByType(chosenType, level);
         if (!recentQuestionKeys.includes(candidate.key)) {
           break;
         }
@@ -2999,9 +3428,10 @@
 
       currentTopic = chosenType;
       currentAnswer = candidate.answer;
+      document.getElementById("qTopicChip").textContent = ARCHETYPE_LABELS[chosenType] || getActiveSectionLabel();
       questionText.innerHTML = candidate.html;
 
-      currentOptions = generateFourOptions(currentAnswer);
+      currentOptions = generateFourOptions(currentAnswer, candidate.options || null);
       selectedOptionIndex = null;
       isEvaluatingAnswer = false;
       questionStartTime = Date.now();
@@ -3037,7 +3467,8 @@
     let maxSpeedStreak = 0;
     let runPointsEarned = 0;
 
-    const startScreen = document.getElementById("startScreen");
+    const introAuthPage = document.getElementById("introAuthPage");
+    const quizHubPage = document.getElementById("quizHubPage");
     const gameScreen = document.getElementById("gameScreen");
     const gameOverScreen = document.getElementById("gameOverScreen");
 
@@ -3086,38 +3517,23 @@
       pauseBtn.textContent = "⏸️";
       pauseBtn.classList.remove("hidden");
 
-      startScreen.classList.add("hidden");
+      introAuthPage.classList.add("hidden");
+      quizHubPage.classList.add("hidden");
       gameOverScreen.classList.add("hidden");
       gameScreen.classList.remove("hidden");
 
       setupChallengeHUD(mode);
 
-      if (mode === "1v1") {
-        showToast(`⚔️ 1 vs 1 Duel vs ${vsOppName}! Pick an option & tap OK`);
-      } else if (mode === "1v2") {
-        showToast(`🔥 1 vs 2 Challenge! 5 Free Blank Skips available.`);
-      } else if (mode === "team2") {
-        showToast(`🤝 2-Player Team-Up! Pick option A/B/C/D`);
+      const secLabel = getActiveSectionLabel();
+      if (mode !== "solo") {
+        showToast(`⚔️ ${secLabel}: Challenging ${vsOppName}!`);
       } else {
-        showToast(`🎮 Solo Mode! Pick A/B/C/D or keep blank to Skip (5 Free)`);
+        showToast(`🎮 ${secLabel} Started! 5 Free Blank Skips • 90s Level Pause`);
       }
 
       updateUI();
       generateQuestion();
       startQuestionTimer();
-    }
-
-    function goToHome() {
-      clearInterval(timerInterval);
-      clearInterval(breatherInterval);
-      clearInterval(vsBotTimer);
-      isPaused = false;
-      isBreatherPause = false;
-      pauseBtn.classList.add("hidden");
-      gameScreen.classList.add("hidden");
-      gameOverScreen.classList.add("hidden");
-      startScreen.classList.remove("hidden");
-      updateHomeAuthUI();
     }
 
     function togglePause() {
@@ -3213,15 +3629,13 @@
       return false;
     }
 
-    // 90-SECOND LEVEL-UP PAUSE CONTROLLER
     function triggerLevelUpBreather(reasonMsg) {
       isBreatherPause = true;
       isEvaluatingAnswer = false;
       selectedOptionIndex = null;
 
-      const modeTag = level >= 3 ? "🧠 Reasoning Questions Unlocked!" : "📐 Class 9–12 Math";
       document.getElementById("breatherTitle").textContent = `🎉 Level ${level} Unlocked!`;
-      document.getElementById("breatherBonusText").textContent = `${reasonMsg} • ${modeTag}`;
+      document.getElementById("breatherBonusText").textContent = `${reasonMsg} • ${getActiveSectionLabel()}`;
 
       questionCard.classList.add("hidden");
       levelBreatherBox.classList.remove("hidden");
@@ -3248,7 +3662,7 @@
       timeLeft = QUESTION_DURATION_SEC;
       updateTimerUI();
       generateQuestion();
-      showToast(level >= 3 ? `🧠 Level ${level}: Reasoning Active!` : `🚀 Level ${level} Started!`);
+      showToast(`🚀 Level ${level} (${getActiveSectionLabel()}) Started!`);
     }
 
     function selectOption(idx) {
@@ -3293,7 +3707,6 @@
       }
     }
 
-    // SUBMIT OR BLANK SKIP LOGIC (5 FREE SKIPS, 6TH+ DEDUCTS 1 LIFE)
     function submitAnswer() {
       if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
 
@@ -3333,7 +3746,7 @@
 
       isEvaluatingAnswer = true;
       const chosenAnswer = currentOptions[selectedOptionIndex];
-      const isRight = chosenAnswer === currentAnswer;
+      const isRight = String(chosenAnswer) === String(currentAnswer);
       setTimeout(() => {
         if (isRight) {
           handleCorrectAnswer();
@@ -3395,19 +3808,6 @@
       showToast(`✅ ${speedTag} (+${earnedPts.toFixed(2)} Pts) • Global Rank: #${rank}`);
       updateUI();
 
-      if (level === 2 && runPointsEarned >= 1.6) {
-        level = 3;
-        if (level > bestLevel) {
-          bestLevel = level;
-          localStorage.setItem("mathRushBestLevel", bestLevel);
-        }
-        BackgroundVideoEngine.nextNonRepeatingScene();
-        playLevelUpTune();
-        updateUI();
-        triggerLevelUpBreather("Level 2 Cleared!");
-        return;
-      }
-
       if (checkLevelUpMilestones(false)) return;
       if (advanceVsChallengeRound(true, earnedPts)) return;
 
@@ -3444,9 +3844,9 @@
       pauseBtn.classList.add("hidden");
 
       const won = vsMyScore >= vsOppScore;
-      const prizePts = won
-        ? (currentGameMode === "1v1" ? 1.5 : currentGameMode === "1v2" ? 2.5 : 2.0)
-        : 0.2;
+      const basePrize = currentGameMode === "1v1" ? 1.5 : currentGameMode === "1v2" ? 2.5 : 2.0;
+      const seniorBonus = selectedOpponentBoost >= 10 ? 1.0 : selectedOpponentBoost >= 5 ? 0.5 : 0.2;
+      const prizePts = won ? roundPts(basePrize + seniorBonus) : 0.2;
 
       coins = roundPts(coins + prizePts);
       saveWalletAndReferral();
@@ -3457,11 +3857,11 @@
       if (won) playLevelUpTune();
 
       const heading = document.getElementById("resultHeading");
-      heading.textContent = won ? "🏆 Victory!" : "⚔️ Match Complete!";
+      heading.textContent = won ? "🏆 Senior Defeated!" : "⚔️ Match Complete!";
       heading.style.color = won ? "var(--accent-green)" : "var(--accent-amber)";
 
       document.getElementById("gameOverSubtitle").textContent = won
-        ? `Aapne ${currentGameMode.toUpperCase()} match jeet liya! +${prizePts.toFixed(1)} Winner Points!`
+        ? `Aapne higher-level opponent (${vsOppName}) ko hara kar +${prizePts.toFixed(1)} Points jeete!`
         : `${vsOppName} jeet gaya! +${prizePts.toFixed(1)} Participation Points.`;
 
       const vsLine = document.getElementById("vsMatchResultLine");
@@ -3515,7 +3915,7 @@
         const left = Math.max(0, MAX_GUEST_ATTEMPTS - guestAttemptsUsed);
         subEl.textContent = left > 0
           ? `Guest Demo Attempt ${guestAttemptsUsed}/${MAX_GUEST_ATTEMPTS} complete! (${left} demo attempt bacha hai)`
-          : `Aapke 2 Guest Demo attempts poore ho gaye hain! Home page par New Account create karein ya Google link karein.`;
+          : `Aapke 2 Guest Demo attempts poore ho gaye hain! Intro page par New Account create karein.`;
       } else {
         subEl.textContent = "Aapki saari lives khatam ho gayi hain.";
       }
@@ -3536,7 +3936,7 @@
       const shareLink = getShareableGameLink();
       const { rank } = getMyGlobalRankInfo();
       const msg =
-        `⚡ Maine *Math_PUzz* Global Arena me Rank #${rank} (${coins.toFixed(2)} Points) hasil ki hai!\n\n` +
+        `⚡ Maine *Math_PUzz* (${getActiveSectionLabel()}) me Global Rank #${rank} (${coins.toFixed(2)} Points) hasil ki hai!\n\n` +
         `🎁 Mere Referral Code *${referralData.myCode}* se join karo aur +1.0 Point pao:\n${shareLink}`;
 
       if (tgWebApp && tgWebApp.openTelegramLink) {
@@ -3601,7 +4001,7 @@
 
     function updateUI() {
       levelDisplay.textContent = level;
-      tierDisplay.textContent = level >= 3 ? "Reasoning" : "Math 9-12";
+      tierDisplay.textContent = getActiveSectionLabel();
       coinsDisplay.textContent = coins.toFixed(2);
       skipsDisplay.textContent = `${freeSkipsRemaining}/${MAX_FREE_BLANK_SKIPS}`;
       skipsDisplay.style.color = freeSkipsRemaining > 0 ? "var(--accent-green)" : "var(--accent-red)";
