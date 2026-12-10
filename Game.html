@@ -1,0 +1,3519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Math_PUzz - Solo, 1v1, 1v2, Team-Up & Rewards</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      overscroll-behavior-y: contain;
+    }
+
+    body {
+      background: #020617;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: max(10px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+      gap: 10px;
+      overflow-x: hidden;
+      position: relative;
+      touch-action: manipulation;
+    }
+
+    .bg-video-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #020617;
+    }
+
+    #bgCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(2, 6, 23, 0.18) 0%, rgba(2, 6, 23, 0.72) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .game-container {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      margin: auto 0;
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 4px;
+    }
+
+    .app-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .combo-pill {
+      background: linear-gradient(135deg, #f97316, #eab308);
+      color: #0f172a;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 6px;
+      border-radius: 999px;
+    }
+
+    .icon-btn {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 33px;
+    }
+
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* Home Screen & Selectable Mode Icons */
+    .overlay { padding: 6px 2px; }
+    .overlay h1 { font-size: 1.72rem; margin-bottom: 2px; color: #38bdf8; }
+    .overlay p { color: #cbd5e1; font-size: 0.82rem; line-height: 1.35; margin-bottom: 9px; }
+
+    .wallet-summary-strip {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 12px;
+      padding: 7px 8px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+
+    .wallet-summary-strip div span {
+      display: block;
+      font-size: 0.62rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .mode-select-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      text-align: left;
+    }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .mode-tile {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      position: relative;
+    }
+
+    .mode-tile:active { transform: scale(0.95); }
+
+    .mode-tile.selected {
+      border-color: #38bdf8;
+      background: rgba(14, 165, 233, 0.22);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    .mode-tile.selected::after {
+      content: "✓";
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: #38bdf8;
+    }
+
+    .mode-tile .m-icon { font-size: 1.25rem; display: block; margin-bottom: 2px; }
+    .mode-tile .m-title { font-size: 0.72rem; font-weight: 800; color: #f8fafc; display: block; }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: white;
+      border: none;
+      border-radius: 13px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+      margin-bottom: 9px;
+    }
+
+    /* Highlighted Share Button */
+    .share-highlight-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #22c55e, #10b981, #eab308);
+      background-size: 200% 200%;
+      animation: gradientPulse 3.5s ease infinite;
+      color: #052e16;
+      border: 1.5px solid #86efac;
+      border-radius: 13px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(34, 197, 94, 0.45);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+    }
+
+    @keyframes gradientPulse {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Inline End-to-End Encrypted Account Section on Home Page */
+    .inline-auth-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 14px;
+      padding: 11px;
+      margin-bottom: 9px;
+      text-align: left;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .inline-auth-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .inline-auth-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #c4b5fd;
+    }
+
+    .e2e-badge {
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .mini-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mini-tab-btn {
+      flex: 1;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-tab-btn.active {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #a78bfa;
+    }
+
+    .inline-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .inline-input {
+      width: 100%;
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 9px 11px;
+      color: #f8fafc;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .inline-input:focus { border-color: #a78bfa; }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      padding: 10px 6px;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .google-mini-btn {
+      width: 100%;
+      padding: 10px 6px;
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .leader-btn {
+      width: 100%;
+      padding: 11px 6px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .info-nav-btn {
+      width: 100%;
+      padding: 11px 6px;
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .reward-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    /* VS Match Live Scoreboard Banner */
+    .vs-scoreboard {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.18), rgba(59, 130, 246, 0.18));
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    .vs-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 92px;
+    }
+
+    .vs-side strong { font-size: 1rem; color: #38bdf8; }
+    .vs-side.opp strong { color: #fb7185; }
+    .vs-mid { font-weight: 900; color: #fbbf24; font-size: 0.82rem; }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 8px 12px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .stat-box { display: flex; flex-direction: column; align-items: center; }
+    .stat-label { font-size: 0.62rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+    .level-val { color: #38bdf8; font-size: 1.06rem; }
+    .tier-sub { font-size: 0.6rem; color: #a78bfa; font-weight: 700; }
+    .coins-val { color: #fbbf24; font-size: 1.06rem; }
+    .lives-val { font-size: 0.95rem; letter-spacing: 2px; }
+
+    .timer-wrapper { margin-bottom: 8px; }
+    .timer-text { display: flex; justify-content: space-between; font-size: 0.76rem; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
+    .progress-track { width: 100%; height: 8px; background: #0f172a; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #22c55e, #38bdf8); transition: width 0.25s linear; }
+
+    .question-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      padding: 14px 12px 12px;
+      margin-bottom: 8px;
+      border: 2px solid #334155;
+      transition: border-color 0.18s, transform 0.15s;
+      min-height: 136px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .question-card.correct-flash { border-color: #22c55e; transform: scale(1.015); }
+    .question-card.wrong-flash { border-color: #ef4444; animation: shake 0.3s; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .question-text {
+      font-size: clamp(1.08rem, 4.2vw, 1.32rem);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.38;
+      margin-bottom: 10px;
+      color: #f8fafc;
+      word-break: break-word;
+    }
+
+    .question-text .q-highlight { color: #38bdf8; font-weight: 800; }
+    .question-text sup { font-size: 0.85rem; color: #fbbf24; }
+    .question-text sub { font-size: 0.78rem; color: #94a3b8; }
+
+    /* Clue-Free Single Answer Box */
+    .answer-slots {
+      min-height: 48px;
+      background: #0f172a;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1.5px solid #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
+    }
+
+    .answer-value-box {
+      flex: 1;
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #f8fafc;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .answer-value-box.placeholder {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #64748b;
+    }
+
+    .submit-ans-btn {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(34, 197, 94, 0.35);
+    }
+
+    .submit-ans-btn:active { transform: scale(0.95); }
+
+    .level-breather {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(124, 58, 237, 0.25));
+      border: 1px solid #38bdf8;
+      border-radius: 14px;
+      padding: 15px 12px;
+      margin-bottom: 8px;
+    }
+
+    .pause-banner {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid #f59e0b;
+      color: #fbbf24;
+      border-radius: 10px;
+      padding: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      min-height: 20px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #4ade80;
+    }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .num-btn {
+      background: rgba(51, 65, 85, 0.92);
+      color: #f8fafc;
+      border: none;
+      border-radius: 13px;
+      min-height: 47px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.08s, transform 0.06s;
+      touch-action: manipulation;
+    }
+
+    .num-btn:active, .num-btn.pressed { background: #475569; transform: scale(0.94); }
+    .btn-backspace { background: rgba(180, 83, 9, 0.92); color: #fef3c7; font-size: 1.2rem; }
+    .btn-clear { background: rgba(127, 29, 29, 0.92); color: #fecaca; font-size: 0.92rem; }
+
+    .rules-list {
+      text-align: left;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 11px 13px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-size: 0.81rem;
+      color: #e2e8f0;
+      line-height: 1.58;
+    }
+
+    .ad-banner-slot {
+      width: 100%;
+      max-width: 430px;
+      min-height: 48px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(71, 85, 105, 0.5);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #64748b;
+      font-size: 0.72rem;
+      overflow: hidden;
+      padding: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      border-radius: 18px;
+      padding: 18px;
+      max-width: 400px;
+      width: 100%;
+      text-align: left;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h2 { font-size: 1.06rem; color: #38bdf8; }
+
+    .close-modal {
+      background: #0f172a;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .form-group { margin-bottom: 10px; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .form-control:focus { border-color: #38bdf8; }
+    textarea.form-control { resize: vertical; min-height: 75px; }
+
+    .auth-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .lb-list {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+
+    .lb-row.me {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .lb-rank { font-weight: 900; width: 30px; color: #fbbf24; }
+    .lb-name { flex: 1; font-weight: 700; color: #f8fafc; }
+    .lb-pts { font-weight: 800; color: #38bdf8; }
+
+    .conv-progress-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    .conv-bar-track {
+      width: 100%;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 7px 0;
+    }
+
+    .conv-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #fbbf24);
+      transition: width 0.3s ease;
+    }
+
+    .tab-panel {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+
+    .tab-panel h3 { color: #38bdf8; font-size: 0.94rem; margin-bottom: 6px; }
+    .tab-panel ul { padding-left: 18px; margin-bottom: 8px; }
+
+    .rating-row { display: flex; gap: 6px; }
+    .star-btn {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #fbbf24;
+      border-radius: 8px;
+      padding: 8px 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .star-btn.selected { background: rgba(251, 191, 36, 0.2); border-color: #fbbf24; }
+
+    .ref-code-box {
+      background: #0f172a;
+      border: 1px dashed #22c55e;
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .ref-code-text { font-size: 1.05rem; font-weight: 800; color: #4ade80; letter-spacing: 1px; }
+    .copy-btn {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ref-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .ref-stat-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .ref-stat-card span { display: block; font-size: 0.66rem; color: #94a3b8; }
+    .ref-stat-card strong { font-size: 0.94rem; color: #fbbf24; }
+
+    .ref-split-info {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .convert-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .inline-input-row { display: flex; gap: 8px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <script>
+    window.SERVER_INITIAL_REF = "";
+    window.SERVER_GOOGLE_EMAIL = "";
+  </script>
+
+  <div class="bg-video-layer">
+    <canvas id="bgCanvas"></canvas>
+  </div>
+  <div class="bg-vignette"></div>
+
+  <div class="game-container">
+    <!-- TOP BAR -->
+    <div class="top-header">
+      <span class="app-title">⚡ Math_PUzz</span>
+      <div class="header-actions">
+        <span class="combo-pill hidden" id="comboBadge">🔥 2x</span>
+        <button class="icon-btn" onclick="openLeaderboardModal()" title="Live Points Leaderboard">🏆</button>
+        <button class="icon-btn" onclick="openInfoModal('convert')" title="Information & Point Conversion">ℹ️ Info</button>
+        <button class="icon-btn hidden" id="pauseBtn" onclick="togglePause()" title="Pause / Resume">⏸️</button>
+        <button class="icon-btn" onclick="openFeedbackModal()" title="Feedback">💬</button>
+        <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">🔊</button>
+      </div>
+    </div>
+
+    <!-- CLEAN HOME SCREEN -->
+    <div id="startScreen" class="overlay">
+      <h1>Math_PUzz</h1>
+      <p>Class 9–12 Math & Level 3+ Reasoning Arena</p>
+
+      <div class="wallet-summary-strip">
+        <div>
+          <span>Total Points</span>
+          <b style="color:#fbbf24;" id="homePointsDisplay">0.00</b>
+        </div>
+        <div>
+          <span>Value (0.005x)</span>
+          <b style="color:#4ade80;" id="homeInrDisplay">₹0.00</b>
+        </div>
+        <div>
+          <span>Rank</span>
+          <b style="color:#38bdf8;" id="homeRankDisplay">#12</b>
+        </div>
+      </div>
+
+      <!-- STEP 1: SELECT MODE ICON -->
+      <div class="mode-select-label">1️⃣ Select Game Mode Icon:</div>
+      <div class="modes-grid" id="modeSelectorGrid">
+        <div class="mode-tile selected" data-mode="solo" onclick="selectGameMode('solo', this)">
+          <span class="m-icon">🎮</span>
+          <span class="m-title">Solo Quiz</span>
+        </div>
+
+        <div class="mode-tile" data-mode="1v1" onclick="selectGameMode('1v1', this)">
+          <span class="m-icon">⚔️</span>
+          <span class="m-title">1 vs 1</span>
+        </div>
+
+        <div class="mode-tile" data-mode="1v2" onclick="selectGameMode('1v2', this)">
+          <span class="m-icon">🔥</span>
+          <span class="m-title">1 vs 2</span>
+        </div>
+
+        <div class="mode-tile" data-mode="team2" onclick="selectGameMode('team2', this)">
+          <span class="m-icon">🤝</span>
+          <span class="m-title">2 Team-Up</span>
+        </div>
+      </div>
+
+      <!-- STEP 2: PRESS START BUTTON -->
+      <button class="primary-btn" id="mainStartBtn" onclick="handleStartSelectedMode()">
+        🚀 Start Solo Quiz Mode
+      </button>
+
+      <!-- HIGHLIGHTED SHARE BUTTON -->
+      <button class="share-highlight-btn" onclick="shareBotOrWebLink()">
+        📲 Share Math_PUzz & Earn (+1.0 Pt/Refer)
+      </button>
+
+      <!-- INLINE END-TO-END ENCRYPTED ACCOUNT SECTION -->
+      <div class="inline-auth-card" id="homeAuthSection">
+        <div class="inline-auth-header">
+          <span class="inline-auth-title" id="authCardTitle">🔐 Player Account</span>
+          <span class="e2e-badge">🔒 E2E SHA-256 Encrypted</span>
+        </div>
+
+        <!-- Logged-In View -->
+        <div id="inlineLoggedInView" class="hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
+            <div>
+              <b style="color:#4ade80;" id="inlineUserLabel">@player</b>
+              <span style="display:block; font-size:0.68rem; color:#94a3b8;" id="inlineProviderLabel">Encrypted Account</span>
+            </div>
+            <button type="button" class="icon-btn" style="color:#fca5a5; border-color:#7f1d1d;" onclick="logoutAccount()">Logout</button>
+          </div>
+        </div>
+
+        <!-- Create Account / Login Form -->
+        <div id="inlineAuthFormsView">
+          <div class="mini-tabs">
+            <button type="button" class="mini-tab-btn active" id="miniTabSignup" onclick="switchInlineAuthTab('signup')">✨ Create Account</button>
+            <button type="button" class="mini-tab-btn" id="miniTabLogin" onclick="switchInlineAuthTab('login')">🔑 Login</button>
+          </div>
+
+          <div class="inline-fields">
+            <input type="text" id="authUsernameInput" class="inline-input" placeholder="Enter Username (min 3 chars)" autocomplete="username" />
+            <input type="password" id="authPasswordInput" class="inline-input" placeholder="Enter Password (E2E Encrypted)" autocomplete="current-password" />
+            <div class="two-col-grid">
+              <button type="button" class="auth-submit-btn" id="inlineAuthSubmitBtn" onclick="submitInlineAuth()">
+                ✅ Create Account
+              </button>
+              <button type="button" class="google-mini-btn" onclick="connectGoogleAccount()">
+                G Link Google
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM INFO & LEADERBOARD BUTTONS -->
+      <div class="two-col-grid">
+        <button class="info-nav-btn" onclick="openInfoModal('convert')">
+          ℹ️ Info & Point Convert
+        </button>
+        <button class="leader-btn" onclick="openLeaderboardModal()">
+          🏆 Leaderboard
+        </button>
+      </div>
+    </div>
+
+    <!-- GAMEPLAY SCREEN -->
+    <div id="gameScreen" class="hidden">
+      <div id="vsScoreboard" class="vs-scoreboard hidden">
+        <div class="vs-side">
+          <span style="font-size:0.64rem; color:#94a3b8;" id="vsMyLabel">YOU</span>
+          <strong id="vsMyScore">0.0</strong>
+        </div>
+        <div class="vs-mid" id="vsRoundLabel">⚔️ 1 vs 1 (Q1/5)</div>
+        <div class="vs-side opp">
+          <span style="font-size:0.64rem; color:#94a3b8;" id="vsOppLabel">@opponent</span>
+          <strong id="vsOppScore">0.0</strong>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-box">
+          <span class="stat-label">Level</span>
+          <span class="level-val" id="levelDisplay">1</span>
+          <span class="tier-sub" id="tierDisplay">Math 9-12</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Points</span>
+          <span class="coins-val" id="coinsDisplay">0.00</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Lives</span>
+          <span class="lives-val" id="livesDisplay">❤️❤️❤️</span>
+        </div>
+      </div>
+
+      <div class="timer-wrapper">
+        <div class="timer-text">
+          <span>Timer (&lt;35s = +0.2 | 35-55s = +0.1)</span>
+          <span id="timeText">75s</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div id="pauseBanner" class="pause-banner hidden">
+        ⏸️ Game Paused — Tap ▶️ to Continue
+      </div>
+
+      <div id="levelBreatherBox" class="level-breather hidden">
+        <div style="font-size:1.12rem; font-weight:800; color:#38bdf8; margin-bottom:4px;" id="breatherTitle">
+          🎉 Level 2 Unlocked!
+        </div>
+        <div style="font-size:0.82rem; color:#e2e8f0; margin-bottom:6px;" id="breatherBonusText">
+          New Background Video Activated!
+        </div>
+        <div style="font-size:0.78rem; color:#fbbf24; font-weight:700;" id="breatherCountdown">
+          Next question starting in 3s...
+        </div>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="question-text" id="questionText">Loading...</div>
+        <div class="answer-slots" id="answerDisplay">
+          <div class="answer-value-box placeholder" id="answerValueBox">Type answer &amp; tap OK</div>
+          <button type="button" class="submit-ans-btn" id="submitAnsBtn" onclick="submitAnswer()">✓ OK</button>
+        </div>
+      </div>
+
+      <div class="toast" id="toastMsg"></div>
+
+      <div class="numpad" id="numpadGrid">
+        <button type="button" class="num-btn" data-digit="1">1</button>
+        <button type="button" class="num-btn" data-digit="2">2</button>
+        <button type="button" class="num-btn" data-digit="3">3</button>
+        <button type="button" class="num-btn" data-digit="4">4</button>
+        <button type="button" class="num-btn" data-digit="5">5</button>
+        <button type="button" class="num-btn" data-digit="6">6</button>
+        <button type="button" class="num-btn" data-digit="7">7</button>
+        <button type="button" class="num-btn" data-digit="8">8</button>
+        <button type="button" class="num-btn" data-digit="9">9</button>
+        <button type="button" class="num-btn btn-backspace" data-action="backspace" title="Delete 1 digit">⌫</button>
+        <button type="button" class="num-btn" data-digit="0">0</button>
+        <button type="button" class="num-btn btn-clear" data-action="clear">CLEAR</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER / MATCH RESULT SCREEN -->
+    <div id="gameOverScreen" class="overlay hidden">
+      <h1 id="resultHeading" style="color: #ef4444;">Game Over!</h1>
+      <p id="gameOverSubtitle">Aapke 3 tries khatam ho gaye hain.</p>
+      <div class="rules-list" style="text-align: center;">
+        <div id="vsMatchResultLine" class="hidden" style="font-weight:800; color:#38bdf8; margin-bottom:4px;"></div>
+        <div>Reached Level: <b id="finalLevel" style="color:#38bdf8;">1</b></div>
+        <div>Wallet Points: <b id="finalCoins" style="color:#fbbf24;">0.00</b> (≈ <b id="finalInrValue" style="color:#4ade80;">₹0.00</b>)</div>
+        <div>Best Level: <b id="bestLevel" style="color:#4ade80;">1</b></div>
+        <div>Max Fast Streak: <b id="maxStreakDisplay" style="color:#f97316;">0</b> 🔥</div>
+        <div id="weakTopicSummary" style="margin-top:6px; font-size:0.78rem; color:#94a3b8;"></div>
+      </div>
+
+      <button class="reward-btn" id="watchAdBtn" onclick="triggerRewardedAd()">
+        🎬 Watch Ad for +1 Extra Life
+      </button>
+
+      <button class="share-highlight-btn" onclick="shareBotOrWebLink()">
+        📲 Share Math_PUzz & Earn (+1.0 Pt)
+      </button>
+
+      <div class="two-col-grid" style="margin-bottom:8px;">
+        <button class="info-nav-btn" onclick="openInfoModal('convert')">
+          💸 Point Conversion
+        </button>
+        <button class="leader-btn" onclick="openLeaderboardModal()">
+          🏆 Leaderboard
+        </button>
+      </div>
+
+      <button class="primary-btn" id="playAgainBtn" onclick="handleStartSelectedMode()">
+        🔄 Play Again
+      </button>
+
+      <button class="icon-btn" style="width:100%; padding:10px;" onclick="goToHome()">
+        🏠 Change Mode / Home
+      </button>
+    </div>
+  </div>
+
+  <div class="ad-banner-slot" id="bannerAdSlot">
+    <span>Sponsored • Advertisement</span>
+  </div>
+
+  <!-- INFORMATION MODAL -->
+  <div id="infoModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>ℹ️ Math_PUzz Info & Conversion</h2>
+        <button class="close-modal" onclick="closeInfoModal()">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="tab-btn active" id="infoTabBtn-convert" onclick="switchInfoTab('convert')">💸 Point Convert</button>
+        <button type="button" class="tab-btn" id="infoTabBtn-rules" onclick="switchInfoTab('rules')">📜 Rules</button>
+        <button type="button" class="tab-btn" id="infoTabBtn-refer" onclick="switchInfoTab('refer')">🎁 Referral</button>
+        <button type="button" class="tab-btn" id="infoTabBtn-formulas" onclick="switchInfoTab('formulas')">⚡ Formulas</button>
+      </div>
+
+      <!-- TAB 1: POINT CONVERSION DETAILS & REDEEM -->
+      <div id="tab-convert" class="tab-panel">
+        <div class="conv-progress-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700;">
+            <span>Your Points: <b style="color:#fbbf24;" id="walletPointsText">0.00</b></span>
+            <span>Goal: <b style="color:#38bdf8;">10,000 Pts</b></span>
+          </div>
+          <div class="conv-bar-track">
+            <div class="conv-bar-fill" id="walletProgressBar" style="width:0%;"></div>
+          </div>
+          <div style="font-size:0.74rem; color:#94a3b8;" id="walletThresholdNote">
+            10,000 Points complete hone par 0.005 value rate unlock hoga.
+          </div>
+        </div>
+
+        <div class="ref-stats-grid">
+          <div class="ref-stat-card">
+            <span>Conversion Rate</span>
+            <strong style="color:#38bdf8;">0.005 / Point</strong>
+          </div>
+          <div class="ref-stat-card">
+            <span>10,000 Pts Value</span>
+            <strong style="color:#4ade80;">₹50.00</strong>
+          </div>
+          <div class="ref-stat-card">
+            <span>Current Value</span>
+            <strong style="color:#fbbf24;" id="walletCashValue">₹0.00</strong>
+          </div>
+          <div class="ref-stat-card">
+            <span>Total Redeemed</span>
+            <strong id="walletTotalRedeemed">₹0.00</strong>
+          </div>
+        </div>
+
+        <div class="ref-split-info">
+          • <b>10,000 Points</b> complete hone ke baad unhe <b>0.005 conversion value</b> (<code>10,000 × 0.005 = ₹50</code>) par convert karke UPI me redeem kar sakte hain.
+        </div>
+
+        <div class="form-group">
+          <label>Points to Convert (Min 10,000 Points)</label>
+          <input type="number" id="convertPointsInput" class="form-control" placeholder="10000" min="10000" step="100" oninput="updateLiveConversionPreview()" />
+          <div style="font-size:0.74rem; color:#4ade80; margin-top:4px; font-weight:700;" id="liveConvertPreview">
+            Redeemable Amount (0.005x): ₹50.00
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Your UPI ID (Paytm / PhonePe / GPay)</label>
+          <input type="text" id="payoutUpiInput" class="form-control" placeholder="e.g. name@ybl" />
+        </div>
+
+        <button type="button" class="convert-btn" onclick="processPointsToMoneyConversion()">
+          ✅ Convert & Redeem to UPI
+        </button>
+      </div>
+
+      <!-- TAB 2: GAME RULES & SCORING -->
+      <div id="tab-rules" class="tab-panel hidden">
+        <h3>Scoring, Levels & Modes</h3>
+        <ul>
+          <li><b>Timer & Point Scoring:</b> Har sawal ke liye <b>75 seconds</b> milte hain. 35 seconds se pehle sahi jawab par <b>+0.2 Points</b>, 35–55 seconds ke beech par <b>+0.1 Points</b>, aur 55–75 seconds ke beech par <b>+0.05 Points</b> milte hain.</li>
+          <li><b>No Answer Clues:</b> Answer kitne digits ka hai iska koi box clue nahi dikhega — apna answer type karke <b>✓ OK</b> dabayein.</li>
+          <li><b>Level-Up Milestones:</b> Pehla <b>1.0 Point</b> complete hote hi Level Up hota hai, aur uske baad har <b>50 Points</b> par Level Up hota hai. Har Level Up par background animated video badalta hai (bina repeat hue).</li>
+          <li><b>Level 3+ Reasoning:</b> Level 1–2 me Class 9–12 Math aati hai, aur <b>Level 3</b> se Competitive Reasoning questions shuru ho jaate hain.</li>
+          <li><b>4 Selectable Modes:</b> Solo Quiz, 1 vs 1 Challenge, 1 vs 2 Challenge, aur 2-Player Team-Up Challenge.</li>
+          <li><b>End-to-End Encrypted Account:</b> Aapka password browser me hi SHA-256 cryptographic hash me encrypt hokar store hota hai.</li>
+        </ul>
+      </div>
+
+      <!-- TAB 3: REFERRAL DETAILS -->
+      <div id="tab-refer" class="tab-panel hidden">
+        <h3>Refer & Earn (+1.0 Point / Referral)</h3>
+        <div class="ref-code-box">
+          <span class="ref-code-text" id="myRefCodeDisplay">SMR-1000</span>
+          <button type="button" class="copy-btn" onclick="copyReferralLink()">📋 Copy Link</button>
+        </div>
+        <div class="ref-stats-grid">
+          <div class="ref-stat-card">
+            <span>Total Referrals</span>
+            <strong id="refCountDisplay">0</strong>
+          </div>
+          <div class="ref-stat-card">
+            <span>Referral Points</span>
+            <strong id="refUserEarnedDisplay">0.00 Pts</strong>
+          </div>
+        </div>
+        <div class="form-group" id="applyRefSection">
+          <label>Friend ka Referral Code apply karein (+1.0 Point)</label>
+          <div class="inline-input-row">
+            <input type="text" id="friendRefInput" class="form-control" placeholder="e.g. SMR-4821" style="text-transform:uppercase;" />
+            <button type="button" class="copy-btn" onclick="applyFriendReferralCode()">Apply</button>
+          </div>
+        </div>
+        <button type="button" class="share-highlight-btn" onclick="shareBotOrWebLink()">📲 Share Math_PUzz Link Now</button>
+      </div>
+
+      <!-- TAB 4: QUICK FORMULAS -->
+      <div id="tab-formulas" class="tab-panel hidden">
+        <h3>Quick Exam Formulas</h3>
+        <ul>
+          <li><b>AP n<sup>th</sup> Term:</b> <code>T<sub>n</sub> = a + (n − 1)d</code></li>
+          <li><b>Quadratic Roots:</b> For <code>x² − Sx + P = 0</code>, sum = <code>S</code>, product = <code>P</code>.</li>
+          <li><b>Ranking Total:</b> <code>Total = Left + Right − 1</code>.</li>
+          <li><b>Alphabet Reverse Pair:</b> Sum of opposite letters is always <code>27</code>.</li>
+          <li><b>Pythagorean Triplets:</b> <code>(3,4,5), (5,12,13), (8,15,17), (7,24,25)</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD MODAL -->
+  <div id="leaderboardModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>🏆 Live Points Leaderboard</h2>
+        <button class="close-modal" onclick="closeLeaderboardModal()">✕</button>
+      </div>
+      <p style="font-size:0.78rem; color:#94a3b8; margin-bottom:10px;">
+        Top players ke points aur ₹ value (10,000 Pts = 0.005x):
+      </p>
+      <div class="lb-list" id="leaderboardList"></div>
+      <button type="button" class="primary-btn" onclick="closeLeaderboardModal(); handleStartSelectedMode();">
+        🚀 Play & Climb Rank
+      </button>
+    </div>
+  </div>
+
+  <!-- FEEDBACK MODAL -->
+  <div id="feedbackModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>💬 Math_PUzz Feedback</h2>
+        <button class="close-modal" onclick="closeFeedbackModal()">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Game Rating</label>
+        <div class="rating-row" id="ratingRow">
+          <button type="button" class="star-btn" onclick="selectRating(1)">1 ⭐</button>
+          <button type="button" class="star-btn" onclick="selectRating(2)">2 ⭐</button>
+          <button type="button" class="star-btn" onclick="selectRating(3)">3 ⭐</button>
+          <button type="button" class="star-btn" onclick="selectRating(4)">4 ⭐</button>
+          <button type="button" class="star-btn selected" onclick="selectRating(5)">5 ⭐</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Feedback Type</label>
+        <select id="fbType" class="form-control">
+          <option value="Feature Suggestion">💡 New Feature / Idea</option>
+          <option value="Bug / Problem">🐞 Problem / Bug Face Hua</option>
+          <option value="Payout / Points Query">💸 Points / Conversion Query</option>
+          <option value="Appreciation">❤️ General Feedback</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Aapka Message</label>
+        <textarea id="fbMessage" class="form-control" placeholder="Yahan likhein..."></textarea>
+      </div>
+
+      <button class="share-highlight-btn" onclick="submitFeedbackWhatsApp()">📲 Send on WhatsApp & Save</button>
+      <button class="primary-btn" onclick="saveFeedbackCloudOnly()">✅ Submit Feedback</button>
+    </div>
+  </div>
+
+  <div id="rewardAdModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align:center;">
+      <h2 style="color:#fbbf24; margin-bottom:10px;">🎬 Sponsored Ad</h2>
+      <p style="color:#cbd5e1; font-size:0.9rem; margin-bottom:16px;">
+        Ad chal raha hai... Reward milne me <b id="adCountdown">5</b> seconds bache hain.
+      </p>
+      <div id="rewardAdContainer" style="background:#0f172a; padding:20px; border-radius:10px; color:#94a3b8; font-size:0.85rem;">
+        [Ad Network Video / Interstitial Yahan Load Hoga]
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // CONFIG & SCORING / CONVERSION CONSTANTS
+    // =========================================================
+    const OWNER_WHATSAPP_NUMBER = "918059379767";
+    const TELEGRAM_BOT_USERNAME = "Math_PUzz_bot";
+    const MAX_GUEST_ATTEMPTS = 2;
+
+    const QUESTION_DURATION_SEC = 75;
+    const FAST_SOLVE_SEC = 35.0;
+    const MEDIUM_SOLVE_SEC = 55.0;
+    const FAST_POINTS = 0.2;
+    const MEDIUM_POINTS = 0.1;
+    const SLOW_POINTS = 0.05;
+
+    const MIN_REDEEM_POINTS = 10000;
+    const CONVERSION_VALUE_RATE = 0.005;
+    const POINTS_PER_REFERRAL = 1.0;
+
+    const HAS_GOOGLE_APPS_SCRIPT = typeof google !== "undefined" && google.script && google.script.run;
+
+    function roundPts(val) {
+      return Math.round((Number(val) || 0) * 100) / 100;
+    }
+
+    const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tgWebApp) {
+      try {
+        tgWebApp.ready();
+        tgWebApp.expand();
+        if (tgWebApp.setHeaderColor) tgWebApp.setHeaderColor("#020617");
+        if (tgWebApp.setBackgroundColor) tgWebApp.setBackgroundColor("#020617");
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // END-TO-END CRYPTOGRAPHIC PASSWORD HASHER (SHA-256 + SALT)
+    // =========================================================
+    async function encryptPasswordE2E(username, rawPassword) {
+      const normalized = `MathPUzz_E2E_Salt_2026::${username.trim().toLowerCase()}::${rawPassword}`;
+      if (window.crypto && window.crypto.subtle) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(normalized);
+        const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return "e2e_sha256_" + hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      let h = 2166136261;
+      for (let i = 0; i < normalized.length; i++) {
+        h ^= normalized.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "e2e_fnv_" + (h >>> 0).toString(16);
+    }
+
+    // =========================================================
+    // 0. NON-REPEATING DYNAMIC ANIMATED VIDEO BACKGROUND ENGINE
+    // =========================================================
+    const BackgroundVideoEngine = (() => {
+      const canvas = document.getElementById("bgCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let tick = 0;
+      let currentSceneId = -1;
+      let sceneDeck = [];
+      let particles = [];
+      const TOTAL_SCENES = 12;
+
+      function secureRand() {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint32Array(1);
+          window.crypto.getRandomValues(arr);
+          return arr[0] / 4294967296;
+        }
+        return Math.random();
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (currentSceneId >= 0) initSceneParticles(currentSceneId);
+      }
+
+      function initSceneParticles(sceneId) {
+        particles = [];
+        const count = sceneId === 2 ? Math.floor(width / 16) : 55;
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: secureRand() * width,
+            y: secureRand() * height,
+            z: secureRand() * width + 1,
+            vx: (secureRand() - 0.5) * 2.4,
+            vy: (secureRand() - 0.5) * 2.4,
+            size: 1.5 + secureRand() * 4,
+            hue: Math.floor(secureRand() * 360),
+            phase: secureRand() * Math.PI * 2,
+            char: ["0", "1", "π", "∑", "√", "∞", "7", "9", "Δ"][Math.floor(secureRand() * 9)]
+          });
+        }
+      }
+
+      function nextNonRepeatingScene() {
+        if (sceneDeck.length === 0) {
+          sceneDeck = Array.from({ length: TOTAL_SCENES }, (_, i) => i);
+          for (let i = sceneDeck.length - 1; i > 0; i--) {
+            const j = Math.floor(secureRand() * (i + 1));
+            [sceneDeck[i], sceneDeck[j]] = [sceneDeck[j], sceneDeck[i]];
+          }
+          if (sceneDeck[sceneDeck.length - 1] === currentSceneId) {
+            [sceneDeck[0], sceneDeck[sceneDeck.length - 1]] = [sceneDeck[sceneDeck.length - 1], sceneDeck[0]];
+          }
+        }
+
+        currentSceneId = sceneDeck.pop();
+        canvas.style.opacity = "0.25";
+        setTimeout(() => {
+          initSceneParticles(currentSceneId);
+          canvas.style.opacity = "1";
+        }, 120);
+      }
+
+      function renderFrame() {
+        tick += 0.02;
+
+        if (currentSceneId === 2) {
+          ctx.fillStyle = "rgba(2, 6, 23, 0.16)";
+          ctx.fillRect(0, 0, width, height);
+        } else {
+          ctx.clearRect(0, 0, width, height);
+        }
+
+        switch (currentSceneId) {
+          case 0: {
+            const grad = ctx.createRadialGradient(width / 2, height / 2, 10, width / 2, height / 2, Math.max(width, height));
+            grad.addColorStop(0, "#0f172a");
+            grad.addColorStop(1, "#020617");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+            particles.forEach((p) => {
+              p.z -= 6;
+              if (p.z <= 1) { p.z = width; p.x = (secureRand() - 0.5) * width; p.y = (secureRand() - 0.5) * height; }
+              const sx = (p.x / p.z) * (width * 0.6) + width / 2;
+              const sy = (p.y / p.z) * (height * 0.6) + height / 2;
+              const r = Math.max(0.6, (1 - p.z / width) * 3.8);
+              ctx.fillStyle = `rgba(56, 189, 248, ${1 - p.z / width})`;
+              ctx.beginPath();
+              ctx.arc(sx, sy, r, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            break;
+          }
+          case 1: {
+            ctx.fillStyle = "#030712";
+            ctx.fillRect(0, 0, width, height);
+            for (let w = 0; w < 4; w++) {
+              ctx.beginPath();
+              ctx.moveTo(0, height);
+              for (let x = 0; x <= width; x += 20) {
+                const y = height * (0.35 + w * 0.12) + Math.sin(x * 0.008 + tick * (1.2 + w * 0.3) + w) * 55;
+                ctx.lineTo(x, y);
+              }
+              ctx.lineTo(width, height);
+              ctx.closePath();
+              const hues = [160, 195, 270, 310];
+              ctx.fillStyle = `hsla(${hues[w]}, 85%, 52%, 0.16)`;
+              ctx.fill();
+            }
+            break;
+          }
+          case 2: {
+            ctx.font = "bold 15px monospace";
+            particles.forEach((p, idx) => {
+              const x = idx * 16;
+              ctx.fillStyle = idx % 3 === 0 ? "#38bdf8" : "#22c55e";
+              ctx.fillText(p.char, x, p.y);
+              p.y += 4 + (idx % 4);
+              if (p.y > height && secureRand() > 0.94) p.y = 0;
+            });
+            break;
+          }
+          case 3: {
+            ctx.fillStyle = "#090d16";
+            ctx.fillRect(0, 0, width, height);
+            particles.forEach((p) => {
+              p.x += Math.cos(tick + p.phase) * 0.9;
+              p.y += Math.sin(tick * 0.8 + p.phase) * 0.9 - 0.3;
+              if (p.y < -20) p.y = height + 20;
+              const glow = 0.25 + 0.35 * Math.sin(tick * 3 + p.phase);
+              const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 7);
+              g.addColorStop(0, `rgba(251, 191, 36, ${glow})`);
+              g.addColorStop(1, "rgba(251, 191, 36, 0)");
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size * 7, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            break;
+          }
+          case 4: {
+            const sky = ctx.createLinearGradient(0, 0, 0, height);
+            sky.addColorStop(0, "#1e1b4b");
+            sky.addColorStop(0.55, "#4c1d95");
+            sky.addColorStop(1, "#020617");
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, width, height);
+            ctx.fillStyle = "rgba(244, 63, 94, 0.35)";
+            ctx.beginPath();
+            ctx.arc(width / 2, height * 0.42, 75, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(232, 121, 249, 0.28)";
+            ctx.lineWidth = 1.2;
+            const horizon = height * 0.5;
+            for (let i = -8; i <= 8; i++) {
+              ctx.beginPath();
+              ctx.moveTo(width / 2 + i * 18, horizon);
+              ctx.lineTo(width / 2 + i * 95, height);
+              ctx.stroke();
+            }
+            const offset = (tick * 35) % 30;
+            for (let y = horizon; y < height; y += 26) {
+              ctx.beginPath();
+              ctx.moveTo(0, y + offset * 0.4);
+              ctx.lineTo(width, y + offset * 0.4);
+              ctx.stroke();
+            }
+            break;
+          }
+          case 5: {
+            ctx.fillStyle = "#060b19";
+            ctx.fillRect(0, 0, width, height);
+            particles.forEach((p) => {
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.x < 0 || p.x > width) p.vx *= -1;
+              if (p.y < 0 || p.y > height) p.vy *= -1;
+              ctx.fillStyle = "#38bdf8";
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            for (let i = 0; i < particles.length; i++) {
+              for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 105) {
+                  ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 105) * 0.28})`;
+                  ctx.beginPath();
+                  ctx.moveTo(particles[i].x, particles[i].y);
+                  ctx.lineTo(particles[j].x, particles[j].y);
+                  ctx.stroke();
+                }
+              }
+            }
+            break;
+          }
+          case 6: {
+            ctx.fillStyle = "#090617";
+            ctx.fillRect(0, 0, width, height);
+            ctx.save();
+            ctx.translate(width / 2, height / 2);
+            for (let r = 1; r <= 6; r++) {
+              ctx.rotate(tick * 0.15 * (r % 2 === 0 ? 1 : -1));
+              ctx.strokeStyle = `hsla(${(r * 48 + tick * 40) % 360}, 80%, 60%, 0.24)`;
+              ctx.lineWidth = 2;
+              const radius = r * 42;
+              ctx.beginPath();
+              for (let s = 0; s < 6; s++) {
+                const ang = (s * Math.PI * 2) / 6;
+                const px = Math.cos(ang) * radius;
+                const py = Math.sin(ang) * radius;
+                if (s === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              }
+              ctx.closePath();
+              ctx.stroke();
+            }
+            ctx.restore();
+            break;
+          }
+          case 7: {
+            ctx.fillStyle = "#030712";
+            ctx.fillRect(0, 0, width, height);
+            particles.slice(0, 22).forEach((p) => {
+              p.x -= 5.5;
+              p.y += 4.2;
+              if (p.x < -60 || p.y > height + 60) { p.x = secureRand() * width + 100; p.y = -30; }
+              const grad = ctx.createLinearGradient(p.x, p.y, p.x + 45, p.y - 34);
+              grad.addColorStop(0, "rgba(250, 204, 21, 0.85)");
+              grad.addColorStop(1, "rgba(250, 204, 21, 0)");
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 2.2;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p.x + 45, p.y - 34);
+              ctx.stroke();
+            });
+            break;
+          }
+          case 8: {
+            ctx.fillStyle = "#040510";
+            ctx.fillRect(0, 0, width, height);
+            ctx.save();
+            ctx.translate(width / 2, height / 2);
+            particles.forEach((p, idx) => {
+              const angle = idx * 0.35 + tick * 0.7;
+              const dist = 15 + idx * 3.8;
+              const x = Math.cos(angle) * dist;
+              const y = Math.sin(angle) * dist;
+              ctx.fillStyle = `hsla(${(220 + idx * 3) % 360}, 85%, 65%, 0.55)`;
+              ctx.beginPath();
+              ctx.arc(x, y, 2.4, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            ctx.restore();
+            break;
+          }
+          case 9: {
+            ctx.fillStyle = "#021324";
+            ctx.fillRect(0, 0, width, height);
+            for (let c = 1; c <= 5; c++) {
+              const rad = ((tick * 55 + c * 65) % 320);
+              ctx.strokeStyle = `rgba(45, 212, 191, ${Math.max(0, 0.35 - rad / 950)})`;
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.arc(width / 2, height * 0.48, rad, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            break;
+          }
+          case 10: {
+            ctx.fillStyle = "#080c1a";
+            ctx.fillRect(0, 0, width, height);
+            for (let y = 20; y < height; y += 22) {
+              const wave = Math.sin(y * 0.025 + tick * 2.2) * (width * 0.28);
+              const x1 = width / 2 + wave;
+              const x2 = width / 2 - wave;
+              ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+              ctx.beginPath();
+              ctx.moveTo(x1, y);
+              ctx.lineTo(x2, y);
+              ctx.stroke();
+              ctx.fillStyle = "#38bdf8";
+              ctx.beginPath();
+              ctx.arc(x1, y, 3.2, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = "#f472b6";
+              ctx.beginPath();
+              ctx.arc(x2, y, 3.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            break;
+          }
+          default: {
+            ctx.fillStyle = "#070b14";
+            ctx.fillRect(0, 0, width, height);
+            particles.forEach((p, idx) => {
+              p.y -= 1.2 + (idx % 3) * 0.5;
+              p.x += Math.sin(tick + p.phase) * 0.7;
+              if (p.y < -25) p.y = height + 25;
+              ctx.strokeStyle = idx % 2 === 0 ? "rgba(52, 211, 153, 0.35)" : "rgba(167, 139, 250, 0.35)";
+              ctx.lineWidth = 1.8;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size * 2.6, 0, Math.PI * 2);
+              ctx.stroke();
+            });
+            break;
+          }
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      nextNonRepeatingScene();
+      requestAnimationFrame(renderFrame);
+
+      return { nextNonRepeatingScene };
+    })();
+
+    // =========================================================
+    // 1. PERSISTENT WALLET, E2E ENCRYPTED ACCOUNT & MODE SELECTOR
+    // =========================================================
+    let guestAttemptsUsed = parseInt(localStorage.getItem("mathRushGuestAttempts") || "0", 10);
+    let currentUser = JSON.parse(localStorage.getItem("mathRushActiveUser") || "null");
+    let bestLevel = parseInt(localStorage.getItem("mathRushBestLevel") || "1", 10);
+
+    let selectedHomeMode = "solo";
+    const MODE_BUTTON_LABELS = {
+      solo: "🚀 Start Solo Quiz Mode",
+      "1v1": "⚔️ Start 1 vs 1 Challenge",
+      "1v2": "🔥 Start 1 vs 2 Challenge",
+      team2: "🤝 Start 2-Player Team-Up"
+    };
+
+    function selectGameMode(mode, tileEl) {
+      selectedHomeMode = mode;
+      document.querySelectorAll("#modeSelectorGrid .mode-tile").forEach((el) => {
+        el.classList.remove("selected");
+      });
+      if (tileEl) tileEl.classList.add("selected");
+      const startBtn = document.getElementById("mainStartBtn");
+      if (startBtn) startBtn.textContent = MODE_BUTTON_LABELS[mode] || "🚀 Start Game";
+    }
+
+    function handleStartSelectedMode() {
+      handlePlayClick(selectedHomeMode);
+    }
+
+    if (!currentUser && window.SERVER_GOOGLE_EMAIL && window.SERVER_GOOGLE_EMAIL.includes("@")) {
+      const gEmail = window.SERVER_GOOGLE_EMAIL.trim().toLowerCase();
+      currentUser = {
+        username: gEmail.split("@")[0],
+        email: gEmail,
+        passwordHash: "",
+        provider: `Google (${gEmail})`
+      };
+      localStorage.setItem("mathRushActiveUser", JSON.stringify(currentUser));
+    }
+
+    if (tgWebApp && tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.user && !currentUser) {
+      const tgUser = tgWebApp.initDataUnsafe.user;
+      const tgName = tgUser.username || tgUser.first_name || `tg_${tgUser.id}`;
+      currentUser = {
+        username: tgName,
+        email: "",
+        passwordHash: "",
+        provider: `Telegram Bot (ID: ${tgUser.id})`
+      };
+      localStorage.setItem("mathRushActiveUser", JSON.stringify(currentUser));
+    }
+
+    let referralData = JSON.parse(localStorage.getItem("mathPuzzReferralV3") || "null");
+    if (!referralData) {
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      referralData = {
+        myCode: `SMR-${randomDigits}`,
+        referredBy: "",
+        totalReferrals: 0,
+        referralPointsEarned: 0
+      };
+      localStorage.setItem("mathPuzzReferralV3", JSON.stringify(referralData));
+    }
+
+    let walletState = JSON.parse(localStorage.getItem("mathPuzzWalletV3") || "null");
+    if (!walletState) {
+      walletState = {
+        totalPoints: 0,
+        totalRedeemedInr: 0,
+        lastFiftyMilestone: 0
+      };
+      localStorage.setItem("mathPuzzWalletV3", JSON.stringify(walletState));
+    }
+
+    let level = 1;
+    let coins = roundPts(walletState.totalPoints);
+
+    function saveWalletAndReferral() {
+      coins = roundPts(coins);
+      walletState.totalPoints = coins;
+      localStorage.setItem("mathPuzzWalletV3", JSON.stringify(walletState));
+      localStorage.setItem("mathPuzzReferralV3", JSON.stringify(referralData));
+      updateHomeWalletSummary();
+    }
+
+    (function checkUrlAndTelegramReferralParam() {
+      const params = new URLSearchParams(window.location.search);
+      let refParam = (params.get("ref") || window.SERVER_INITIAL_REF || "").trim().toUpperCase();
+
+      if (!refParam && tgWebApp && tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.start_param) {
+        const sp = String(tgWebApp.initDataUnsafe.start_param).trim().toUpperCase();
+        if (sp.startsWith("SMR-")) refParam = sp;
+      }
+
+      if (refParam && refParam !== referralData.myCode && !referralData.referredBy) {
+        referralData.referredBy = refParam;
+        coins = roundPts(coins + POINTS_PER_REFERRAL);
+        saveWalletAndReferral();
+      }
+    })();
+
+    function updateHomeWalletSummary() {
+      const inrEq = (coins * CONVERSION_VALUE_RATE).toFixed(2);
+      const homePts = document.getElementById("homePointsDisplay");
+      const homeInr = document.getElementById("homeInrDisplay");
+      if (homePts) homePts.textContent = coins.toFixed(2);
+      if (homeInr) homeInr.textContent = `₹${inrEq}`;
+      updateLeaderboardRankBadge();
+    }
+
+    let inlineAuthMode = "signup";
+
+    function switchInlineAuthTab(tab) {
+      inlineAuthMode = tab;
+      const isSignup = tab === "signup";
+      document.getElementById("miniTabSignup").classList.toggle("active", isSignup);
+      document.getElementById("miniTabLogin").classList.toggle("active", !isSignup);
+      document.getElementById("inlineAuthSubmitBtn").textContent = isSignup ? "✅ Create Account" : "🔓 Login Account";
+    }
+
+    async function submitInlineAuth() {
+      const username = document.getElementById("authUsernameInput").value.trim();
+      const rawPassword = document.getElementById("authPasswordInput").value.trim();
+
+      if (username.length < 3) {
+        alert("Username kam se kam 3 characters ka hona chahiye.");
+        return;
+      }
+      if (rawPassword.length < 4) {
+        alert("Password kam se kam 4 characters ka hona chahiye.");
+        return;
+      }
+
+      const encryptedHash = await encryptPasswordE2E(username, rawPassword);
+      const accounts = JSON.parse(localStorage.getItem("mathPuzzEncryptedAccounts") || "{}");
+      const key = username.toLowerCase();
+
+      if (inlineAuthMode === "signup") {
+        if (accounts[key]) {
+          alert("Yeh username pehle se bana hua hai. Kripya Login tab se login karein.");
+          switchInlineAuthTab("login");
+          return;
+        }
+        accounts[key] = {
+          username,
+          passwordHash: encryptedHash,
+          provider: "E2E Encrypted Account",
+          refCode: referralData.myCode,
+          createdAt: new Date().toISOString()
+        };
+        localStorage.setItem("mathPuzzEncryptedAccounts", JSON.stringify(accounts));
+
+        currentUser = { username, email: "", passwordHash: encryptedHash, provider: "E2E Encrypted Account" };
+        localStorage.setItem("mathRushActiveUser", JSON.stringify(currentUser));
+        document.getElementById("authPasswordInput").value = "";
+
+        saveWalletAndReferral();
+        updateHomeAuthUI();
+        syncWithGoogleSheet();
+        playLevelUpTune();
+        alert(`🎉 Account Created (@${username}) with End-to-End SHA-256 Password Encryption!`);
+      } else {
+        const record = accounts[key];
+        if (!record || record.passwordHash !== encryptedHash) {
+          alert("Galat Username ya Password! Kripya dobara check karein.");
+          return;
+        }
+        currentUser = {
+          username: record.username,
+          email: "",
+          passwordHash: record.passwordHash,
+          provider: record.provider
+        };
+        localStorage.setItem("mathRushActiveUser", JSON.stringify(currentUser));
+        document.getElementById("authPasswordInput").value = "";
+        updateHomeAuthUI();
+        syncWithGoogleSheet();
+        alert(`✅ Welcome back, @${record.username}!`);
+      }
+    }
+
+    function connectGoogleAccount() {
+      const defaultHint = window.SERVER_GOOGLE_EMAIL || "";
+      const googleEmail = prompt("Apna Google Gmail ID dalein (e.g. player@gmail.com):", defaultHint);
+      if (!googleEmail) return;
+      const cleanEmail = googleEmail.trim().toLowerCase();
+      if (!cleanEmail.includes("@") || !cleanEmail.includes(".")) {
+        alert("Kripya valid Google Gmail ID dalein.");
+        return;
+      }
+
+      const displayName = cleanEmail.split("@")[0];
+      currentUser = {
+        username: displayName,
+        email: cleanEmail,
+        passwordHash: "",
+        provider: `Google (${cleanEmail})`
+      };
+      localStorage.setItem("mathRushActiveUser", JSON.stringify(currentUser));
+
+      saveWalletAndReferral();
+      updateHomeAuthUI();
+      syncWithGoogleSheet();
+      playLevelUpTune();
+      alert(`✅ Google Account Linked (${cleanEmail})!`);
+    }
+
+    function logoutAccount() {
+      currentUser = null;
+      localStorage.removeItem("mathRushActiveUser");
+      updateHomeAuthUI();
+    }
+
+    function updateHomeAuthUI() {
+      const loggedInView = document.getElementById("inlineLoggedInView");
+      const formsView = document.getElementById("inlineAuthFormsView");
+      const authTitle = document.getElementById("authCardTitle");
+      const playAgainBtn = document.getElementById("playAgainBtn");
+
+      updateHomeWalletSummary();
+
+      if (currentUser) {
+        loggedInView.classList.remove("hidden");
+        formsView.classList.add("hidden");
+        authTitle.textContent = "✅ Active Player Account";
+        document.getElementById("inlineUserLabel").textContent = `@${currentUser.username}`;
+        document.getElementById("inlineProviderLabel").textContent = currentUser.provider;
+        if (playAgainBtn) playAgainBtn.textContent = "🔄 Play Again";
+      } else {
+        loggedInView.classList.add("hidden");
+        formsView.classList.remove("hidden");
+        const left = Math.max(0, MAX_GUEST_ATTEMPTS - guestAttemptsUsed);
+        authTitle.textContent = left > 0
+          ? `🔐 Account (Guest Demo: ${left} Left)`
+          : "🔒 Create Account / Login to Continue";
+        if (playAgainBtn) {
+          playAgainBtn.textContent = left > 0 ? `🔄 Play Guest Demo (${left} Left)` : "🔐 Create Account on Home";
+        }
+      }
+    }
+
+    function handlePlayClick(mode = "solo") {
+      if (!currentUser) {
+        if (guestAttemptsUsed >= MAX_GUEST_ATTEMPTS) {
+          alert("⚠️ Aapke 2 Guest Demo attempts poore ho gaye hain! Aage khelne ke liye Home screen par apna Username & Password banayein ya Google Account link karein.");
+          goToHome();
+          document.getElementById("authUsernameInput").focus();
+          return;
+        }
+        guestAttemptsUsed++;
+        localStorage.setItem("mathRushGuestAttempts", String(guestAttemptsUsed));
+        updateHomeAuthUI();
+      }
+      startNewGame(mode);
+    }
+
+    // =========================================================
+    // 2. LIVE LEADERBOARD SYSTEM
+    // =========================================================
+    let cloudLeaderboardCache = null;
+
+    const FALLBACK_LEADERBOARD_PLAYERS = [
+      { name: "aarav_iit", points: 12450.5 },
+      { name: "priya_ssc", points: 10820.2 },
+      { name: "rohan_nda", points: 8410.0 },
+      { name: "neha_cuet", points: 6290.4 },
+      { name: "vikram_maths", points: 4450.8 },
+      { name: "ananya_99", points: 2980.0 },
+      { name: "kabir_pro", points: 1640.6 },
+      { name: "sneha_rank1", points: 820.2 },
+      { name: "dev_aptitude", points: 350.0 },
+      { name: "manish_quiz", points: 120.4 },
+      { name: "pooja_fast", points: 45.2 }
+    ];
+
+    function getSortedLeaderboard() {
+      const myName = currentUser ? currentUser.username : `Guest (${referralData.myCode})`;
+      const baseList = (cloudLeaderboardCache && cloudLeaderboardCache.length > 0)
+        ? cloudLeaderboardCache.filter((p) => p.name !== myName && p.name !== referralData.myCode)
+        : FALLBACK_LEADERBOARD_PLAYERS;
+
+      const entries = baseList.map((p) => ({ ...p, isMe: false }));
+      entries.push({ name: myName, points: coins, isMe: true });
+      entries.sort((a, b) => b.points - a.points);
+      return entries;
+    }
+
+    function updateLeaderboardRankBadge() {
+      const sorted = getSortedLeaderboard();
+      const myIdx = sorted.findIndex((item) => item.isMe);
+      const rankEl = document.getElementById("homeRankDisplay");
+      if (rankEl && myIdx !== -1) {
+        rankEl.textContent = `#${myIdx + 1}`;
+      }
+    }
+
+    function openLeaderboardModal() {
+      const listEl = document.getElementById("leaderboardList");
+      const sorted = getSortedLeaderboard();
+      listEl.innerHTML = "";
+
+      sorted.forEach((entry, idx) => {
+        const rank = idx + 1;
+        const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
+        const inrVal = (entry.points * CONVERSION_VALUE_RATE).toFixed(2);
+        const row = document.createElement("div");
+        row.className = `lb-row${entry.isMe ? " me" : ""}`;
+        row.innerHTML = `
+          <span class="lb-rank">${medal}</span>
+          <span class="lb-name">${entry.name} ${entry.isMe ? "(You)" : ""}</span>
+          <span class="lb-pts">${Number(entry.points).toFixed(2)} Pts <small style="color:#4ade80;">(₹${inrVal})</small></span>
+        `;
+        listEl.appendChild(row);
+      });
+
+      document.getElementById("leaderboardModal").classList.remove("hidden");
+      syncWithGoogleSheet();
+    }
+
+    function closeLeaderboardModal() {
+      document.getElementById("leaderboardModal").classList.add("hidden");
+    }
+
+    // =========================================================
+    // 3. INFORMATION MODAL & POINT CONVERSION SECTION
+    // =========================================================
+    function refreshConversionTabUI() {
+      document.getElementById("walletPointsText").textContent = `${coins.toFixed(2)} Pts`;
+      const cashVal = (coins * CONVERSION_VALUE_RATE).toFixed(2);
+      document.getElementById("walletCashValue").textContent = `₹${cashVal}`;
+      document.getElementById("walletTotalRedeemed").textContent = `₹${(walletState.totalRedeemedInr || 0).toFixed(2)}`;
+
+      const pct = Math.min(100, (coins / MIN_REDEEM_POINTS) * 100);
+      document.getElementById("walletProgressBar").style.width = `${pct}%`;
+
+      const noteEl = document.getElementById("walletThresholdNote");
+      if (coins >= MIN_REDEEM_POINTS) {
+        noteEl.style.color = "#4ade80";
+        noteEl.textContent = `✅ Unlocked! Aapke ${coins.toFixed(2)} Points = ₹${cashVal} (0.005 rate) redeem ke liye ready hain.`;
+      } else {
+        const needed = roundPts(MIN_REDEEM_POINTS - coins);
+        noteEl.style.color = "#fbbf24";
+        noteEl.textContent = `⏳ Redeem unlock karne ke liye ${needed.toFixed(2)} Points aur chahiye (10,000 Pts min).`;
+      }
+
+      const defaultConvert = coins >= MIN_REDEEM_POINTS ? Math.floor(coins) : MIN_REDEEM_POINTS;
+      document.getElementById("convertPointsInput").value = defaultConvert;
+      updateLiveConversionPreview();
+
+      document.getElementById("myRefCodeDisplay").textContent = referralData.myCode;
+      document.getElementById("refCountDisplay").textContent = referralData.totalReferrals;
+      document.getElementById("refUserEarnedDisplay").textContent = `${referralData.referralPointsEarned.toFixed(2)} Pts`;
+      const applySection = document.getElementById("applyRefSection");
+      if (referralData.referredBy && applySection) {
+        applySection.innerHTML = `<div style="color:#4ade80; font-size:0.8rem; font-weight:700;">✅ Linked Referral Code: ${referralData.referredBy} (Active)</div>`;
+      }
+    }
+
+    function openInfoModal(defaultTab = "convert") {
+      if (!gameScreen.classList.contains("hidden") && !isPaused && !isBreatherPause) {
+        togglePause();
+      }
+      refreshConversionTabUI();
+      switchInfoTab(defaultTab);
+      document.getElementById("infoModal").classList.remove("hidden");
+      syncWithGoogleSheet();
+    }
+
+    function closeInfoModal() {
+      document.getElementById("infoModal").classList.add("hidden");
+    }
+
+    function switchInfoTab(tabName) {
+      document.querySelectorAll("#infoModal .tab-panel").forEach((p) => p.classList.add("hidden"));
+      document.querySelectorAll("#infoModal .tab-btn").forEach((b) => b.classList.remove("active"));
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      const targetBtn = document.getElementById(`infoTabBtn-${tabName}`);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+      if (targetBtn) targetBtn.classList.add("active");
+    }
+
+    function updateLiveConversionPreview() {
+      const pts = parseFloat(document.getElementById("convertPointsInput").value || "0");
+      const inr = Math.max(0, pts * CONVERSION_VALUE_RATE).toFixed(2);
+      document.getElementById("liveConvertPreview").textContent = `Redeemable Amount (0.005x): ₹${inr}`;
+    }
+
+    function processPointsToMoneyConversion() {
+      const ptsToConvert = parseFloat(document.getElementById("convertPointsInput").value || "0");
+      const upiId = document.getElementById("payoutUpiInput").value.trim();
+
+      if (coins < MIN_REDEEM_POINTS) {
+        alert(`Redeem ke liye kam se kam ${MIN_REDEEM_POINTS.toLocaleString("en-IN")} Points hone chahiye. Abhi aapke paas ${coins.toFixed(2)} Points hain.`);
+        return;
+      }
+      if (isNaN(ptsToConvert) || ptsToConvert < MIN_REDEEM_POINTS) {
+        alert(`Minimum ${MIN_REDEEM_POINTS.toLocaleString("en-IN")} Points enter karein.`);
+        return;
+      }
+      if (ptsToConvert > coins) {
+        alert(`Aapke paas sirf ${coins.toFixed(2)} Points available hain.`);
+        return;
+      }
+      if (!upiId || !upiId.includes("@")) {
+        alert("Kripya apni valid UPI ID dalein (e.g. name@ybl).");
+        return;
+      }
+
+      const convertedInr = (ptsToConvert * CONVERSION_VALUE_RATE).toFixed(2);
+      coins = roundPts(coins - ptsToConvert);
+      walletState.totalRedeemedInr = (walletState.totalRedeemedInr || 0) + parseFloat(convertedInr);
+      saveWalletAndReferral();
+      updateUI();
+      refreshConversionTabUI();
+
+      callBackend({
+        action: "payout",
+        userCode: referralData.myCode,
+        username: currentUser ? currentUser.username : "GUEST",
+        googleEmail: currentUser && currentUser.email ? currentUser.email : "",
+        points: ptsToConvert,
+        upiId: upiId
+      });
+      syncWithGoogleSheet();
+
+      const userLabel = currentUser ? currentUser.username : "Guest";
+      const payoutMsg =
+        `💸 *Math_PUzz - Point Conversion Redeem Request*\n` +
+        `👤 Player: *${userLabel}*\n` +
+        `🆔 Ref Code: *${referralData.myCode}*\n` +
+        `🪙 Points Redeemed: *${ptsToConvert} Points*\n` +
+        `📊 Conversion Rate: *0.005 (10,000 Pts = ₹50)*\n` +
+        `💰 Redeemable Cash: *₹${convertedInr}*\n` +
+        `🏦 UPI ID: *${upiId}*\n\n` +
+        `Kripya mera ₹${convertedInr} payout verify karein!`;
+
+      closeInfoModal();
+      showToast(`✅ ${ptsToConvert} Points converted to ₹${convertedInr}!`);
+
+      const waUrl = `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(payoutMsg)}`;
+      if (tgWebApp && tgWebApp.openLink) {
+        tgWebApp.openLink(waUrl);
+      } else {
+        window.open(waUrl, "_blank");
+      }
+    }
+
+    // =========================================================
+    // 4. CHALLENGE MODES: SOLO, 1v1, 1v2 & 2-PLAYER TEAM-UP
+    // =========================================================
+    let currentGameMode = "solo";
+    let vsQuestionsTotal = 5;
+    let vsQuestionCount = 0;
+    let vsMyScore = 0;
+    let vsOppScore = 0;
+    let vsOppName = "@opponent";
+    let vsBotTimer = null;
+
+    function setupChallengeHUD(mode) {
+      const board = document.getElementById("vsScoreboard");
+      clearInterval(vsBotTimer);
+
+      if (mode === "solo") {
+        board.classList.add("hidden");
+        return;
+      }
+
+      vsQuestionsTotal = mode === "1v1" ? 5 : 6;
+      vsQuestionCount = 1;
+      vsMyScore = 0;
+      vsOppScore = 0;
+
+      if (mode === "1v1") {
+        const rivals = ["@arjun_jee", "@kavya_ssc", "@rohit_nda", "@sneha_cuet"];
+        vsOppName = rivals[Math.floor(Math.random() * rivals.length)];
+        document.getElementById("vsMyLabel").textContent = "YOU (1)";
+        document.getElementById("vsOppLabel").textContent = vsOppName;
+        document.getElementById("vsRoundLabel").textContent = `⚔️ 1 vs 1 (Q1/${vsQuestionsTotal})`;
+      } else if (mode === "1v2") {
+        vsOppName = "2 Rivals (@dev & @riya)";
+        document.getElementById("vsMyLabel").textContent = "YOU (SOLO)";
+        document.getElementById("vsOppLabel").textContent = vsOppName;
+        document.getElementById("vsRoundLabel").textContent = `🔥 1 vs 2 (Q1/${vsQuestionsTotal})`;
+      } else if (mode === "team2") {
+        vsOppName = "Rival Duo (2)";
+        document.getElementById("vsMyLabel").textContent = "YOU + PARTNER (2)";
+        document.getElementById("vsOppLabel").textContent = vsOppName;
+        document.getElementById("vsRoundLabel").textContent = `🤝 TEAM-UP (Q1/${vsQuestionsTotal})`;
+      }
+
+      document.getElementById("vsMyScore").textContent = "0.0";
+      document.getElementById("vsOppScore").textContent = "0.0";
+      board.classList.remove("hidden");
+
+      vsBotTimer = setInterval(() => {
+        if (isPaused || isBreatherPause || gameScreen.classList.contains("hidden")) return;
+
+        if (mode === "team2" && Math.random() < 0.45) {
+          vsMyScore = roundPts(vsMyScore + 0.2);
+          document.getElementById("vsMyScore").textContent = vsMyScore.toFixed(1);
+        }
+
+        const oppChance = mode === "1v2" ? 0.58 : mode === "team2" ? 0.48 : 0.36;
+        if (Math.random() < oppChance) {
+          vsOppScore = roundPts(vsOppScore + 0.2);
+          document.getElementById("vsOppScore").textContent = vsOppScore.toFixed(1);
+        }
+      }, 7500);
+    }
+
+    // =========================================================
+    // 5. BACKEND SYNC & REFERRAL HELPERS
+    // =========================================================
+    function callBackend(payloadObj, onSuccess) {
+      if (!HAS_GOOGLE_APPS_SCRIPT) return;
+      google.script.run
+        .withSuccessHandler((resStr) => {
+          try {
+            const parsed = JSON.parse(resStr);
+            if (onSuccess) onSuccess(parsed);
+          } catch (e) {}
+        })
+        .handleGameAction(JSON.stringify(payloadObj));
+    }
+
+    function syncWithGoogleSheet() {
+      if (!HAS_GOOGLE_APPS_SCRIPT) return;
+      callBackend({
+        action: "syncUser",
+        userCode: referralData.myCode,
+        username: currentUser ? currentUser.username : "GUEST",
+        passwordHash: currentUser && currentUser.passwordHash ? currentUser.passwordHash : "",
+        googleEmail: currentUser && currentUser.email ? currentUser.email : "",
+        referredBy: referralData.referredBy,
+        coins: coins,
+        bestLevel: bestLevel
+      }, (result) => {
+        if (result && result.status === "ok") {
+          const newRefCount = Number(result.totalReferrals) || 0;
+          if (newRefCount > referralData.totalReferrals) {
+            const diffRefs = newRefCount - referralData.totalReferrals;
+            const addedPts = roundPts(diffRefs * POINTS_PER_REFERRAL);
+            referralData.totalReferrals = newRefCount;
+            referralData.referralPointsEarned = roundPts(referralData.referralPointsEarned + addedPts);
+            coins = roundPts(coins + addedPts);
+            saveWalletAndReferral();
+            updateUI();
+            checkLevelUpMilestones(true);
+            showToast(`🎉 +${addedPts} Referral Points Credited!`);
+          }
+          if (Array.isArray(result.leaderboard) && result.leaderboard.length > 0) {
+            cloudLeaderboardCache = result.leaderboard;
+            updateLeaderboardRankBadge();
+          }
+          refreshConversionTabUI();
+        }
+      });
+    }
+
+    function getShareableGameLink() {
+      if (window.location.href.startsWith("http")) {
+        const baseUrl = `${window.location.origin}${window.location.pathname}`;
+        return `${baseUrl}?ref=${referralData.myCode}`;
+      }
+      if (TELEGRAM_BOT_USERNAME && TELEGRAM_BOT_USERNAME.trim() !== "") {
+        const cleanBot = TELEGRAM_BOT_USERNAME.replace("@", "").trim();
+        return `https://t.me/${cleanBot}/play?startapp=${referralData.myCode}`;
+      }
+      return window.location.href;
+    }
+
+    function copyReferralLink() {
+      const link = getShareableGameLink();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(link);
+      }
+      showToast(`📋 Link Copied! (${referralData.myCode})`);
+    }
+
+    function applyFriendReferralCode() {
+      const inputEl = document.getElementById("friendRefInput");
+      const code = inputEl.value.trim().toUpperCase();
+      if (!code || code.length < 5) {
+        alert("Kripya valid Referral Code dalein (e.g. SMR-4821).");
+        return;
+      }
+      if (code === referralData.myCode) {
+        alert("Aap apna khud ka referral code apply nahi kar sakte.");
+        return;
+      }
+      if (referralData.referredBy) {
+        alert("Aap pehle hi ek referral code use kar chuke hain.");
+        return;
+      }
+
+      referralData.referredBy = code;
+      coins = roundPts(coins + POINTS_PER_REFERRAL);
+      saveWalletAndReferral();
+      updateUI();
+      refreshConversionTabUI();
+      syncWithGoogleSheet();
+      playLevelUpTune();
+      showToast(`🎉 Referral Code ${code} Applied! +1.0 Point!`);
+    }
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function triggerHaptic(ms = 12) {
+      if (tgWebApp && tgWebApp.HapticFeedback) {
+        try { tgWebApp.HapticFeedback.impactOccurred("light"); return; } catch (e) {}
+      }
+      if (navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch (e) {}
+      }
+    }
+
+    function initAudio() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊" : "🔇";
+      if (soundEnabled) { initAudio(); playTingSound(); }
+    }
+
+    function playTingSound(comboLevel = 0) {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const pitchBoost = Math.min(comboLevel * 45, 360);
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(1046.5 + pitchBoost, now);
+      osc.frequency.exponentialRampToValueAtTime(1567.98 + pitchBoost, now + 0.08);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.35);
+    }
+
+    function playBuzzSound() {
+      if (tgWebApp && tgWebApp.HapticFeedback) {
+        try { tgWebApp.HapticFeedback.notificationOccurred("error"); } catch (e) {}
+      } else {
+        triggerHaptic(60);
+      }
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(150, now);
+      osc.frequency.linearRampToValueAtTime(95, now + 0.28);
+      gain.gain.setValueAtTime(0.28, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+
+    function playLevelUpTune() {
+      if (tgWebApp && tgWebApp.HapticFeedback) {
+        try { tgWebApp.HapticFeedback.notificationOccurred("success"); } catch (e) {}
+      }
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      const times = [0, 0.11, 0.22, 0.34];
+      const durations = [0.15, 0.15, 0.15, 0.55];
+      notes.forEach((freq, idx) => {
+        const startTime = audioCtx.currentTime + times[idx];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.32, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + durations[idx]);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + durations[idx]);
+      });
+    }
+
+    window.addEventListener("load", () => {
+      updateHomeAuthUI();
+      syncWithGoogleSheet();
+      bindMobileNumpad();
+    });
+
+    // =========================================================
+    // 6. CLASS 9-12 MATH (Lvl 1-2) & LEVEL 3+ REASONING ENGINE
+    // =========================================================
+    const MATH_ARCHETYPES = [
+      "linear_eq", "quadratic_root", "ap_series", "algebra_id",
+      "percent_profit", "interest_ratio", "speed_work", "trig_log",
+      "mensuration_prob"
+    ];
+
+    const REASONING_ARCHETYPES = [
+      "reason_series", "reason_coding", "reason_analogy",
+      "reason_odd_one", "reason_direction", "reason_ranking", "reason_clock"
+    ];
+
+    const ALL_ARCHETYPES = [...MATH_ARCHETYPES, ...REASONING_ARCHETYPES];
+
+    const ARCHETYPE_LABELS = {
+      linear_eq: "Linear Equations",
+      quadratic_root: "Quadratic Equations",
+      ap_series: "Arithmetic Progression",
+      algebra_id: "Algebraic Identities",
+      percent_profit: "Percentage & Profit-Loss",
+      interest_ratio: "Interest & Ratio",
+      speed_work: "Speed, Distance & Work",
+      trig_log: "Trigonometry & Logs",
+      mensuration_prob: "Mensuration & Probability",
+      reason_series: "Number Series (Reasoning)",
+      reason_coding: "Coding-Decoding (Reasoning)",
+      reason_analogy: "Number Analogy (Reasoning)",
+      reason_odd_one: "Odd One Out (Reasoning)",
+      reason_direction: "Direction & Distance",
+      reason_ranking: "Ranking & Order",
+      reason_clock: "Clock & Calendar Math"
+    };
+
+    let topicStats = JSON.parse(localStorage.getItem("mathPuzzTopicStats") || "{}");
+    let currentTopic = "linear_eq";
+
+    const MAX_RECENT_QUESTIONS = 60;
+    let recentQuestionKeys = [];
+    let archetypeDeck = [];
+
+    function cryptoRandomFloat() {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const buf = new Uint32Array(1);
+        window.crypto.getRandomValues(buf);
+        return buf[0] / 4294967296;
+      }
+      return Math.random();
+    }
+
+    function randInt(min, max) {
+      return Math.floor(cryptoRandomFloat() * (max - min + 1)) + min;
+    }
+
+    function resetQuestionHistory() {
+      recentQuestionKeys = [];
+      archetypeDeck = [];
+    }
+
+    function recordTopicPerformance(topic, isCorrect, elapsedSec) {
+      if (!topicStats[topic]) {
+        topicStats[topic] = { wrong: 0, slow: 0, right: 0 };
+      }
+      if (!isCorrect) {
+        topicStats[topic].wrong += 2;
+      } else if (elapsedSec > FAST_SOLVE_SEC) {
+        topicStats[topic].slow += 1;
+      } else {
+        topicStats[topic].right += 1;
+        if (topicStats[topic].wrong > 0) topicStats[topic].wrong--;
+        if (topicStats[topic].slow > 0) topicStats[topic].slow--;
+      }
+      localStorage.setItem("mathPuzzTopicStats", JSON.stringify(topicStats));
+    }
+
+    function getAllowedPoolForLevel(lvl) {
+      if (lvl <= 2) return MATH_ARCHETYPES;
+      if (lvl === 3) return REASONING_ARCHETYPES;
+      return ALL_ARCHETYPES;
+    }
+
+    function pickNextArchetype() {
+      const pool = getAllowedPoolForLevel(level);
+      archetypeDeck = archetypeDeck.filter((item) => pool.includes(item));
+
+      if (archetypeDeck.length === 0) {
+        archetypeDeck = [...pool];
+        for (let i = archetypeDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(cryptoRandomFloat() * (i + 1));
+          [archetypeDeck[i], archetypeDeck[j]] = [archetypeDeck[j], archetypeDeck[i]];
+        }
+        if (archetypeDeck.length > 1 && archetypeDeck[archetypeDeck.length - 1] === currentTopic) {
+          [archetypeDeck[0], archetypeDeck[archetypeDeck.length - 1]] = [archetypeDeck[archetypeDeck.length - 1], archetypeDeck[0]];
+        }
+      }
+      return archetypeDeck.pop();
+    }
+
+    function getWeakestTopicLabel() {
+      let weakest = null;
+      let maxScore = 0;
+      Object.keys(topicStats).forEach((t) => {
+        const score = (topicStats[t].wrong || 0) * 2 + (topicStats[t].slow || 0);
+        if (score > maxScore) {
+          maxScore = score;
+          weakest = t;
+        }
+      });
+      return weakest && maxScore >= 2 ? ARCHETYPE_LABELS[weakest] : null;
+    }
+
+    function buildAcademicOrReasoningQuestion(type, lvl) {
+      const tier = lvl <= 3 ? 1 : lvl <= 7 ? 2 : 3;
+
+      if (type === "linear_eq") {
+        if (tier === 1) {
+          const x = randInt(3, 18);
+          const a = randInt(2, 9);
+          const b = randInt(4, 25);
+          const rhs = a * x + b;
+          return { key: `lin1:${a}x+${b}=${rhs}`, html: `If ${a}x + ${b} = ${rhs}, find <span class="q-highlight">x</span>`, answer: x };
+        }
+        const x = randInt(4, 22);
+        const a = randInt(5, 14);
+        const c = randInt(2, a - 1);
+        const b = randInt(3, 20);
+        const d = (a - c) * x + b;
+        return { key: `lin2:${a}x+${b}=${c}x+${d}`, html: `Solve: ${a}x + ${b} = ${c}x + ${d}, <span class="q-highlight">x = ?</span>`, answer: x };
+      }
+
+      if (type === "quadratic_root") {
+        if (tier === 1) {
+          const r1 = randInt(2, 9);
+          const r2 = randInt(r1 + 1, 13);
+          const sum = r1 + r2;
+          const prod = r1 * r2;
+          return {
+            key: `quad1:${sum},${prod}`,
+            html: `x<sup>2</sup> − ${sum}x + ${prod} = 0<br>Find <span class="q-highlight">larger root</span>`,
+            answer: r2
+          };
+        }
+        const a = randInt(1, 4);
+        const c = randInt(1, 6);
+        const minB = Math.ceil(Math.sqrt(4 * a * c)) + 1;
+        const b = randInt(minB, minB + 7);
+        const disc = b * b - 4 * a * c;
+        return {
+          key: `disc:${a},${b},${c}`,
+          html: `Find Discriminant (D) of<br>${a === 1 ? "" : a}x<sup>2</sup> + ${b}x + ${c} = 0`,
+          answer: disc
+        };
+      }
+
+      if (type === "ap_series") {
+        const a = randInt(2, 15);
+        const d = randInt(2, tier === 1 ? 6 : 11);
+        const n = randInt(5, tier === 1 ? 10 : 16);
+        if (tier <= 2) {
+          const tn = a + (n - 1) * d;
+          return {
+            key: `ap_tn:${a},${d},${n}`,
+            html: `In AP: ${a}, ${a + d}, ${a + 2 * d}, ...<br>Find <span class="q-highlight">${n}<sup>th</sup> term</span>`,
+            answer: tn
+          };
+        }
+        const sumN = (n * (2 * a + (n - 1) * d)) / 2;
+        return {
+          key: `ap_sn:${a},${d},${n}`,
+          html: `AP: a = ${a}, d = ${d}<br>Sum of first <span class="q-highlight">${n} terms</span> = ?`,
+          answer: sumN
+        };
+      }
+
+      if (type === "algebra_id") {
+        if (tier === 1) {
+          const a = randInt(6, 16);
+          const b = randInt(2, 9);
+          return {
+            key: `alg1:${a},${b}`,
+            html: `(${a} + ${b})<sup>2</sup> − (${a} − ${b})<sup>2</sup> = ?`,
+            answer: 4 * a * b
+          };
+        }
+        const k = randInt(3, 14);
+        return {
+          key: `alg2:${k}`,
+          html: `If x + 1/x = ${k},<br>find <span class="q-highlight">x<sup>2</sup> + 1/x<sup>2</sup></span>`,
+          answer: k * k - 2
+        };
+      }
+
+      if (type === "percent_profit") {
+        if (tier === 1) {
+          const pctOptions = [10, 15, 20, 25, 30, 40, 50];
+          const p = pctOptions[randInt(0, pctOptions.length - 1)];
+          const base = randInt(2, 18) * 20;
+          return {
+            key: `pct:${p}of${base}`,
+            html: `What is <span class="q-highlight">${p}%</span> of ${base}?`,
+            answer: (p * base) / 100
+          };
+        }
+        const cp = randInt(4, 25) * 20;
+        const profitPct = [10, 15, 20, 25, 30][randInt(0, 4)];
+        const sp = cp + (cp * profitPct) / 100;
+        return {
+          key: `pl:${cp},${profitPct}`,
+          html: `CP = ₹${cp}, Profit = ${profitPct}%<br>Find <span class="q-highlight">Selling Price (₹)</span>`,
+          answer: sp
+        };
+      }
+
+      if (type === "interest_ratio") {
+        if (tier === 1) {
+          const r1 = randInt(2, 5);
+          const r2 = randInt(3, 7);
+          const k = randInt(10, 40);
+          const total = (r1 + r2) * k;
+          return {
+            key: `rat:${r1}:${r2}of${total}`,
+            html: `Divide ${total} in ratio ${r1} : ${r2}.<br>Find the <span class="q-highlight">larger share</span>`,
+            answer: Math.max(r1, r2) * k
+          };
+        }
+        const p = randInt(5, 30) * 100;
+        const r = randInt(4, 12);
+        const t = randInt(2, 4);
+        const si = (p * r * t) / 100;
+        return {
+          key: `si:${p},${r},${t}`,
+          html: `Principal = ₹${p}, Rate = ${r}% p.a., Time = ${t} yrs.<br><span class="q-highlight">Simple Interest (₹)</span> = ?`,
+          answer: si
+        };
+      }
+
+      if (type === "speed_work") {
+        if (tier === 1) {
+          const mult = randInt(2, 8);
+          const kmh = mult * 18;
+          return {
+            key: `spd:${kmh}`,
+            html: `Convert <span class="q-highlight">${kmh} km/h</span> into m/s`,
+            answer: mult * 5
+          };
+        }
+        const pairs = [
+          [6, 12, 4], [10, 15, 6], [12, 24, 8], [15, 30, 10],
+          [20, 30, 12], [12, 4, 3], [8, 24, 6], [18, 9, 6]
+        ];
+        const [d1, d2, ans] = pairs[randInt(0, pairs.length - 1)];
+        return {
+          key: `wrk:${d1},${d2}`,
+          html: `A finishes a job in ${d1} days, B in ${d2} days.<br>Together they finish in <span class="q-highlight">? days</span>`,
+          answer: ans
+        };
+      }
+
+      if (type === "trig_log") {
+        if (tier === 1) {
+          const bases = [2, 3, 5, 10];
+          const b = bases[randInt(0, bases.length - 1)];
+          const exp = randInt(2, b === 2 ? 7 : 4);
+          const val = Math.pow(b, exp);
+          return {
+            key: `log:${b}^${exp}`,
+            html: `Evaluate: <span class="q-highlight">log<sub>${b}</sub>(${val})</span> = ?`,
+            answer: exp
+          };
+        }
+        const trigBank = [
+          { q: `2·sin(30°) + 4·cos(60°) = ?`, a: 3 },
+          { q: `4·sin<sup>2</sup>(45°) + tan<sup>2</sup>(60°) = ?`, a: 5 },
+          { q: `3·tan<sup>2</sup>(45°) + 2·cos(0°) = ?`, a: 5 },
+          { q: `sec<sup>2</sup>(60°) + cosec<sup>2</sup>(30°) = ?`, a: 8 },
+          { q: `6·sin(30°) + 5·tan(45°) = ?`, a: 8 },
+          { q: `4·cos<sup>2</sup>(30°) + 4·sin<sup>2</sup>(30°) = ?`, a: 4 },
+          { q: `2·sec<sup>2</sup>(45°) + 3·cot<sup>2</sup>(45°) = ?`, a: 7 }
+        ];
+        const pick = trigBank[randInt(0, trigBank.length - 1)];
+        return { key: `trig:${pick.q}`, html: pick.q, answer: pick.a };
+      }
+
+      if (type === "mensuration_prob") {
+        if (tier === 1) {
+          const side = randInt(4, 15);
+          return {
+            key: `mens_sq:${side}`,
+            html: `Area of a square is ${side * side} cm<sup>2</sup>.<br>Find its <span class="q-highlight">Perimeter (cm)</span>`,
+            answer: 4 * side
+          };
+        }
+        const cases = [
+          { q: `From 52 cards, number of <span class="q-highlight">Face Cards</span> = ?`, a: 12 },
+          { q: `Sum of two dice is 7. <span class="q-highlight">Favorable outcomes</span> = ?`, a: 6 },
+          { q: `Radius of circle = 7 cm (π = 22/7).<br><span class="q-highlight">Circumference (cm)</span> = ?`, a: 44 },
+          { q: `Radius of circle = 7 cm (π = 22/7).<br><span class="q-highlight">Area (cm<sup>2</sup>)</span> = ?`, a: 154 },
+          { q: `Diagonal of rectangle with sides 6 cm & 8 cm = <span class="q-highlight">? cm</span>`, a: 10 },
+          { q: `Diagonal of rectangle with sides 5 cm & 12 cm = <span class="q-highlight">? cm</span>`, a: 13 }
+        ];
+        const item = cases[randInt(0, cases.length - 1)];
+        return { key: `mp:${item.q}`, html: item.q, answer: item.a };
+      }
+
+      if (type === "reason_series") {
+        const variant = randInt(1, 4);
+        if (variant === 1) {
+          const start = randInt(2, 15);
+          const step = randInt(2, 4);
+          const t1 = start;
+          const t2 = t1 + step;
+          const t3 = t2 + step * 2;
+          const t4 = t3 + step * 3;
+          const ans = t4 + step * 4;
+          return {
+            key: `ser1:${t1},${t2},${t3},${t4}`,
+            html: `Complete Series:<br>${t1}, ${t2}, ${t3}, ${t4}, <span class="q-highlight">?</span>`,
+            answer: ans
+          };
+        }
+        if (variant === 2) {
+          const start = randInt(2, 7);
+          const t1 = start;
+          const t2 = t1 * 2 + 1;
+          const t3 = t2 * 2 + 1;
+          const t4 = t3 * 2 + 1;
+          const ans = t4 * 2 + 1;
+          return {
+            key: `ser2:${t1},${t2}`,
+            html: `Find Missing Term:<br>${t1}, ${t2}, ${t3}, ${t4}, <span class="q-highlight">?</span>`,
+            answer: ans
+          };
+        }
+        if (variant === 3) {
+          const k = randInt(2, 7);
+          const s = [k, k + 1, k + 2, k + 3, k + 4].map((n) => n * n + 1);
+          return {
+            key: `ser3:${k}`,
+            html: `Next in Series:<br>${s[0]}, ${s[1]}, ${s[2]}, ${s[3]}, <span class="q-highlight">?</span>`,
+            answer: s[4]
+          };
+        }
+        const primes = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53];
+        const idx = randInt(0, primes.length - 5);
+        return {
+          key: `ser4:${primes[idx]}`,
+          html: `Find Next Number:<br>${primes[idx]}, ${primes[idx + 1]}, ${primes[idx + 2]}, ${primes[idx + 3]}, <span class="q-highlight">?</span>`,
+          answer: primes[idx + 4]
+        };
+      }
+
+      if (type === "reason_coding") {
+        const words = [
+          ["CAT", 24], ["DOG", 26], ["PEN", 35], ["SUN", 54], ["MAP", 30],
+          ["BOX", 41], ["RED", 27], ["SKY", 55], ["BAT", 23], ["JAM", 24],
+          ["GOLD", 38], ["MATH", 42], ["BOOK", 43], ["STAR", 58], ["EXAM", 43]
+        ];
+        const i1 = randInt(0, words.length - 1);
+        let i2 = randInt(0, words.length - 1);
+        if (i2 === i1) i2 = (i1 + 1) % words.length;
+        const [w1, v1] = words[i1];
+        const [w2, v2] = words[i2];
+        const mult = lvl >= 5 ? 2 : 1;
+        return {
+          key: `cod:${w1}->${w2}x${mult}`,
+          html: `If <span class="q-highlight">${w1} = ${v1 * mult}</span>,<br>then <span class="q-highlight">${w2} = ?</span>`,
+          answer: v2 * mult
+        };
+      }
+
+      if (type === "reason_analogy") {
+        if (lvl <= 4) {
+          const a = randInt(4, 11);
+          const b = randInt(5, 13);
+          return {
+            key: `ana1:${a}:${b}`,
+            html: `${a} : ${a * a + a} :: ${b} : <span class="q-highlight">?</span>`,
+            answer: b * b + b
+          };
+        }
+        const a = randInt(3, 6);
+        const b = randInt(4, 8);
+        return {
+          key: `ana2:${a}:${b}`,
+          html: `${a} : ${a * a * a - a} :: ${b} : <span class="q-highlight">?</span>`,
+          answer: b * b * b - b
+        };
+      }
+
+      if (type === "reason_odd_one") {
+        const base = randInt(6, 14);
+        const m1 = base * randInt(3, 6);
+        const m2 = base * randInt(7, 10);
+        const m3 = base * randInt(11, 14);
+        const odd = base * randInt(4, 9) + randInt(1, base - 2);
+        const arr = [m1, m2, m3, odd].sort(() => cryptoRandomFloat() - 0.5);
+        return {
+          key: `odd:${arr.join(",")}`,
+          html: `Find the Odd Number Out:<br><span class="q-highlight">${arr.join(" ,  ")}</span>`,
+          answer: odd
+        };
+      }
+
+      if (type === "reason_direction") {
+        const triplets = [
+          [3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20]
+        ];
+        const [d1, d2, hyp] = triplets[randInt(0, triplets.length - 1)];
+        return {
+          key: `dir:${d1},${d2}`,
+          html: `Ravi walks ${d1} km East, turns left & walks ${d2} km North.<br>Shortest distance from start = <span class="q-highlight">? km</span>`,
+          answer: hyp
+        };
+      }
+
+      if (type === "reason_ranking") {
+        const top = randInt(7, 28);
+        const bottom = randInt(8, 32);
+        const total = top + bottom - 1;
+        return {
+          key: `rnk:${top},${bottom}`,
+          html: `In a row, Aman is ${top}<sup>th</sup> from left and ${bottom}<sup>th</sup> from right.<br><span class="q-highlight">Total students</span> in row = ?`,
+          answer: total
+        };
+      }
+
+      const hour = randInt(1, 11);
+      const rawAngle = hour * 30;
+      const acuteOrReflex = rawAngle > 180 ? 360 - rawAngle : rawAngle;
+      return {
+        key: `clk:${hour}`,
+        html: `Smaller angle (in degrees) between clock hands at <span class="q-highlight">${hour}:00</span> = ?`,
+        answer: acuteOrReflex
+      };
+    }
+
+    function generateQuestion() {
+      const pool = getAllowedPoolForLevel(level);
+      let chosenType = pickNextArchetype();
+      let candidate = null;
+
+      for (let attempt = 0; attempt < 30; attempt++) {
+        candidate = buildAcademicOrReasoningQuestion(chosenType, level);
+        if (!recentQuestionKeys.includes(candidate.key)) {
+          break;
+        }
+        chosenType = pool[Math.floor(cryptoRandomFloat() * pool.length)];
+      }
+
+      recentQuestionKeys.push(candidate.key);
+      if (recentQuestionKeys.length > MAX_RECENT_QUESTIONS) {
+        recentQuestionKeys.shift();
+      }
+
+      currentTopic = chosenType;
+      currentAnswer = candidate.answer;
+      questionText.innerHTML = candidate.html;
+
+      userInput = "";
+      isEvaluatingAnswer = false;
+      questionStartTime = Date.now();
+      renderAnswerDisplay();
+    }
+
+    // =========================================================
+    // 7. GAMEPLAY, POINT-BASED LEVEL UP & NON-REPEATING VIDEOS
+    // =========================================================
+    let wrongTries = 0;
+    const maxWrongTries = 3;
+    let usedAdReviveThisRun = false;
+
+    let timeLeft = QUESTION_DURATION_SEC;
+    let timerInterval = null;
+    let breatherInterval = null;
+    let isPaused = false;
+    let isBreatherPause = false;
+    let isEvaluatingAnswer = false;
+
+    let currentAnswer = 0;
+    let userInput = "";
+    let questionStartTime = 0;
+    let speedStreak = 0;
+    let maxSpeedStreak = 0;
+    let runPointsEarned = 0;
+
+    const startScreen = document.getElementById("startScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const gameOverScreen = document.getElementById("gameOverScreen");
+
+    const levelDisplay = document.getElementById("levelDisplay");
+    const tierDisplay = document.getElementById("tierDisplay");
+    const coinsDisplay = document.getElementById("coinsDisplay");
+    const livesDisplay = document.getElementById("livesDisplay");
+    const comboBadge = document.getElementById("comboBadge");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const pauseBanner = document.getElementById("pauseBanner");
+    const levelBreatherBox = document.getElementById("levelBreatherBox");
+    const timeText = document.getElementById("timeText");
+    const progressBar = document.getElementById("progressBar");
+
+    const questionCard = document.getElementById("questionCard");
+    const questionText = document.getElementById("questionText");
+    const answerValueBox = document.getElementById("answerValueBox");
+    const toastMsg = document.getElementById("toastMsg");
+
+    function startNewGame(mode = "solo") {
+      initAudio();
+      resetQuestionHistory();
+      clearInterval(breatherInterval);
+      clearInterval(vsBotTimer);
+
+      currentGameMode = mode;
+      level = 1;
+      runPointsEarned = 0;
+      wrongTries = 0;
+      usedAdReviveThisRun = false;
+      speedStreak = 0;
+      maxSpeedStreak = 0;
+      timeLeft = QUESTION_DURATION_SEC;
+      userInput = "";
+      isPaused = false;
+      isBreatherPause = false;
+      isEvaluatingAnswer = false;
+
+      pauseBanner.classList.add("hidden");
+      levelBreatherBox.classList.add("hidden");
+      questionCard.classList.remove("hidden");
+      pauseBtn.textContent = "⏸️";
+      pauseBtn.classList.remove("hidden");
+
+      startScreen.classList.add("hidden");
+      gameOverScreen.classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+
+      setupChallengeHUD(mode);
+
+      if (mode === "1v1") {
+        showToast(`⚔️ 1 vs 1 Duel vs ${vsOppName}! <35s = +0.2 Pts!`);
+      } else if (mode === "1v2") {
+        showToast(`🔥 1 vs 2 Challenge! Beat 2 rivals for +2.5 Pts!`);
+      } else if (mode === "team2") {
+        showToast(`🤝 2-Player Team-Up Active! Partner auto-assists!`);
+      } else {
+        showToast(`🎮 Solo Mode! Reach 1.0 Point for Level 2 (Lvl 3 = Reasoning)`);
+      }
+
+      updateUI();
+      generateQuestion();
+      startQuestionTimer();
+    }
+
+    function goToHome() {
+      clearInterval(timerInterval);
+      clearInterval(breatherInterval);
+      clearInterval(vsBotTimer);
+      isPaused = false;
+      isBreatherPause = false;
+      pauseBtn.classList.add("hidden");
+      gameScreen.classList.add("hidden");
+      gameOverScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      updateHomeAuthUI();
+    }
+
+    function togglePause() {
+      if (gameScreen.classList.contains("hidden") || isBreatherPause) return;
+      isPaused = !isPaused;
+      pauseBtn.textContent = isPaused ? "▶️" : "⏸️";
+      pauseBanner.classList.toggle("hidden", !isPaused);
+      if (!isPaused) {
+        questionStartTime = Date.now();
+      }
+    }
+
+    function startQuestionTimer() {
+      clearInterval(timerInterval);
+      timeLeft = QUESTION_DURATION_SEC;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (isPaused || isBreatherPause) return;
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function handleTimeOut() {
+      playBuzzSound();
+      speedStreak = 0;
+      wrongTries++;
+      flashCard("wrong-flash");
+      updateUI();
+      if (wrongTries >= maxWrongTries) {
+        triggerGameOver();
+      } else {
+        showToast(`⏰ Time Up! (Ans: ${currentAnswer}) • ${maxWrongTries - wrongTries} lives left`);
+        if (advanceVsChallengeRound(false, 0)) return;
+        timeLeft = QUESTION_DURATION_SEC;
+        updateTimerUI();
+        generateQuestion();
+      }
+    }
+
+    function updateTimerUI() {
+      timeText.textContent = `${timeLeft}s`;
+      const percent = (timeLeft / QUESTION_DURATION_SEC) * 100;
+      progressBar.style.width = `${percent}%`;
+      if (timeLeft > 40) {
+        progressBar.style.background = "linear-gradient(90deg, #22c55e, #38bdf8)";
+      } else if (timeLeft >= 20) {
+        progressBar.style.background = "#f59e0b";
+      } else {
+        progressBar.style.background = "#ef4444";
+      }
+    }
+
+    function checkLevelUpMilestones(silent = false) {
+      let leveledUp = false;
+      let reasonMsg = "";
+
+      if (level === 1 && (runPointsEarned >= 1.0 || coins >= 1.0)) {
+        level = 2;
+        leveledUp = true;
+        reasonMsg = "1.0 Point Completed!";
+      }
+
+      const currentFiftyMilestone = Math.floor(coins / 50);
+      if (currentFiftyMilestone > (walletState.lastFiftyMilestone || 0)) {
+        walletState.lastFiftyMilestone = currentFiftyMilestone;
+        level++;
+        leveledUp = true;
+        reasonMsg = `${currentFiftyMilestone * 50} Points Milestone Reached!`;
+      }
+
+      if (leveledUp) {
+        if (level > bestLevel) {
+          bestLevel = level;
+          localStorage.setItem("mathRushBestLevel", bestLevel);
+        }
+        saveWalletAndReferral();
+        syncWithGoogleSheet();
+
+        BackgroundVideoEngine.nextNonRepeatingScene();
+        playLevelUpTune();
+        updateUI();
+
+        if (!silent && !gameScreen.classList.contains("hidden")) {
+          triggerLevelUpBreather(reasonMsg);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function triggerLevelUpBreather(reasonMsg) {
+      isBreatherPause = true;
+      isEvaluatingAnswer = false;
+      userInput = "";
+
+      const modeTag = level >= 3 ? "🧠 Reasoning Questions Unlocked!" : "📐 Class 9–12 Math";
+      document.getElementById("breatherTitle").textContent = `🎉 Level ${level} Unlocked!`;
+      document.getElementById("breatherBonusText").textContent = `${reasonMsg} • ${modeTag}`;
+
+      questionCard.classList.add("hidden");
+      levelBreatherBox.classList.remove("hidden");
+
+      let breatherSec = 3;
+      document.getElementById("breatherCountdown").textContent = `New background video loaded! Resuming in ${breatherSec}s...`;
+
+      clearInterval(breatherInterval);
+      breatherInterval = setInterval(() => {
+        breatherSec--;
+        if (breatherSec > 0) {
+          document.getElementById("breatherCountdown").textContent = `Resuming in ${breatherSec}s...`;
+        } else {
+          clearInterval(breatherInterval);
+          isBreatherPause = false;
+          levelBreatherBox.classList.add("hidden");
+          questionCard.classList.remove("hidden");
+          timeLeft = QUESTION_DURATION_SEC;
+          updateTimerUI();
+          generateQuestion();
+          showToast(level >= 3 ? `🧠 Level ${level}: Reasoning Active!` : `🚀 Level ${level} Started!`);
+        }
+      }, 1000);
+    }
+
+    function renderAnswerDisplay() {
+      if (userInput.length === 0) {
+        answerValueBox.textContent = "Type answer & tap OK";
+        answerValueBox.classList.add("placeholder");
+      } else {
+        answerValueBox.textContent = userInput;
+        answerValueBox.classList.remove("placeholder");
+      }
+    }
+
+    function bindMobileNumpad() {
+      const buttons = document.querySelectorAll("#numpadGrid .num-btn");
+      buttons.forEach((btn) => {
+        const handleInput = (e) => {
+          e.preventDefault();
+          triggerHaptic(10);
+          btn.classList.add("pressed");
+          setTimeout(() => btn.classList.remove("pressed"), 90);
+
+          const digit = btn.getAttribute("data-digit");
+          const action = btn.getAttribute("data-action");
+          if (digit !== null) pressDigit(digit);
+          else if (action === "backspace") backspaceInput();
+          else if (action === "clear") clearInput();
+        };
+
+        btn.addEventListener("pointerdown", handleInput);
+      });
+    }
+
+    function pressDigit(digit) {
+      if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
+      if (userInput.length >= 6) return;
+
+      if (userInput === "0") {
+        userInput = digit;
+      } else {
+        userInput += digit;
+      }
+      renderAnswerDisplay();
+    }
+
+    function submitAnswer() {
+      if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
+      if (userInput.length === 0) {
+        showToast("⚠️ Pehle numpad se answer type karein!");
+        return;
+      }
+
+      isEvaluatingAnswer = true;
+      const isRight = parseInt(userInput, 10) === currentAnswer;
+      setTimeout(() => {
+        if (isRight) {
+          handleCorrectAnswer();
+        } else {
+          handleWrongAnswer();
+        }
+      }, 100);
+    }
+
+    function backspaceInput() {
+      if (isPaused || isBreatherPause || isEvaluatingAnswer || userInput.length === 0) return;
+      userInput = userInput.slice(0, -1);
+      renderAnswerDisplay();
+    }
+
+    function clearInput() {
+      if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
+      userInput = "";
+      renderAnswerDisplay();
+    }
+
+    function advanceVsChallengeRound(answeredRight, ptsGain) {
+      if (currentGameMode === "solo") return false;
+
+      if (answeredRight) {
+        vsMyScore = roundPts(vsMyScore + ptsGain);
+        document.getElementById("vsMyScore").textContent = vsMyScore.toFixed(1);
+      }
+
+      if (vsQuestionCount >= vsQuestionsTotal) {
+        triggerVsMatchFinished();
+        return true;
+      }
+
+      vsQuestionCount++;
+      const labelPrefix =
+        currentGameMode === "1v1" ? "⚔️ 1 vs 1" :
+        currentGameMode === "1v2" ? "🔥 1 vs 2" : "🤝 TEAM-UP";
+      document.getElementById("vsRoundLabel").textContent = `${labelPrefix} (Q${vsQuestionCount}/${vsQuestionsTotal})`;
+      return false;
+    }
+
+    function handleCorrectAnswer() {
+      const elapsedSec = (Date.now() - questionStartTime) / 1000;
+      recordTopicPerformance(currentTopic, true, elapsedSec);
+
+      let earnedPts = SLOW_POINTS;
+      let speedTag = "Slow (>55s)";
+
+      if (elapsedSec <= FAST_SOLVE_SEC) {
+        earnedPts = FAST_POINTS;
+        speedTag = "Fast (<35s)";
+        speedStreak++;
+        if (speedStreak > maxSpeedStreak) maxSpeedStreak = speedStreak;
+      } else if (elapsedSec <= MEDIUM_SOLVE_SEC) {
+        earnedPts = MEDIUM_POINTS;
+        speedTag = "35-55s";
+        speedStreak = 0;
+      } else {
+        earnedPts = SLOW_POINTS;
+        speedStreak = 0;
+      }
+
+      coins = roundPts(coins + earnedPts);
+      runPointsEarned = roundPts(runPointsEarned + earnedPts);
+      saveWalletAndReferral();
+      playTingSound(speedStreak);
+      flashCard("correct-flash");
+
+      showToast(`✅ ${speedTag} (${elapsedSec.toFixed(1)}s): +${earnedPts.toFixed(2)} Points!`);
+      updateUI();
+
+      if (level === 2 && runPointsEarned >= 1.6) {
+        level = 3;
+        if (level > bestLevel) {
+          bestLevel = level;
+          localStorage.setItem("mathRushBestLevel", bestLevel);
+        }
+        BackgroundVideoEngine.nextNonRepeatingScene();
+        playLevelUpTune();
+        updateUI();
+        triggerLevelUpBreather("Level 2 Cleared!");
+        return;
+      }
+
+      if (checkLevelUpMilestones(false)) return;
+      if (advanceVsChallengeRound(true, earnedPts)) return;
+
+      timeLeft = QUESTION_DURATION_SEC;
+      updateTimerUI();
+      generateQuestion();
+    }
+
+    function handleWrongAnswer() {
+      recordTopicPerformance(currentTopic, false, QUESTION_DURATION_SEC);
+      playBuzzSound();
+      speedStreak = 0;
+      wrongTries++;
+      flashCard("wrong-flash");
+      updateUI();
+
+      if (wrongTries >= maxWrongTries) {
+        triggerGameOver();
+      } else {
+        const remaining = maxWrongTries - wrongTries;
+        showToast(`❌ Galat! (Ans: ${currentAnswer}) • ${remaining} ${remaining === 1 ? "try" : "tries"} bache hain.`);
+        if (advanceVsChallengeRound(false, 0)) return;
+        timeLeft = QUESTION_DURATION_SEC;
+        updateTimerUI();
+        generateQuestion();
+      }
+    }
+
+    function triggerVsMatchFinished() {
+      clearInterval(timerInterval);
+      clearInterval(breatherInterval);
+      clearInterval(vsBotTimer);
+      isEvaluatingAnswer = false;
+      pauseBtn.classList.add("hidden");
+
+      const won = vsMyScore >= vsOppScore;
+      const prizePts = won
+        ? (currentGameMode === "1v1" ? 1.5 : currentGameMode === "1v2" ? 2.5 : 2.0)
+        : 0.2;
+
+      coins = roundPts(coins + prizePts);
+      saveWalletAndReferral();
+      checkLevelUpMilestones(true);
+      syncWithGoogleSheet();
+      updateHomeAuthUI();
+
+      if (won) playLevelUpTune();
+
+      const heading = document.getElementById("resultHeading");
+      heading.textContent = won ? "🏆 Victory!" : "⚔️ Match Complete!";
+      heading.style.color = won ? "#4ade80" : "#fbbf24";
+
+      document.getElementById("gameOverSubtitle").textContent = won
+        ? `Aapne ${currentGameMode.toUpperCase()} match jeet liya! +${prizePts.toFixed(1)} Winner Points!`
+        : `${vsOppName} jeet gaya! +${prizePts.toFixed(1)} Participation Points.`;
+
+      const vsLine = document.getElementById("vsMatchResultLine");
+      vsLine.classList.remove("hidden");
+      vsLine.textContent = `Match Score: ${vsMyScore.toFixed(1)} vs ${vsOppScore.toFixed(1)} (${vsOppName})`;
+
+      document.getElementById("finalLevel").textContent = level;
+      document.getElementById("finalCoins").textContent = `${coins.toFixed(2)} Pts`;
+      document.getElementById("finalInrValue").textContent = `₹${(coins * CONVERSION_VALUE_RATE).toFixed(2)}`;
+      document.getElementById("bestLevel").textContent = bestLevel;
+      document.getElementById("maxStreakDisplay").textContent = maxSpeedStreak;
+
+      const weakLabel = getWeakestTopicLabel();
+      document.getElementById("weakTopicSummary").textContent = weakLabel
+        ? `🤖 AI Tip: "${weakLabel}" topic par thodi aur practice karein.`
+        : `🤖 AI Tip: Bahut badhiya accuracy!`;
+
+      document.getElementById("watchAdBtn").classList.add("hidden");
+      gameScreen.classList.add("hidden");
+      gameOverScreen.classList.remove("hidden");
+    }
+
+    function triggerGameOver() {
+      clearInterval(timerInterval);
+      clearInterval(breatherInterval);
+      clearInterval(vsBotTimer);
+      isEvaluatingAnswer = false;
+      isBreatherPause = false;
+      pauseBtn.classList.add("hidden");
+      saveWalletAndReferral();
+      syncWithGoogleSheet();
+      updateHomeAuthUI();
+
+      const heading = document.getElementById("resultHeading");
+      heading.textContent = "Game Over!";
+      heading.style.color = "#ef4444";
+      document.getElementById("vsMatchResultLine").classList.add("hidden");
+
+      document.getElementById("finalLevel").textContent = level;
+      document.getElementById("finalCoins").textContent = `${coins.toFixed(2)} Pts`;
+      document.getElementById("finalInrValue").textContent = `₹${(coins * CONVERSION_VALUE_RATE).toFixed(2)}`;
+      document.getElementById("bestLevel").textContent = bestLevel;
+      document.getElementById("maxStreakDisplay").textContent = maxSpeedStreak;
+
+      const subEl = document.getElementById("gameOverSubtitle");
+      if (!currentUser) {
+        const left = Math.max(0, MAX_GUEST_ATTEMPTS - guestAttemptsUsed);
+        subEl.textContent = left > 0
+          ? `Guest Demo Attempt ${guestAttemptsUsed}/${MAX_GUEST_ATTEMPTS} complete! (${left} demo attempt bacha hai)`
+          : `Aapke 2 Guest Demo attempts poore ho gaye hain! Home page par Account create karein.`;
+      } else {
+        subEl.textContent = "Aapke 3 tries khatam ho gaye hain.";
+      }
+
+      const weakLabel = getWeakestTopicLabel();
+      document.getElementById("weakTopicSummary").textContent = weakLabel
+        ? `🤖 AI Tip: "${weakLabel}" topic par thodi aur practice karein.`
+        : `🤖 AI Tip: Bahut badhiya accuracy!`;
+
+      const watchAdBtn = document.getElementById("watchAdBtn");
+      watchAdBtn.classList.toggle("hidden", usedAdReviveThisRun);
+
+      gameScreen.classList.add("hidden");
+      gameOverScreen.classList.remove("hidden");
+    }
+
+    function shareBotOrWebLink() {
+      const shareLink = getShareableGameLink();
+      const msg =
+        `⚡ Maine *Math_PUzz* (Solo, 1v1, 1v2 & Team-Up Arena) me ${coins.toFixed(2)} Points banaye!\n\n` +
+        `🎁 Mere Referral Code *${referralData.myCode}* se join karo aur +1.0 Point pao:\n${shareLink}`;
+
+      if (tgWebApp && tgWebApp.openTelegramLink) {
+        tgWebApp.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(shareLink)}&text=${encodeURIComponent(msg)}`);
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+      }
+    }
+
+    function triggerRewardedAd() {
+      const modal = document.getElementById("rewardAdModal");
+      const countdownEl = document.getElementById("adCountdown");
+      modal.classList.remove("hidden");
+
+      let adSec = 5;
+      countdownEl.textContent = adSec;
+
+      const adTimer = setInterval(() => {
+        adSec--;
+        countdownEl.textContent = adSec;
+
+        if (adSec <= 0) {
+          clearInterval(adTimer);
+          modal.classList.add("hidden");
+          grantExtraLifeReward();
+        }
+      }, 1000);
+    }
+
+    function grantExtraLifeReward() {
+      usedAdReviveThisRun = true;
+      wrongTries = maxWrongTries - 1;
+      speedStreak = 0;
+      isPaused = false;
+      isBreatherPause = false;
+      isEvaluatingAnswer = false;
+      playLevelUpTune();
+
+      pauseBtn.textContent = "⏸️";
+      pauseBtn.classList.remove("hidden");
+      pauseBanner.classList.add("hidden");
+      levelBreatherBox.classList.add("hidden");
+      questionCard.classList.remove("hidden");
+
+      gameOverScreen.classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+
+      updateUI();
+      generateQuestion();
+      showToast("❤️ +1 Extra Life Added! Continue Level " + level);
+
+      timeLeft = QUESTION_DURATION_SEC;
+      updateTimerUI();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isPaused || isBreatherPause) return;
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) handleTimeOut();
+      }, 1000);
+    }
+
+    function updateUI() {
+      levelDisplay.textContent = level;
+      tierDisplay.textContent = level >= 3 ? "Reasoning" : "Math 9-12";
+      coinsDisplay.textContent = coins.toFixed(2);
+
+      const remainingLives = Math.max(0, maxWrongTries - wrongTries);
+      livesDisplay.textContent = "❤️".repeat(remainingLives) + "🖤".repeat(Math.min(maxWrongTries, wrongTries));
+
+      if (speedStreak >= 2) {
+        comboBadge.textContent = `🔥 ${speedStreak}x`;
+        comboBadge.classList.remove("hidden");
+      } else {
+        comboBadge.classList.add("hidden");
+      }
+    }
+
+    function flashCard(className) {
+      questionCard.classList.remove("correct-flash", "wrong-flash");
+      void questionCard.offsetWidth;
+      questionCard.classList.add(className);
+    }
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+    }
+
+    let selectedRating = 5;
+
+    function openFeedbackModal() {
+      if (!gameScreen.classList.contains("hidden") && !isPaused && !isBreatherPause) {
+        togglePause();
+      }
+      document.getElementById("feedbackModal").classList.remove("hidden");
+    }
+
+    function closeFeedbackModal() {
+      document.getElementById("feedbackModal").classList.add("hidden");
+    }
+
+    function selectRating(stars) {
+      selectedRating = stars;
+      const buttons = document.querySelectorAll(".star-btn");
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle("selected", idx + 1 === stars);
+      });
+    }
+
+    function submitFeedbackWhatsApp() {
+      const type = document.getElementById("fbType").value;
+      const message = document.getElementById("fbMessage").value.trim();
+      if (!message) {
+        alert("Kripya apna feedback ya problem likhein.");
+        return;
+      }
+
+      callBackend({
+        action: "feedback",
+        userCode: referralData.myCode,
+        rating: selectedRating,
+        type,
+        level,
+        message
+      });
+
+      const userLabel = currentUser ? currentUser.username : "Guest";
+      const text =
+        `⚡ *Math_PUzz Feedback*\n` +
+        `👤 User: ${userLabel}\n` +
+        `⭐ Rating: ${selectedRating}/5\n` +
+        `📌 Category: ${type}\n` +
+        `🆔 User Ref Code: ${referralData.myCode}\n` +
+        `🪙 Wallet Points: ${coins.toFixed(2)} (₹${(coins * CONVERSION_VALUE_RATE).toFixed(2)})\n` +
+        `💬 Message: ${message}`;
+
+      const url = `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      if (tgWebApp && tgWebApp.openLink) {
+        tgWebApp.openLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+      saveFeedbackCloudOnly(true);
+    }
+
+    function saveFeedbackCloudOnly(silent = false) {
+      const type = document.getElementById("fbType").value;
+      const message = document.getElementById("fbMessage").value.trim();
+      if (!message) {
+        if (!silent) alert("Kripya apna feedback ya problem likhein.");
+        return;
+      }
+
+      if (!silent) {
+        callBackend({
+          action: "feedback",
+          userCode: referralData.myCode,
+          rating: selectedRating,
+          type,
+          level,
+          message
+        });
+      }
+
+      const logs = JSON.parse(localStorage.getItem("mathRushFeedbackLogs") || "[]");
+      logs.push({
+        date: new Date().toISOString(),
+        rating: selectedRating,
+        type,
+        level,
+        message
+      });
+      localStorage.setItem("mathRushFeedbackLogs", JSON.stringify(logs));
+
+      document.getElementById("fbMessage").value = "";
+      closeFeedbackModal();
+      showToast("🙏 Shukriya! Aapka feedback save ho gaya hai.");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("infoModal").classList.contains("hidden")) return;
+      if (!document.getElementById("feedbackModal").classList.contains("hidden")) return;
+      if (!document.getElementById("leaderboardModal").classList.contains("hidden")) return;
+      if (gameScreen.classList.contains("hidden")) return;
+
+      if (e.key >= "0" && e.key <= "9") pressDigit(e.key);
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitAnswer();
+      }
+      if (e.key === "Backspace") backspaceInput();
+      if (e.key === "Escape") clearInput();
+    });
+  </script>
+</body>
+</html>
