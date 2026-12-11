@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#eef2ff" id="metaThemeColor" />
-  <title>Math_PUzz — Class 9–12 NCERT & Global Adaptive Arena</title>
+  <title>Math_PUzz — School 9–12, College Degrees, Current Affairs & Global Arena</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -363,28 +363,28 @@
       flex-wrap: wrap;
     }
 
-    .curriculum-toggle-strip {
+    .main-arena-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       margin-bottom: 8px;
     }
 
-    .curr-btn {
+    .arena-tab-btn {
       background: var(--input-bg);
       border: 2px solid var(--card-border);
       color: var(--text-main);
-      border-radius: 11px;
-      padding: 7px 6px;
-      font-size: 0.72rem;
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 0.66rem;
       font-weight: 900;
       cursor: pointer;
     }
 
-    .curr-btn.active {
-      background: var(--accent-blue-bg);
+    .arena-tab-btn.active {
+      background: var(--accent-blue);
+      color: #ffffff;
       border-color: var(--accent-blue);
-      color: var(--accent-blue);
     }
 
     .wallet-summary-strip {
@@ -446,14 +446,20 @@
       gap: 6px;
     }
 
+    .degree-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
     .class-tile {
       background: var(--input-bg);
       border: 2px solid var(--card-border);
       border-radius: 10px;
-      padding: 7px 4px;
+      padding: 6px 4px;
       text-align: center;
       cursor: pointer;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 900;
       color: var(--text-main);
     }
@@ -462,6 +468,17 @@
       border-color: var(--accent-green);
       background: var(--accent-green-bg);
       color: var(--accent-green);
+    }
+
+    .ca-digest-card {
+      background: var(--input-bg);
+      border: 1.5px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
     }
 
     .category-grid {
@@ -504,6 +521,41 @@
     .cat-icon { font-size: 1.18rem; flex-shrink: 0; }
     .cat-info strong { display: block; font-size: 0.74rem; font-weight: 900; color: var(--text-main); line-height: 1.15; }
     .cat-info span { display: block; font-size: 0.6rem; font-weight: 700; color: var(--text-muted); }
+
+    .mini-knowledge-box {
+      margin-top: 8px;
+      padding: 6px 8px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.7rem;
+    }
+
+    .knowledge-select {
+      background: var(--surface-tile);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 7px;
+      padding: 3px 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .pdf-notes-btn {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
 
     .sub-filter-box {
       margin-top: 8px;
@@ -789,10 +841,6 @@
       word-break: break-word;
     }
 
-    .question-text .q-highlight { color: var(--accent-blue); font-weight: 900; }
-    .question-text sup { font-size: 0.8rem; color: var(--accent-amber); }
-    .question-text sub { font-size: 0.74rem; color: var(--text-muted); }
-
     .answer-slots {
       min-height: 44px;
       background: var(--input-bg);
@@ -889,38 +937,6 @@
 
     .opt-val { font-size: 0.88rem; font-weight: 800; color: var(--text-main); line-height: 1.24; }
 
-    .level-breather {
-      background: var(--accent-blue-bg);
-      border: 2px solid var(--accent-blue);
-      border-radius: 16px;
-      padding: 16px 13px;
-      margin-bottom: 8px;
-    }
-
-    .breather-timer-badge {
-      display: inline-block;
-      background: var(--input-bg);
-      color: var(--accent-blue);
-      border: 2px solid var(--accent-blue);
-      font-size: 1.45rem;
-      font-weight: 900;
-      padding: 7px 18px;
-      border-radius: 999px;
-      margin: 7px 0;
-    }
-
-    .skip-pause-btn {
-      background: #0284c7;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 15px;
-      font-size: 0.82rem;
-      font-weight: 900;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
     .pause-banner {
       background: rgba(245, 158, 11, 0.2);
       border: 1.5px solid #f59e0b;
@@ -995,7 +1011,7 @@
       box-shadow: var(--card-shadow);
       border-radius: 18px;
       padding: 16px;
-      max-width: 440px;
+      max-width: 450px;
       width: 100%;
       text-align: left;
       max-height: 90dvh;
@@ -1037,7 +1053,7 @@
       border: 1.5px solid var(--card-border);
       border-radius: 9px;
       padding: 7px 5px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -1056,7 +1072,7 @@
       font-weight: 900;
     }
 
-    .lb-list { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .lb-list { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
     .lb-row {
       display: flex;
       justify-content: space-between;
@@ -1171,7 +1187,7 @@
         <span class="combo-pill hidden" id="comboBadge">🔥 2x</span>
         <button class="icon-btn theme-toggle-btn" id="themeToggleBtn" onclick="toggleEyeTheme()">🌙</button>
         <button class="icon-btn" onclick="openProfileModal()">👤 Profile</button>
-        <button class="icon-btn" onclick="openLeaderboardModal()">🌍</button>
+        <button class="icon-btn" onclick="openLeaderboardModal('global')">🌍</button>
         <button class="icon-btn" onclick="openInfoModal('points')">ℹ️ Points</button>
         <button class="icon-btn hidden" id="pauseBtn" onclick="togglePause()">⏸️</button>
         <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">🔊</button>
@@ -1187,18 +1203,16 @@
       </div>
     </div>
 
-    <!-- =========================================================
-         HOME PAGE: DIRECT TELEGRAM AUTO-LOGIN / GOOGLE EMAIL FALLBACK
-         ========================================================= -->
+    <!-- HOME PAGE -->
     <div id="introAuthPage" class="overlay">
       <div class="welcome-hero">
         <h1>⚡ Math_PUzz Arena</h1>
-        <p>Class 9–12 School (Maths, Science, English Grammar) & Universal Global Adaptive Syllabus</p>
+        <p>School 9–12, College Degrees (B.Tech, M.Tech, BCA, BA, B.Sc, B.Com, M.Com, M.Sc, MA, MCA, MBA, BBA) & Daily Current Affairs</p>
         <div class="feature-pills">
           <span class="f-pill">🤖 Auto Telegram Login</span>
           <span class="f-pill" id="heroJoiningBadge">🎁 50.00 Joining Pts</span>
-          <span class="f-pill">🎓 Class 9–12 & Global</span>
-          <span class="f-pill">🚫 Zero Question Repeat</span>
+          <span class="f-pill">🎓 School + College + CA</span>
+          <span class="f-pill">📄 PDF Notes Export</span>
         </div>
       </div>
 
@@ -1212,7 +1226,7 @@
         </div>
 
         <button type="button" class="primary-btn" style="margin-top:9px; margin-bottom:4px;" onclick="proceedToQuizHub()">
-          🚀 Enter Arena & Select Class / Subject ➔
+          🚀 Enter Arena & Select Track ➔
         </button>
 
         <button type="button" class="google-fallback-btn" onclick="loginWithGoogleEmail()">
@@ -1226,13 +1240,11 @@
 
       <div class="two-col-grid">
         <button type="button" class="spin-wheel-btn" style="margin-bottom:0;" onclick="openSpinWheelModal()">🎡 Spin Wheel</button>
-        <button type="button" class="leader-btn" onclick="openLeaderboardModal()">🌍 Rank (<span id="introRankBadge">#16</span>)</button>
+        <button type="button" class="leader-btn" onclick="openLeaderboardModal('global')">🌍 Rank (<span id="introRankBadge">#16</span>)</button>
       </div>
     </div>
 
-    <!-- =========================================================
-         SUBJECTS, CLASS 9–12 / GLOBAL, CHALLENGE & DIFFICULTY HUB
-         ========================================================= -->
+    <!-- MAIN ARENA HUB -->
     <div id="quizHubPage" class="overlay hidden">
       <div class="user-nav-bar">
         <div style="text-align:left;">
@@ -1245,13 +1257,11 @@
         </div>
       </div>
 
-      <div class="curriculum-toggle-strip">
-        <button type="button" class="curr-btn active" id="currBtn-ncert" onclick="setCurriculumMode('ncert')">
-          🎓 School (Class 9–12 NCERT)
-        </button>
-        <button type="button" class="curr-btn" id="currBtn-global" onclick="setCurriculumMode('global')">
-          🌍 Universal (Global Adaptive)
-        </button>
+      <div class="main-arena-tabs">
+        <button type="button" class="arena-tab-btn active" id="trackTab-school" onclick="setActiveTrack('school')">🏫 School 9–12</button>
+        <button type="button" class="arena-tab-btn" id="trackTab-college" onclick="setActiveTrack('college')">🎓 College Tab</button>
+        <button type="button" class="arena-tab-btn" id="trackTab-ca" onclick="setActiveTrack('ca')">📰 Current Affairs</button>
+        <button type="button" class="arena-tab-btn" id="trackTab-global" onclick="setActiveTrack('global')">🌍 Universal</button>
       </div>
 
       <div class="wallet-summary-strip">
@@ -1263,16 +1273,15 @@
           <span>Quiz Earned Pts</span>
           <b style="color:var(--accent-green); font-size:0.88rem;" id="homeEarnedOnlyDisplay">0.00 Pts</b>
         </div>
-        <div onclick="openLeaderboardModal()" style="cursor:pointer;">
-          <span>Live Rank 🌍</span>
+        <div onclick="openLeaderboardModal('global')" style="cursor:pointer;">
+          <span>Global Rank 🌍</span>
           <b style="color:var(--accent-blue); font-size:0.88rem;" id="homeRankDisplay">#16</b>
         </div>
       </div>
 
-      <!-- CLASS 9 TO 12 SECTION (VISIBLE IN SCHOOL MODE) -->
       <div class="section-block" id="schoolClassSection">
         <div class="section-header-bold">
-          <span>🎓 SELECT CLASS (9TH TO 12TH)</span>
+          <span>🎓 SELECT SCHOOL CLASS (9TH TO 12TH)</span>
           <span style="color:var(--accent-green); font-size:0.64rem;" id="activeClassLabel">Class 9</span>
         </div>
         <div class="class-grid" id="classSelectorGrid">
@@ -1283,7 +1292,22 @@
         </div>
       </div>
 
-      <!-- SUBJECT & TOPIC SECTION -->
+      <div class="section-block hidden" id="collegeDegreeSection">
+        <div class="section-header-bold">
+          <span>🎓 COLLEGE DEGREE PROGRAM</span>
+          <span style="color:var(--accent-purple); font-size:0.64rem;" id="activeDegreeLabel">B.TECH</span>
+        </div>
+        <div class="degree-grid" id="degreeSelectorGrid"></div>
+      </div>
+
+      <div class="section-block hidden" id="currentAffairsSection">
+        <div class="section-header-bold">
+          <span>📰 DAILY CURRENT AFFAIRS (DEC 11, 2026)</span>
+          <span style="color:var(--accent-green); font-size:0.62rem;">Daily Updated</span>
+        </div>
+        <div class="ca-digest-card" id="caDailyDigestText"></div>
+      </div>
+
       <div class="section-block">
         <div class="section-header-bold">
           <span>📚 SELECT SUBJECT & TOPIC</span>
@@ -1292,13 +1316,26 @@
 
         <div class="category-grid" id="categorySelectorGrid"></div>
 
+        <div class="mini-knowledge-box">
+          <label style="display:flex; align-items:center; gap:5px; font-weight:800;">
+            <span>🧠 Knowledge:</span>
+            <select id="knowledgeLevelSelect" class="knowledge-select" onchange="onKnowledgeLevelChange(this.value)">
+              <option value="foundational">Foundational</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </label>
+          <button type="button" class="pdf-notes-btn" onclick="prepareTopicNotesPDF()">
+            📄 Prepare Topic Notes (PDF)
+          </button>
+        </div>
+
         <div class="sub-filter-box">
           <span class="sub-filter-title" id="topicFilterTitle">Select Topic:</span>
           <div class="sub-pills-row" id="dynamicTopicPillsRow"></div>
         </div>
       </div>
 
-      <!-- CHALLENGE MODE SECTION -->
       <div class="section-block">
         <div class="section-header-bold">
           <span>⚔️ QUIZ CHALLENGE MODE</span>
@@ -1319,7 +1356,6 @@
         </div>
       </div>
 
-      <!-- DIFFICULTY SECTION -->
       <div class="section-block">
         <div class="section-header-bold">
           <span>⚡ DIFFICULTY SECTION</span>
@@ -1350,14 +1386,12 @@
       </button>
 
       <div class="two-col-grid">
-        <button class="info-nav-btn" onclick="openInfoModal('points')">💎 Earned Points & Guide</button>
-        <button class="leader-btn" onclick="openLeaderboardModal()">🌍 Challenge Leaderboard</button>
+        <button class="info-nav-btn" onclick="openLeaderboardModal('global')">🌍 Global Leaderboard</button>
+        <button class="leader-btn" onclick="openLeaderboardModal('challenge')">⚔️ Challenge Board</button>
       </div>
     </div>
 
-    <!-- =========================================================
-         GAMEPLAY SCREEN
-         ========================================================= -->
+    <!-- GAMEPLAY SCREEN -->
     <div id="gameScreen" class="hidden">
       <div id="challengeScoreBar" class="challenge-scoreboard hidden">
         <span>🧑 YOU: <b id="chMyScore">0.00</b></span>
@@ -1375,7 +1409,7 @@
           <span class="stat-label">Points</span>
           <span class="coins-val" id="coinsDisplay">50.00</span>
         </div>
-        <div class="stat-box" onclick="openLeaderboardModal()">
+        <div class="stat-box" onclick="openLeaderboardModal('global')">
           <span class="stat-label">Rank</span>
           <span class="rank-val" id="gameGlobalRankDisplay">#16</span>
         </div>
@@ -1401,16 +1435,9 @@
 
       <div id="pauseBanner" class="pause-banner hidden">⏸️ Game Paused — Tap ▶️ to Continue</div>
 
-      <div id="levelBreatherBox" class="level-breather hidden">
-        <div style="font-size:1.1rem; font-weight:900; color:var(--accent-blue);" id="breatherTitle">🎉 Level 2 Unlocked!</div>
-        <div style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);" id="breatherBonusText">90 Seconds Rest Pause</div>
-        <div class="breather-timer-badge" id="breatherCountdown">90s</div>
-        <div><button type="button" class="skip-pause-btn" onclick="finishBreatherEarly()">▶ Start Next Level Now</button></div>
-      </div>
-
       <div class="question-card" id="questionCard">
         <div class="q-meta-strip">
-          <span class="q-topic-chip" id="qTopicChip">Class • Subject • Topic</span>
+          <span class="q-topic-chip" id="qTopicChip">Track • Subject • Topic</span>
           <span class="q-weight-badge" id="qWeightBadge">🟢 Easy • 1.0x</span>
         </div>
         <div class="question-text" id="questionText">Loading...</div>
@@ -1431,9 +1458,7 @@
       </div>
     </div>
 
-    <!-- =========================================================
-         QUIZ FINISHED / EVALUATION & IMPROVEMENT FEEDBACK SCREEN
-         ========================================================= -->
+    <!-- QUIZ FINISHED SCREEN -->
     <div id="gameOverScreen" class="overlay hidden">
       <h1 id="resultHeading" style="color: var(--accent-blue);">Quiz & Evaluation Complete!</h1>
       <p id="gameOverSubtitle" style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">
@@ -1445,41 +1470,25 @@
       </div>
 
       <div class="rules-list" style="text-align: center;">
-        <div>Live Rank: <b id="finalGlobalRank" style="color:var(--accent-purple);">#16</b> 🌍</div>
+        <div>Global Rank: <b id="finalGlobalRank" style="color:var(--accent-purple);">#16</b> 🌍</div>
         <div>Reached Level: <b id="finalLevel" style="color:var(--accent-blue);">1</b></div>
         <div>Total Points: <b id="finalCoins" style="color:var(--accent-amber);">50.00 Pts</b> (Earned This Run: <b id="finalRunEarned" style="color:var(--accent-green);">0.00 Pts</b>)</div>
         <div>Unique Questions Attempted: <b id="finalAttemptCount" style="color:var(--accent-green);">0</b></div>
         <div>Best Level: <b id="bestLevel" style="color:var(--accent-green);">1</b> • Max Streak: <b id="maxStreakDisplay" style="color:#f97316;">0</b> 🔥</div>
       </div>
 
-      <button class="primary-btn" onclick="startFreshSession()">
-        🔄 Start New Session
-      </button>
-
-      <button class="profile-nav-btn" onclick="goToHomePage()">
-        🏠 Go to Home Page
-      </button>
-
-      <button class="reward-btn" id="watchAdBtn" onclick="triggerRewardedAd()">
-        🎬 Watch Ad for +1 Extra Life
-      </button>
-
-      <button class="spin-wheel-btn" onclick="openSpinWheelModal()">
-        🎡 Spin Wheel (Points Situation)
-      </button>
-
-      <button class="print-report-btn" onclick="printAttemptedQuestionsReport()">
-        🖨️ Print / Download Attempted Questions
-      </button>
-
-      <button class="icon-btn" style="width:100%; padding:9px;" onclick="goToQuizHub()">
-        📚 Change Class / Subject / Difficulty
-      </button>
+      <button class="primary-btn" onclick="startFreshSession()">🔄 Start New Session</button>
+      <button class="profile-nav-btn" onclick="goToHomePage()">🏠 Go to Home Page</button>
+      <button class="print-report-btn" onclick="prepareTopicNotesPDF()">📄 Download Topic Notes (PDF)</button>
+      <button class="reward-btn" id="watchAdBtn" onclick="triggerRewardedAd()">🎬 Watch Ad for +1 Extra Life</button>
+      <button class="spin-wheel-btn" onclick="openSpinWheelModal()">🎡 Spin Wheel (Points Situation)</button>
+      <button class="print-report-btn" onclick="printAttemptedQuestionsReport()">🖨️ Print / Download Attempted Questions</button>
+      <button class="icon-btn" style="width:100%; padding:9px;" onclick="goToQuizHub()">📚 Change Track / Subject / Difficulty</button>
     </div>
   </div>
 
   <div class="ad-banner-slot">
-    <span>Sponsored • Math_PUzz • Zero Repetition • Screenshots Disabled</span>
+    <span>Sponsored • Math_PUzz • Single-File Ready • Screenshots Disabled</span>
   </div>
 
   <!-- PROFILE MODAL -->
@@ -1553,8 +1562,8 @@
         </div>
         <div class="ref-split-info">
           • <b>Joining Points:</b> New users start with <b>50.00 Joining Points</b>.<br>
-          • <b>Class 9–12 School Section:</b> Dedicated Maths, Science & English Grammar topics per class with zero repetition.<br>
-          • <b>Universal Section:</b> Global adaptive topics across all domains.
+          • <b>PDF Notes:</b> Click <b>Prepare Topic Notes (PDF)</b> on any subject/topic to generate structured notes ready to save/print as PDF.<br>
+          • <b>Leaderboards:</b> Check <b>Global Leaderboard</b> for universal rank or <b>Challenge Board</b> for realtime challenge rankings.
         </div>
       </div>
 
@@ -1585,10 +1594,11 @@
       </div>
 
       <div id="tab-rules" class="tab-panel hidden">
-        <h3>Modes, Auto-Adaptive & Zero Repetition</h3>
+        <h3>School 9–12, College Degrees & Current Affairs</h3>
         <ul>
-          <li><b>Class 9–12 School Mode:</b> Choose Class 9, 10, 11, or 12, then pick Maths, Science, or English Grammar and a specific topic.</li>
-          <li><b>Universal Mode:</b> Global adaptive syllabus with zero question repetition per session.</li>
+          <li><b>College Degrees:</b> B.Tech, M.Tech, BCA, BA, B.Sc, B.Com, M.Com, M.Sc, MA, MCA, MBA, BBA with domain subjects & topics.</li>
+          <li><b>Current Affairs:</b> Daily updated current affairs digest & quiz questions.</li>
+          <li><b>Zero Repetition:</b> Questions do not repeat within a session.</li>
         </ul>
       </div>
     </div>
@@ -1598,11 +1608,17 @@
   <div id="leaderboardModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>🌍 Challenge & Points Leaderboard</h2>
+        <h2 id="lbModalTitle">🌍 Global Leaderboard</h2>
         <button class="close-modal" onclick="closeLeaderboardModal()">✕</button>
       </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="tab-btn active" id="lbSwitch-global" onclick="switchLeaderboardView('global')">🌍 Global Rank</button>
+        <button type="button" class="tab-btn" id="lbSwitch-challenge" onclick="switchLeaderboardView('challenge')">⚔️ Challenge Board (Realtime)</button>
+      </div>
+
       <div class="my-global-pos-banner">
-        <span>👤 Your Rank:</span>
+        <span id="lbMyRankLabel">👤 Your Universal Rank:</span>
         <span style="color:var(--accent-green); font-size:0.9rem;" id="myGlobalPosText">#16 / 16</span>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.7rem; font-weight:800; color:var(--accent-blue); margin-bottom:6px;">
@@ -1645,9 +1661,6 @@
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
   <script>
-    // =========================================================
-    // SCREENSHOT PREVENTION
-    // =========================================================
     function showScreenshotShield() {
       document.body.classList.add("screen-obscured");
       const el = document.getElementById("screenshotShield");
@@ -1684,9 +1697,6 @@
       }
     });
 
-    // =========================================================
-    // THEME & LAYOUT MODES
-    // =========================================================
     let isNightMode = localStorage.getItem("mathPuzzEyeTheme") === "night";
     let currentLayoutMode = localStorage.getItem("mathPuzzLayoutMode") || "portrait";
     const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -1720,13 +1730,10 @@
     applyEyeTheme();
     setInterfaceLayout(currentLayoutMode);
 
-    // =========================================================
-    // CONSTANTS & STATE
-    // =========================================================
     const QUESTION_DURATION_SEC = 75;
-    const LEVEL_UP_PAUSE_SEC = 90;
     const MAX_FREE_BLANK_SKIPS = 5;
     const NEW_USER_JOINING_POINTS = 50.0;
+    const DAILY_CA_DATE = "December 11, 2026";
 
     const DIFFICULTY_CONFIG = {
       easy: { label: "🟢 Easy", weight: 1.0, badge: "🟢 Easy • 1.0x" },
@@ -1748,7 +1755,7 @@
         pts = Array.from({ length: 30 }, () => ({
           x: Math.random() * w, y: Math.random() * h,
           vx: (Math.random() - 0.5) * 1.1, vy: (Math.random() - 0.5) * 1.1,
-          ch: ["📐", "🔬", "📖", "🌿", "💧", "🕊️", "⚖️", "💼"][Math.floor(Math.random() * 8)]
+          ch: ["⚙️", "🎓", "📰", "📐", "🔬", "📖", "💼", "🌍"][Math.floor(Math.random() * 8)]
         }));
       }
       function loop() {
@@ -1766,109 +1773,139 @@
       resize(); loop();
     })();
 
-    let currentUser = JSON.parse(localStorage.getItem("mathPuzzAutoUserV4") || "null");
-    let userProfile = JSON.parse(localStorage.getItem("mathPuzzProfileV4") || "null") || {
+    let currentUser = JSON.parse(localStorage.getItem("mathPuzzAutoUserV5") || "null");
+    let userProfile = JSON.parse(localStorage.getItem("mathPuzzProfileV5") || "null") || {
       contactName: "", contactPhone: "", email: "", nationality: ""
     };
-    let referralData = JSON.parse(localStorage.getItem("mathPuzzRefV4") || "null") || {
+    let referralData = JSON.parse(localStorage.getItem("mathPuzzRefV5") || "null") || {
       myCode: `MPZ-${Math.floor(1000 + Math.random() * 9000)}`,
       referredBy: "",
       invitedFriends: []
     };
-    let walletState = JSON.parse(localStorage.getItem("mathPuzzWalletV4") || "null") || {
+    let walletState = JSON.parse(localStorage.getItem("mathPuzzWalletV5") || "null") || {
       joiningPoints: NEW_USER_JOINING_POINTS,
       earnedPoints: 0.0,
       spinsLeft: 3,
-      challengeAttempts: 0
+      challengeAttempts: 0,
+      challengeScoreTotal: 0
     };
-    let bestLevel = parseInt(localStorage.getItem("mathPuzzBestLvlV4") || "1", 10);
-    let curriculumMode = localStorage.getItem("mathPuzzCurrModeV4") || "ncert";
-    let selectedSchoolClass = localStorage.getItem("mathPuzzClassV4") || "9";
-    let challengeMode = localStorage.getItem("mathPuzzChallengeModeV4") || "solo";
+    let bestLevel = parseInt(localStorage.getItem("mathPuzzBestLvlV5") || "1", 10);
+    let activeTrack = localStorage.getItem("mathPuzzTrackV5") || "school";
+    let selectedSchoolClass = localStorage.getItem("mathPuzzClassV5") || "9";
+    let selectedDegree = localStorage.getItem("mathPuzzDegreeV5") || "B.TECH";
+    let selectedKnowledgeLevel = localStorage.getItem("mathPuzzKnowLvlV5") || "foundational";
+    let challengeMode = localStorage.getItem("mathPuzzChallengeModeV5") || "solo";
+    let activeLeaderboardTab = "global";
 
     function getTotalPoints() {
       return roundPts((Number(walletState.joiningPoints) || 0) + (Number(walletState.earnedPoints) || 0));
     }
 
-    const LIVE_BOARD_PLAYERS = [
-      { name: "aarav_iit (TG)", country: "🇮🇳", points: 12450.5, challenges: 48 },
-      { name: "claire_paris (Gmail)", country: "🇫🇷", points: 11210.0, challenges: 41 },
-      { name: "priya_med (TG)", country: "🇮🇳", points: 10820.2, challenges: 39 },
-      { name: "david_nyc (Gmail)", country: "🇺🇸", points: 9320.8, challenges: 35 },
-      { name: "rohan_biz (TG)", country: "🇮🇳", points: 8410.0, challenges: 31 },
-      { name: "neha_ncert (TG)", country: "🇮🇳", points: 6290.4, challenges: 26 },
-      { name: "vikram_mgmt (TG)", country: "🇮🇳", points: 4450.8, challenges: 22 },
-      { name: "ananya_eco (TG)", country: "🇮🇳", points: 2980.0, challenges: 18 },
-      { name: "kabir_lit (TG)", country: "🇮🇳", points: 1640.6, challenges: 14 },
-      { name: "sneha_bio (TG)", country: "🇮🇳", points: 820.2, challenges: 11 },
-      { name: "dev_aqua (TG)", country: "🇮🇳", points: 350.0, challenges: 8 },
-      { name: "manish_gk (TG)", country: "🇮🇳", points: 120.4, challenges: 5 },
-      { name: "pooja_sst (TG)", country: "🇮🇳", points: 82.0, challenges: 4 },
-      { name: "tariq_pol (TG)", country: "🇮🇳", points: 64.0, challenges: 2 },
-      { name: "meera_med (TG)", country: "🇮🇳", points: 55.0, challenges: 1 }
+    let realtimeChallengeJitter = 0;
+
+    const GLOBAL_PLAYERS_BASE = [
+      { name: "aarav_iit (TG)", country: "🇮🇳", points: 12450.5, chPts: 420.0, chCount: 48 },
+      { name: "claire_paris (Gmail)", country: "🇫🇷", points: 11210.0, chPts: 385.5, chCount: 41 },
+      { name: "priya_med (TG)", country: "🇮🇳", points: 10820.2, chPts: 360.0, chCount: 39 },
+      { name: "david_nyc (Gmail)", country: "🇺🇸", points: 9320.8, chPts: 310.4, chCount: 35 },
+      { name: "rohan_biz (TG)", country: "🇮🇳", points: 8410.0, chPts: 275.0, chCount: 31 },
+      { name: "neha_ncert (TG)", country: "🇮🇳", points: 6290.4, chPts: 210.2, chCount: 26 },
+      { name: "vikram_mgmt (TG)", country: "🇮🇳", points: 4450.8, chPts: 168.0, chCount: 22 },
+      { name: "ananya_eco (TG)", country: "🇮🇳", points: 2980.0, chPts: 132.5, chCount: 18 },
+      { name: "kabir_lit (TG)", country: "🇮🇳", points: 1640.6, chPts: 95.0, chCount: 14 },
+      { name: "sneha_bio (TG)", country: "🇮🇳", points: 820.2, chPts: 64.0, chCount: 11 },
+      { name: "dev_aqua (TG)", country: "🇮🇳", points: 350.0, chPts: 41.5, chCount: 8 },
+      { name: "manish_gk (TG)", country: "🇮🇳", points: 120.4, chPts: 24.0, chCount: 5 },
+      { name: "pooja_sst (TG)", country: "🇮🇳", points: 82.0, chPts: 15.0, chCount: 4 },
+      { name: "tariq_pol (TG)", country: "🇮🇳", points: 64.0, chPts: 9.5, chCount: 2 },
+      { name: "meera_med (TG)", country: "🇮🇳", points: 55.0, chPts: 5.0, chCount: 1 }
     ];
 
-    function refreshLiveLeaderboard(reasonText = "") {
+    function refreshLeaderboards(reasonText = "") {
       const myLabel = currentUser
         ? (currentUser.authType === "google" ? `${currentUser.email} (Gmail)` : `@${currentUser.username} (TG)`)
         : referralData.myCode;
       const totalPts = getTotalPoints();
       const myChCount = Number(walletState.challengeAttempts) || 0;
+      const myChPts = roundPts(Number(walletState.challengeScoreTotal) || 0);
 
-      const combined = LIVE_BOARD_PLAYERS.map((p) => ({ ...p, isMe: false }));
-      combined.push({
-        name: myLabel,
-        country: userProfile.nationality ? "🌐" : "🇮🇳",
-        points: totalPts,
-        challenges: myChCount,
-        isMe: true
+      const globalList = GLOBAL_PLAYERS_BASE.map((p) => ({
+        name: p.name, country: p.country, score: p.points, meta: "Universal", isMe: false
+      }));
+      globalList.push({
+        name: myLabel, country: userProfile.nationality ? "🌐" : "🇮🇳", score: totalPts, meta: "Universal", isMe: true
       });
-      combined.sort((a, b) => (b.challenges - a.challenges) || (b.points - a.points));
+      globalList.sort((a, b) => b.score - a.score);
 
-      const idx = combined.findIndex((x) => x.isMe);
-      const rank = idx >= 0 ? idx + 1 : combined.length;
-      const total = combined.length;
+      const gIdx = globalList.findIndex((x) => x.isMe);
+      const gRank = gIdx >= 0 ? gIdx + 1 : globalList.length;
+
+      const chList = GLOBAL_PLAYERS_BASE.map((p, i) => {
+        const liveDelta = roundPts(Math.sin((Date.now() / 3500) + i) * 3.5 + realtimeChallengeJitter);
+        return {
+          name: p.name, country: p.country, score: roundPts(Math.max(0, p.chPts + liveDelta)), meta: `${p.chCount} Challenges`, isMe: false
+        };
+      });
+      chList.push({
+        name: myLabel, country: userProfile.nationality ? "🌐" : "🇮🇳", score: myChPts, meta: `${myChCount} Challenges`, isMe: true
+      });
+      chList.sort((a, b) => b.score - a.score);
+
+      const cIdx = chList.findIndex((x) => x.isMe);
+      const cRank = cIdx >= 0 ? cIdx + 1 : chList.length;
 
       ["homeRankDisplay", "introRankBadge", "gameGlobalRankDisplay"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.textContent = `#${rank}`;
+        if (el) el.textContent = `#${gRank}`;
       });
       const finalRankEl = document.getElementById("finalGlobalRank");
-      if (finalRankEl) finalRankEl.textContent = `#${rank} of ${total}`;
-      const posEl = document.getElementById("myGlobalPosText");
-      if (posEl) posEl.textContent = `#${rank} / ${total}`;
+      if (finalRankEl) finalRankEl.textContent = `#${gRank} of ${globalList.length}`;
 
       const chBadge = document.getElementById("lbAttemptFilterBadge");
-      if (chBadge) chBadge.textContent = `Your Challenges: ${myChCount}`;
+      if (chBadge) chBadge.textContent = `Your Challenges: ${myChCount} (${myChPts.toFixed(2)} Ch. Pts)`;
 
       const syncStatus = document.getElementById("lbSyncStatus");
       if (syncStatus) {
         const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        syncStatus.textContent = `🔄 Live (${ts})${reasonText ? " • " + reasonText : ""}`;
+        syncStatus.textContent = `🔄 Realtime (${ts})${reasonText ? " • " + reasonText : ""}`;
       }
 
+      const isChallengeView = activeLeaderboardTab === "challenge";
+      document.getElementById("lbModalTitle").textContent = isChallengeView
+        ? "⚔️ Challenge Mode Leaderboard (Realtime)"
+        : "🌍 Global Leaderboard (Universal Rank)";
+      document.getElementById("lbMyRankLabel").textContent = isChallengeView
+        ? "👤 Your Challenge Rank:"
+        : "👤 Your Global Rank:";
+      document.getElementById("myGlobalPosText").textContent = isChallengeView
+        ? `#${cRank} / ${chList.length}`
+        : `#${gRank} / ${globalList.length}`;
+
+      const activeRows = isChallengeView ? chList : globalList;
       const listEl = document.getElementById("leaderboardList");
       if (listEl) {
         listEl.innerHTML = "";
-        combined.forEach((p, i) => {
+        activeRows.forEach((p, i) => {
           const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
           const row = document.createElement("div");
           row.className = `lb-row${p.isMe ? " me" : ""}`;
-          row.innerHTML = `<span class="lb-rank">${medal}</span><span class="lb-name">${p.country} ${p.name} <small style="color:var(--text-muted);">(${p.challenges} Ch.)</small></span><span class="lb-pts">${Number(p.points).toFixed(2)} Pts</span>`;
+          row.innerHTML = `<span class="lb-rank">${medal}</span><span class="lb-name">${p.country} ${p.name} <small style="color:var(--text-muted);">(${p.meta})</small></span><span class="lb-pts">${Number(p.score).toFixed(2)} Pts</span>`;
           listEl.appendChild(row);
         });
       }
+    }
+
+    function switchLeaderboardView(tab) {
+      activeLeaderboardTab = tab;
+      document.getElementById("lbSwitch-global").classList.toggle("active", tab === "global");
+      document.getElementById("lbSwitch-challenge").classList.toggle("active", tab === "challenge");
+      refreshLeaderboards(tab === "challenge" ? "Challenge Board" : "Global Board");
     }
 
     function performAutoTelegramLogin() {
       const tgUser = tgWebApp && tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.user
         ? tgWebApp.initDataUnsafe.user
         : null;
-
-      const isNonIndiaTg = tgUser && tgUser.language_code && !["hi", "en-in"].includes(tgUser.language_code.toLowerCase());
-      if (isNonIndiaTg && !localStorage.getItem("mathPuzzCurriculumChosenV4")) {
-        curriculumMode = "global";
-      }
 
       if (tgUser && tgUser.id) {
         const uname = tgUser.username || [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || `tg_${tgUser.id}`;
@@ -1891,13 +1928,13 @@
         };
       }
 
-      localStorage.setItem("mathPuzzAutoUserV4", JSON.stringify(currentUser));
-      localStorage.setItem("mathPuzzProfileV4", JSON.stringify(userProfile));
-      localStorage.setItem("mathPuzzRefV4", JSON.stringify(referralData));
-      localStorage.setItem("mathPuzzWalletV4", JSON.stringify(walletState));
+      localStorage.setItem("mathPuzzAutoUserV5", JSON.stringify(currentUser));
+      localStorage.setItem("mathPuzzProfileV5", JSON.stringify(userProfile));
+      localStorage.setItem("mathPuzzRefV5", JSON.stringify(referralData));
+      localStorage.setItem("mathPuzzWalletV5", JSON.stringify(walletState));
 
       updateHubAndAuthUI();
-      refreshLiveLeaderboard("Auto Telegram Login");
+      refreshLeaderboards("Auto Telegram Login");
     }
 
     function loginWithGoogleEmail() {
@@ -1919,20 +1956,20 @@
       userProfile.email = clean;
       if (!userProfile.contactName) userProfile.contactName = clean.split("@")[0];
 
-      localStorage.setItem("mathPuzzAutoUserV4", JSON.stringify(currentUser));
-      localStorage.setItem("mathPuzzProfileV4", JSON.stringify(userProfile));
+      localStorage.setItem("mathPuzzAutoUserV5", JSON.stringify(currentUser));
+      localStorage.setItem("mathPuzzProfileV5", JSON.stringify(userProfile));
       updateHubAndAuthUI();
-      refreshLiveLeaderboard("Google Email Login");
+      refreshLeaderboards("Google Email Login");
       proceedToQuizHub();
     }
 
     function saveWalletAndRefreshBoard(reason = "") {
       walletState.joiningPoints = roundPts(walletState.joiningPoints);
       walletState.earnedPoints = roundPts(walletState.earnedPoints);
-      localStorage.setItem("mathPuzzWalletV4", JSON.stringify(walletState));
-      localStorage.setItem("mathPuzzRefV4", JSON.stringify(referralData));
+      localStorage.setItem("mathPuzzWalletV5", JSON.stringify(walletState));
+      localStorage.setItem("mathPuzzRefV5", JSON.stringify(referralData));
       updateHubAndAuthUI();
-      refreshLiveLeaderboard(reason);
+      refreshLeaderboards(reason);
     }
 
     function updateHubAndAuthUI() {
@@ -1965,10 +2002,16 @@
       document.getElementById("homePointsDisplay").textContent = `${totalVal} Pts`;
       document.getElementById("homeEarnedOnlyDisplay").textContent = `${earnedVal} Pts`;
 
-      document.getElementById("currBtn-ncert").classList.toggle("active", curriculumMode === "ncert");
-      document.getElementById("currBtn-global").classList.toggle("active", curriculumMode === "global");
-      document.getElementById("schoolClassSection").classList.toggle("hidden", curriculumMode !== "ncert");
+      ["school", "college", "ca", "global"].forEach((t) => {
+        document.getElementById(`trackTab-${t}`).classList.toggle("active", activeTrack === t);
+      });
+
+      document.getElementById("schoolClassSection").classList.toggle("hidden", activeTrack !== "school");
+      document.getElementById("collegeDegreeSection").classList.toggle("hidden", activeTrack !== "college");
+      document.getElementById("currentAffairsSection").classList.toggle("hidden", activeTrack !== "ca");
       document.getElementById("activeClassLabel").textContent = `Class ${selectedSchoolClass}`;
+      document.getElementById("activeDegreeLabel").textContent = selectedDegree;
+      document.getElementById("knowledgeLevelSelect").value = selectedKnowledgeLevel;
 
       document.querySelectorAll("#classSelectorGrid .class-tile").forEach((el) => {
         el.classList.toggle("selected", el.dataset.cls === selectedSchoolClass);
@@ -1978,204 +2021,171 @@
       });
     }
 
-    // =========================================================
-    // CLASS 9–12 (MATHS, SCIENCE, ENGLISH GRAMMAR) + UNIVERSAL SUBJECTS
-    // =========================================================
-    const SCHOOL_CLASS_SYLLABUS = {
-      "9": {
-        maths: {
-          label: "Maths",
-          icon: "📐",
-          sub: "Class 9 NCERT",
-          topics: [
-            { key: "c9_m_poly", label: "Polynomials & Identities" },
-            { key: "c9_m_lines", label: "Lines, Angles & Triangles" }
-          ]
-        },
-        science: {
-          label: "Science",
-          icon: "🔬",
-          sub: "Class 9 NCERT",
-          topics: [
-            { key: "c9_s_motion", label: "Motion & Laws of Force" },
-            { key: "c9_s_cell", label: "Matter & Cell Structure" }
-          ]
-        },
-        grammar: {
-          label: "English Grammar",
-          icon: "📖",
-          sub: "Class 9 Grammar",
-          topics: [
-            { key: "c9_g_tense", label: "Tenses & Modals" },
-            { key: "c9_g_voice", label: "Active-Passive & Reported Speech" }
-          ]
-        }
+    const COLLEGE_DEGREES = [
+      "B.TECH", "M.TECH", "BCA", "BA", "B.SC", "B.COM",
+      "M.COM", "M.SC", "MA", "MCA", "MBA", "BBA"
+    ];
+
+    const DEGREE_SUBJECTS = {
+      "B.TECH": {
+        cs_engg: { label: "CS & Software Engg.", icon: "💻", sub: "B.Tech Core", topics: [{ key: "bt_dsa", label: "Algorithms & OS" }, { key: "bt_dbms", label: "DBMS & Networks" }] },
+        core_engg: { label: "Mech, ECE & Civil Engg.", icon: "⚙️", sub: "B.Tech Core", topics: [{ key: "bt_thermo", label: "Thermodynamics & Circuits" }] }
       },
-      "10": {
-        maths: {
-          label: "Maths",
-          icon: "📐",
-          sub: "Class 10 NCERT",
-          topics: [
-            { key: "c10_m_quad", label: "Quadratics & Arithmetic Progression" },
-            { key: "c10_m_trig", label: "Trigonometry & Coordinate Geo" }
-          ]
-        },
-        science: {
-          label: "Science",
-          icon: "🔬",
-          sub: "Class 10 NCERT",
-          topics: [
-            { key: "c10_s_light", label: "Light, Optics & Electricity" },
-            { key: "c10_s_chem", label: "Acids, Bases, Carbon & Life Proc." }
-          ]
-        },
-        grammar: {
-          label: "English Grammar",
-          icon: "📖",
-          sub: "Class 10 Grammar",
-          topics: [
-            { key: "c10_g_det", label: "Determiners & Subject-Verb Concord" },
-            { key: "c10_g_clause", label: "Clauses & Transformation" }
-          ]
-        }
+      "M.TECH": {
+        adv_research: { label: "Advanced Systems & AI", icon: "🧠", sub: "M.Tech PG", topics: [{ key: "mt_ml", label: "Distributed & ML Systems" }, { key: "mt_vlsi", label: "VLSI & Compiler Design" }] }
       },
-      "11": {
-        maths: {
-          label: "Maths",
-          icon: "📐",
-          sub: "Class 11 NCERT",
-          topics: [
-            { key: "c11_m_sets", label: "Sets, Functions & Trigonometry" },
-            { key: "c11_m_pnc", label: "Permutations, Combinations & Limits" }
-          ]
-        },
-        science: {
-          label: "Science",
-          icon: "🔬",
-          sub: "Class 11 NCERT",
-          topics: [
-            { key: "c11_s_mech", label: "Work, Energy, Gravitation & Thermo" },
-            { key: "c11_s_chem_bio", label: "Atomic Structure, Bonding & Cell" }
-          ]
-        },
-        grammar: {
-          label: "English Grammar",
-          icon: "📖",
-          sub: "Class 11 Grammar",
-          topics: [
-            { key: "c11_g_syn", label: "Synthesis & Clause Analysis" },
-            { key: "c11_g_prep", label: "Prepositions, Idioms & Editing" }
-          ]
-        }
+      "BCA": {
+        app_dev: { label: "Programming & Web", icon: "🌐", sub: "BCA Degree", topics: [{ key: "bca_web", label: "OOP, Web & SQL" }, { key: "bca_os", label: "OS & Data Structures" }] }
       },
-      "12": {
-        maths: {
-          label: "Maths",
-          icon: "📐",
-          sub: "Class 12 NCERT",
-          topics: [
-            { key: "c12_m_mat", label: "Matrices & Determinants" },
-            { key: "c12_m_calc", label: "Continuity, Calculus & Vectors" }
-          ]
-        },
-        science: {
-          label: "Science",
-          icon: "🔬",
-          sub: "Class 12 NCERT",
-          topics: [
-            { key: "c12_s_elec", label: "Electrostatics, Current & Modern Phy" },
-            { key: "c12_s_bio_chem", label: "Solutions, Kinetics, Genetics & Bio" }
-          ]
-        },
-        grammar: {
-          label: "English Grammar",
-          icon: "📖",
-          sub: "Class 12 Grammar",
-          topics: [
-            { key: "c12_g_adv", label: "Advanced Narration & Voice" },
-            { key: "c12_g_cond", label: "Conditionals, Inversion & Usage" }
-          ]
-        }
+      "BA": {
+        arts_hum: { label: "Humanities & Pol. Sci.", icon: "🏛️", sub: "BA Degree", topics: [{ key: "ba_pol", label: "Political Theory & History" }, { key: "ba_soc", label: "Sociology & Literature" }] }
+      },
+      "B.SC": {
+        pure_sci: { label: "Physics, Chem & Bio", icon: "🔬", sub: "B.Sc Degree", topics: [{ key: "bsc_phy", label: "Mechanics & Optics" }, { key: "bsc_bio", label: "Genetics & Organic Chem" }] }
+      },
+      "B.COM": {
+        comm_fin: { label: "Accounting & Commerce", icon: "💼", sub: "B.Com Degree", topics: [{ key: "bcom_acc", label: "Financial Accounting & Tax" }, { key: "bcom_law", label: "Corporate Law & Economics" }] }
+      },
+      "M.COM": {
+        adv_comm: { label: "Advanced Finance & Audit", icon: "📈", sub: "M.Com PG", topics: [{ key: "mcom_fin", label: "Corporate Finance & Audit" }] }
+      },
+      "M.SC": {
+        adv_sci: { label: "Advanced Sciences", icon: "⚛️", sub: "M.Sc PG", topics: [{ key: "msc_quant", label: "Quantum & Molecular Sci." }] }
+      },
+      "MA": {
+        adv_arts: { label: "Advanced Humanities", icon: "📜", sub: "MA PG", topics: [{ key: "ma_ir", label: "International Relations & Hist." }] }
+      },
+      "MCA": {
+        adv_cs: { label: "Enterprise Computing", icon: "🖥️", sub: "MCA PG", topics: [{ key: "mca_cloud", label: "Cloud, Microservices & DSA" }] }
+      },
+      "MBA": {
+        biz_mgmt: { label: "Management & Strategy", icon: "📊", sub: "MBA PG", topics: [{ key: "mba_mkt", label: "Marketing, Finance & HR" }, { key: "mba_ops", label: "Operations & Strategy" }] }
+      },
+      "BBA": {
+        mgmt_base: { label: "Business Administration", icon: "🏢", sub: "BBA Degree", topics: [{ key: "bba_mgmt", label: "Management & Biz Econ" }] }
       }
     };
 
-    const GLOBAL_SUBJECT_SYLLABUS = {
-      gk: {
-        label: "General Knowledge",
-        icon: "🌐",
-        sub: "World Facts",
-        topics: [{ key: "gl_gk", label: "World GK & Geography" }]
+    const SCHOOL_CLASS_SYLLABUS = {
+      "9": {
+        maths: { label: "Maths", icon: "📐", sub: "Class 9", topics: [{ key: "c9_m_poly", label: "Polynomials" }, { key: "c9_m_lines", label: "Lines & Triangles" }] },
+        science: { label: "Science", icon: "🔬", sub: "Class 9", topics: [{ key: "c9_s_motion", label: "Motion & Force" }, { key: "c9_s_cell", label: "Matter & Cell" }] },
+        grammar: { label: "English Grammar", icon: "📖", sub: "Class 9", topics: [{ key: "c9_g_tense", label: "Tenses & Modals" }, { key: "c9_g_voice", label: "Voice & Speech" }] }
       },
-      history_sst: {
-        label: "History & SST",
-        icon: "🏛️",
-        sub: "History & Civics",
-        topics: [{ key: "gl_sst", label: "World History & Political Systems" }]
+      "10": {
+        maths: { label: "Maths", icon: "📐", sub: "Class 10", topics: [{ key: "c10_m_quad", label: "Quadratics & AP" }, { key: "c10_m_trig", label: "Trigonometry" }] },
+        science: { label: "Science", icon: "🔬", sub: "Class 10", topics: [{ key: "c10_s_light", label: "Light & Electricity" }, { key: "c10_s_chem", label: "Acids & Life Proc." }] },
+        grammar: { label: "English Grammar", icon: "📖", sub: "Class 10", topics: [{ key: "c10_g_det", label: "Determiners & Concord" }, { key: "c10_g_clause", label: "Clauses" }] }
       },
-      commerce_mgmt: {
-        label: "Commerce & Mgmt",
-        icon: "💼",
-        sub: "Biz & Strategy",
-        topics: [{ key: "gl_biz", label: "Accounting, Econ & Management" }]
+      "11": {
+        maths: { label: "Maths", icon: "📐", sub: "Class 11", topics: [{ key: "c11_m_sets", label: "Sets & Trig" }, { key: "c11_m_pnc", label: "P&C & Limits" }] },
+        science: { label: "Science", icon: "🔬", sub: "Class 11", topics: [{ key: "c11_s_mech", label: "Mechanics & Thermo" }, { key: "c11_s_chem_bio", label: "Bonding & Cell" }] },
+        grammar: { label: "English Grammar", icon: "📖", sub: "Class 11", topics: [{ key: "c11_g_syn", label: "Synthesis & Editing" }, { key: "c11_g_prep", label: "Prepositions & Idioms" }] }
       },
-      medical_bio: {
-        label: "Medical & Bio-Kingdoms",
-        icon: "🩺🌿💧🕊️",
-        sub: "Med • Plant • Aqua • Air",
+      "12": {
+        maths: { label: "Maths", icon: "📐", sub: "Class 12", topics: [{ key: "c12_m_mat", label: "Matrices & Det." }, { key: "c12_m_calc", label: "Calculus & Vectors" }] },
+        science: { label: "Science", icon: "🔬", sub: "Class 12", topics: [{ key: "c12_s_elec", label: "Electrostatics & Modern" }, { key: "c12_s_bio_chem", label: "Kinetics & Genetics" }] },
+        grammar: { label: "English Grammar", icon: "📖", sub: "Class 12", topics: [{ key: "c12_g_adv", label: "Conditionals & Voice" }, { key: "c12_g_cond", label: "Prepositions & Usage" }] }
+      }
+    };
+
+    const CA_SYLLABUS = {
+      ca_daily: {
+        label: "Daily Current Affairs",
+        icon: "📰",
+        sub: DAILY_CA_DATE,
         topics: [
-          { key: "gl_med", label: "Medical & Human Anatomy" },
-          { key: "gl_eco", label: "Plants, Animals, Water & Air Living" }
+          { key: "ca_sci_eco", label: "Science, Economy & Policy" },
+          { key: "ca_intl_env", label: "Global Summits & Environment" }
         ]
       }
     };
+
+    const GLOBAL_SYLLABUS = {
+      gk: { label: "General Knowledge", icon: "🌐", sub: "World Facts", topics: [{ key: "gl_gk", label: "World GK" }] },
+      medical_bio: { label: "Medical & Bio-Kingdoms", icon: "🩺🌿💧🕊️", sub: "Med • Flora • Fauna", topics: [{ key: "gl_med", label: "Medical & Kingdoms" }] }
+    };
+
+    const DAILY_CA_DIGEST = [
+      `<b>${DAILY_CA_DATE}:</b> Clean energy grid expansion, digital public infrastructure milestones, and international scientific cooperation lead today's briefing.`,
+      `<b>Global & National Update:</b> Focus on sustainable manufacturing, central bank monetary stability, and space/climate research highlights.`
+    ];
 
     let selectedSubjectKey = "maths";
     let selectedTopicKey = "c9_m_poly";
     let selectedDifficulty = "easy";
 
-    function getActiveSubjectsMap() {
-      return curriculumMode === "ncert"
-        ? (SCHOOL_CLASS_SYLLABUS[selectedSchoolClass] || SCHOOL_CLASS_SYLLABUS["9"])
-        : GLOBAL_SUBJECT_SYLLABUS;
+    function renderDegreeGrid() {
+      const grid = document.getElementById("degreeSelectorGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      COLLEGE_DEGREES.forEach((deg) => {
+        const tile = document.createElement("div");
+        tile.className = "class-tile" + (deg === selectedDegree ? " selected" : "");
+        tile.textContent = deg;
+        tile.onclick = () => {
+          selectedDegree = deg;
+          localStorage.setItem("mathPuzzDegreeV5", deg);
+          const dSubjs = DEGREE_SUBJECTS[deg];
+          selectedSubjectKey = Object.keys(dSubjs)[0];
+          selectedTopicKey = dSubjs[selectedSubjectKey].topics[0].key;
+          updateHubAndAuthUI();
+          renderDegreeGrid();
+          renderSubjectTilesAndTopics();
+        };
+        grid.appendChild(tile);
+      });
     }
 
-    function setCurriculumMode(mode) {
-      curriculumMode = mode;
-      localStorage.setItem("mathPuzzCurrModeV4", mode);
-      localStorage.setItem("mathPuzzCurriculumChosenV4", "1");
-      const subjMap = getActiveSubjectsMap();
-      const firstSubj = Object.keys(subjMap)[0];
-      selectedSubjectKey = firstSubj;
-      selectedTopicKey = subjMap[firstSubj].topics[0].key;
+    function getActiveSubjectsMap() {
+      if (activeTrack === "school") return SCHOOL_CLASS_SYLLABUS[selectedSchoolClass] || SCHOOL_CLASS_SYLLABUS["9"];
+      if (activeTrack === "college") return DEGREE_SUBJECTS[selectedDegree] || DEGREE_SUBJECTS["B.TECH"];
+      if (activeTrack === "ca") return CA_SYLLABUS;
+      return GLOBAL_SYLLABUS;
+    }
+
+    function setActiveTrack(track) {
+      activeTrack = track;
+      localStorage.setItem("mathPuzzTrackV5", track);
+      const map = getActiveSubjectsMap();
+      selectedSubjectKey = Object.keys(map)[0];
+      selectedTopicKey = map[selectedSubjectKey].topics[0].key;
+      if (track === "ca") {
+        document.getElementById("caDailyDigestText").innerHTML = DAILY_CA_DIGEST.join("<br>");
+      }
       updateHubAndAuthUI();
+      renderDegreeGrid();
       renderSubjectTilesAndTopics();
     }
 
     function selectSchoolClass(cls, el) {
       selectedSchoolClass = cls;
-      localStorage.setItem("mathPuzzClassV4", cls);
+      localStorage.setItem("mathPuzzClassV5", cls);
       document.querySelectorAll("#classSelectorGrid .class-tile").forEach((x) => x.classList.remove("selected"));
       if (el) el.classList.add("selected");
-      const subjMap = getActiveSubjectsMap();
-      if (!subjMap[selectedSubjectKey]) selectedSubjectKey = "maths";
-      selectedTopicKey = subjMap[selectedSubjectKey].topics[0].key;
+      const map = getActiveSubjectsMap();
+      if (!map[selectedSubjectKey]) selectedSubjectKey = "maths";
+      selectedTopicKey = map[selectedSubjectKey].topics[0].key;
       updateHubAndAuthUI();
       renderSubjectTilesAndTopics();
     }
 
-    function selectSubjectKey(sKey) {
-      selectedSubjectKey = sKey;
-      const subjMap = getActiveSubjectsMap();
-      if (subjMap[sKey] && subjMap[sKey].topics.length > 0) {
-        selectedTopicKey = subjMap[sKey].topics[0].key;
-      }
-      renderSubjectTilesAndTopics();
+    function onKnowledgeLevelChange(val) {
+      selectedKnowledgeLevel = val;
+      localStorage.setItem("mathPuzzKnowLvlV5", val);
+      if (val === "foundational") selectedDifficulty = "easy";
+      else if (val === "intermediate") selectedDifficulty = "medium";
+      else selectedDifficulty = "hard";
+      document.querySelectorAll("#difficultySelectorGrid .diff-tile").forEach((x) => {
+        x.classList.toggle("selected", x.dataset.diff === selectedDifficulty);
+      });
+      const cfg = DIFFICULTY_CONFIG[selectedDifficulty];
+      document.getElementById("mainStartBtn").textContent = `🚀 Start Fresh ${cfg.label} Quiz (${cfg.weight.toFixed(1)}x)`;
     }
 
     function selectChallengeMode(mode, el) {
       challengeMode = mode;
-      localStorage.setItem("mathPuzzChallengeModeV4", mode);
+      localStorage.setItem("mathPuzzChallengeModeV5", mode);
       document.querySelectorAll("#challengeModeGrid .challenge-tile").forEach((x) => x.classList.remove("selected"));
       if (el) el.classList.add("selected");
     }
@@ -2195,31 +2205,30 @@
       const titleEl = document.getElementById("topicFilterTitle");
       const tagEl = document.getElementById("activeSectionTag");
 
-      if (!subjMap[selectedSubjectKey]) {
-        selectedSubjectKey = Object.keys(subjMap)[0];
-      }
+      if (!subjMap[selectedSubjectKey]) selectedSubjectKey = Object.keys(subjMap)[0];
       const activeSubj = subjMap[selectedSubjectKey];
-      if (!activeSubj.topics.some((t) => t.key === selectedTopicKey)) {
-        selectedTopicKey = activeSubj.topics[0].key;
-      }
+      if (!activeSubj.topics.some((t) => t.key === selectedTopicKey)) selectedTopicKey = activeSubj.topics[0].key;
 
-      tagEl.textContent = curriculumMode === "ncert"
+      tagEl.textContent = activeTrack === "school"
         ? `Class ${selectedSchoolClass} • ${activeSubj.label}`
-        : `Universal • ${activeSubj.label}`;
+        : activeTrack === "college"
+          ? `${selectedDegree} • ${activeSubj.label}`
+          : activeSubj.label;
 
       grid.innerHTML = "";
       Object.entries(subjMap).forEach(([key, info]) => {
         const tile = document.createElement("div");
         tile.className = "cat-tile" + (key === selectedSubjectKey ? " selected" : "");
         tile.innerHTML = `<span class="cat-icon">${info.icon}</span><div class="cat-info"><strong>${info.label}</strong><span>${info.sub}</span></div>`;
-        tile.onclick = () => selectSubjectKey(key);
+        tile.onclick = () => {
+          selectedSubjectKey = key;
+          selectedTopicKey = info.topics[0].key;
+          renderSubjectTilesAndTopics();
+        };
         grid.appendChild(tile);
       });
 
-      titleEl.textContent = curriculumMode === "ncert"
-        ? `Class ${selectedSchoolClass} — ${activeSubj.label} Topics:`
-        : `Global ${activeSubj.label} Topics:`;
-
+      titleEl.textContent = `Topics (${selectedKnowledgeLevel.toUpperCase()} Knowledge):`;
       pillsRow.innerHTML = "";
       activeSubj.topics.forEach((tp) => {
         const b = document.createElement("button");
@@ -2234,159 +2243,72 @@
       });
     }
 
-    // =========================================================
-    // CLASS 9–12 & UNIVERSAL QUESTION BANK (ZERO REPETITION)
-    // =========================================================
     const TOPIC_QUESTION_BANK = {
-      // Class 9
       c9_m_poly: [
-        { q: "Class 9 Maths (Polynomials): Degree of p(x) = 4x³ + 7x² − 2 is:", a: "3", opts: ["1", "2", "3", "4"] },
-        { q: "Class 9 Maths (Identities): (x + 5)(x − 5) equals:", a: "x² − 25", opts: ["x² + 25", "x² − 25", "x² − 10x", "2x − 25"] },
-        { q: "Class 9 Maths (Polynomials): Value of x² + 3x + 2 at x = 1 is:", a: "6", opts: ["3", "4", "6", "8"] }
+        { q: "Class 9 Maths: Degree of p(x) = 4x³ + 7x² − 2 is:", a: "3", opts: ["1", "2", "3", "4"] },
+        { q: "Class 9 Maths: (x + 5)(x − 5) equals:", a: "x² − 25", opts: ["x² + 25", "x² − 25", "x² − 10x", "2x − 25"] }
       ],
       c9_m_lines: [
-        { q: "Class 9 Maths (Lines & Angles): Sum of angles in a triangle is:", a: "180°", opts: ["90°", "180°", "270°", "360°"] },
-        { q: "Class 9 Maths (Angles): Supplement of a 70° angle is:", a: "110°", opts: ["20°", "110°", "180°", "90°"] },
-        { q: "Class 9 Maths (Triangles): In ΔABC, if ∠A = 50° and ∠B = 60°, ∠C is:", a: "70°", opts: ["50°", "60°", "70°", "80°"] }
+        { q: "Class 9 Maths: Sum of angles in a triangle is:", a: "180°", opts: ["90°", "180°", "270°", "360°"] },
+        { q: "Class 9 Maths: Supplement of 70° is:", a: "110°", opts: ["20°", "110°", "180°", "90°"] }
       ],
       c9_s_motion: [
-        { q: "Class 9 Science (Motion): SI unit of acceleration is:", a: "m/s²", opts: ["m/s", "m/s²", "N", "J"] },
-        { q: "Class 9 Science (Force): Force equals mass multiplied by:", a: "Acceleration", opts: ["Velocity", "Acceleration", "Displacement", "Time"] },
-        { q: "Class 9 Science (Gravitation): Universal gravitational constant G unit is:", a: "N·m²/kg²", opts: ["N·m²/kg²", "m/s²", "kg/m³", "J·s"] }
+        { q: "Class 9 Science: SI unit of acceleration is:", a: "m/s²", opts: ["m/s", "m/s²", "N", "J"] },
+        { q: "Class 9 Science: Force equals mass ×", a: "Acceleration", opts: ["Velocity", "Acceleration", "Time", "Area"] }
       ],
       c9_s_cell: [
-        { q: "Class 9 Science (Cell): Powerhouse of the cell is:", a: "Mitochondria", opts: ["Ribosome", "Mitochondria", "Lysosome", "Vacuole"] },
-        { q: "Class 9 Science (Matter): Boiling point of pure water at 1 atm is:", a: "100°C", opts: ["0°C", "50°C", "100°C", "273°C"] },
-        { q: "Class 9 Science (Cell): Control center of a eukaryotic cell is the:", a: "Nucleus", opts: ["Nucleus", "Chloroplast", "Cell wall", "Golgi"] }
+        { q: "Class 9 Science: Powerhouse of the cell is:", a: "Mitochondria", opts: ["Ribosome", "Mitochondria", "Lysosome", "Vacuole"] },
+        { q: "Class 9 Science: Control center of a eukaryotic cell is:", a: "Nucleus", opts: ["Nucleus", "Chloroplast", "Cell wall", "Golgi"] }
       ],
       c9_g_tense: [
-        { q: "Class 9 Grammar (Tenses): She _____ to school every day.", a: "goes", opts: ["go", "goes", "going", "gone"] },
-        { q: "Class 9 Grammar (Modals): You _____ wear a helmet while riding.", a: "must", opts: ["must", "might", "could", "used to"] },
-        { q: "Class 9 Grammar (Tenses): They _____ football when it started raining.", a: "were playing", opts: ["play", "were playing", "has played", "will play"] }
+        { q: "Class 9 Grammar: She _____ to school every day.", a: "goes", opts: ["go", "goes", "going", "gone"] },
+        { q: "Class 9 Grammar: You _____ wear a helmet while riding.", a: "must", opts: ["must", "might", "could", "used to"] }
       ],
       c9_g_voice: [
-        { q: "Class 9 Grammar (Voice): Passive of 'Riya sings a song' is:", a: "A song is sung by Riya.", opts: ["A song is sung by Riya.", "A song was sang by Riya.", "A song sung by Riya.", "A song has sing by Riya."] },
-        { q: "Class 9 Grammar (Speech): He said, 'I am tired.' Indirect:", a: "He said that he was tired.", opts: ["He said that he was tired.", "He said that he is tired.", "He asked if he was tired.", "He told he tired."] }
+        { q: "Class 9 Grammar: Passive of 'Riya sings a song':", a: "A song is sung by Riya.", opts: ["A song is sung by Riya.", "A song was sang by Riya.", "A song sung by Riya.", "A song has sing by Riya."] }
       ],
-
-      // Class 10
-      c10_m_quad: [
-        { q: "Class 10 Maths (Quadratics): Discriminant D of ax² + bx + c = 0 is:", a: "b² − 4ac", opts: ["b² − 4ac", "b² + 4ac", "4ac − b²", "2a / b"] },
-        { q: "Class 10 Maths (AP): Common difference of AP 3, 7, 11, 15 is:", a: "4", opts: ["2", "3", "4", "5"] },
-        { q: "Class 10 Maths (AP): 10th term of AP 2, 5, 8, ... is:", a: "29", opts: ["26", "29", "32", "35"] }
-      ],
-      c10_m_trig: [
-        { q: "Class 10 Maths (Trigonometry): sin²θ + cos²θ equals:", a: "1", opts: ["0", "1", "2", "tan θ"] },
-        { q: "Class 10 Maths (Trigonometry): Value of tan 45° is:", a: "1", opts: ["0", "1", "√3", "1/√2"] },
-        { q: "Class 10 Maths (Coordinate): Distance of point (3, 4) from origin is:", a: "5", opts: ["3", "4", "5", "7"] }
-      ],
-      c10_s_light: [
-        { q: "Class 10 Science (Light): SI unit of electric current is:", a: "Ampere", opts: ["Volt", "Ampere", "Ohm", "Watt"] },
-        { q: "Class 10 Science (Optics): Mirror formula is:", a: "1/f = 1/v + 1/u", opts: ["1/f = 1/v + 1/u", "1/f = 1/v − 1/u", "f = u + v", "m = v + u"] },
-        { q: "Class 10 Science (Electricity): Ohm's law states V is proportional to:", a: "I (Current)", opts: ["R only", "I (Current)", "P only", "t only"] }
-      ],
-      c10_s_chem: [
-        { q: "Class 10 Science (Acids & Bases): pH of pure water is:", a: "7", opts: ["2", "7", "10", "14"] },
-        { q: "Class 10 Science (Life Processes): Site of photosynthesis is:", a: "Chloroplast", opts: ["Mitochondria", "Chloroplast", "Ribosome", "Nephron"] },
-        { q: "Class 10 Science (Carbon): Covalent bonding involves:", a: "Sharing electron pairs", opts: ["Transferring protons", "Sharing electron pairs", "Losing neutrons", "Splitting nuclei"] }
-      ],
-      c10_g_det: [
-        { q: "Class 10 Grammar (Determiners): He is _____ honest man.", a: "an", opts: ["a", "an", "the", "few"] },
-        { q: "Class 10 Grammar (Concord): Neither of the boys _____ present today.", a: "was", opts: ["were", "was", "are", "have"] },
-        { q: "Class 10 Grammar (Concord): Bread and butter _____ my favorite breakfast.", a: "is", opts: ["are", "is", "were", "have"] }
-      ],
-      c10_g_clause: [
-        { q: "Class 10 Grammar (Clauses): I know the boy _____ won the prize.", a: "who", opts: ["who", "whom", "whose", "which"] },
-        { q: "Class 10 Grammar (Clauses): Unless you work hard, you _____ succeed.", a: "will not", opts: ["will not", "would", "had", "were"] }
-      ],
-
-      // Class 11
-      c11_m_sets: [
-        { q: "Class 11 Maths (Sets): Number of subsets of a set with n elements is:", a: "2ⁿ", opts: ["n²", "2ⁿ", "2n", "n!"] },
-        { q: "Class 11 Maths (Trig): 180° in radians is:", a: "π", opts: ["π/2", "π", "2π", "π/4"] },
-        { q: "Class 11 Maths (Sets): Empty set is denoted by:", a: "∅", opts: ["∅", "U", "∞", "ℕ"] }
-      ],
-      c11_m_pnc: [
-        { q: "Class 11 Maths (P&C): Value of 5! (5 factorial) is:", a: "120", opts: ["20", "60", "120", "240"] },
-        { q: "Class 11 Maths (Combinations): ⁴C₂ equals:", a: "6", opts: ["4", "6", "8", "12"] },
-        { q: "Class 11 Maths (Limits): lim(x→0) (sin x)/x equals:", a: "1", opts: ["0", "1", "∞", "−1"] }
-      ],
-      c11_s_mech: [
-        { q: "Class 11 Science (Mechanics): Kinetic energy of mass m and speed v is:", a: "½ mv²", opts: ["mv", "½ mv²", "mgh", "mv²"] },
-        { q: "Class 11 Science (Thermo): Zeroth law of thermodynamics defines:", a: "Temperature", opts: ["Entropy", "Temperature", "Work", "Pressure"] },
-        { q: "Class 11 Science (Gravitation): Escape speed near Earth is approx:", a: "11.2 km/s", opts: ["7.9 km/s", "11.2 km/s", "9.8 km/s", "3.0 km/s"] }
-      ],
-      c11_s_chem_bio: [
-        { q: "Class 11 Science (Bonding): Hybridization of carbon in CH₄ is:", a: "sp³", opts: ["sp", "sp²", "sp³", "sp³d"] },
-        { q: "Class 11 Science (Cell Cycle): Crossing over occurs during:", a: "Pachytene", opts: ["Leptotene", "Zygotene", "Pachytene", "Anaphase"] },
-        { q: "Class 11 Science (Thermo): First law states ΔU equals:", a: "q + w", opts: ["q + w", "q − w", "pV", "TΔS"] }
-      ],
-      c11_g_syn: [
-        { q: "Class 11 Grammar (Synthesis): Combine: 'He is rich. He is humble.'", a: "Although he is rich, he is humble.", opts: ["Although he is rich, he is humble.", "Because he is rich, he is humble.", "So he is rich, he is humble.", "Unless he is rich, he is humble."] },
-        { q: "Class 11 Grammar (Editing): Spot the error: 'She do not know French.'", a: "Use 'does' instead of 'do'", opts: ["Use 'does' instead of 'do'", "Remove 'not'", "Change 'know' to 'knew'", "No error"] }
-      ],
-      c11_g_prep: [
-        { q: "Class 11 Grammar (Prepositions): He is senior _____ me by two years.", a: "to", opts: ["than", "to", "from", "with"] },
-        { q: "Class 11 Grammar (Idioms): 'Once in a blue moon' means:", a: "Very rarely", opts: ["Every night", "Very rarely", "In winter only", "Very loudly"] }
-      ],
-
-      // Class 12
-      c12_m_mat: [
-        { q: "Class 12 Maths (Determinants): Determinant of [[2, 3], [1, 4]] is:", a: "5", opts: ["5", "8", "11", "−5"] },
-        { q: "Class 12 Maths (Matrices): If A is 2×3 and B is 3×4, AB has order:", a: "2×4", opts: ["2×3", "3×4", "2×4", "3×3"] },
-        { q: "Class 12 Maths (Determinants): If two rows of a determinant are identical, its value is:", a: "0", opts: ["1", "0", "−1", "2"] }
-      ],
-      c12_m_calc: [
-        { q: "Class 12 Maths (Calculus): Derivative d/dx (x³) is:", a: "3x²", opts: ["x²", "3x²", "3x³", "x³"] },
-        { q: "Class 12 Maths (Integration): ∫ cos x dx equals:", a: "sin x + C", opts: ["sin x + C", "−sin x + C", "cos x + C", "−cos x + C"] },
-        { q: "Class 12 Maths (Vectors): Dot product î · î equals:", a: "1", opts: ["0", "1", "2", "î"] }
-      ],
-      c12_s_elec: [
-        { q: "Class 12 Science (Modern Phy): Photon energy E in terms of wavelength λ is:", a: "hc / λ", opts: ["hλ / c", "hc / λ", "c / hλ", "h / cλ"] },
-        { q: "Class 12 Science (Electrostatics): SI unit of capacitance is:", a: "Farad", opts: ["Farad", "Henry", "Tesla", "Ohm"] },
-        { q: "Class 12 Science (Magnetism): Magnetic force on charge q moving at velocity v in B is:", a: "q(v × B)", opts: ["q(v × B)", "q(E + B)", "qv/B", "qB/v"] }
-      ],
-      c12_s_bio_chem: [
-        { q: "Class 12 Science (Biotech): Enzyme joining Okazaki fragments is:", a: "DNA Ligase", opts: ["Helicase", "DNA Ligase", "Primase", "Amylase"] },
-        { q: "Class 12 Science (Kinetics): First-order reaction half-life t₁/₂ is:", a: "0.693 / k", opts: ["1 / k", "0.693 / k", "2.303 / k", "k / 2"] },
-        { q: "Class 12 Science (Biotech): Taq polymerase is obtained from:", a: "Thermus aquaticus", opts: ["E. coli", "Thermus aquaticus", "Rhizobium", "Yeast"] }
-      ],
-      c12_g_adv: [
-        { q: "Class 12 Grammar (Conditionals): If I _____ a bird, I would fly high.", a: "were", opts: ["was", "were", "am", "had"] },
-        { q: "Class 12 Grammar (Inversion): Hardly had he arrived _____ it started raining.", a: "when", opts: ["than", "when", "then", "so"] },
-        { q: "Class 12 Grammar (Voice): Passive of 'Who wrote this book?' is:", a: "By whom was this book written?", opts: ["By whom was this book written?", "Who was this book write?", "Whom wrote this book?", "By who this book written?"] }
-      ],
-      c12_g_cond: [
-        { q: "Class 12 Grammar (Usage): She has been living here _____ 2021.", a: "since", opts: ["for", "since", "from", "at"] },
-        { q: "Class 12 Grammar (Usage): No sooner did he leave _____ the phone rang.", a: "than", opts: ["when", "than", "then", "while"] }
-      ],
-
-      // Universal / Global subjects
-      gl_gk: [
-        { q: "World GK: Largest ocean on Earth is the:", a: "Pacific Ocean", opts: ["Atlantic", "Indian", "Pacific Ocean", "Arctic"] },
-        { q: "World GK: Continent with the most sovereign nations is:", a: "Africa", opts: ["Asia", "Europe", "Africa", "South America"] },
-        { q: "World GK: International Court of Justice sits in:", a: "The Hague", opts: ["Brussels", "The Hague", "Zurich", "Oslo"] }
-      ],
-      gl_sst: [
-        { q: "Global SST: Separation of powers was theorized by:", a: "Montesquieu", opts: ["Montesquieu", "Aristotle", "Hobbes", "Rousseau"] },
-        { q: "World History: Magna Carta was signed in:", a: "1215", opts: ["1066", "1215", "1492", "1776"] },
-        { q: "Political Sci.: Bicameral legislature consists of:", a: "Two legislative houses", opts: ["Two courts", "Two legislative houses", "Two executives", "Two parties"] }
-      ],
-      gl_biz: [
-        { q: "Global Accounting: Gross Profit = Net Sales −", a: "Cost of Goods Sold", opts: ["Operating Expenses", "Cost of Goods Sold", "Dividends", "Interest"] },
-        { q: "Global Management: SWOT stands for Strengths, Weaknesses, Opportunities &", a: "Threats", opts: ["Targets", "Threats", "Taxes", "Trends"] },
-        { q: "Global Economics: Opportunity cost is the value of the:", a: "Next best alternative forgone", opts: ["Sunk cost", "Next best alternative forgone", "Fixed tax", "Total revenue"] }
-      ],
-      gl_med: [
-        { q: "Medical Anatomy: Cranial nerves in humans number:", a: "12 pairs", opts: ["8 pairs", "10 pairs", "12 pairs", "24 pairs"] },
-        { q: "Immunology: Antibodies are produced primarily by:", a: "B lymphocytes (plasma cells)", opts: ["Erythrocytes", "B lymphocytes (plasma cells)", "Platelets", "Osteocytes"] },
-        { q: "Cardiology: Sinoatrial (SA) node acts as the heart's:", a: "Natural pacemaker", opts: ["Valve", "Natural pacemaker", "Aorta", "Vein"] }
-      ],
-      gl_eco: [
-        { q: "Plants Kingdom: Chlorophyll absorbs light strongly in:", a: "Blue & red wavelengths", opts: ["Green only", "Blue & red wavelengths", "Infrared only", "X-rays"] },
-        { q: "Animals Kingdom: Warm-blooded animals are called:", a: "Endotherms", opts: ["Ectotherms", "Endotherms", "Autotrophs", "Saprophytes"] },
-        { q: "Water & Air Living: Marine fish maintain water balance via:", a: "Osmoregulation", opts: ["Transpiration", "Osmoregulation", "Photosynthesis", "Hibernation"] }
-      ]
+      c10_m_quad: [{ q: "Class 10 Maths: Discriminant of ax² + bx + c = 0 is:", a: "b² − 4ac", opts: ["b² − 4ac", "b² + 4ac", "4ac − b²", "2a"] }],
+      c10_m_trig: [{ q: "Class 10 Maths: sin²θ + cos²θ equals:", a: "1", opts: ["0", "1", "2", "tan θ"] }],
+      c10_s_light: [{ q: "Class 10 Science: SI unit of current is:", a: "Ampere", opts: ["Volt", "Ampere", "Ohm", "Watt"] }],
+      c10_s_chem: [{ q: "Class 10 Science: Neutral pH at 25°C is:", a: "7", opts: ["0", "5", "7", "14"] }],
+      c10_g_det: [{ q: "Class 10 Grammar: He is _____ honest man.", a: "an", opts: ["a", "an", "the", "few"] }],
+      c10_g_clause: [{ q: "Class 10 Grammar: I know the boy _____ won.", a: "who", opts: ["who", "whom", "whose", "which"] }],
+      c11_m_sets: [{ q: "Class 11 Maths: Subsets of set with n elements:", a: "2ⁿ", opts: ["n²", "2ⁿ", "2n", "n!"] }],
+      c11_m_pnc: [{ q: "Class 11 Maths: 5! equals:", a: "120", opts: ["20", "60", "120", "240"] }],
+      c11_s_mech: [{ q: "Class 11 Science: Kinetic energy equals:", a: "½ mv²", opts: ["mv", "½ mv²", "mgh", "mv²"] }],
+      c11_s_chem_bio: [{ q: "Class 11 Science: Carbon hybridization in CH₄:", a: "sp³", opts: ["sp", "sp²", "sp³", "sp³d"] }],
+      c11_g_syn: [{ q: "Class 11 Grammar: 'Although he is rich, he is humble' shows:", a: "Contrast", opts: ["Cause", "Contrast", "Time", "Purpose"] }],
+      c11_g_prep: [{ q: "Class 11 Grammar: Senior _____ me:", a: "to", opts: ["than", "to", "from", "with"] }],
+      c12_m_mat: [{ q: "Class 12 Maths: det([[2, 3], [1, 4]]) equals:", a: "5", opts: ["5", "8", "11", "−5"] }],
+      c12_m_calc: [{ q: "Class 12 Maths: d/dx(x³) equals:", a: "3x²", opts: ["x²", "3x²", "3x³", "x³"] }],
+      c12_s_elec: [{ q: "Class 12 Science: Photon energy E equals:", a: "hc / λ", opts: ["hλ / c", "hc / λ", "c / hλ", "h / cλ"] }],
+      c12_s_bio_chem: [{ q: "Class 12 Science: First-order half-life t₁/₂ is:", a: "0.693 / k", opts: ["1 / k", "0.693 / k", "2.303 / k", "k / 2"] }],
+      c12_g_adv: [{ q: "Class 12 Grammar: If I _____ a bird, I would fly.", a: "were", opts: ["was", "were", "am", "had"] }],
+      c12_g_cond: [{ q: "Class 12 Grammar: No sooner did he leave _____ it rained.", a: "than", opts: ["when", "than", "then", "while"] }],
+      bt_dsa: [{ q: "B.Tech CS: Binary search worst-case time complexity is:", a: "O(log n)", opts: ["O(1)", "O(log n)", "O(n)", "O(n²)"] }],
+      bt_dbms: [{ q: "B.Tech CS: ACID property 'I' stands for:", a: "Isolation", opts: ["Indexing", "Isolation", "Iteration", "Integration"] }],
+      bt_thermo: [{ q: "B.Tech Engg.: Zeroth law of thermodynamics defines:", a: "Temperature", opts: ["Entropy", "Temperature", "Work", "Heat"] }],
+      mt_ml: [{ q: "M.Tech: Overfitting in ML is reduced using:", a: "Regularization & cross-validation", opts: ["Zero training data", "Regularization & cross-validation", "Removing labels", "Larger learning rate only"] }],
+      mt_vlsi: [{ q: "M.Tech VLSI: Static timing analysis checks:", a: "Setup & hold timing constraints", opts: ["Battery color", "Setup & hold timing constraints", "PCB paint", "Font size"] }],
+      bca_web: [{ q: "BCA: HTTP status code for 'Not Found' is:", a: "404", opts: ["200", "301", "404", "500"] }],
+      bca_os: [{ q: "BCA: Deadlock requires hold-and-wait, no preemption, circular wait &", a: "Mutual exclusion", opts: ["Paging", "Mutual exclusion", "Spooling", "Caching"] }],
+      ba_pol: [{ q: "BA: Separation of powers divides state into legislature, executive &", a: "Judiciary", opts: ["Media", "Judiciary", "Banks", "Universities"] }],
+      ba_soc: [{ q: "BA Sociology: Socialization is the process of learning:", a: "Cultural norms & roles", opts: ["Binary code", "Cultural norms & roles", "Chemical bonds", "Tax tables"] }],
+      bsc_phy: [{ q: "B.Sc Physics: De Broglie wavelength λ equals:", a: "h / p", opts: ["h · p", "h / p", "p / h", "h² / p"] }],
+      bsc_bio: [{ q: "B.Sc Bio: DNA replication is described as:", a: "Semi-conservative", opts: ["Conservative only", "Semi-conservative", "Dispersive only", "Non-enzymatic"] }],
+      bcom_acc: [{ q: "B.Com: Accounting equation is Assets = Liabilities +", a: "Capital", opts: ["Revenue", "Capital", "Loss", "Discount"] }],
+      bcom_law: [{ q: "B.Com: Consideration in a contract means:", a: "Something in return", opts: ["Free gift only", "Something in return", "Court order", "Tax slip"] }],
+      mcom_fin: [{ q: "M.Com: WACC stands for Weighted Average Cost of:", a: "Capital", opts: ["Cargo", "Capital", "Credit", "Claims"] }],
+      msc_quant: [{ q: "M.Sc: Heisenberg uncertainty principle relates Δx and:", a: "Δp", opts: ["ΔT", "Δp", "ΔV", "ΔR"] }],
+      ma_ir: [{ q: "MA: Sovereignty in international relations refers to:", a: "Supreme authority over territory", opts: ["Foreign rule", "Supreme authority over territory", "Free trade only", "UN veto"] }],
+      mca_cloud: [{ q: "MCA: Container orchestration platform widely used is:", a: "Kubernetes", opts: ["Kubernetes", "Notepad", "Paint", "DOS"] }],
+      mba_mkt: [{ q: "MBA: SWOT stands for Strengths, Weaknesses, Opportunities &", a: "Threats", opts: ["Targets", "Threats", "Taxes", "Trends"] }],
+      mba_ops: [{ q: "MBA Ops: Just-In-Time (JIT) aims to minimize:", a: "Inventory holding & waste", opts: ["Quality checks", "Inventory holding & waste", "Teamwork", "Forecasting"] }],
+      bba_mgmt: [{ q: "BBA: Span of control refers to subordinates managed by:", a: "One manager", opts: ["One client", "One manager", "One supplier", "One auditor"] }],
+      ca_sci_eco: [{ q: `Current Affairs (${DAILY_CA_DATE}): Clean grid & digital infrastructure initiatives emphasize:`, a: "Scalability & sustainability", opts: ["Higher emissions", "Scalability & sustainability", "Paper-only records", "Offline isolation"] }],
+      ca_intl_env: [{ q: `Current Affairs (${DAILY_CA_DATE}): Climate & global cooperation frameworks prioritize:`, a: "Emission reduction & resilience", opts: ["Unchecked deforestation", "Emission reduction & resilience", "Zero data sharing", "Higher waste"] }],
+      gl_gk: [{ q: "World GK: Largest ocean on Earth is:", a: "Pacific Ocean", opts: ["Atlantic", "Indian", "Pacific Ocean", "Arctic"] }],
+      gl_med: [{ q: "Medical: Largest organ of the human body is:", a: "Skin", opts: ["Liver", "Skin", "Heart", "Lung"] }]
     };
 
     let usedQuestionSignatures = new Set();
@@ -2408,47 +2330,98 @@
         const pick = unseen[Math.floor(Math.random() * unseen.length)];
         usedQuestionSignatures.add(`${pick.q}::${pick.a}`);
         return {
-          tag: curriculumMode === "ncert" ? `Class ${selectedSchoolClass} • ${selectedSubjectKey.toUpperCase()}` : `Universal • ${selectedSubjectKey.toUpperCase()}`,
+          tag: `${activeTrack.toUpperCase()} • ${selectedKnowledgeLevel.toUpperCase()}`,
           html: pick.q,
           answer: pick.a,
           opts: shuffleFour(pick.opts)
         };
       }
 
-      // Generate a unique non-repeating variant once the static bank for this topic is exhausted
-      for (let k = 0; k < 20; k++) {
+      for (let k = 0; k < 25; k++) {
         const idx = usedQuestionSignatures.size + k + 1;
-        const baseNum = (idx * 3) + (selectedDifficulty === "hard" ? 12 : selectedDifficulty === "medium" ? 6 : 2);
-        const qText = `Adaptive Practice #${idx} (${selectedTopicKey}): Compute ${baseNum} + ${idx * 2}`;
-        const ansVal = String(baseNum + idx * 2);
-        const sig = `${qText}::${ansVal}`;
+        const base = idx * 4 + (selectedDifficulty === "hard" ? 10 : selectedDifficulty === "medium" ? 5 : 2);
+        const qText = `Adaptive Check #${idx} (${selectedTopicKey}): What is ${base} + ${idx * 3}?`;
+        const ans = String(base + idx * 3);
+        const sig = `${qText}::${ans}`;
         if (!usedQuestionSignatures.has(sig)) {
           usedQuestionSignatures.add(sig);
-          const nAns = Number(ansVal);
+          const n = Number(ans);
           return {
-            tag: curriculumMode === "ncert" ? `Class ${selectedSchoolClass} • Adaptive` : "Universal • Adaptive",
+            tag: `${activeTrack.toUpperCase()} • Adaptive`,
             html: qText,
-            answer: ansVal,
-            opts: shuffleFour([String(nAns), String(nAns + 2), String(nAns - 2), String(nAns + 5)])
+            answer: ans,
+            opts: shuffleFour([String(n), String(n + 2), String(n - 2), String(n + 5)])
           };
         }
       }
 
-      return {
-        tag: "Adaptive",
-        html: `Final Check #${usedQuestionSignatures.size + 1}: 10 + 10 = ?`,
-        answer: "20",
-        opts: shuffleFour(["18", "20", "22", "25"])
-      };
+      return { tag: "Adaptive", html: "Check: 12 + 8 = ?", answer: "20", opts: shuffleFour(["18", "20", "22", "24"]) };
     }
 
-    // =========================================================
-    // GAMEPLAY, SPIN WHEEL, PROFILE & LEADERBOARD
-    // =========================================================
+    function prepareTopicNotesPDF() {
+      const subjMap = getActiveSubjectsMap();
+      const subjInfo = subjMap[selectedSubjectKey] || { label: selectedSubjectKey };
+      const topicObj = (subjInfo.topics || []).find((t) => t.key === selectedTopicKey);
+      const topicLabel = topicObj ? topicObj.label : selectedTopicKey;
+      const sampleQs = (TOPIC_QUESTION_BANK[selectedTopicKey] || []).slice(0, 4);
+
+      const qBullets = sampleQs.length
+        ? sampleQs.map((item) => `<li><b>Q:</b> ${item.q}<br><b>Key Answer:</b> ${item.a}</li>`).join("")
+        : `<li><b>Core Concept:</b> Review fundamental definitions, formulas, and problem-solving patterns for ${topicLabel}.</li>`;
+
+      const contextBanner = activeTrack === "school"
+        ? `School Class ${selectedSchoolClass} • ${subjInfo.label}`
+        : activeTrack === "college"
+          ? `College (${selectedDegree}) • ${subjInfo.label}`
+          : `${activeTrack.toUpperCase()} • ${subjInfo.label}`;
+
+      const pdfHtml = `<!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>Math_PUzz Notes - ${topicLabel}</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 24px; color: #0f172a; line-height: 1.55; }
+          h1 { color: #0284c7; margin-bottom: 6px; }
+          .meta { color: #475569; font-size: 13px; margin-bottom: 16px; border-bottom: 1px solid #cbd5e1; padding-bottom: 10px; }
+          .box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+          @media print { .no-print { display: none; } }
+        </style>
+      </head>
+      <body>
+        <div class="no-print" style="margin-bottom:14px;">
+          <button onclick="window.print()" style="padding:10px 18px; background:#0284c7; color:#fff; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">
+            📄 Save / Print as PDF
+          </button>
+        </div>
+        <h1>⚡ Math_PUzz Study Notes (PDF)</h1>
+        <div class="meta">
+          <b>Track / Subject:</b> ${contextBanner} &nbsp;|&nbsp;
+          <b>Topic:</b> ${topicLabel} &nbsp;|&nbsp;
+          <b>Knowledge Level:</b> ${selectedKnowledgeLevel.toUpperCase()}
+        </div>
+        <div class="box">
+          <h3>Topic Summary & Key Points</h3>
+          <p>These notes cover <b>${topicLabel}</b> under <b>${contextBanner}</b> tailored for <b>${selectedKnowledgeLevel}</b> preparation on <b>${DAILY_CA_DATE}</b>.</p>
+          <ul style="margin-top:8px; padding-left:20px;">${qBullets}</ul>
+        </div>
+      </body>
+      </html>`;
+
+      const win = window.open("", "_blank");
+      if (win) {
+        win.document.open();
+        win.document.write(pdfHtml);
+        win.document.close();
+        setTimeout(() => { try { win.print(); } catch (e) {} }, 250);
+      } else {
+        alert("Please allow pop-ups to open and save the PDF notes.");
+      }
+    }
+
     let level = 1, wrongTries = 0, maxWrongTries = 3, freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
     let usedAdReviveThisRun = false, timeLeft = QUESTION_DURATION_SEC;
-    let timerInterval = null, breatherInterval = null;
-    let isPaused = false, isBreatherPause = false, isEvaluatingAnswer = false;
+    let timerInterval = null, isPaused = false, isEvaluatingAnswer = false;
     let currentAnswer = "", currentOptions = [], selectedOptionIndex = null;
     let currentQuestionObj = null, questionStartTime = 0, speedStreak = 0, maxSpeedStreak = 0;
     let runEarnedPts = 0, correctCountRun = 0, totalAnsweredRun = 0, fastCountRun = 0;
@@ -2482,8 +2455,8 @@
     }
 
     function goToHomePage() {
-      clearInterval(timerInterval); clearInterval(breatherInterval);
-      isPaused = false; isBreatherPause = false; isEvaluatingAnswer = false;
+      clearInterval(timerInterval);
+      isPaused = false; isEvaluatingAnswer = false;
       document.getElementById("pauseBtn").classList.add("hidden");
       document.getElementById("quizHubPage").classList.add("hidden");
       document.getElementById("gameScreen").classList.add("hidden");
@@ -2497,20 +2470,21 @@
       document.getElementById("gameScreen").classList.add("hidden");
       document.getElementById("gameOverScreen").classList.add("hidden");
       document.getElementById("quizHubPage").classList.remove("hidden");
+      renderDegreeGrid();
       renderSubjectTilesAndTopics();
       updateHubAndAuthUI();
     }
 
     function goToQuizHub() {
-      clearInterval(timerInterval); clearInterval(breatherInterval);
-      isPaused = false; isBreatherPause = false;
+      clearInterval(timerInterval);
+      isPaused = false;
       document.getElementById("pauseBtn").classList.add("hidden");
       proceedToQuizHub();
     }
 
     function startFreshSession() {
       initAudio();
-      clearInterval(timerInterval); clearInterval(breatherInterval);
+      clearInterval(timerInterval);
       usedQuestionSignatures.clear();
       attemptedQuestionsLog = [];
       level = 1; wrongTries = 0; maxWrongTries = 3;
@@ -2521,10 +2495,11 @@
       runEarnedPts = 0; correctCountRun = 0; totalAnsweredRun = 0; fastCountRun = 0;
       chMyScore = 0; chOppScore = 0; chQuestionIdx = 1;
       selectedOptionIndex = null;
-      isPaused = false; isBreatherPause = false; isEvaluatingAnswer = false;
+      isPaused = false; isEvaluatingAnswer = false;
 
       if (challengeMode !== "solo") {
         walletState.challengeAttempts = (Number(walletState.challengeAttempts) || 0) + 1;
+        realtimeChallengeJitter = roundPts(realtimeChallengeJitter + 1.25);
       }
       saveWalletAndRefreshBoard("Session Started");
 
@@ -2540,7 +2515,6 @@
       }
 
       document.getElementById("pauseBanner").classList.add("hidden");
-      document.getElementById("levelBreatherBox").classList.add("hidden");
       document.getElementById("questionCard").classList.remove("hidden");
       document.getElementById("pauseBtn").textContent = "⏸️";
       document.getElementById("pauseBtn").classList.remove("hidden");
@@ -2558,7 +2532,6 @@
     function generateQuestion() {
       const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
       const obj = pickUniqueQuestion();
-
       currentQuestionObj = obj;
       currentAnswer = obj.answer;
       currentOptions = obj.opts;
@@ -2578,14 +2551,14 @@
     }
 
     function selectOption(i) {
-      if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
+      if (isPaused || isEvaluatingAnswer) return;
       selectedOptionIndex = i;
       for (let k = 0; k < 4; k++) document.getElementById(`optBtn${k}`).classList.toggle("selected", k === i);
       renderAnswerBox();
     }
 
     function clearSelectedOption() {
-      if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
+      if (isPaused || isEvaluatingAnswer) return;
       selectedOptionIndex = null;
       for (let k = 0; k < 4; k++) document.getElementById(`optBtn${k}`).classList.remove("selected");
       renderAnswerBox();
@@ -2618,13 +2591,18 @@
         chOppScore = roundPts(chOppScore + oppRate);
       }
       chMyScore = roundPts(chMyScore + userPtsGain);
+      walletState.challengeScoreTotal = roundPts((Number(walletState.challengeScoreTotal) || 0) + userPtsGain);
+      realtimeChallengeJitter = roundPts(realtimeChallengeJitter + 0.5);
+
       document.getElementById("chMyScore").textContent = chMyScore.toFixed(2);
       document.getElementById("chOppScore").textContent = chOppScore.toFixed(2);
+      saveWalletAndRefreshBoard("Challenge Turn");
 
       if (chQuestionIdx >= CHALLENGE_MAX_Q) {
         const won = chMyScore >= chOppScore;
         const bonus = won ? 2.0 : 0.5;
         walletState.earnedPoints = roundPts((Number(walletState.earnedPoints) || 0) + bonus);
+        walletState.challengeScoreTotal = roundPts((Number(walletState.challengeScoreTotal) || 0) + bonus);
         runEarnedPts = roundPts(runEarnedPts + bonus);
         triggerGameOver(
           won
@@ -2640,7 +2618,7 @@
     }
 
     function submitAnswer() {
-      if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
+      if (isPaused || isEvaluatingAnswer) return;
       isEvaluatingAnswer = true;
 
       setTimeout(() => {
@@ -2716,13 +2694,13 @@
       timeLeft = QUESTION_DURATION_SEC;
       updateTimerBar();
       timerInterval = setInterval(() => {
-        if (isPaused || isBreatherPause) return;
+        if (isPaused) return;
         timeLeft--;
         updateTimerBar();
         if (timeLeft <= 0) {
           wrongTries++;
           updateUI();
-          if (wrongTries >= maxWrongTries) triggerGameOver("Quiz finished! Start a New Session or go to the Home Page.");
+          if (wrongTries >= maxWrongTries) triggerGameOver("Quiz finished! Start a New Session or go to Home Page.");
           else if (!handleChallengeTurn(0)) { startQuestionTimer(); generateQuestion(); }
         }
       }, 1000);
@@ -2734,19 +2712,11 @@
     }
 
     function togglePause() {
-      if (document.getElementById("gameScreen").classList.contains("hidden") || isBreatherPause) return;
+      if (document.getElementById("gameScreen").classList.contains("hidden")) return;
       isPaused = !isPaused;
       document.getElementById("pauseBtn").textContent = isPaused ? "▶️" : "⏸️";
       document.getElementById("pauseBanner").classList.toggle("hidden", !isPaused);
       if (!isPaused) questionStartTime = Date.now();
-    }
-
-    function finishBreatherEarly() {
-      clearInterval(breatherInterval);
-      isBreatherPause = false;
-      document.getElementById("levelBreatherBox").classList.add("hidden");
-      document.getElementById("questionCard").classList.remove("hidden");
-      startQuestionTimer(); generateQuestion();
     }
 
     function buildImprovementFeedback() {
@@ -2760,8 +2730,8 @@
     }
 
     function triggerGameOver(msg) {
-      clearInterval(timerInterval); clearInterval(breatherInterval);
-      isEvaluatingAnswer = false; isBreatherPause = false;
+      clearInterval(timerInterval);
+      isEvaluatingAnswer = false;
       document.getElementById("pauseBtn").classList.add("hidden");
       saveWalletAndRefreshBoard("Quiz Ended");
 
@@ -2835,10 +2805,10 @@
         return;
       }
       userProfile = { contactName, contactPhone, email, nationality };
-      localStorage.setItem("mathPuzzProfileV4", JSON.stringify(userProfile));
+      localStorage.setItem("mathPuzzProfileV5", JSON.stringify(userProfile));
       if (currentUser) {
         currentUser.email = email;
-        localStorage.setItem("mathPuzzAutoUserV4", JSON.stringify(currentUser));
+        localStorage.setItem("mathPuzzAutoUserV5", JSON.stringify(currentUser));
       }
       closeProfileModal();
       saveWalletAndRefreshBoard("Profile Saved");
@@ -2929,8 +2899,9 @@
       }, 3250);
     }
 
-    function openLeaderboardModal() {
-      refreshLiveLeaderboard("Viewing Leaderboard");
+    function openLeaderboardModal(viewTab = "global") {
+      activeLeaderboardTab = viewTab;
+      switchLeaderboardView(viewTab);
       document.getElementById("leaderboardModal").classList.remove("hidden");
     }
     function closeLeaderboardModal() { document.getElementById("leaderboardModal").classList.add("hidden"); }
@@ -3014,11 +2985,12 @@
     }
 
     setInterval(() => {
-      refreshLiveLeaderboard("Auto Sync");
-    }, 10000);
+      refreshLeaderboards("Realtime Tick");
+    }, 8000);
 
     window.addEventListener("load", () => {
       performAutoTelegramLogin();
+      renderDegreeGrid();
       renderSubjectTilesAndTopics();
       drawSpinWheel();
     });
