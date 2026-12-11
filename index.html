@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#eef2ff" id="metaThemeColor" />
-  <title>Math_PUzz — Strict Domain Arena (Single-File)</title>
+  <title>Math_PUzz — Constant Subject, Dynamic Non-Repeating Questions</title>
   <style>
     :root {
       --bg-body: #eef2ff;
@@ -497,16 +497,6 @@
       font-size: 0.7rem;
     }
 
-    .knowledge-select {
-      background: var(--surface-tile);
-      color: var(--text-main);
-      border: 1px solid var(--card-border);
-      border-radius: 7px;
-      padding: 3px 6px;
-      font-size: 0.68rem;
-      font-weight: 800;
-    }
-
     .pdf-notes-btn {
       background: linear-gradient(135deg, #0f766e, #0284c7);
       color: #ffffff;
@@ -557,13 +547,13 @@
       border-color: var(--accent-purple);
     }
 
-    .diff-grid, .challenge-grid {
+    .challenge-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
-    .diff-tile, .challenge-tile {
+    .challenge-tile {
       background: var(--input-bg);
       border: 2px solid var(--card-border);
       border-radius: 10px;
@@ -572,12 +562,8 @@
       cursor: pointer;
     }
 
-    .diff-tile strong, .challenge-tile strong { display: block; font-size: 0.74rem; font-weight: 900; color: var(--text-main); }
-    .diff-tile span, .challenge-tile span { display: block; font-size: 0.6rem; color: var(--text-muted); font-weight: 800; }
-
-    .diff-tile[data-diff="easy"].selected { border-color: #16a34a; background: rgba(22, 163, 74, 0.16); color: var(--accent-green); }
-    .diff-tile[data-diff="medium"].selected { border-color: #d97706; background: rgba(245, 158, 11, 0.18); color: var(--accent-amber); }
-    .diff-tile[data-diff="hard"].selected { border-color: #dc2626; background: rgba(239, 68, 68, 0.18); color: var(--accent-red); }
+    .challenge-tile strong { display: block; font-size: 0.74rem; font-weight: 900; color: var(--text-main); }
+    .challenge-tile span { display: block; font-size: 0.6rem; color: var(--text-muted); font-weight: 800; }
     .challenge-tile.selected { border-color: var(--accent-purple); background: rgba(109, 40, 217, 0.15); }
 
     .primary-btn {
@@ -660,7 +646,7 @@
     .stat-box { display: flex; flex-direction: column; align-items: center; }
     .stat-label { font-size: 0.54rem; color: var(--text-muted); text-transform: uppercase; }
     .level-val { color: var(--accent-blue); font-size: 0.92rem; font-weight: 900; }
-    .tier-sub { font-size: 0.54rem; color: var(--accent-purple); font-weight: 800; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tier-sub { font-size: 0.54rem; color: var(--accent-purple); font-weight: 800; max-width: 86px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .coins-val { color: var(--accent-amber); font-size: 0.92rem; font-weight: 900; }
     .rank-val { color: var(--accent-purple); font-size: 0.92rem; font-weight: 900; cursor: pointer; }
     .skips-val { color: var(--accent-green); font-size: 0.92rem; font-weight: 900; }
@@ -975,11 +961,11 @@
     <div id="introAuthPage" class="overlay">
       <div class="welcome-hero">
         <h1>⚡ Math_PUzz Arena</h1>
-        <p>Strict Domain Isolation: English Grammar, Science, Maths, Banking, UPSC, SSC, RRB & Global</p>
+        <p>Constant Subject, Dynamic Non-Repeating Questions: English Grammar, Reasoning, Science, Maths, Banking, UPSC, SSC, RRB & Global</p>
         <div class="feature-pills">
           <span class="f-pill" id="heroJoiningBadge">🎁 50.00 Joining Pts</span>
-          <span class="f-pill">🎯 Zero Maths Fallback</span>
-          <span class="f-pill">🔁 Per-Subject Reset</span>
+          <span class="f-pill">🔒 Constant Subject</span>
+          <span class="f-pill">⚡ Dynamic Zero-Repeat</span>
         </div>
       </div>
 
@@ -989,7 +975,7 @@
           <span class="gift-pill" id="giftSummaryBadge">🎁 Joining Pts: 50.00</span>
         </div>
         <div id="authIdentitySummary" style="font-size:0.8rem; font-weight:700; color:var(--text-main); line-height:1.45;">
-          Player: <b>@learner</b> • Strict subject & difficulty filtering active.
+          Player: <b>@learner</b> • Subject stays constant while dynamic questions rotate without repeat.
         </div>
 
         <button type="button" class="primary-btn" style="margin-top:9px; margin-bottom:4px;" onclick="proceedToQuizHub()">
@@ -1011,7 +997,7 @@
       <div class="user-nav-bar">
         <div style="text-align:left;">
           <b style="color:var(--accent-blue); font-size:0.84rem;" id="hubUserDisplay">@learner</b>
-          <span style="display:block; font-size:0.65rem; font-weight:700; color:var(--text-muted);">Strict Domain Mode</span>
+          <span style="display:block; font-size:0.65rem; font-weight:700; color:var(--text-muted);">Constant Subject • Dynamic Questions</span>
         </div>
         <div style="display:flex; gap:5px;">
           <button type="button" class="icon-btn" onclick="goToHomePage()">🏠 Home</button>
@@ -1078,21 +1064,14 @@
 
       <div class="section-block" id="subjectTopicsBlock">
         <div class="section-header-bold">
-          <span>📚 STRICT SUBJECT & TOPIC</span>
+          <span>📚 CONSTANT SUBJECT & TOPIC</span>
           <span style="color:var(--accent-purple); font-size:0.63rem;" id="activeSectionTag">Maths</span>
         </div>
 
         <div class="category-grid" id="categorySelectorGrid"></div>
 
         <div class="mini-knowledge-box">
-          <label style="display:flex; align-items:center; gap:5px; font-weight:800;">
-            <span>🧠 Knowledge:</span>
-            <select id="knowledgeLevelSelect" class="knowledge-select" onchange="onKnowledgeLevelChange(this.value)">
-              <option value="foundational">Foundational</option>
-              <option value="intermediate">Intermediate</option>
-              <option value="advanced">Advanced</option>
-            </select>
-          </label>
+          <span style="font-weight:800;">⚡ Dynamic Non-Repeating Questions</span>
           <button type="button" class="pdf-notes-btn" onclick="prepareTopicNotesPDF()">
             📄 Topic Notes (PDF)
           </button>
@@ -1124,25 +1103,8 @@
         </div>
       </div>
 
-      <div class="section-block">
-        <div class="section-header-bold">
-          <span>⚡ DIFFICULTY SECTION</span>
-        </div>
-        <div class="diff-grid" id="difficultySelectorGrid">
-          <div class="diff-tile selected" data-diff="easy" onclick="selectDifficultyLevel('easy', this)">
-            <strong>🟢 Easy</strong><span>1.0x Weightage</span>
-          </div>
-          <div class="diff-tile" data-diff="medium" onclick="selectDifficultyLevel('medium', this)">
-            <strong>🟡 Medium</strong><span>1.5x Weightage</span>
-          </div>
-          <div class="diff-tile" data-diff="hard" onclick="selectDifficultyLevel('hard', this)">
-            <strong>🔴 Hard</strong><span>2.0x Weightage</span>
-          </div>
-        </div>
-      </div>
-
       <button class="primary-btn" id="mainStartBtn" onclick="startFreshSession()">
-        🚀 Start Fresh Quiz Session (1.0x)
+        🚀 Start Fresh Quiz Session
       </button>
 
       <div class="two-col-grid">
@@ -1163,7 +1125,7 @@
         <div class="stat-box">
           <span class="stat-label">Level</span>
           <span class="level-val" id="levelDisplay">1</span>
-          <span class="tier-sub" id="tierDisplay">Easy 1.0x</span>
+          <span class="tier-sub" id="tierDisplay">Constant Subject</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">Points</span>
@@ -1185,7 +1147,7 @@
 
       <div class="timer-wrapper">
         <div class="timer-text">
-          <span id="timerRateHint">Strict Subject + Difficulty (&lt;35s = +0.2 × Weightage)</span>
+          <span id="timerRateHint">Constant Subject • Dynamic Non-Repeat (&lt;35s = +0.20 Pts)</span>
           <span id="timeText">75s</span>
         </div>
         <div class="progress-track">
@@ -1197,8 +1159,8 @@
 
       <div class="question-card" id="questionCard">
         <div class="q-meta-strip">
-          <span class="q-topic-chip" id="qTopicChip">Subject • Diff</span>
-          <span class="q-weight-badge" id="qWeightBadge">🟢 Easy • 1.0x</span>
+          <span class="q-topic-chip" id="qTopicChip">Subject</span>
+          <span class="q-weight-badge" id="qWeightBadge">Dynamic • Zero-Repeat</span>
         </div>
         <div class="question-text" id="questionText">Loading...</div>
         <div class="answer-slots">
@@ -1241,12 +1203,12 @@
       <button class="profile-nav-btn" onclick="goToHomePage()">🏠 Go to Home Page</button>
       <button class="print-report-btn" onclick="prepareTopicNotesPDF()">📄 Download Topic Notes (PDF)</button>
       <button class="print-report-btn" onclick="printAttemptedQuestionsReport()">🖨️ Print / Download Attempted Questions</button>
-      <button class="icon-btn" style="width:100%; padding:9px;" onclick="goToQuizHub()">📚 Change Tab / Subject / Difficulty</button>
+      <button class="icon-btn" style="width:100%; padding:9px;" onclick="goToQuizHub()">📚 Change Tab / Subject</button>
     </div>
   </div>
 
   <div class="ad-banner-slot">
-    <span>Math_PUzz • Single-File Build • Strict Domain Isolation Active</span>
+    <span>Math_PUzz • Constant Subject • Dynamic Non-Repeating Questions</span>
   </div>
 
   <!-- PROFILE MODAL -->
@@ -1341,12 +1303,6 @@
     const NEW_USER_JOINING_POINTS = 50.0;
     const DAILY_CA_DATE = "December 11, 2026";
 
-    const DIFFICULTY_CONFIG = {
-      easy: { label: "🟢 Easy", weight: 1.0, badge: "🟢 Easy • 1.0x" },
-      medium: { label: "🟡 Medium", weight: 1.5, badge: "🟡 Medium • 1.5x" },
-      hard: { label: "🔴 Hard", weight: 2.0, badge: "🔴 Hard • 2.0x" }
-    };
-
     function roundPts(v) {
       const num = Number(v);
       return Number.isFinite(num) ? Math.round(num * 100) / 100 : 0;
@@ -1383,21 +1339,20 @@
       resize(); loop();
     })();
 
-    let userProfile = safeParseJSON(SafeStorage.getItem("mathPuzzProfileV13"), {
+    let userProfile = safeParseJSON(SafeStorage.getItem("mathPuzzProfileV17"), {
       contactName: "learner", nationality: "India"
     });
-    let walletState = safeParseJSON(SafeStorage.getItem("mathPuzzWalletV13"), {
+    let walletState = safeParseJSON(SafeStorage.getItem("mathPuzzWalletV17"), {
       joiningPoints: NEW_USER_JOINING_POINTS,
       earnedPoints: 0.0,
       challengeAttempts: 0,
       challengeScoreTotal: 0
     });
-    let bestLevel = parseInt(SafeStorage.getItem("mathPuzzBestLvlV13") || "1", 10) || 1;
-    let activeTrack = SafeStorage.getItem("mathPuzzTrackV13") || "school";
-    let selectedCompExamTab = SafeStorage.getItem("mathPuzzCompExamV13") || "banking";
-    let selectedSchoolClass = SafeStorage.getItem("mathPuzzClassV13") || "9";
-    let selectedKnowledgeLevel = SafeStorage.getItem("mathPuzzKnowLvlV13") || "foundational";
-    let challengeMode = SafeStorage.getItem("mathPuzzChallengeModeV13") || "solo";
+    let bestLevel = parseInt(SafeStorage.getItem("mathPuzzBestLvlV17") || "1", 10) || 1;
+    let activeTrack = SafeStorage.getItem("mathPuzzTrackV17") || "school";
+    let selectedCompExamTab = SafeStorage.getItem("mathPuzzCompExamV17") || "banking";
+    let selectedSchoolClass = SafeStorage.getItem("mathPuzzClassV17") || "9";
+    let challengeMode = SafeStorage.getItem("mathPuzzChallengeModeV17") || "solo";
 
     function getTotalPoints() {
       return roundPts((Number(walletState.joiningPoints) || 0) + (Number(walletState.earnedPoints) || 0));
@@ -1458,7 +1413,7 @@
       document.getElementById("heroJoiningBadge").textContent = `🎁 ${joinVal} Joining Pts`;
       document.getElementById("giftSummaryBadge").textContent = `🎁 Joining Pts: ${joinVal}`;
       document.getElementById("authIdentitySummary").innerHTML =
-        `Player: <b>${handle}</b> • Strict subject & difficulty filtering active.`;
+        `Player: <b>${handle}</b> • Constant subject with dynamic non-repeating questions.`;
       document.getElementById("hubUserDisplay").textContent = handle;
       document.getElementById("homePointsDisplay").textContent = `${totalVal} Pts`;
       document.getElementById("homeEarnedOnlyDisplay").textContent = `${earnedVal} Pts`;
@@ -1473,7 +1428,6 @@
       document.getElementById("currentAffairsSection").classList.toggle("hidden", activeTrack !== "ca");
       document.getElementById("activeClassLabel").textContent = `Class ${selectedSchoolClass}`;
       document.getElementById("activeCompExamBadge").textContent = selectedCompExamTab.toUpperCase();
-      document.getElementById("knowledgeLevelSelect").value = selectedKnowledgeLevel;
 
       document.querySelectorAll("#classSelectorGrid .class-tile").forEach((el) => {
         el.classList.toggle("selected", el.dataset.cls === selectedSchoolClass);
@@ -1487,12 +1441,12 @@
     }
 
     // =========================================================
-    // STRICT SUBJECT & TOPIC SYLLABUS
+    // CONSTANT SUBJECT & TOPIC SYLLABUS
     // =========================================================
     const SCHOOL_CLASS_SYLLABUS = {
       "9": {
         maths: {
-          label: "Maths", icon: "📐", sub: "Numbers & Geometry",
+          label: "Maths", icon: "📐", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c9_m_num", label: "Number Systems" },
             { key: "c9_m_poly", label: "Polynomials" },
@@ -1500,7 +1454,7 @@
           ]
         },
         science: {
-          label: "Science", icon: "🔬", sub: "Physics, Chem & Bio",
+          label: "Science", icon: "🔬", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c9_s_matter", label: "Matter & Atoms" },
             { key: "c9_s_cell", label: "Cell & Tissues" },
@@ -1508,7 +1462,7 @@
           ]
         },
         grammar: {
-          label: "English Grammar", icon: "📖", sub: "Tenses, Voice & Syntax",
+          label: "English Grammar", icon: "📖", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c9_g_tense", label: "Tenses & Modals" },
             { key: "c9_g_voice", label: "Active-Passive & Speech" }
@@ -1517,7 +1471,7 @@
       },
       "10": {
         maths: {
-          label: "Maths", icon: "📐", sub: "Algebra & Trig",
+          label: "Maths", icon: "📐", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c10_m_quad", label: "Quadratics & AP" },
             { key: "c10_m_trig", label: "Trigonometry" },
@@ -1525,7 +1479,7 @@
           ]
         },
         science: {
-          label: "Science", icon: "🔬", sub: "Chem, Bio & Physics",
+          label: "Science", icon: "🔬", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c10_s_chem_rxn", label: "Acids, Bases & Carbon" },
             { key: "c10_s_life", label: "Life Processes & Heredity" },
@@ -1533,7 +1487,7 @@
           ]
         },
         grammar: {
-          label: "English Grammar", icon: "📖", sub: "Determiners & Clauses",
+          label: "English Grammar", icon: "📖", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c10_g_det", label: "Determiners & Concord" },
             { key: "c10_g_clause", label: "Clauses & Reported Speech" }
@@ -1542,7 +1496,7 @@
       },
       "11": {
         maths: {
-          label: "Maths", icon: "📐", sub: "Sets, P&C & Limits",
+          label: "Maths", icon: "📐", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c11_m_sets", label: "Sets & Functions" },
             { key: "c11_m_pnc", label: "Permutations & Combinations" },
@@ -1550,7 +1504,7 @@
           ]
         },
         physics: {
-          label: "Physics", icon: "⚛️", sub: "Mechanics & Thermo",
+          label: "Physics", icon: "⚛️", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c11_p_units", label: "Units & Kinematics" },
             { key: "c11_p_grav", label: "Laws of Motion & Gravitation" },
@@ -1558,7 +1512,7 @@
           ]
         },
         chemistry: {
-          label: "Chemistry", icon: "🧪", sub: "Atoms, Bonding & Thermo",
+          label: "Chemistry", icon: "🧪", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c11_c_mole", label: "Mole & Atomic Structure" },
             { key: "c11_c_bond", label: "Chemical Bonding" },
@@ -1568,7 +1522,7 @@
       },
       "12": {
         maths: {
-          label: "Maths", icon: "📐", sub: "Matrices & Calculus",
+          label: "Maths", icon: "📐", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c12_m_mat", label: "Matrices & Determinants" },
             { key: "c12_m_calc", label: "Differentiation & Integrals" },
@@ -1576,7 +1530,7 @@
           ]
         },
         physics: {
-          label: "Physics", icon: "⚛️", sub: "Electrostatics & Optics",
+          label: "Physics", icon: "⚛️", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c12_p_elec", label: "Electrostatics & Current" },
             { key: "c12_p_opt", label: "Optics & EMI" },
@@ -1584,7 +1538,7 @@
           ]
         },
         chemistry: {
-          label: "Chemistry", icon: "🧪", sub: "Solutions, Kinetics & Org.",
+          label: "Chemistry", icon: "🧪", sub: "Constant Subject • Dynamic Qs",
           topics: [
             { key: "c12_c_sol", label: "Solutions & Electrochemistry" },
             { key: "c12_c_kin", label: "Chemical Kinetics" },
@@ -1596,34 +1550,34 @@
 
     const COMPETITIVE_BY_EXAM_TAB = {
       banking: {
-        bank_quant: { label: "Banking Quant", icon: "🧮", sub: "Percentages & Interest", topics: [{ key: "bank_quant_di", label: "Percentage, Ratio & SI/CI" }] },
-        bank_reason: { label: "Banking Reasoning", icon: "🧠", sub: "Syllogism & Logic", topics: [{ key: "bank_logic_fin", label: "Syllogism & Inference" }] },
-        bank_aware: { label: "Banking Awareness", icon: "🏦", sub: "RBI & Monetary Policy", topics: [{ key: "bank_fin_aware", label: "Repo Rate & Banking Terms" }] },
-        bank_eng: { label: "English Grammar", icon: "📖", sub: "Prepositions & Syntax", topics: [{ key: "bank_eng_top", label: "Prepositions & Sentence Rule" }] }
+        bank_quant: { label: "Banking Quant", icon: "🧮", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "bank_quant_di", label: "Percentage, Ratio & SI/CI" }] },
+        bank_reason: { label: "Banking Reasoning", icon: "🧠", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "bank_logic_fin", label: "Syllogism, Coding & Series" }] },
+        bank_aware: { label: "Banking Awareness", icon: "🏦", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "bank_fin_aware", label: "Repo Rate & Banking Terms" }] },
+        bank_eng: { label: "English Grammar", icon: "📖", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "bank_eng_top", label: "Prepositions, Tenses & Rules" }] }
       },
       upsc: {
-        upsc_polity: { label: "UPSC Polity", icon: "⚖️", sub: "Constitution & Writs", topics: [{ key: "upsc_const", label: "Fundamental Rights & Writs" }] },
-        upsc_econ: { label: "UPSC Economy", icon: "📈", sub: "Fiscal & Budget", topics: [{ key: "upsc_eco_env", label: "Fiscal Deficit & Economy" }] },
-        upsc_his_geo: { label: "Geography & Ecology", icon: "🌿", sub: "Wetlands & Biomes", topics: [{ key: "upsc_his_env", label: "Ramsar & Biosphere" }] },
-        upsc_csat: { label: "CSAT Maths", icon: "📐", sub: "Averages & Number Logic", topics: [{ key: "upsc_csat_top", label: "Averages & Divisibility" }] }
+        upsc_polity: { label: "UPSC Polity", icon: "⚖️", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "upsc_const", label: "Fundamental Rights & Writs" }] },
+        upsc_econ: { label: "UPSC Economy", icon: "📈", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "upsc_eco_env", label: "Fiscal Deficit & Economy" }] },
+        upsc_his_geo: { label: "Geography & Ecology", icon: "🌿", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "upsc_his_env", label: "Ramsar & Biosphere" }] },
+        upsc_csat: { label: "CSAT Maths", icon: "📐", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "upsc_csat_top", label: "Averages & Divisibility" }] }
       },
       ssc: {
-        ssc_cgl_quant: { label: "SSC Maths", icon: "📐", sub: "Algebraic Identities", topics: [{ key: "ssc_quant_alg", label: "x + 1/x & Identities" }] },
-        ssc_mts_reason: { label: "SSC Reasoning", icon: "🧩", sub: "Number Sequences", topics: [{ key: "ssc_reason_top", label: "Sequence Patterns" }] },
-        ssc_eng: { label: "English Grammar", icon: "📖", sub: "Synonyms & Usage", topics: [{ key: "ssc_eng_gk", label: "Synonyms & Vocabulary" }] },
-        ssc_gk: { label: "Geography & GK", icon: "🌐", sub: "Latitudes & Longitudes", topics: [{ key: "ssc_gk_top", label: "Indian Meridian & Geo" }] }
+        ssc_cgl_quant: { label: "SSC Maths", icon: "📐", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "ssc_quant_alg", label: "x + 1/x & Identities" }] },
+        ssc_mts_reason: { label: "SSC Reasoning", icon: "🧩", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "ssc_reason_top", label: "Sequence & Logic Patterns" }] },
+        ssc_eng: { label: "English Grammar", icon: "📖", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "ssc_eng_gk", label: "Grammar, Idioms & Vocab" }] },
+        ssc_gk: { label: "Geography & GK", icon: "🌐", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "ssc_gk_top", label: "Indian Meridian & Geo" }] }
       },
       rrb: {
-        rrb_ntpc_math: { label: "RRB Maths", icon: "🚂", sub: "Speed, Time & Distance", topics: [{ key: "rrb_math_logic", label: "Speed = Distance / Time" }] },
-        rrb_ntpc_logic: { label: "RRB Reasoning", icon: "🔀", sub: "Clock & Spatial Logic", topics: [{ key: "rrb_reason_top", label: "Clock Angles" }] },
-        rrb_sci: { label: "General Science", icon: "🔬", sub: "Physics & Biology Units", topics: [{ key: "rrb_ga_sci", label: "Power & SI Units" }] },
-        rrb_ga: { label: "General Awareness", icon: "🇮🇳", sub: "History & Institutions", topics: [{ key: "rrb_ga_top", label: "Railways & History" }] }
+        rrb_ntpc_math: { label: "RRB Maths", icon: "🚂", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "rrb_math_logic", label: "Speed = Distance / Time" }] },
+        rrb_ntpc_logic: { label: "RRB Reasoning", icon: "🔀", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "rrb_reason_top", label: "Clock, Blood & Directions" }] },
+        rrb_sci: { label: "General Science", icon: "🔬", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "rrb_ga_sci", label: "Power & SI Units" }] },
+        rrb_ga: { label: "General Awareness", icon: "🇮🇳", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "rrb_ga_top", label: "Railways & History" }] }
       },
       govt: {
-        govt_pol_his: { label: "Polity & Civics", icon: "🏛️", sub: "Constitutional Parts", topics: [{ key: "govt_gs_pol", label: "Parts of Constitution" }] },
-        govt_quant: { label: "Maths & Averages", icon: "📐", sub: "Arithmetic Mean", topics: [{ key: "govt_quant_eng", label: "Arithmetic Mean" }] },
-        govt_sci_gk: { label: "Science & Health", icon: "🔬", sub: "Vitamins & Nutrition", topics: [{ key: "govt_sci_top", label: "Vitamins & Deficiency" }] },
-        govt_eng: { label: "English Grammar", icon: "📖", sub: "Antonyms & Word Meaning", topics: [{ key: "govt_eng_top", label: "Antonyms & Opposites" }] }
+        govt_pol_his: { label: "Polity & Civics", icon: "🏛️", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "govt_gs_pol", label: "Parts of Constitution" }] },
+        govt_quant: { label: "Maths & Averages", icon: "📐", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "govt_quant_eng", label: "Arithmetic Mean" }] },
+        govt_sci_gk: { label: "Science & Health", icon: "🔬", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "govt_sci_top", label: "Vitamins & Deficiency" }] },
+        govt_eng: { label: "English Grammar", icon: "📖", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "govt_eng_top", label: "Antonyms & Grammar Usage" }] }
       }
     };
 
@@ -1638,10 +1592,10 @@
     };
 
     const GLOBAL_DOMAINS_SYLLABUS = {
-      engineering: { label: "Engineering", icon: "⚙️", sub: "Mechanics & Systems", topics: [{ key: "gl_eng_main", label: "Engineering Systems" }] },
-      medical: { label: "Medical", icon: "🩺", sub: "Anatomy & Physiology", topics: [{ key: "gl_med_main", label: "Human Anatomy" }] },
-      management: { label: "Management", icon: "📊", sub: "Strategy & Operations", topics: [{ key: "gl_mgt_main", label: "Strategic Management" }] },
-      tech: { label: "Tech", icon: "💻", sub: "Software & Networks", topics: [{ key: "gl_tech_main", label: "Computing & Networks" }] }
+      engineering: { label: "Engineering", icon: "⚙️", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "gl_eng_main", label: "Engineering Systems" }] },
+      medical: { label: "Medical", icon: "🩺", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "gl_med_main", label: "Human Anatomy" }] },
+      management: { label: "Management", icon: "📊", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "gl_mgt_main", label: "Strategic Management" }] },
+      tech: { label: "Tech", icon: "💻", sub: "Constant Subject • Dynamic Qs", topics: [{ key: "gl_tech_main", label: "Computing & Networks" }] }
     };
 
     const DAILY_CA_DIGEST = [
@@ -1651,7 +1605,7 @@
 
     let selectedSubjectKey = "maths";
     let selectedTopicKey = "c9_m_num";
-    let selectedDifficulty = "easy";
+    let lockedSubjectDomainKey = null;
 
     function getActiveSubjectsMap() {
       if (activeTrack === "school") return SCHOOL_CLASS_SYLLABUS[selectedSchoolClass] || SCHOOL_CLASS_SYLLABUS["9"];
@@ -1662,7 +1616,7 @@
 
     function setActiveTrack(track) {
       activeTrack = track;
-      SafeStorage.setItem("mathPuzzTrackV13", track);
+      SafeStorage.setItem("mathPuzzTrackV17", track);
       const map = getActiveSubjectsMap();
       selectedSubjectKey = Object.keys(map)[0];
       selectedTopicKey = map[selectedSubjectKey].topics[0].key;
@@ -1675,7 +1629,7 @@
 
     function selectCompetitiveExamTab(examKey, el) {
       selectedCompExamTab = examKey;
-      SafeStorage.setItem("mathPuzzCompExamV13", examKey);
+      SafeStorage.setItem("mathPuzzCompExamV17", examKey);
       document.querySelectorAll("#competitiveExamTabsRow .exam-sub-btn").forEach((x) => x.classList.remove("active"));
       if (el) el.classList.add("active");
       const map = COMPETITIVE_BY_EXAM_TAB[examKey] || COMPETITIVE_BY_EXAM_TAB.banking;
@@ -1687,7 +1641,7 @@
 
     function selectSchoolClass(cls, el) {
       selectedSchoolClass = cls;
-      SafeStorage.setItem("mathPuzzClassV13", cls);
+      SafeStorage.setItem("mathPuzzClassV17", cls);
       document.querySelectorAll("#classSelectorGrid .class-tile").forEach((x) => x.classList.remove("selected"));
       if (el) el.classList.add("selected");
       const map = getActiveSubjectsMap();
@@ -1697,32 +1651,11 @@
       renderSubjectTilesAndTopics();
     }
 
-    function onKnowledgeLevelChange(val) {
-      selectedKnowledgeLevel = val;
-      SafeStorage.setItem("mathPuzzKnowLvlV13", val);
-      if (val === "foundational") selectedDifficulty = "easy";
-      else if (val === "intermediate") selectedDifficulty = "medium";
-      else selectedDifficulty = "hard";
-      document.querySelectorAll("#difficultySelectorGrid .diff-tile").forEach((x) => {
-        x.classList.toggle("selected", x.dataset.diff === selectedDifficulty);
-      });
-      const cfg = DIFFICULTY_CONFIG[selectedDifficulty];
-      document.getElementById("mainStartBtn").textContent = `🚀 Start Fresh ${cfg.label} Quiz (${cfg.weight.toFixed(1)}x)`;
-    }
-
     function selectChallengeMode(mode, el) {
       challengeMode = mode;
-      SafeStorage.setItem("mathPuzzChallengeModeV13", mode);
+      SafeStorage.setItem("mathPuzzChallengeModeV17", mode);
       document.querySelectorAll("#challengeModeGrid .challenge-tile").forEach((x) => x.classList.remove("selected"));
       if (el) el.classList.add("selected");
-    }
-
-    function selectDifficultyLevel(diff, el) {
-      selectedDifficulty = diff;
-      document.querySelectorAll("#difficultySelectorGrid .diff-tile").forEach((x) => x.classList.remove("selected"));
-      if (el) el.classList.add("selected");
-      const cfg = DIFFICULTY_CONFIG[diff];
-      document.getElementById("mainStartBtn").textContent = `🚀 Start Fresh ${cfg.label} Quiz (${cfg.weight.toFixed(1)}x)`;
     }
 
     function renderSubjectTilesAndTopics() {
@@ -1736,7 +1669,7 @@
       const activeSubj = subjMap[selectedSubjectKey];
       if (!activeSubj.topics.some((t) => t.key === selectedTopicKey)) selectedTopicKey = activeSubj.topics[0].key;
 
-      tagEl.textContent = activeSubj.label;
+      tagEl.textContent = `${activeSubj.label} (Constant)`;
 
       grid.innerHTML = "";
       Object.entries(subjMap).forEach(([key, info]) => {
@@ -1751,7 +1684,7 @@
         grid.appendChild(tile);
       });
 
-      titleEl.textContent = `${activeSubj.label} Topics (${selectedKnowledgeLevel.toUpperCase()}):`;
+      titleEl.textContent = `${activeSubj.label} Topics:`;
       pillsRow.innerHTML = "";
       activeSubj.topics.forEach((tp) => {
         const b = document.createElement("button");
@@ -1767,195 +1700,107 @@
     }
 
     // =========================================================
-    // STRICT DOMAIN-ISOLATED QUESTION BANK & PER-SUBJECT POOL
+    // BASE QUESTION BANK + DYNAMIC GENERATOR PER CONSTANT SUBJECT
     // =========================================================
     const TOPIC_QUESTION_BANK = {
-      // Maths
       c9_m_num: [
-        { q: "Maths • Number Systems: Which number is irrational?", a: "√2", opts: ["√4", "√2", "0.25", "3/5"], diff: "easy" },
-        { q: "Maths • Number Systems: Decimal expansion of 1/2 is:", a: "0.5 (terminating)", opts: ["0.5 (terminating)", "0.333... (non-terminating)", "1.5 (non-terminating)", "0.05 (recurring)"], diff: "easy" },
-        { q: "Maths • Number Systems: Rationalizing 1/√5 gives:", a: "√5 / 5", opts: ["√5 / 5", "5 / √5", "√5", "1 / 5"], diff: "medium" }
+        { id: "m9_num_1", q: "Maths • Number Systems: Which number is irrational?", a: "√2", opts: ["√4", "√2", "0.25", "3/5"] },
+        { id: "m9_num_2", q: "Maths • Number Systems: Decimal expansion of 1/2 is:", a: "0.5 (terminating)", opts: ["0.5 (terminating)", "0.333... (non-terminating)", "1.5 (non-terminating)", "0.05 (recurring)"] },
+        { id: "m9_num_3", q: "Maths • Number Systems: Rationalizing 1/√5 gives:", a: "√5 / 5", opts: ["√5 / 5", "5 / √5", "√5", "1 / 5"] }
       ],
       c9_m_poly: [
-        { q: "Maths • Polynomials: Degree of p(x) = 4x³ + 7x² − 2 is:", a: "3", opts: ["1", "2", "3", "4"], diff: "easy" },
-        { q: "Maths • Polynomials: Coefficient of x² in 5x² − 3x + 1 is:", a: "5", opts: ["−3", "5", "1", "0"], diff: "easy" },
-        { q: "Maths • Polynomials: Value of p(x) = x² − 5x + 6 at x = 2 is:", a: "0", opts: ["0", "2", "4", "6"], diff: "medium" }
+        { id: "m9_poly_1", q: "Maths • Polynomials: Degree of p(x) = 4x³ + 7x² − 2 is:", a: "3", opts: ["1", "2", "3", "4"] },
+        { id: "m9_poly_2", q: "Maths • Polynomials: Coefficient of x² in 5x² − 3x + 1 is:", a: "5", opts: ["−3", "5", "1", "0"] }
       ],
       c9_m_lines: [
-        { q: "Maths • Geometry: Sum of interior angles of a triangle is:", a: "180°", opts: ["90°", "180°", "270°", "360°"], diff: "easy" },
-        { q: "Maths • Geometry: A straight angle measures:", a: "180°", opts: ["45°", "90°", "180°", "360°"], diff: "easy" },
-        { q: "Maths • Geometry: Complement of a 35° angle is:", a: "55°", opts: ["45°", "55°", "65°", "145°"], diff: "medium" }
+        { id: "m9_ln_1", q: "Maths • Geometry: Sum of interior angles of a triangle is:", a: "180°", opts: ["90°", "180°", "270°", "360°"] },
+        { id: "m9_ln_2", q: "Maths • Geometry: A straight angle measures:", a: "180°", opts: ["45°", "90°", "180°", "360°"] }
       ],
-      c10_m_quad: [
-        { q: "Maths • Quadratics: Discriminant of ax² + bx + c = 0 is:", a: "b² − 4ac", opts: ["b² − 4ac", "b² + 4ac", "4ac − b²", "2a"], diff: "medium" },
-        { q: "Maths • AP: Common difference in 4, 9, 14, 19 is:", a: "5", opts: ["4", "5", "6", "9"], diff: "easy" }
-      ],
-      c10_m_trig: [
-        { q: "Maths • Trigonometry: sin²θ + cos²θ equals:", a: "1", opts: ["0", "1", "2", "tan θ"], diff: "easy" },
-        { q: "Maths • Trigonometry: Value of tan 45° is:", a: "1", opts: ["0", "1", "√3", "1/√2"], diff: "easy" }
-      ],
-      c10_m_prob: [
-        { q: "Maths • Probability: Probability of a sure event is:", a: "1", opts: ["0", "1", "0.5", "−1"], diff: "easy" }
-      ],
-      c11_m_sets: [
-        { q: "Maths • Sets: Number of subsets of a set with n elements is:", a: "2ⁿ", opts: ["n²", "2ⁿ", "2n", "n!"], diff: "medium" }
-      ],
-      c11_m_pnc: [
-        { q: "Maths • Combinatorics: Value of 4! (4 factorial) is:", a: "24", opts: ["12", "24", "48", "64"], diff: "medium" }
-      ],
-      c11_m_lim: [
-        { q: "Maths • Calculus: Derivative d/dx(x²) is:", a: "2x", opts: ["x", "2x", "x²", "2"], diff: "medium" }
-      ],
-      c12_m_mat: [
-        { q: "Maths • Determinants: Determinant of [[2, 3], [1, 4]] is:", a: "5", opts: ["5", "8", "11", "−5"], diff: "hard" }
-      ],
-      c12_m_calc: [
-        { q: "Maths • Calculus: Integral ∫ 2x dx equals:", a: "x² + C", opts: ["x² + C", "2x² + C", "x + C", "2 + C"], diff: "hard" }
-      ],
-      c12_m_vec: [
-        { q: "Maths • Vectors: Dot product î · î equals:", a: "1", opts: ["0", "1", "2", "î"], diff: "hard" }
-      ],
+      c10_m_quad: [{ id: "m10_qd_1", q: "Maths • Quadratics: Discriminant of ax² + bx + c = 0 is:", a: "b² − 4ac", opts: ["b² − 4ac", "b² + 4ac", "4ac − b²", "2a"] }],
+      c10_m_trig: [{ id: "m10_tr_1", q: "Maths • Trigonometry: sin²θ + cos²θ equals:", a: "1", opts: ["0", "1", "2", "tan θ"] }],
+      c10_m_prob: [{ id: "m10_pr_1", q: "Maths • Probability: Probability of a sure event is:", a: "1", opts: ["0", "1", "0.5", "−1"] }],
+      c11_m_sets: [{ id: "m11_st_1", q: "Maths • Sets: Number of subsets of a set with n elements is:", a: "2ⁿ", opts: ["n²", "2ⁿ", "2n", "n!"] }],
+      c11_m_pnc: [{ id: "m11_pn_1", q: "Maths • Combinatorics: Value of 4! (4 factorial) is:", a: "24", opts: ["12", "24", "48", "64"] }],
+      c11_m_lim: [{ id: "m11_lm_1", q: "Maths • Calculus: Derivative d/dx(x²) is:", a: "2x", opts: ["x", "2x", "x²", "2"] }],
+      c12_m_mat: [{ id: "m12_mt_1", q: "Maths • Determinants: Determinant of [[2, 3], [1, 4]] is:", a: "5", opts: ["5", "8", "11", "−5"] }],
+      c12_m_calc: [{ id: "m12_cl_1", q: "Maths • Calculus: Integral ∫ 2x dx equals:", a: "x² + C", opts: ["x² + C", "2x² + C", "x + C", "2 + C"] }],
+      c12_m_vec: [{ id: "m12_vc_1", q: "Maths • Vectors: Dot product î · î equals:", a: "1", opts: ["0", "1", "2", "î"] }],
 
-      // Science / Physics / Chemistry
-      c9_s_matter: [
-        { q: "Science • Matter: Sublimation is change of state from solid directly to:", a: "Gas", opts: ["Gas", "Liquid", "Plasma", "Ion"], diff: "easy" },
-        { q: "Science • Atoms: Neutrons were discovered by:", a: "James Chadwick", opts: ["J.J. Thomson", "Rutherford", "James Chadwick", "Niels Bohr"], diff: "easy" },
-        { q: "Science • Matter: Latent heat of fusion is absorbed at:", a: "Constant melting temperature", opts: ["Constant melting temperature", "Boiling peak", "Sub-zero vacuum", "Absolute zero only"], diff: "medium" }
-      ],
-      c9_s_cell: [
-        { q: "Science • Cell Biology: Which organelle is the powerhouse of the cell?", a: "Mitochondria", opts: ["Ribosome", "Mitochondria", "Lysosome", "Golgi apparatus"], diff: "easy" },
-        { q: "Science • Plant Tissue: Xylem conducts water and:", a: "Minerals", opts: ["Minerals", "Glucose", "Oxygen", "Hormones"], diff: "easy" },
-        { q: "Science • Cell Division: Meiosis produces:", a: "Four haploid daughter cells", opts: ["Four haploid daughter cells", "Two identical diploid cells", "Enucleated platelets", "Prokaryotic spores"], diff: "medium" }
-      ],
-      c9_s_motion: [
-        { q: "Science • Mechanics: SI unit of acceleration is:", a: "m/s²", opts: ["m/s", "m/s²", "kg·m/s", "N·m"], diff: "easy" },
-        { q: "Science • Gravitation: Gravitational force is attractive between:", a: "Masses", opts: ["Masses", "Charges only", "Poles only", "Photons"], diff: "easy" },
-        { q: "Science • Laws of Motion: Momentum is the product of:", a: "Mass and velocity", opts: ["Mass and velocity", "Force and time", "Mass and acceleration", "Work and energy"], diff: "medium" }
-      ],
-      c10_s_chem_rxn: [
-        { q: "Science • Chemistry: Neutral aqueous solution at 25°C has pH:", a: "7", opts: ["2", "7", "11", "14"], diff: "easy" },
-        { q: "Science • Chemistry: Covalent bonding involves sharing of:", a: "Electron pairs", opts: ["Protons", "Neutrons", "Electron pairs", "Nuclei"], diff: "medium" }
-      ],
-      c10_s_life: [
-        { q: "Science • Biology: Chlorophyll is located inside:", a: "Chloroplasts", opts: ["Mitochondria", "Chloroplasts", "Ribosomes", "Vacuoles"], diff: "easy" },
-        { q: "Science • Genetics: DNA double helix carries:", a: "Genetic information", opts: ["Lipid droplets", "Genetic information", "Bile salts", "Starch"], diff: "medium" }
-      ],
-      c10_s_light: [
-        { q: "Science • Optics & Electricity: SI unit of electric current is:", a: "Ampere", opts: ["Volt", "Ampere", "Ohm", "Watt"], diff: "easy" },
-        { q: "Science • Optics: Bending of light at an interface is:", a: "Refraction", opts: ["Reflection", "Refraction", "Diffraction", "Polarization"], diff: "easy" }
-      ],
-      c11_p_units: [
-        { q: "Physics • Units & Dimensions: Dimensional formula of force is:", a: "[MLT⁻²]", opts: ["[MLT⁻²]", "[ML²T⁻²]", "[ML⁻¹T⁻²]", "[MLT⁻¹]"], diff: "medium" }
-      ],
-      c11_p_grav: [
-        { q: "Physics • Mechanics: Inertia of a body depends on its:", a: "Mass", opts: ["Mass", "Velocity", "Volume", "Shape"], diff: "easy" }
-      ],
-      c11_p_thermo: [
-        { q: "Physics • Thermodynamics: Zeroth law of thermodynamics defines:", a: "Thermal equilibrium / Temperature", opts: ["Thermal equilibrium / Temperature", "Entropy", "Enthalpy", "Work"], diff: "hard" }
-      ],
-      c11_c_mole: [
-        { q: "Chemistry • Atomic Structure: Valence shell electrons determine:", a: "Chemical reactivity & valency", opts: ["Chemical reactivity & valency", "Neutron count", "Nuclear mass", "Boiling point alone"], diff: "medium" }
-      ],
-      c11_c_bond: [
-        { q: "Chemistry • Chemical Bonding: sp³ hybridization has tetrahedral geometry with angle:", a: "109.5°", opts: ["90°", "109.5°", "120°", "180°"], diff: "hard" }
-      ],
-      c11_c_thermo: [
-        { q: "Chemistry • Equilibrium: A catalyst speeds up a reaction by lowering:", a: "Activation energy", opts: ["Activation energy", "Enthalpy change", "Reactant mass", "Equilibrium constant"], diff: "medium" }
-      ],
-      c12_p_elec: [
-        { q: "Physics • Electrostatics: SI unit of capacitance is:", a: "Farad", opts: ["Farad", "Henry", "Tesla", "Weber"], diff: "medium" }
-      ],
-      c12_p_opt: [
-        { q: "Physics • Wave Optics: Interference of light requires:", a: "Coherent sources", opts: ["Coherent sources", "Opaque screens", "High voltage", "Magnetic fields"], diff: "hard" }
-      ],
-      c12_p_mod: [
-        { q: "Physics • Quantum & Nuclei: A discrete packet of electromagnetic energy is a:", a: "Photon", opts: ["Photon", "Phonon", "Positron", "Muon"], diff: "medium" }
-      ],
-      c12_c_sol: [
-        { q: "Chemistry • Solutions: Osmosis is solvent flow across a:", a: "Semi-permeable membrane", opts: ["Semi-permeable membrane", "Metallic conductor", "Vacuum", "Filter paper"], diff: "easy" }
-      ],
-      c12_c_kin: [
-        { q: "Chemistry • Kinetics: First-order reaction rate is proportional to:", a: "Concentration of one reactant", opts: ["Concentration of one reactant", "Square of concentration", "Zero concentration", "Pressure only"], diff: "hard" }
-      ],
-      c12_c_org: [
-        { q: "Chemistry • Organic Chemistry: Aldehydes contain the functional group:", a: "−CHO", opts: ["−CHO", "−OH", "−NH₂", "−COOH"], diff: "medium" }
-      ],
+      c9_s_matter: [{ id: "s9_mt_1", q: "Science • Matter: Sublimation is change of state from solid directly to:", a: "Gas", opts: ["Gas", "Liquid", "Plasma", "Ion"] }],
+      c9_s_cell: [{ id: "s9_cl_1", q: "Science • Cell Biology: Which organelle is the powerhouse of the cell?", a: "Mitochondria", opts: ["Ribosome", "Mitochondria", "Lysosome", "Golgi apparatus"] }],
+      c9_s_motion: [{ id: "s9_mo_1", q: "Science • Mechanics: SI unit of acceleration is:", a: "m/s²", opts: ["m/s", "m/s²", "kg·m/s", "N·m"] }],
+      c10_s_chem_rxn: [{ id: "s10_ch_1", q: "Science • Chemistry: Neutral aqueous solution at 25°C has pH:", a: "7", opts: ["2", "7", "11", "14"] }],
+      c10_s_life: [{ id: "s10_lf_1", q: "Science • Biology: Chlorophyll is located inside:", a: "Chloroplasts", opts: ["Mitochondria", "Chloroplasts", "Ribosomes", "Vacuoles"] }],
+      c10_s_light: [{ id: "s10_lt_1", q: "Science • Optics & Electricity: SI unit of electric current is:", a: "Ampere", opts: ["Volt", "Ampere", "Ohm", "Watt"] }],
+      c11_p_units: [{ id: "p11_un_1", q: "Physics • Units & Dimensions: Dimensional formula of force is:", a: "[MLT⁻²]", opts: ["[MLT⁻²]", "[ML²T⁻²]", "[ML⁻¹T⁻²]", "[MLT⁻¹]"] }],
+      c11_p_grav: [{ id: "p11_gr_1", q: "Physics • Mechanics: Inertia of a body depends on its:", a: "Mass", opts: ["Mass", "Velocity", "Volume", "Shape"] }],
+      c11_p_thermo: [{ id: "p11_th_1", q: "Physics • Thermodynamics: Zeroth law of thermodynamics defines:", a: "Thermal equilibrium / Temperature", opts: ["Thermal equilibrium / Temperature", "Entropy", "Enthalpy", "Work"] }],
+      c11_c_mole: [{ id: "c11_ml_1", q: "Chemistry • Atomic Structure: Valence shell electrons determine:", a: "Chemical reactivity & valency", opts: ["Chemical reactivity & valency", "Neutron count", "Nuclear mass", "Boiling point alone"] }],
+      c11_c_bond: [{ id: "c11_bd_1", q: "Chemistry • Chemical Bonding: sp³ hybridization has tetrahedral geometry with angle:", a: "109.5°", opts: ["90°", "109.5°", "120°", "180°"] }],
+      c11_c_thermo: [{ id: "c11_eq_1", q: "Chemistry • Equilibrium: A catalyst speeds up a reaction by lowering:", a: "Activation energy", opts: ["Activation energy", "Enthalpy change", "Reactant mass", "Equilibrium constant"] }],
+      c12_p_elec: [{ id: "p12_el_1", q: "Physics • Electrostatics: SI unit of capacitance is:", a: "Farad", opts: ["Farad", "Henry", "Tesla", "Weber"] }],
+      c12_p_opt: [{ id: "p12_op_1", q: "Physics • Wave Optics: Interference of light requires:", a: "Coherent sources", opts: ["Coherent sources", "Opaque screens", "High voltage", "Magnetic fields"] }],
+      c12_p_mod: [{ id: "p12_md_1", q: "Physics • Quantum & Nuclei: A discrete packet of electromagnetic energy is a:", a: "Photon", opts: ["Photon", "Phonon", "Positron", "Muon"] }],
+      c12_c_sol: [{ id: "c12_sl_1", q: "Chemistry • Solutions: Osmosis is solvent flow across a:", a: "Semi-permeable membrane", opts: ["Semi-permeable membrane", "Metallic conductor", "Vacuum", "Filter paper"] }],
+      c12_c_kin: [{ id: "c12_kn_1", q: "Chemistry • Kinetics: First-order reaction rate is proportional to:", a: "Concentration of one reactant", opts: ["Concentration of one reactant", "Square of concentration", "Zero concentration", "Pressure only"] }],
+      c12_c_org: [{ id: "c12_or_1", q: "Chemistry • Organic Chemistry: Aldehydes contain the functional group:", a: "−CHO", opts: ["−CHO", "−OH", "−NH₂", "−COOH"] }],
 
-      // English Grammar
-      c9_g_tense: [
-        { q: "English Grammar • Tenses: She _____ to school every morning.", a: "goes", opts: ["go", "goes", "going", "gone"], diff: "easy" },
-        { q: "English Grammar • Modals: You _____ follow traffic rules strictly.", a: "must", opts: ["must", "might", "could", "used to"], diff: "easy" },
-        { q: "English Grammar • Tenses: By next June, they _____ the bridge.", a: "will have completed", opts: ["will have completed", "complete", "had complete", "are completing"], diff: "hard" }
-      ],
-      c9_g_voice: [
-        { q: "English Grammar • Active & Passive Voice: Passive of 'The chef cooks pasta' is:", a: "Pasta is cooked by the chef.", opts: ["Pasta is cooked by the chef.", "Pasta was cooked by the chef.", "Pasta cooked by the chef.", "Pasta is cooking by chef."], diff: "easy" },
-        { q: "English Grammar • Direct & Indirect Speech: He said, 'I am ready.' Indirect:", a: "He said that he was ready.", opts: ["He said that he was ready.", "He said that he is ready.", "He asked if he was ready.", "He told he ready."], diff: "medium" }
-      ],
-      c10_g_det: [
-        { q: "English Grammar • Articles & Determiners: He is _____ honest officer.", a: "an", opts: ["a", "an", "the", "few"], diff: "easy" },
-        { q: "English Grammar • Subject-Verb Concord: Neither of the statements _____ true.", a: "is", opts: ["are", "is", "were", "have"], diff: "medium" }
-      ],
-      c10_g_clause: [
-        { q: "English Grammar • Relative Clauses: This is the book _____ I bought yesterday.", a: "which / that", opts: ["which / that", "who", "whom", "whose"], diff: "easy" },
-        { q: "English Grammar • Conditionals: If it rains, we _____ stay indoors.", a: "will", opts: ["will", "were", "had", "did"], diff: "easy" }
-      ],
-      bank_eng_top: [
-        { q: "English Grammar • Prepositions: She is senior _____ me in service.", a: "to", opts: ["than", "to", "from", "with"], diff: "easy" }
-      ],
-      ssc_eng_gk: [
-        { q: "English Grammar • Vocabulary & Semantics: Synonym of 'BENEVOLENT' is:", a: "Kind and charitable", opts: ["Kind and charitable", "Hostile", "Indifferent", "Cruel"], diff: "medium" }
-      ],
-      govt_eng_top: [
-        { q: "English Grammar • Antonyms: Antonym of 'TRANSPARENT' is:", a: "Opaque", opts: ["Clear", "Opaque", "Lucid", "Translucent"], diff: "easy" }
-      ],
+      c9_g_tense: [{ id: "g9_tn_1", q: "English Grammar • Tenses: She _____ to school every morning.", a: "goes", opts: ["go", "goes", "going", "gone"] }],
+      c9_g_voice: [{ id: "g9_vc_1", q: "English Grammar • Active & Passive Voice: Passive of 'The chef cooks pasta' is:", a: "Pasta is cooked by the chef.", opts: ["Pasta is cooked by the chef.", "Pasta was cooked by the chef.", "Pasta cooked by the chef.", "Pasta is cooking by chef."] }],
+      c10_g_det: [{ id: "g10_dt_1", q: "English Grammar • Articles & Determiners: He is _____ honest officer.", a: "an", opts: ["a", "an", "the", "few"] }],
+      c10_g_clause: [{ id: "g10_cl_1", q: "English Grammar • Relative Clauses: This is the book _____ I bought yesterday.", a: "which / that", opts: ["which / that", "who", "whom", "whose"] }],
+      bank_eng_top: [{ id: "bnk_eg_1", q: "Banking English • Prepositions: She is senior _____ me in service.", a: "to", opts: ["than", "to", "from", "with"] }],
+      ssc_eng_gk: [{ id: "ssc_eg_1", q: "SSC English • Synonyms: Synonym of 'BENEVOLENT' is:", a: "Kind and charitable", opts: ["Kind and charitable", "Hostile", "Indifferent", "Cruel"] }],
+      govt_eng_top: [{ id: "gvt_eg_1", q: "Govt. English • Antonyms: Antonym of 'TRANSPARENT' is:", a: "Opaque", opts: ["Clear", "Opaque", "Lucid", "Translucent"] }],
 
-      // Competitive, Current Affairs & Global
-      bank_quant_di: [{ q: "Banking Quant: 20% of 250 is:", a: "50", opts: ["40", "50", "60", "75"], diff: "easy" }],
-      bank_logic_fin: [{ q: "Banking Reasoning: If A > B and B > C, then:", a: "A > C", opts: ["A > C", "C > A", "A = C", "Cannot relate"], diff: "easy" }],
-      bank_fin_aware: [{ q: "Banking Awareness: Repo rate is set by:", a: "Reserve Bank of India (RBI)", opts: ["Reserve Bank of India (RBI)", "SEBI", "IRDAI", "NABARD"], diff: "easy" }],
-      upsc_const: [{ q: "UPSC Polity: Habeas Corpus protects against:", a: "Unlawful detention", opts: ["Unlawful detention", "Tax evasion", "Copyright theft", "Defamation"], diff: "medium" }],
-      upsc_eco_env: [{ q: "UPSC Economy: Fiscal deficit measures gap between:", a: "Total expenditure & non-debt receipts", opts: ["Total expenditure & non-debt receipts", "Exports & imports", "Gold & currency", "Assets & equity"], diff: "hard" }],
-      upsc_his_env: [{ q: "UPSC Ecology: Ramsar Convention focuses on:", a: "Conservation of wetlands", opts: ["Conservation of wetlands", "Deep sea mining", "Space debris", "Nuclear fusion"], diff: "easy" }],
-      upsc_csat_top: [{ q: "UPSC CSAT: Average of 10, 20, and 30 is:", a: "20", opts: ["15", "20", "25", "30"], diff: "easy" }],
-      ssc_quant_alg: [{ q: "SSC Algebra: If x + 1/x = 4, then x² + 1/x² equals:", a: "14", opts: ["12", "14", "16", "18"], diff: "medium" }],
-      ssc_reason_top: [{ q: "SSC Reasoning: Next number in 2, 6, 12, 20, ? is:", a: "30", opts: ["26", "28", "30", "32"], diff: "easy" }],
-      ssc_gk_top: [{ q: "SSC Geography: Standard Meridian of India is:", a: "82°30' E", opts: ["82°30' E", "75° E", "90° E", "68° E"], diff: "easy" }],
-      rrb_math_logic: [{ q: "RRB Maths: Speed of a train covering 180m in 9s is:", a: "20 m/s", opts: ["15 m/s", "20 m/s", "25 m/s", "30 m/s"], diff: "easy" }],
-      rrb_reason_top: [{ q: "RRB Reasoning: Clock hands at 3:00 form an angle of:", a: "90°", opts: ["60°", "90°", "120°", "180°"], diff: "easy" }],
-      rrb_ga_sci: [{ q: "RRB Science: SI unit of power is:", a: "Watt", opts: ["Joule", "Watt", "Newton", "Pascal"], diff: "easy" }],
-      rrb_ga_top: [{ q: "RRB GA: Headquarters of Indian Railways board is in:", a: "New Delhi", opts: ["New Delhi", "Mumbai", "Chennai", "Kolkata"], diff: "easy" }],
-      govt_gs_pol: [{ q: "Govt. Polity: Fundamental Rights are in Part:", a: "Part III", opts: ["Part II", "Part III", "Part IV", "Part V"], diff: "easy" }],
-      govt_quant_eng: [{ q: "Govt. Quant: 15% of 200 equals:", a: "30", opts: ["20", "25", "30", "35"], diff: "easy" }],
-      govt_sci_top: [{ q: "Govt. Science: Vitamin C deficiency causes:", a: "Scurvy", opts: ["Rickets", "Scurvy", "Beriberi", "Goitre"], diff: "easy" }],
-      ca_sci_eco: [{ q: `Current Affairs (${DAILY_CA_DATE}): Clean energy grids focus on:`, a: "Grid stability & lower emissions", opts: ["Grid stability & lower emissions", "Higher coal burn", "Offline isolation", "Higher waste"], diff: "easy" }],
-      ca_intl_env: [{ q: `Current Affairs (${DAILY_CA_DATE}): International climate accords target:`, a: "Emission reduction & resilience", opts: ["Emission reduction & resilience", "Deforestation", "Zero data", "Unchecked runoff"], diff: "easy" }],
-      gl_eng_main: [{ q: "Engineering: Stress is defined as internal restoring force per unit:", a: "Cross-sectional area", opts: ["Cross-sectional area", "Volume", "Time", "Temperature"], diff: "medium" }],
-      gl_med_main: [{ q: "Medical: Structural and functional unit of the kidney is the:", a: "Nephron", opts: ["Nephron", "Neuron", "Alveolus", "Osteon"], diff: "easy" }],
-      gl_mgt_main: [{ q: "Management: SWOT analysis evaluates Strengths, Weaknesses, Opportunities &", a: "Threats", opts: ["Threats", "Taxes", "Tariffs", "Tickets"], diff: "easy" }],
-      gl_tech_main: [{ q: "Tech: Binary search operates on sorted data in:", a: "O(log n) time", opts: ["O(log n) time", "O(n²) time", "O(n!) time", "O(1) for unsorted"], diff: "medium" }]
+      bank_logic_fin: [{ id: "bnk_rs_1", q: "Banking Reasoning • Inequality: If A > B and B > C, then:", a: "A > C", opts: ["A > C", "C > A", "A = C", "Cannot relate"] }],
+      ssc_reason_top: [{ id: "ssc_rs_1", q: "SSC Reasoning • Number Series: Next number in 2, 6, 12, 20, ? is:", a: "30", opts: ["26", "28", "30", "32"] }],
+      rrb_reason_top: [{ id: "rrb_rs_1", q: "RRB Reasoning • Clocks: Clock hands at 3:00 form an angle of:", a: "90°", opts: ["60°", "90°", "120°", "180°"] }],
+
+      bank_quant_di: [{ id: "bnk_qn_1", q: "Banking Quant: 20% of 250 is:", a: "50", opts: ["40", "50", "60", "75"] }],
+      bank_fin_aware: [{ id: "bnk_aw_1", q: "Banking Awareness: Repo rate is set by:", a: "Reserve Bank of India (RBI)", opts: ["Reserve Bank of India (RBI)", "SEBI", "IRDAI", "NABARD"] }],
+      upsc_const: [{ id: "upsc_cn_1", q: "UPSC Polity: Habeas Corpus protects against:", a: "Unlawful detention", opts: ["Unlawful detention", "Tax evasion", "Copyright theft", "Defamation"] }],
+      upsc_eco_env: [{ id: "upsc_ec_1", q: "UPSC Economy: Fiscal deficit measures gap between:", a: "Total expenditure & non-debt receipts", opts: ["Total expenditure & non-debt receipts", "Exports & imports", "Gold & currency", "Assets & equity"] }],
+      upsc_his_env: [{ id: "upsc_ev_1", q: "UPSC Ecology: Ramsar Convention focuses on:", a: "Conservation of wetlands", opts: ["Conservation of wetlands", "Deep sea mining", "Space debris", "Nuclear fusion"] }],
+      upsc_csat_top: [{ id: "upsc_cs_1", q: "UPSC CSAT: Average of 10, 20, and 30 is:", a: "20", opts: ["15", "20", "25", "30"] }],
+      ssc_quant_alg: [{ id: "ssc_qn_1", q: "SSC Algebra: If x + 1/x = 4, then x² + 1/x² equals:", a: "14", opts: ["12", "14", "16", "18"] }],
+      ssc_gk_top: [{ id: "ssc_gk_1", q: "SSC Geography: Standard Meridian of India is:", a: "82°30' E", opts: ["82°30' E", "75° E", "90° E", "68° E"] }],
+      rrb_math_logic: [{ id: "rrb_mt_1", q: "RRB Maths: Speed of a train covering 180m in 9s is:", a: "20 m/s", opts: ["15 m/s", "20 m/s", "25 m/s", "30 m/s"] }],
+      rrb_ga_sci: [{ id: "rrb_sc_1", q: "RRB Science: SI unit of power is:", a: "Watt", opts: ["Joule", "Watt", "Newton", "Pascal"] }],
+      rrb_ga_top: [{ id: "rrb_ga_1", q: "RRB GA: Headquarters of Indian Railways board is in:", a: "New Delhi", opts: ["New Delhi", "Mumbai", "Chennai", "Kolkata"] }],
+      govt_gs_pol: [{ id: "gvt_pl_1", q: "Govt. Polity: Fundamental Rights are in Part:", a: "Part III", opts: ["Part II", "Part III", "Part IV", "Part V"] }],
+      govt_quant_eng: [{ id: "gvt_qn_1", q: "Govt. Quant: 15% of 200 equals:", a: "30", opts: ["20", "25", "30", "35"] }],
+      govt_sci_top: [{ id: "gvt_sc_1", q: "Govt. Science: Vitamin C deficiency causes:", a: "Scurvy", opts: ["Rickets", "Scurvy", "Beriberi", "Goitre"] }],
+      ca_sci_eco: [{ id: "ca_ec_1", q: `Current Affairs (${DAILY_CA_DATE}): Clean energy grids focus on:`, a: "Grid stability & lower emissions", opts: ["Grid stability & lower emissions", "Higher coal burn", "Offline isolation", "Higher waste"] }],
+      ca_intl_env: [{ id: "ca_en_1", q: `Current Affairs (${DAILY_CA_DATE}): International climate accords target:`, a: "Emission reduction & resilience", opts: ["Emission reduction & resilience", "Deforestation", "Zero data", "Unchecked runoff"] }],
+      gl_eng_main: [{ id: "gl_en_1", q: "Engineering: Stress is defined as internal restoring force per unit:", a: "Cross-sectional area", opts: ["Cross-sectional area", "Volume", "Time", "Temperature"] }],
+      gl_med_main: [{ id: "gl_md_1", q: "Medical: Structural and functional unit of the kidney is the:", a: "Nephron", opts: ["Nephron", "Neuron", "Alveolus", "Osteon"] }],
+      gl_mgt_main: [{ id: "gl_mg_1", q: "Management: SWOT analysis evaluates Strengths, Weaknesses, Opportunities &", a: "Threats", opts: ["Threats", "Taxes", "Tariffs", "Tickets"] }],
+      gl_tech_main: [{ id: "gl_tc_1", q: "Tech: Binary search operates on sorted data in:", a: "O(log n) time", opts: ["O(log n) time", "O(n²) time", "O(n!) time", "O(1) for unsorted"] }]
     };
 
-    // Per-subject usedQuestions map: usedQuestionsBySubject[domainKey] = Set<signature>
+    const subjectQueues = {};
     const usedQuestionsBySubject = {};
+    let dynamicCounter = 1;
 
-    function getSubjectDomainKey() {
-      return `${activeTrack}::${selectedSubjectKey}`;
+    function getConstantSubjectDomainKey() {
+      return lockedSubjectDomainKey || `${activeTrack}::${selectedSubjectKey}`;
     }
 
-    function getSubjectUsedSet(domainKey = getSubjectDomainKey()) {
+    function getSubjectUsedSet(domainKey) {
       if (!usedQuestionsBySubject[domainKey]) {
         usedQuestionsBySubject[domainKey] = new Set();
       }
       return usedQuestionsBySubject[domainKey];
     }
 
-    function resetAllUsedQuestions() {
-      Object.keys(usedQuestionsBySubject).forEach((k) => {
-        delete usedQuestionsBySubject[k];
-      });
+    function resetAllSubjectPools() {
+      Object.keys(subjectQueues).forEach((k) => delete subjectQueues[k]);
+      Object.keys(usedQuestionsBySubject).forEach((k) => delete usedQuestionsBySubject[k]);
+      dynamicCounter = 1;
     }
 
-    function shuffleFour(arr) {
+    function shuffleArray(arr) {
       const copy = Array.isArray(arr) ? [...arr] : [];
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -1964,133 +1809,122 @@
       return copy;
     }
 
-    let level = 1, wrongTries = 0, maxWrongTries = 3, freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
-    let timeLeft = QUESTION_DURATION_SEC, timerInterval = null;
-    let isPaused = false, isEvaluatingAnswer = false;
-    let currentAnswer = "", currentOptions = [], selectedOptionIndex = null;
-    let currentQuestionObj = null, questionStartTime = 0, speedStreak = 0, maxSpeedStreak = 0;
-    let runEarnedPts = 0, correctCountRun = 0, totalAnsweredRun = 0, fastCountRun = 0;
-    let chMyScore = 0, chOppScore = 0, chQuestionIdx = 1;
-    const CHALLENGE_MAX_Q = 5;
-    let attemptedQuestionsLog = [], soundEnabled = true, audioCtx = null;
+    // Generates fresh dynamic questions strictly within the constant subject
+    function generateDynamicSubjectQuestion(subjectKey, subjLabel, step) {
+      if (subjectKey === "grammar" || subjectKey.endsWith("_eng")) {
+        const prompts = [
+          { q: `English Grammar [Dynamic #${step}]: Choose correct verb for 'He _____ daily':`, a: "exercises", opts: ["exercises", "exercise", "exercising", "exercised"] },
+          { q: `English Grammar [Dynamic #${step}]: Choose plural of 'Criterion':`, a: "Criteria", opts: ["Criteria", "Criterions", "Criterias", "Criteri"] },
+          { q: `English Grammar [Dynamic #${step}]: Synonym of 'RAPID' is:`, a: "Swift", opts: ["Swift", "Slow", "Dull", "Late"] },
+          { q: `English Grammar [Dynamic #${step}]: Antonym of 'CONSTRUCT' is:`, a: "Demolish", opts: ["Demolish", "Build", "Create", "Form"] }
+        ];
+        const p = prompts[(step - 1) % prompts.length];
+        return { id: `dyn_${subjectKey}_${step}`, q: p.q, a: p.a, opts: p.opts };
+      }
 
-    function getEffectiveAdaptiveDiff() {
-      const order = ["easy", "medium", "hard"];
-      let idx = order.indexOf(selectedDifficulty);
-      if (idx < 0) idx = 0;
-      if (speedStreak >= 3 && idx < 2) idx++;
-      else if (wrongTries >= 2 && idx > 0) idx--;
-      return order[idx];
+      if (subjectKey.includes("reason") || subjectKey.includes("logic")) {
+        const start = (step % 9) + 2;
+        const diff = (step % 4) + 2;
+        const n1 = start, n2 = n1 + diff, n3 = n2 + diff, ans = n3 + diff;
+        return {
+          id: `dyn_${subjectKey}_${step}`,
+          q: `Reasoning [Dynamic #${step}]: Complete series ${n1}, ${n2}, ${n3}, ?`,
+          a: String(ans),
+          opts: [String(ans), String(ans + diff), String(ans - 1), String(ans + 3)]
+        };
+      }
+
+      if (subjectKey === "science" || subjectKey === "physics" || subjectKey === "chemistry" || subjectKey.endsWith("_sci")) {
+        const prompts = [
+          { q: `Science [Dynamic #${step}]: Chemical symbol of Potassium is:`, a: "K", opts: ["K", "P", "Pt", "Po"] },
+          { q: `Science [Dynamic #${step}]: SI unit of work and energy is:`, a: "Joule", opts: ["Joule", "Watt", "Pascal", "Ampere"] },
+          { q: `Science [Dynamic #${step}]: Gas essential for aerobic respiration is:`, a: "Oxygen", opts: ["Oxygen", "Argon", "Neon", "Helium"] },
+          { q: `Science [Dynamic #${step}]: Speed of light in vacuum is approx.:`, a: "3 × 10⁸ m/s", opts: ["3 × 10⁸ m/s", "3 × 10⁵ m/s", "1.5 × 10⁶ m/s", "9.8 m/s"] }
+        ];
+        const p = prompts[(step - 1) % prompts.length];
+        return { id: `dyn_${subjectKey}_${step}`, q: p.q, a: p.a, opts: p.opts };
+      }
+
+      if (subjectKey === "maths" || subjectKey.includes("quant") || subjectKey.includes("csat") || subjectKey.endsWith("_math")) {
+        const aVal = step * 3 + 4;
+        const bVal = step * 2 + 5;
+        const sum = aVal + bVal;
+        return {
+          id: `dyn_${subjectKey}_${step}`,
+          q: `Maths [Dynamic #${step}]: Solve ${aVal} + ${bVal}`,
+          a: String(sum),
+          opts: [String(sum), String(sum + 2), String(sum - 2), String(sum + 4)]
+        };
+      }
+
+      const prompts = [
+        { q: `${subjLabel} [Dynamic #${step}]: Core focus of ${subjLabel} is:`, a: "Structured analysis & verified facts", opts: ["Structured analysis & verified facts", "Guesswork", "Random choice", "Ignoring evidence"] },
+        { q: `${subjLabel} [Dynamic #${step}]: Key practice in ${subjLabel} is:`, a: "Concept accuracy & systematic review", opts: ["Concept accuracy & systematic review", "Rote guessing", "Skipping basics", "Unverified claims"] }
+      ];
+      const p = prompts[(step - 1) % prompts.length];
+      return { id: `dyn_${subjectKey}_${step}`, q: p.q, a: p.a, opts: p.opts };
     }
 
-    // Strictly gathers questions belonging only to selectedSubjectKey
-    function getStrictSubjectPool(subjectKey, topicKey) {
+    function getConstantSubjectPool(subjectKey, topicKey, subjLabel) {
       const subjMap = getActiveSubjectsMap();
       const subjInfo = subjMap[subjectKey];
       const topicKeys = subjInfo && Array.isArray(subjInfo.topics)
         ? subjInfo.topics.map((t) => t.key)
         : [topicKey];
 
-      const primaryQs = Array.isArray(TOPIC_QUESTION_BANK[topicKey]) ? TOPIC_QUESTION_BANK[topicKey] : [];
-      const siblingQs = topicKeys
-        .filter((k) => k !== topicKey)
-        .flatMap((k) => (Array.isArray(TOPIC_QUESTION_BANK[k]) ? TOPIC_QUESTION_BANK[k] : []));
+      const bankItems = topicKeys.flatMap((tKey) =>
+        (Array.isArray(TOPIC_QUESTION_BANK[tKey]) ? TOPIC_QUESTION_BANK[tKey] : []).map((item, idx) => ({
+          ...item,
+          id: item.id || `${tKey}::${idx}`
+        }))
+      );
 
-      return [...primaryQs, ...siblingQs];
+      // Add fresh dynamic items for this constant subject so questions keep changing without repeat
+      const generatedItems = [];
+      for (let i = 0; i < 4; i++) {
+        generatedItems.push(generateDynamicSubjectQuestion(subjectKey, subjLabel, dynamicCounter++));
+      }
+
+      const deduped = new Map();
+      for (const item of [...bankItems, ...generatedItems]) {
+        const key = `${item.q.trim().toLowerCase()}||${String(item.a).trim().toLowerCase()}`;
+        if (!deduped.has(key)) deduped.set(key, item);
+      }
+      return Array.from(deduped.values());
     }
 
-    // Subject-matched generator when a subject's static pool is exhausted or needs fresh items
-    function buildDomainStrictAdaptiveQuestion(subjectKey, subjName, effDiff, idx) {
-      if (subjectKey === "grammar" || subjectKey.endsWith("_eng")) {
-        const bank = [
-          { q: `Grammar (${effDiff.toUpperCase()}) #${idx}: Past participle of 'write' is:`, a: "written", opts: ["wrote", "written", "writing", "writed"] },
-          { q: `Grammar (${effDiff.toUpperCase()}) #${idx}: Adverb in 'She spoke softly' is:`, a: "softly", opts: ["She", "spoke", "softly", "none"] },
-          { q: `Grammar (${effDiff.toUpperCase()}) #${idx}: Plural of 'analysis' is:`, a: "analyses", opts: ["analysises", "analyses", "analysae", "analysi"] },
-          { q: `Grammar (${effDiff.toUpperCase()}) #${idx}: Modal for strict duty: 'Citizens _____ obey law.'`, a: "must", opts: ["must", "might", "could", "would"] }
-        ];
-        return bank[(idx - 1) % bank.length];
-      }
-
-      if (subjectKey === "science" || subjectKey === "physics" || subjectKey === "chemistry" || subjectKey.endsWith("_sci")) {
-        const bank = [
-          { q: `Science (${effDiff.toUpperCase()}) #${idx}: SI unit of frequency is:`, a: "Hertz (Hz)", opts: ["Hertz (Hz)", "Pascal (Pa)", "Joule (J)", "Newton (N)"] },
-          { q: `Science (${effDiff.toUpperCase()}) #${idx}: Chemical symbol of Sodium is:`, a: "Na", opts: ["So", "Na", "Sd", "Sn"] },
-          { q: `Science (${effDiff.toUpperCase()}) #${idx}: Osmosis moves solvent from:`, a: "Lower to higher solute concentration", opts: ["Lower to higher solute concentration", "Higher to lower solute concentration", "Solid to gas", "Core to crust"] },
-          { q: `Science (${effDiff.toUpperCase()}) #${idx}: Boiling point of pure water at 1 atm is:`, a: "100°C", opts: ["100°C", "80°C", "90°C", "120°C"] }
-        ];
-        return bank[(idx - 1) % bank.length];
-      }
-
-      if (subjectKey === "maths" || subjectKey.includes("quant") || subjectKey.includes("csat") || subjectKey.endsWith("_math")) {
-        const mult = effDiff === "hard" ? 3 : effDiff === "medium" ? 2 : 1;
-        const aVal = idx * 2 + mult * 3;
-        const bVal = idx * 3 + mult * 2;
-        const ans = String(aVal + bVal);
-        const n = Number(ans);
-        return {
-          q: `Maths (${effDiff.toUpperCase()}) #${idx}: Calculate ${aVal} + ${bVal}`,
-          a: ans,
-          opts: [String(n), String(n + 2), String(n - 2), String(n + 5)]
-        };
-      }
-
-      const bank = [
-        { q: `${subjName} (${effDiff.toUpperCase()}) #${idx}: Core focus of ${subjName} is:`, a: "Structured analysis & verified facts", opts: ["Structured analysis & verified facts", "Unverified guesswork", "Random selection", "Ignoring evidence"] },
-        { q: `${subjName} (${effDiff.toUpperCase()}) #${idx}: Key skill in ${subjName} is:`, a: "Concept clarity & accurate application", opts: ["Concept clarity & accurate application", "Rote guessing", "Ignoring definitions", "Skipping fundamentals"] }
-      ];
-      return bank[(idx - 1) % bank.length];
-    }
-
-    function pickUniqueAdaptiveQuestion() {
-      const effDiff = getEffectiveAdaptiveDiff();
-      const domainKey = getSubjectDomainKey();
+    // Picks a unique question for the constant subject; resets & reshuffles ONLY this subject when exhausted
+    function pickConstantSubjectDynamicQuestion() {
+      const domainKey = getConstantSubjectDomainKey();
       const usedSet = getSubjectUsedSet(domainKey);
-
       const subjMap = getActiveSubjectsMap();
-      const subjInfo = subjMap[selectedSubjectKey] || { label: selectedSubjectKey.toUpperCase() };
+      const subjInfo = subjMap[selectedSubjectKey] || { label: selectedSubjectKey };
       const subjLabel = subjInfo.label;
 
-      // 1. Strict filter by selectedSubjectKey (its topics) and difficulty
-      const subjectPool = getStrictSubjectPool(selectedSubjectKey, selectedTopicKey);
-      const diffMatched = subjectPool.filter((item) => !item.diff || item.diff === effDiff);
-      const candidates = diffMatched.length > 0 ? diffMatched : subjectPool;
+      if (!Array.isArray(subjectQueues[domainKey]) || subjectQueues[domainKey].length === 0) {
+        const pool = getConstantSubjectPool(selectedSubjectKey, selectedTopicKey, subjLabel);
+        let unseen = pool.filter((item) => !usedSet.has(item.id));
 
-      // 2. Filter out questions already asked in THIS subject
-      let unseen = candidates.filter((item) => !usedSet.has(`${item.q}::${item.a}`));
-
-      // 3. When all unique questions for THIS subject are used, reset ONLY this subject's set and shuffle again
-      if (unseen.length === 0) {
-        usedSet.clear();
-        const reshuffled = shuffleFour(candidates);
-        if (reshuffled.length > 0) {
-          const pick = reshuffled[0];
-          usedSet.add(`${pick.q}::${pick.a}`);
-          showToast(`🔁 Reshuffled ${subjLabel} pool (only ${subjLabel} reset)`);
-          return {
-            tag: `${subjLabel} • ${effDiff.toUpperCase()}`,
-            html: pick.q,
-            answer: pick.a,
-            opts: shuffleFour(pick.opts)
-          };
+        if (unseen.length === 0) {
+          usedSet.clear();
+          unseen = pool.map(() => generateDynamicSubjectQuestion(selectedSubjectKey, subjLabel, dynamicCounter++));
+          showToast(`🔁 ${subjLabel} pool reset & dynamically refreshed!`);
         }
 
-        const gen = buildDomainStrictAdaptiveQuestion(selectedSubjectKey, subjLabel, effDiff, 1);
-        usedSet.add(`${gen.q}::${gen.a}`);
-        return {
-          tag: `${subjLabel} • ${effDiff.toUpperCase()}`,
-          html: gen.q,
-          answer: gen.a,
-          opts: shuffleFour(gen.opts)
-        };
+        subjectQueues[domainKey] = shuffleArray(unseen);
       }
 
-      const pick = unseen[Math.floor(Math.random() * unseen.length)];
-      usedSet.add(`${pick.q}::${pick.a}`);
+      let nextItem = subjectQueues[domainKey].pop();
+      if (!nextItem || usedSet.has(nextItem.id)) {
+        nextItem = generateDynamicSubjectQuestion(selectedSubjectKey, subjLabel, dynamicCounter++);
+      }
+
+      usedSet.add(nextItem.id);
       return {
-        tag: `${subjLabel} • ${effDiff.toUpperCase()}`,
-        html: pick.q,
-        answer: pick.a,
-        opts: shuffleFour(pick.opts)
+        tag: `${subjLabel} • Constant`,
+        html: nextItem.q,
+        answer: nextItem.a,
+        opts: shuffleArray(nextItem.opts)
       };
     }
 
@@ -2099,7 +1933,7 @@
       const subjInfo = subjMap[selectedSubjectKey] || { label: selectedSubjectKey };
       const topicObj = (subjInfo.topics || []).find((t) => t.key === selectedTopicKey);
       const topicLabel = topicObj ? topicObj.label : selectedTopicKey;
-      const sampleQs = (TOPIC_QUESTION_BANK[selectedTopicKey] || []).slice(0, 4);
+      const sampleQs = (TOPIC_QUESTION_BANK[selectedTopicKey] || []).slice(0, 6);
 
       const qBullets = sampleQs.length
         ? sampleQs.map((item) => `<li><b>Q:</b> ${item.q}<br><b>Answer:</b> ${item.a}</li>`).join("")
@@ -2118,7 +1952,7 @@
       </head>
       <body>
         <h1>⚡ Math_PUzz Study Notes</h1>
-        <p><b>Subject:</b> ${subjInfo.label} | <b>Topic:</b> ${topicLabel} | <b>Level:</b> ${selectedKnowledgeLevel.toUpperCase()}</p>
+        <p><b>Subject:</b> ${subjInfo.label} | <b>Topic:</b> ${topicLabel}</p>
         <div class="box"><ul>${qBullets}</ul></div>
         <script>window.print();<\/script>
       </body>
@@ -2133,6 +1967,16 @@
         alert("Please allow pop-ups to open printable notes.");
       }
     }
+
+    let level = 1, wrongTries = 0, maxWrongTries = 3, freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
+    let timeLeft = QUESTION_DURATION_SEC, timerInterval = null;
+    let isPaused = false, isEvaluatingAnswer = false;
+    let currentAnswer = "", currentOptions = [], selectedOptionIndex = null;
+    let currentQuestionObj = null, questionStartTime = 0, speedStreak = 0, maxSpeedStreak = 0;
+    let runEarnedPts = 0, correctCountRun = 0, totalAnsweredRun = 0, fastCountRun = 0;
+    let chMyScore = 0, chOppScore = 0, chQuestionIdx = 1;
+    const CHALLENGE_MAX_Q = 5;
+    let attemptedQuestionsLog = [], soundEnabled = true, audioCtx = null;
 
     function initAudio() {
       try {
@@ -2165,6 +2009,7 @@
 
     function goToHomePage() {
       clearInterval(timerInterval);
+      lockedSubjectDomainKey = null;
       isPaused = false; isEvaluatingAnswer = false;
       document.getElementById("pauseBtn").classList.add("hidden");
       document.getElementById("quizHubPage").classList.add("hidden");
@@ -2175,6 +2020,7 @@
     }
 
     function proceedToQuizHub() {
+      lockedSubjectDomainKey = null;
       document.getElementById("introAuthPage").classList.add("hidden");
       document.getElementById("gameScreen").classList.add("hidden");
       document.getElementById("gameOverScreen").classList.add("hidden");
@@ -2185,6 +2031,7 @@
 
     function goToQuizHub() {
       clearInterval(timerInterval);
+      lockedSubjectDomainKey = null;
       isPaused = false;
       document.getElementById("pauseBtn").classList.add("hidden");
       proceedToQuizHub();
@@ -2193,7 +2040,7 @@
     function saveWallet() {
       walletState.joiningPoints = roundPts(walletState.joiningPoints);
       walletState.earnedPoints = roundPts(walletState.earnedPoints);
-      SafeStorage.setItem("mathPuzzWalletV13", JSON.stringify(walletState));
+      SafeStorage.setItem("mathPuzzWalletV17", JSON.stringify(walletState));
       updateHubAndAuthUI();
       refreshLeaderboard();
     }
@@ -2201,7 +2048,8 @@
     function startFreshSession() {
       initAudio();
       clearInterval(timerInterval);
-      resetAllUsedQuestions();
+      resetAllSubjectPools();
+      lockedSubjectDomainKey = `${activeTrack}::${selectedSubjectKey}`;
       attemptedQuestionsLog = [];
       level = 1; wrongTries = 0; maxWrongTries = 3;
       freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
@@ -2242,8 +2090,9 @@
     }
 
     function generateQuestion() {
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-      const obj = pickUniqueAdaptiveQuestion();
+      const obj = pickConstantSubjectDynamicQuestion();
+      if (!obj) return;
+
       currentQuestionObj = obj;
       currentAnswer = obj.answer;
       currentOptions = obj.opts;
@@ -2252,7 +2101,7 @@
       questionStartTime = Date.now();
 
       document.getElementById("qTopicChip").textContent = obj.tag;
-      document.getElementById("qWeightBadge").textContent = diffCfg.badge;
+      document.getElementById("qWeightBadge").textContent = "Dynamic • Zero-Repeat";
       document.getElementById("questionText").innerHTML = obj.html;
 
       for (let i = 0; i < 4; i++) {
@@ -2297,8 +2146,7 @@
 
     function handleChallengeTurn(userPtsGain) {
       if (challengeMode === "solo") return false;
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-      const oppRate = roundPts(0.15 * diffCfg.weight);
+      const oppRate = 0.15;
       if (Math.random() < 0.55) chOppScore = roundPts(chOppScore + oppRate);
       chMyScore = roundPts(chMyScore + userPtsGain);
       walletState.challengeScoreTotal = roundPts((Number(walletState.challengeScoreTotal) || 0) + userPtsGain);
@@ -2362,8 +2210,7 @@
         if (ok) {
           correctCountRun++;
           const sec = (Date.now() - questionStartTime) / 1000;
-          const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-          const base = sec <= 35 ? 0.2 : sec <= 55 ? 0.1 : 0.05;
+          const gain = roundPts(sec <= 35 ? 0.2 : sec <= 55 ? 0.1 : 0.05);
           if (sec <= 35) {
             fastCountRun++;
             speedStreak++;
@@ -2372,7 +2219,6 @@
             speedStreak = 0;
           }
 
-          const gain = roundPts(base * diffCfg.weight);
           walletState.earnedPoints = roundPts((Number(walletState.earnedPoints) || 0) + gain);
           runEarnedPts = roundPts(runEarnedPts + gain);
           beep(980, "sine");
@@ -2438,6 +2284,7 @@
 
     function triggerGameOver(msg) {
       clearInterval(timerInterval);
+      lockedSubjectDomainKey = null;
       isEvaluatingAnswer = false;
       document.getElementById("pauseBtn").classList.add("hidden");
       saveWallet();
@@ -2455,9 +2302,8 @@
     }
 
     function updateUI() {
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
       document.getElementById("levelDisplay").textContent = level;
-      document.getElementById("tierDisplay").textContent = `${diffCfg.label} ${diffCfg.weight}x`;
+      document.getElementById("tierDisplay").textContent = "Constant Subject";
       document.getElementById("coinsDisplay").textContent = getTotalPoints().toFixed(2);
       document.getElementById("skipsDisplay").textContent = `${freeSkipsRemaining}/${MAX_FREE_BLANK_SKIPS}`;
       const rem = Math.max(0, maxWrongTries - wrongTries);
@@ -2487,7 +2333,7 @@
         return;
       }
       userProfile = { contactName, nationality };
-      SafeStorage.setItem("mathPuzzProfileV13", JSON.stringify(userProfile));
+      SafeStorage.setItem("mathPuzzProfileV17", JSON.stringify(userProfile));
       closeProfileModal();
       updateHubAndAuthUI();
       refreshLeaderboard();
