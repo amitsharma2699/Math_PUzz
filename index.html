@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#eef2ff" id="metaThemeColor" />
-  <title>Math_PUzz — School (NCERT), College Subjects & Topics, Current Affairs & Global Arena</title>
+  <title>Math_PUzz — School (NCERT), Banking & UPSC Competitive, Current Affairs & Global Arena</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -462,36 +462,6 @@
       border-color: var(--accent-green);
       background: var(--accent-green-bg);
       color: var(--accent-green);
-    }
-
-    .college-all-data-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-
-    .college-degree-card {
-      background: var(--input-bg);
-      border: 1.5px solid var(--card-border);
-      border-radius: 11px;
-      padding: 7px 9px;
-    }
-
-    .college-degree-title {
-      font-size: 0.74rem;
-      font-weight: 900;
-      color: var(--accent-purple);
-      margin-bottom: 5px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .college-topic-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
     }
 
     .ca-digest-card {
@@ -1196,12 +1166,12 @@
     <div id="introAuthPage" class="overlay">
       <div class="welcome-hero">
         <h1>⚡ Math_PUzz Arena</h1>
-        <p>School (NCERT 9–12), College Subjects & Topics, Current Affairs & Global Arena</p>
+        <p>School (NCERT 9–12), Banking & UPSC Competitive, Daily Current Affairs & Global Adaptive Arena</p>
         <div class="feature-pills">
-          <span class="f-pill">🤖 Auto Telegram Login</span>
+          <span class="f-pill" id="tgSyncStatusPill">🤖 Telegram Live Sync</span>
           <span class="f-pill" id="heroJoiningBadge">🎁 50.00 Joining Pts</span>
-          <span class="f-pill">📚 NCERT School</span>
-          <span class="f-pill">🎓 College & Global</span>
+          <span class="f-pill">🏦 Banking & UPSC</span>
+          <span class="f-pill">🛡️ Auto Bug-Fix</span>
         </div>
       </div>
 
@@ -1233,7 +1203,7 @@
       </div>
     </div>
 
-    <!-- MAIN ARENA HUB: SCHOOL, COLLEGE, CURRENT AFFAIRS, GLOBAL -->
+    <!-- MAIN ARENA HUB: SCHOOL, COMPETITIVE (BANKING & UPSC), CURRENT AFFAIRS, GLOBAL -->
     <div id="quizHubPage" class="overlay hidden">
       <div class="user-nav-bar">
         <div style="text-align:left;">
@@ -1246,11 +1216,10 @@
         </div>
       </div>
 
-      <!-- 4 MAIN TABS: SCHOOL, COLLEGE, CURRENT AFFAIRS, GLOBAL -->
       <div class="main-arena-tabs">
         <button type="button" class="arena-tab-btn active" id="trackTab-school" onclick="setActiveTrack('school')">🏫 School</button>
-        <button type="button" class="arena-tab-btn" id="trackTab-college" onclick="setActiveTrack('college')">🎓 College</button>
-        <button type="button" class="arena-tab-btn" id="trackTab-ca" onclick="setActiveTrack('ca')">📰 Current Affairs</button>
+        <button type="button" class="arena-tab-btn" id="trackTab-competitive" onclick="setActiveTrack('competitive')">🏦 UPSC & Bank</button>
+        <button type="button" class="arena-tab-btn" id="trackTab-ca" onclick="setActiveTrack('ca')">📰 Affairs</button>
         <button type="button" class="arena-tab-btn" id="trackTab-global" onclick="setActiveTrack('global')">🌍 Global</button>
       </div>
 
@@ -1283,15 +1252,6 @@
         </div>
       </div>
 
-      <!-- COLLEGE TAB: ALL DEGREE SUBJECTS & TOPICS DIRECTLY VISIBLE -->
-      <div class="section-block hidden" id="collegeAllDataSection">
-        <div class="section-header-bold">
-          <span>🎓 COLLEGE SUBJECTS & TOPICS (ALL DEGREES)</span>
-          <span style="color:var(--accent-purple); font-size:0.62rem;">Direct Topics</span>
-        </div>
-        <div class="college-all-data-list" id="collegeAllSubjectsTopicsList"></div>
-      </div>
-
       <!-- CURRENT AFFAIRS TAB -->
       <div class="section-block hidden" id="currentAffairsSection">
         <div class="section-header-bold">
@@ -1301,10 +1261,10 @@
         <div class="ca-digest-card" id="caDailyDigestText"></div>
       </div>
 
-      <!-- SUBJECTS & TOPICS SECTION (GLOBAL SHOWS ENGINEERING, MEDICAL, MANAGEMENT, TECH) -->
+      <!-- SUBJECTS & TOPICS SECTION -->
       <div class="section-block" id="subjectTopicsBlock">
         <div class="section-header-bold">
-          <span>📚 SUBJECTS & TOPICS</span>
+          <span>📚 SUBJECTS & ADAPTIVE TOPICS</span>
           <span style="color:var(--accent-purple); font-size:0.63rem;" id="activeSectionTag">NCERT Maths</span>
         </div>
 
@@ -1419,7 +1379,7 @@
 
       <div class="timer-wrapper">
         <div class="timer-text">
-          <span id="timerRateHint">NCERT & Adaptive (&lt;35s = +0.2 × Weightage)</span>
+          <span id="timerRateHint">Adaptive (&lt;35s = +0.2 × Weightage)</span>
           <span id="timeText">75s</span>
         </div>
         <div class="progress-track">
@@ -1431,7 +1391,7 @@
 
       <div class="question-card" id="questionCard">
         <div class="q-meta-strip">
-          <span class="q-topic-chip" id="qTopicChip">NCERT • Subject • Topic</span>
+          <span class="q-topic-chip" id="qTopicChip">Track • Subject • Topic</span>
           <span class="q-weight-badge" id="qWeightBadge">🟢 Easy • 1.0x</span>
         </div>
         <div class="question-text" id="questionText">Loading...</div>
@@ -1482,7 +1442,7 @@
   </div>
 
   <div class="ad-banner-slot">
-    <span>Sponsored • Math_PUzz • Complete NCERT School & Global Arena</span>
+    <span id="tgRuntimeFooterBadge">Sponsored • Math_PUzz • Telegram Auto-Sync & Self-Healing Active</span>
   </div>
 
   <!-- PROFILE MODAL -->
@@ -1555,9 +1515,9 @@
           <div class="ref-stat-card"><span>Challenge Attempts</span><strong id="modalChallengeAttempts">0</strong></div>
         </div>
         <div class="ref-split-info">
-          • <b>School Tab (Complete NCERT):</b> Class 9 & 10 full NCERT syllabus + Class 11 & 12 Physics, Chemistry & Maths NCERT topics.<br>
-          • <b>College Tab:</b> Displays degree subjects and topics directly with full data.<br>
-          • <b>Global Tab:</b> Represents Engineering, Medical, Management & Tech subjects with shared adaptive data.
+          • <b>Joining Points:</b> New users start with <b>50.00 Joining Points</b>.<br>
+          • <b>School & Competitive:</b> Complete NCERT 9–12 in School + Banking & UPSC subjects in Competitive with adaptive data.<br>
+          • <b>Telegram Live Update & Auto Bug-Fix:</b> Automatically tracks Telegram theme/version/user updates and recovers from runtime errors.
         </div>
       </div>
 
@@ -1591,7 +1551,7 @@
         <h3>Tracks & Adaptive Data</h3>
         <ul>
           <li><b>School:</b> Complete NCERT Class 9–12 (Maths, Science, SST, Grammar for 9–10; Maths, Physics, Chemistry for 11–12).</li>
-          <li><b>College:</b> Degree subjects & topics visible with full question data.</li>
+          <li><b>UPSC & Bank:</b> Polity, Economy, History, Geography, Environment (UPSC) + Quantitative Aptitude, Reasoning, Banking Awareness & English (Banking).</li>
           <li><b>Current Affairs & Global:</b> Daily updated current affairs & Engineering, Medical, Management, Tech subjects.</li>
         </ul>
       </div>
@@ -1659,6 +1619,9 @@
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
   <script>
+    // =========================================================
+    // AUTO BUG-FIX / SELF-HEALING GUARD
+    // =========================================================
     const SafeStorage = (() => {
       const mem = {};
       return {
@@ -1681,6 +1644,29 @@
       }
     }
 
+    function autoHealState() {
+      try {
+        isEvaluatingAnswer = false;
+        isPaused = false;
+        if (!Number.isFinite(Number(walletState.joiningPoints))) walletState.joiningPoints = 50.0;
+        if (!Number.isFinite(Number(walletState.earnedPoints))) walletState.earnedPoints = 0.0;
+        if (!Number.isFinite(Number(walletState.spinsLeft)) || walletState.spinsLeft < 0) walletState.spinsLeft = 2;
+        if (!Number.isFinite(Number(walletState.challengeAttempts))) walletState.challengeAttempts = 0;
+        if (!Number.isFinite(Number(walletState.challengeScoreTotal))) walletState.challengeScoreTotal = 0;
+        if (!Array.isArray(referralData.invitedFriends)) referralData.invitedFriends = [];
+      } catch (e) {}
+    }
+
+    window.addEventListener("error", () => {
+      autoHealState();
+    });
+    window.addEventListener("unhandledrejection", () => {
+      autoHealState();
+    });
+
+    // =========================================================
+    // SCREENSHOT PREVENTION
+    // =========================================================
     function showScreenshotShield() {
       document.body.classList.add("screen-obscured");
       const el = document.getElementById("screenshotShield");
@@ -1717,12 +1703,43 @@
       }
     });
 
+    // =========================================================
+    // TELEGRAM APP UPDATE LISTENER & DYNAMIC REFLECTION
+    // =========================================================
     let isNightMode = SafeStorage.getItem("mathPuzzEyeTheme") === "night";
     let currentLayoutMode = SafeStorage.getItem("mathPuzzLayoutMode") || "portrait";
     const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 
-    if (tgWebApp) {
-      try { tgWebApp.ready(); tgWebApp.expand(); } catch (e) {}
+    function syncTelegramAppUpdates() {
+      if (!tgWebApp) return;
+      try {
+        tgWebApp.ready();
+        tgWebApp.expand();
+        const ver = tgWebApp.version || "WebApp";
+        const scheme = tgWebApp.colorScheme || (isNightMode ? "dark" : "light");
+        const pill = document.getElementById("tgSyncStatusPill");
+        const footer = document.getElementById("tgRuntimeFooterBadge");
+        if (pill) pill.textContent = `🤖 TG ${ver} (${scheme})`;
+        if (footer) footer.textContent = `Sponsored • Math_PUzz • TG ${ver} Live Update & Auto Bug-Fix Active`;
+
+        if (tgWebApp.colorScheme === "dark" && !SafeStorage.getItem("mathPuzzEyeTheme")) {
+          isNightMode = true;
+          applyEyeTheme();
+        } else if (tgWebApp.colorScheme === "light" && !SafeStorage.getItem("mathPuzzEyeTheme")) {
+          isNightMode = false;
+          applyEyeTheme();
+        }
+        performAutoTelegramLogin();
+      } catch (e) {
+        autoHealState();
+      }
+    }
+
+    if (tgWebApp && tgWebApp.onEvent) {
+      try {
+        tgWebApp.onEvent("themeChanged", syncTelegramAppUpdates);
+        tgWebApp.onEvent("viewportChanged", syncTelegramAppUpdates);
+      } catch (e) {}
     }
 
     function applyEyeTheme() {
@@ -1779,7 +1796,7 @@
         pts = Array.from({ length: 28 }, () => ({
           x: Math.random() * w, y: Math.random() * h,
           vx: (Math.random() - 0.5) * 1.1, vy: (Math.random() - 0.5) * 1.1,
-          ch: ["π", "⚛️", "🧪", "📐", "🔬", "📖", "🎓", "🌍"][Math.floor(Math.random() * 8)]
+          ch: ["π", "⚛️", "🧪", "🏦", "⚖️", "📖", "🎓", "🌍"][Math.floor(Math.random() * 8)]
         }));
       }
       function loop() {
@@ -1797,27 +1814,27 @@
       resize(); loop();
     })();
 
-    let currentUser = safeParseJSON(SafeStorage.getItem("mathPuzzAutoUserV8"), null);
-    let userProfile = safeParseJSON(SafeStorage.getItem("mathPuzzProfileV8"), {
+    let currentUser = safeParseJSON(SafeStorage.getItem("mathPuzzAutoUserV9"), null);
+    let userProfile = safeParseJSON(SafeStorage.getItem("mathPuzzProfileV9"), {
       contactName: "", contactPhone: "", email: "", nationality: ""
     });
-    let referralData = safeParseJSON(SafeStorage.getItem("mathPuzzRefV8"), {
+    let referralData = safeParseJSON(SafeStorage.getItem("mathPuzzRefV9"), {
       myCode: `MPZ-${Math.floor(1000 + Math.random() * 9000)}`,
       referredBy: "",
       invitedFriends: []
     });
-    let walletState = safeParseJSON(SafeStorage.getItem("mathPuzzWalletV8"), {
+    let walletState = safeParseJSON(SafeStorage.getItem("mathPuzzWalletV9"), {
       joiningPoints: NEW_USER_JOINING_POINTS,
       earnedPoints: 0.0,
       spinsLeft: 3,
       challengeAttempts: 0,
       challengeScoreTotal: 0
     });
-    let bestLevel = parseInt(SafeStorage.getItem("mathPuzzBestLvlV8") || "1", 10) || 1;
-    let activeTrack = SafeStorage.getItem("mathPuzzTrackV8") || "school";
-    let selectedSchoolClass = SafeStorage.getItem("mathPuzzClassV8") || "9";
-    let selectedKnowledgeLevel = SafeStorage.getItem("mathPuzzKnowLvlV8") || "foundational";
-    let challengeMode = SafeStorage.getItem("mathPuzzChallengeModeV8") || "solo";
+    let bestLevel = parseInt(SafeStorage.getItem("mathPuzzBestLvlV9") || "1", 10) || 1;
+    let activeTrack = SafeStorage.getItem("mathPuzzTrackV9") || "school";
+    let selectedSchoolClass = SafeStorage.getItem("mathPuzzClassV9") || "9";
+    let selectedKnowledgeLevel = SafeStorage.getItem("mathPuzzKnowLvlV9") || "foundational";
+    let challengeMode = SafeStorage.getItem("mathPuzzChallengeModeV9") || "solo";
     let activeLeaderboardTab = "global";
     let realtimeChallengeJitter = 0;
 
@@ -1828,13 +1845,13 @@
     const GLOBAL_PLAYERS_BASE = [
       { name: "aarav_iit (TG)", country: "🇮🇳", points: 12450.5, chPts: 420.0, chCount: 48 },
       { name: "claire_paris (Gmail)", country: "🇫🇷", points: 11210.0, chPts: 385.5, chCount: 41 },
-      { name: "priya_med (TG)", country: "🇮🇳", points: 10820.2, chPts: 360.0, chCount: 39 },
+      { name: "priya_upsc (TG)", country: "🇮🇳", points: 10820.2, chPts: 360.0, chCount: 39 },
       { name: "david_nyc (Gmail)", country: "🇺🇸", points: 9320.8, chPts: 310.4, chCount: 35 },
-      { name: "rohan_biz (TG)", country: "🇮🇳", points: 8410.0, chPts: 275.0, chCount: 31 },
+      { name: "rohan_bank (TG)", country: "🇮🇳", points: 8410.0, chPts: 275.0, chCount: 31 },
       { name: "neha_ncert (TG)", country: "🇮🇳", points: 6290.4, chPts: 210.2, chCount: 26 },
       { name: "vikram_mgmt (TG)", country: "🇮🇳", points: 4450.8, chPts: 168.0, chCount: 22 },
       { name: "ananya_eco (TG)", country: "🇮🇳", points: 2980.0, chPts: 132.5, chCount: 18 },
-      { name: "kabir_lit (TG)", country: "🇮🇳", points: 1640.6, chPts: 95.0, chCount: 14 },
+      { name: "kabir_pol (TG)", country: "🇮🇳", points: 1640.6, chPts: 95.0, chCount: 14 },
       { name: "sneha_bio (TG)", country: "🇮🇳", points: 820.2, chPts: 64.0, chCount: 11 },
       { name: "dev_aqua (TG)", country: "🇮🇳", points: 350.0, chPts: 41.5, chCount: 8 },
       { name: "manish_gk (TG)", country: "🇮🇳", points: 120.4, chPts: 24.0, chCount: 5 },
@@ -1950,10 +1967,10 @@
         };
       }
 
-      SafeStorage.setItem("mathPuzzAutoUserV8", JSON.stringify(currentUser));
-      SafeStorage.setItem("mathPuzzProfileV8", JSON.stringify(userProfile));
-      SafeStorage.setItem("mathPuzzRefV8", JSON.stringify(referralData));
-      SafeStorage.setItem("mathPuzzWalletV8", JSON.stringify(walletState));
+      SafeStorage.setItem("mathPuzzAutoUserV9", JSON.stringify(currentUser));
+      SafeStorage.setItem("mathPuzzProfileV9", JSON.stringify(userProfile));
+      SafeStorage.setItem("mathPuzzRefV9", JSON.stringify(referralData));
+      SafeStorage.setItem("mathPuzzWalletV9", JSON.stringify(walletState));
 
       updateHubAndAuthUI();
       refreshLeaderboards("Auto Telegram Login");
@@ -1978,18 +1995,19 @@
       userProfile.email = clean;
       if (!userProfile.contactName) userProfile.contactName = clean.split("@")[0];
 
-      SafeStorage.setItem("mathPuzzAutoUserV8", JSON.stringify(currentUser));
-      SafeStorage.setItem("mathPuzzProfileV8", JSON.stringify(userProfile));
+      SafeStorage.setItem("mathPuzzAutoUserV9", JSON.stringify(currentUser));
+      SafeStorage.setItem("mathPuzzProfileV9", JSON.stringify(userProfile));
       updateHubAndAuthUI();
       refreshLeaderboards("Google Email Login");
       proceedToQuizHub();
     }
 
     function saveWalletAndRefreshBoard(reason = "") {
+      autoHealState();
       walletState.joiningPoints = roundPts(walletState.joiningPoints);
       walletState.earnedPoints = roundPts(walletState.earnedPoints);
-      SafeStorage.setItem("mathPuzzWalletV8", JSON.stringify(walletState));
-      SafeStorage.setItem("mathPuzzRefV8", JSON.stringify(referralData));
+      SafeStorage.setItem("mathPuzzWalletV9", JSON.stringify(walletState));
+      SafeStorage.setItem("mathPuzzRefV9", JSON.stringify(referralData));
       updateHubAndAuthUI();
       refreshLeaderboards(reason);
     }
@@ -2024,15 +2042,13 @@
       document.getElementById("homePointsDisplay").textContent = `${totalVal} Pts`;
       document.getElementById("homeEarnedOnlyDisplay").textContent = `${earnedVal} Pts`;
 
-      ["school", "college", "ca", "global"].forEach((t) => {
+      ["school", "competitive", "ca", "global"].forEach((t) => {
         const b = document.getElementById(`trackTab-${t}`);
         if (b) b.classList.toggle("active", activeTrack === t);
       });
 
       document.getElementById("schoolClassSection").classList.toggle("hidden", activeTrack !== "school");
-      document.getElementById("collegeAllDataSection").classList.toggle("hidden", activeTrack !== "college");
       document.getElementById("currentAffairsSection").classList.toggle("hidden", activeTrack !== "ca");
-      document.getElementById("subjectTopicsBlock").classList.toggle("hidden", activeTrack === "college");
       document.getElementById("activeClassLabel").textContent = `Class ${selectedSchoolClass}`;
       document.getElementById("knowledgeLevelSelect").value = selectedKnowledgeLevel;
 
@@ -2045,7 +2061,7 @@
     }
 
     // =========================================================
-    // 1. SCHOOL TAB (COMPLETE NCERT 9–12, INCLUDING COMPETITIVE NCERT)
+    // SCHOOL (NCERT 9–12), COMPETITIVE (BANKING & UPSC), CA & GLOBAL
     // =========================================================
     const SCHOOL_CLASS_SYLLABUS = {
       "9": {
@@ -2054,12 +2070,8 @@
           topics: [
             { key: "c9_m_num", label: "Ch.1 Number Systems" },
             { key: "c9_m_poly", label: "Ch.2 Polynomials" },
-            { key: "c9_m_coord", label: "Ch.3 Coordinate Geo" },
-            { key: "c9_m_lin", label: "Ch.4 Linear Eq. 2 Var" },
             { key: "c9_m_lines", label: "Ch.6 Lines & Angles" },
-            { key: "c9_m_tri", label: "Ch.7 Triangles & Circles" },
-            { key: "c9_m_surf", label: "Ch.10–11 Heron, Area & Vol." },
-            { key: "c9_m_stat", label: "Ch.12 Statistics & NCERT Comp." }
+            { key: "c9_m_surf", label: "Ch.10–11 Area & Vol." }
           ]
         },
         science: {
@@ -2067,8 +2079,7 @@
           topics: [
             { key: "c9_s_matter", label: "Matter & Structure of Atom" },
             { key: "c9_s_cell", label: "Cell & Tissues" },
-            { key: "c9_s_motion", label: "Motion, Force & Gravitation" },
-            { key: "c9_s_work", label: "Work, Energy & Sound" }
+            { key: "c9_s_motion", label: "Motion, Force & Gravitation" }
           ]
         },
         sst: {
@@ -2089,12 +2100,10 @@
         maths: {
           label: "NCERT Maths", icon: "📐", sub: "Class 10 Complete",
           topics: [
-            { key: "c10_m_real", label: "Ch.1 Real Numbers & Poly." },
-            { key: "c10_m_quad", label: "Ch.3–4 Linear & Quad. Eq." },
-            { key: "c10_m_ap", label: "Ch.5 Arithmetic Progressions" },
-            { key: "c10_m_trig", label: "Ch.6–9 Triangles & Trig." },
-            { key: "c10_m_circ", label: "Ch.10–12 Circles & Surface Vol." },
-            { key: "c10_m_prob", label: "Ch.13–14 Stats & Probability" }
+            { key: "c10_m_real", label: "Ch.1–2 Real Nos. & Poly." },
+            { key: "c10_m_quad", label: "Ch.4 Quadratics & Ch.5 AP" },
+            { key: "c10_m_trig", label: "Ch.8–9 Trigonometry" },
+            { key: "c10_m_prob", label: "Ch.13–14 Stats & Prob." }
           ]
         },
         science: {
@@ -2102,7 +2111,7 @@
           topics: [
             { key: "c10_s_chem_rxn", label: "Chemical Rxns, Acids & Carbon" },
             { key: "c10_s_life", label: "Life Processes & Heredity" },
-            { key: "c10_s_light", label: "Light, Eye & Electricity" }
+            { key: "c10_s_light", label: "Light & Electricity" }
           ]
         },
         sst: {
@@ -2173,88 +2182,38 @@
       }
     };
 
-    // =========================================================
-    // 2. COLLEGE TAB: ALL DEGREES WITH SUBJECTS & TOPICS VISIBLE
-    // =========================================================
-    const COLLEGE_DEGREES_FULL = [
-      {
-        degree: "B.TECH",
-        subjects: [
-          { name: "CS & Software Engg.", topics: [{ key: "bt_dsa", label: "DSA & Algorithms" }, { key: "bt_dbms", label: "OS & DBMS" }] },
-          { name: "Mech, ECE & Civil", topics: [{ key: "bt_thermo", label: "Thermodynamics & Circuits" }] }
+    // Competitive Tab: UPSC + Banking subjects & topics with adaptive data
+    const COMPETITIVE_BANK_UPSC_SYLLABUS = {
+      upsc_polity_gov: {
+        label: "UPSC Polity & Governance", icon: "⚖️", sub: "UPSC GS-II",
+        topics: [
+          { key: "upsc_const", label: "Constitution, FR & DPSP" },
+          { key: "upsc_parl", label: "Parliament, Judiciary & Federalism" }
         ]
       },
-      {
-        degree: "M.TECH",
-        subjects: [
-          { name: "Advanced Computing & AI", topics: [{ key: "mt_ml", label: "ML & Distributed Systems" }] }
+      upsc_eco_env_his: {
+        label: "UPSC Economy, History & Env", icon: "🏛️🌿", sub: "UPSC GS-I & III",
+        topics: [
+          { key: "upsc_eco", label: "Indian Economy & Fiscal Policy" },
+          { key: "upsc_his_env", label: "Modern History, Geo & Ecology" }
         ]
       },
-      {
-        degree: "BCA",
-        subjects: [
-          { name: "Programming & Web", topics: [{ key: "bca_web", label: "Web, OOP & OS" }] }
+      bank_quant_di: {
+        label: "Banking Quant & Data", icon: "🧮", sub: "IBPS / SBI / RBI",
+        topics: [
+          { key: "bank_perc_ratio", label: "Percentage, Ratio & Profit/Loss" },
+          { key: "bank_si_ci", label: "Simple/Compound Interest & DI" }
         ]
       },
-      {
-        degree: "BA",
-        subjects: [
-          { name: "Humanities & Polity", topics: [{ key: "ba_pol", label: "Political Theory & History" }] }
-        ]
-      },
-      {
-        degree: "B.SC",
-        subjects: [
-          { name: "Physics, Chem & Bio", topics: [{ key: "bsc_phy", label: "Mechanics, Chem & Genetics" }] }
-        ]
-      },
-      {
-        degree: "B.COM",
-        subjects: [
-          { name: "Accounting & Biz", topics: [{ key: "bcom_acc", label: "Accounting & Economics" }] }
-        ]
-      },
-      {
-        degree: "M.COM",
-        subjects: [
-          { name: "Finance & Audit", topics: [{ key: "mcom_fin", label: "Corporate Finance" }] }
-        ]
-      },
-      {
-        degree: "M.SC",
-        subjects: [
-          { name: "Advanced Sciences", topics: [{ key: "msc_quant", label: "Quantum & Bio-Sciences" }] }
-        ]
-      },
-      {
-        degree: "MA",
-        subjects: [
-          { name: "Advanced Humanities", topics: [{ key: "ma_ir", label: "International Relations" }] }
-        ]
-      },
-      {
-        degree: "MCA",
-        subjects: [
-          { name: "Enterprise CS", topics: [{ key: "mca_cloud", label: "Cloud & DSA" }] }
-        ]
-      },
-      {
-        degree: "MBA",
-        subjects: [
-          { name: "Management", topics: [{ key: "mba_mkt", label: "Marketing, Finance & Ops" }] }
-        ]
-      },
-      {
-        degree: "BBA",
-        subjects: [
-          { name: "Administration", topics: [{ key: "bba_mgmt", label: "Management & Econ" }] }
+      bank_reasoning_aware: {
+        label: "Banking Reasoning & Aware", icon: "🏦", sub: "IBPS / SBI / RBI",
+        topics: [
+          { key: "bank_syllog_logic", label: "Syllogism, Seating & Reasoning" },
+          { key: "bank_fin_aware", label: "Banking, RBI & Financial Aware." }
         ]
       }
-    ];
+    };
 
-    // =========================================================
-    // 3. CURRENT AFFAIRS & 4. GLOBAL (ENGINEERING, MEDICAL, MANAGEMENT, TECH)
-    // =========================================================
     const CA_SYLLABUS = {
       ca_daily: {
         label: "Daily Current Affairs", icon: "📰", sub: DAILY_CA_DATE,
@@ -2265,24 +2224,11 @@
       }
     };
 
-    // Global tab represents Engineering, Medical, Management, Tech as distinct subjects sharing adaptive data
     const GLOBAL_DOMAINS_SYLLABUS = {
-      engineering: {
-        label: "Engineering", icon: "⚙️", sub: "Global Engg.",
-        topics: [{ key: "gl_eng_main", label: "Core Engineering Concepts" }]
-      },
-      medical: {
-        label: "Medical", icon: "🩺", sub: "Global Medical",
-        topics: [{ key: "gl_med_main", label: "Clinical & Life Sciences" }]
-      },
-      management: {
-        label: "Management", icon: "📊", sub: "Global Mgmt",
-        topics: [{ key: "gl_mgt_main", label: "Strategy, Biz & Leadership" }]
-      },
-      tech: {
-        label: "Tech", icon: "💻", sub: "Global Tech",
-        topics: [{ key: "gl_tech_main", label: "Computing, Data & Systems" }]
-      }
+      engineering: { label: "Engineering", icon: "⚙️", sub: "Global Engg.", topics: [{ key: "gl_eng_main", label: "Core Engineering Concepts" }] },
+      medical: { label: "Medical", icon: "🩺", sub: "Global Medical", topics: [{ key: "gl_med_main", label: "Clinical & Life Sciences" }] },
+      management: { label: "Management", icon: "📊", sub: "Global Mgmt", topics: [{ key: "gl_mgt_main", label: "Strategy, Biz & Leadership" }] },
+      tech: { label: "Tech", icon: "💻", sub: "Global Tech", topics: [{ key: "gl_tech_main", label: "Computing, Data & Systems" }] }
     };
 
     const DAILY_CA_DIGEST = [
@@ -2292,82 +2238,31 @@
 
     let selectedSubjectKey = "maths";
     let selectedTopicKey = "c9_m_num";
-    let selectedCollegeSubjectLabel = "CS & Software Engg.";
     let selectedDifficulty = "easy";
-
-    function renderCollegeAllSubjectsAndTopics() {
-      const container = document.getElementById("collegeAllSubjectsTopicsList");
-      if (!container) return;
-      container.innerHTML = "";
-
-      COLLEGE_DEGREES_FULL.forEach((degBlock) => {
-        const card = document.createElement("div");
-        card.className = "college-degree-card";
-
-        const title = document.createElement("div");
-        title.className = "college-degree-title";
-        title.innerHTML = `<span>${degBlock.degree}</span><span style="font-size:0.62rem;color:var(--text-muted);">Subjects & Topics</span>`;
-        card.appendChild(title);
-
-        degBlock.subjects.forEach((subj) => {
-          const subjRow = document.createElement("div");
-          subjRow.style.marginBottom = "4px";
-          subjRow.innerHTML = `<div style="font-size:0.68rem;font-weight:800;color:var(--accent-blue);margin-bottom:3px;">• ${subj.name}:</div>`;
-
-          const chips = document.createElement("div");
-          chips.className = "college-topic-chips";
-
-          subj.topics.forEach((tp) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "sub-pill" + (tp.key === selectedTopicKey ? " active" : "");
-            btn.textContent = tp.label;
-            btn.onclick = () => {
-              selectedTopicKey = tp.key;
-              selectedCollegeSubjectLabel = `${degBlock.degree} • ${subj.name}`;
-              renderCollegeAllSubjectsAndTopics();
-              showToast(`Selected: ${degBlock.degree} • ${subj.name} — ${tp.label}`);
-            };
-            chips.appendChild(btn);
-          });
-
-          subjRow.appendChild(chips);
-          card.appendChild(subjRow);
-        });
-
-        container.appendChild(card);
-      });
-    }
 
     function getActiveSubjectsMap() {
       if (activeTrack === "school") return SCHOOL_CLASS_SYLLABUS[selectedSchoolClass] || SCHOOL_CLASS_SYLLABUS["9"];
+      if (activeTrack === "competitive") return COMPETITIVE_BANK_UPSC_SYLLABUS;
       if (activeTrack === "ca") return CA_SYLLABUS;
-      if (activeTrack === "global") return GLOBAL_DOMAINS_SYLLABUS;
-      return SCHOOL_CLASS_SYLLABUS["9"];
+      return GLOBAL_DOMAINS_SYLLABUS;
     }
 
     function setActiveTrack(track) {
       activeTrack = track;
-      SafeStorage.setItem("mathPuzzTrackV8", track);
+      SafeStorage.setItem("mathPuzzTrackV9", track);
+      const map = getActiveSubjectsMap();
+      selectedSubjectKey = Object.keys(map)[0];
+      selectedTopicKey = map[selectedSubjectKey].topics[0].key;
       if (track === "ca") {
         document.getElementById("caDailyDigestText").innerHTML = DAILY_CA_DIGEST.join("<br>");
       }
-      if (track === "college") {
-        selectedTopicKey = "bt_dsa";
-        selectedCollegeSubjectLabel = "B.TECH • CS & Software Engg.";
-        renderCollegeAllSubjectsAndTopics();
-      } else {
-        const map = getActiveSubjectsMap();
-        selectedSubjectKey = Object.keys(map)[0];
-        selectedTopicKey = map[selectedSubjectKey].topics[0].key;
-        renderSubjectTilesAndTopics();
-      }
       updateHubAndAuthUI();
+      renderSubjectTilesAndTopics();
     }
 
     function selectSchoolClass(cls, el) {
       selectedSchoolClass = cls;
-      SafeStorage.setItem("mathPuzzClassV8", cls);
+      SafeStorage.setItem("mathPuzzClassV9", cls);
       document.querySelectorAll("#classSelectorGrid .class-tile").forEach((x) => x.classList.remove("selected"));
       if (el) el.classList.add("selected");
       const map = getActiveSubjectsMap();
@@ -2379,7 +2274,7 @@
 
     function onKnowledgeLevelChange(val) {
       selectedKnowledgeLevel = val;
-      SafeStorage.setItem("mathPuzzKnowLvlV8", val);
+      SafeStorage.setItem("mathPuzzKnowLvlV9", val);
       if (val === "foundational") selectedDifficulty = "easy";
       else if (val === "intermediate") selectedDifficulty = "medium";
       else selectedDifficulty = "hard";
@@ -2392,7 +2287,7 @@
 
     function selectChallengeMode(mode, el) {
       challengeMode = mode;
-      SafeStorage.setItem("mathPuzzChallengeModeV8", mode);
+      SafeStorage.setItem("mathPuzzChallengeModeV9", mode);
       document.querySelectorAll("#challengeModeGrid .challenge-tile").forEach((x) => x.classList.remove("selected"));
       if (el) el.classList.add("selected");
     }
@@ -2406,7 +2301,6 @@
     }
 
     function renderSubjectTilesAndTopics() {
-      if (activeTrack === "college") return;
       const subjMap = getActiveSubjectsMap();
       const grid = document.getElementById("categorySelectorGrid");
       const pillsRow = document.getElementById("dynamicTopicPillsRow");
@@ -2419,8 +2313,8 @@
 
       tagEl.textContent = activeTrack === "school"
         ? `Class ${selectedSchoolClass} • ${activeSubj.label}`
-        : activeTrack === "global"
-          ? `Global • ${activeSubj.label}`
+        : activeTrack === "competitive"
+          ? `UPSC & Bank • ${activeSubj.label}`
           : activeSubj.label;
 
       grid.innerHTML = "";
@@ -2436,10 +2330,7 @@
         grid.appendChild(tile);
       });
 
-      titleEl.textContent = activeTrack === "school"
-        ? `Class ${selectedSchoolClass} ${activeSubj.label} NCERT Topics:`
-        : `${activeSubj.label} Topics (${selectedKnowledgeLevel.toUpperCase()}):`;
-
+      titleEl.textContent = `${activeSubj.label} Topics (${selectedKnowledgeLevel.toUpperCase()} Adaptive):`;
       pillsRow.innerHTML = "";
       activeSubj.topics.forEach((tp) => {
         const b = document.createElement("button");
@@ -2454,7 +2345,6 @@
       });
     }
 
-    // Shared adaptive pool for Global Engineering, Medical, Management & Tech
     const SHARED_GLOBAL_ADAPTIVE_ITEMS = [
       { q: "Global Adaptive: Core systems balance throughput, latency, and:", a: "Reliability", opts: ["Reliability", "Randomness", "Redundancy loss", "Static delay"] },
       { q: "Global Adaptive: Evidence-based decisions rely primarily on:", a: "Measurable data & validation", opts: ["Measurable data & validation", "Unchecked guesswork", "Static assumptions", "Single anecdotes"] },
@@ -2465,26 +2355,18 @@
     const TOPIC_QUESTION_BANK = {
       c9_m_num: [{ q: "NCERT Class 9 Maths (Ch.1): Which of these is an irrational number?", a: "√2", opts: ["√4", "√2", "0.25", "3/5"] }],
       c9_m_poly: [{ q: "NCERT Class 9 Maths (Ch.2): Degree of p(x) = 4x³ + 7x² − 2 is:", a: "3", opts: ["1", "2", "3", "4"] }],
-      c9_m_coord: [{ q: "NCERT Class 9 Maths (Ch.3): Point (−3, 4) lies in:", a: "Quadrant II", opts: ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"] }],
-      c9_m_lin: [{ q: "NCERT Class 9 Maths (Ch.4): Linear equation in two variables has:", a: "Infinitely many solutions", opts: ["Unique solution", "No solution", "Infinitely many solutions", "At most two"] }],
       c9_m_lines: [{ q: "NCERT Class 9 Maths (Ch.6): Sum of angles in a triangle is:", a: "180°", opts: ["90°", "180°", "270°", "360°"] }],
-      c9_m_tri: [{ q: "NCERT Class 9 Maths (Ch.7–9): Angle in a semicircle is:", a: "90°", opts: ["45°", "60°", "90°", "180°"] }],
-      c9_m_surf: [{ q: "NCERT Class 9 Maths (Ch.10–11): Volume of cone is:", a: "(1/3)πr²h", opts: ["πr²h", "(1/3)πr²h", "(2/3)πr³", "2πrh"] }],
-      c9_m_stat: [{ q: "NCERT Class 9 Maths (Ch.12): Mean of 2, 4, 6 is:", a: "4", opts: ["3", "4", "5", "6"] }],
+      c9_m_surf: [{ q: "NCERT Class 9 Maths (Ch.11): Volume of cone is:", a: "(1/3)πr²h", opts: ["πr²h", "(1/3)πr²h", "(2/3)πr³", "2πrh"] }],
       c9_s_matter: [{ q: "NCERT Class 9 Science: Neutrons were discovered by:", a: "James Chadwick", opts: ["J.J. Thomson", "Rutherford", "James Chadwick", "Bohr"] }],
       c9_s_cell: [{ q: "NCERT Class 9 Science: Powerhouse of the cell is:", a: "Mitochondria", opts: ["Ribosome", "Mitochondria", "Lysosome", "Vacuole"] }],
       c9_s_motion: [{ q: "NCERT Class 9 Science: SI unit of acceleration is:", a: "m/s²", opts: ["m/s", "m/s²", "N", "J"] }],
-      c9_s_work: [{ q: "NCERT Class 9 Science: SI unit of work is:", a: "Joule", opts: ["Watt", "Joule", "Newton", "Pascal"] }],
       c9_sst_hist: [{ q: "NCERT Class 9 SST: Preamble begins with:", a: "We, the people of India", opts: ["We, the people of India", "Union of States", "Parliament", "Supreme Court"] }],
       c9_sst_geo: [{ q: "NCERT Class 9 SST: Tropic of Cancer divides India into:", a: "Two nearly equal parts", opts: ["Four parts", "Two nearly equal parts", "North only", "South only"] }],
       c9_g_tense: [{ q: "NCERT Class 9 Grammar: She _____ to school daily.", a: "goes", opts: ["go", "goes", "going", "gone"] }],
-      c9_g_voice: [{ q: "NCERT Class 9 Grammar: Passive of 'Riya sings a song':", a: "A song is sung by Riya.", opts: ["A song is sung by Riya.", "A song was sang by Riya.", "A song sung by Riya.", "A song has sing by Riya."] }],
 
-      c10_m_real: [{ q: "NCERT Class 10 Maths (Ch.1–2): Zeroes of x² − 5x + 6 are:", a: "2 and 3", opts: ["2 and 3", "−2 and −3", "1 and 6", "−1 and −6"] }],
+      c10_m_real: [{ q: "NCERT Class 10 Maths (Ch.2): Zeroes of x² − 5x + 6 are:", a: "2 and 3", opts: ["2 and 3", "−2 and −3", "1 and 6", "−1 and −6"] }],
       c10_m_quad: [{ q: "NCERT Class 10 Maths (Ch.4): Discriminant of ax² + bx + c = 0 is:", a: "b² − 4ac", opts: ["b² − 4ac", "b² + 4ac", "4ac − b²", "2a"] }],
-      c10_m_ap: [{ q: "NCERT Class 10 Maths (Ch.5): nth term of AP is:", a: "a + (n − 1)d", opts: ["a + nd", "a + (n − 1)d", "n(a + d)", "a − nd"] }],
       c10_m_trig: [{ q: "NCERT Class 10 Maths (Ch.8): sin²θ + cos²θ equals:", a: "1", opts: ["0", "1", "2", "tan θ"] }],
-      c10_m_circ: [{ q: "NCERT Class 10 Maths (Ch.12): TSA of cube of edge a is:", a: "6a²", opts: ["4a²", "6a²", "a³", "12a"] }],
       c10_m_prob: [{ q: "NCERT Class 10 Maths (Ch.14): Probability P(E) satisfies:", a: "0 ≤ P(E) ≤ 1", opts: ["0 ≤ P(E) ≤ 1", "P(E) > 1", "P(E) < 0", "P(E) = 2"] }],
       c10_s_chem_rxn: [{ q: "NCERT Class 10 Science: Pure water pH at 25°C is:", a: "7", opts: ["0", "5", "7", "14"] }],
       c10_s_life: [{ q: "NCERT Class 10 Science: Photosynthesis occurs in:", a: "Chloroplast", opts: ["Mitochondria", "Chloroplast", "Ribosome", "Nephron"] }],
@@ -2513,27 +2395,19 @@
       c12_c_kin: [{ q: "NCERT Class 12 Chemistry: First-order half-life t₁/₂ is:", a: "0.693 / k", opts: ["1 / k", "0.693 / k", "2.303 / k", "k / 2"] }],
       c12_c_org: [{ q: "NCERT Class 12 Chemistry: Tollens' reagent tests for:", a: "Aldehydes", opts: ["Aldehydes", "Ethers", "Alkanes", "Esters"] }],
 
-      // College topics
-      bt_dsa: [{ q: "B.Tech DSA: Binary search worst-case complexity:", a: "O(log n)", opts: ["O(1)", "O(log n)", "O(n)", "O(n²)"] }],
-      bt_dbms: [{ q: "B.Tech DBMS: ACID 'I' stands for:", a: "Isolation", opts: ["Indexing", "Isolation", "Iteration", "Integration"] }],
-      bt_thermo: [{ q: "B.Tech Engg.: Zeroth law defines:", a: "Temperature", opts: ["Entropy", "Temperature", "Work", "Heat"] }],
-      mt_ml: [{ q: "M.Tech ML: Overfitting is reduced using:", a: "Regularization & CV", opts: ["Zero data", "Regularization & CV", "No split", "Noise"] }],
-      bca_web: [{ q: "BCA: HTTP 404 means:", a: "Not Found", opts: ["OK", "Not Found", "Created", "Forbidden"] }],
-      ba_pol: [{ q: "BA: Legislature, Executive &", a: "Judiciary", opts: ["Press", "Judiciary", "Banks", "Guilds"] }],
-      bsc_phy: [{ q: "B.Sc: λ equals:", a: "h / p", opts: ["h · p", "h / p", "p / h", "h² / p"] }],
-      bcom_acc: [{ q: "B.Com: Assets = Liabilities +", a: "Capital", opts: ["Revenue", "Capital", "Loss", "Discount"] }],
-      mcom_fin: [{ q: "M.Com: WACC stands for Weighted Average Cost of:", a: "Capital", opts: ["Cargo", "Capital", "Credit", "Claims"] }],
-      msc_quant: [{ q: "M.Sc: Uncertainty relates Δx and:", a: "Δp", opts: ["ΔT", "Δp", "ΔV", "ΔR"] }],
-      ma_ir: [{ q: "MA: Sovereignty means supreme authority over:", a: "Territory & governance", opts: ["Weather", "Territory & governance", "Tides", "Orbits"] }],
-      mca_cloud: [{ q: "MCA: Container orchestrator:", a: "Kubernetes", opts: ["Kubernetes", "Notepad", "Paint", "DOS"] }],
-      mba_mkt: [{ q: "MBA: 4 Ps include:", a: "Promotion", opts: ["Profit", "Promotion", "People", "Policy"] }],
-      bba_mgmt: [{ q: "BBA: Span of control is subordinates under:", a: "One manager", opts: ["One client", "One manager", "One vendor", "One auditor"] }],
+      // UPSC & Banking topics
+      upsc_const: [{ q: "UPSC Polity: Writ issued to release unlawful detention is:", a: "Habeas Corpus", opts: ["Habeas Corpus", "Mandamus", "Certiorari", "Quo Warranto"] }],
+      upsc_parl: [{ q: "UPSC Polity: Money Bills can be introduced only in:", a: "Lok Sabha", opts: ["Rajya Sabha", "Lok Sabha", "Joint Sitting", "President's Office"] }],
+      upsc_eco: [{ q: "UPSC Economy: Fiscal deficit represents excess of total expenditure over:", a: "Total non-debt receipts", opts: ["Total non-debt receipts", "Tax revenue only", "Capital imports", "Forex reserves"] }],
+      upsc_his_env: [{ q: "UPSC Env & Geo: Ramsar Convention pertains to conservation of:", a: "Wetlands", opts: ["Wetlands", "Polar ice", "Deserts", "Coral atolls"] }],
+      bank_perc_ratio: [{ q: "Banking Quant: 20% of 250 is:", a: "50", opts: ["40", "50", "60", "75"] }],
+      bank_si_ci: [{ q: "Banking Quant: Simple interest on ₹1000 at 10% p.a. for 2 years is:", a: "₹200", opts: ["₹100", "₹200", "₹210", "₹300"] }],
+      bank_syllog_logic: [{ q: "Banking Reasoning: If all pens are books and some books are rulers, then:", a: "Some books are pens", opts: ["Some books are pens", "All rulers are pens", "No book is pen", "All pens are rulers"] }],
+      bank_fin_aware: [{ q: "Banking Awareness: Repo rate is the rate at which RBI:", a: "Lends to commercial banks", opts: ["Lends to commercial banks", "Accepts retail deposits", "Prints coins", "Issues passports"] }],
 
-      // Current Affairs
+      // Current Affairs & Global
       ca_sci_eco: [{ q: `Current Affairs (${DAILY_CA_DATE}): Clean grid & digital infrastructure emphasize:`, a: "Scalability & sustainability", opts: ["Higher emissions", "Scalability & sustainability", "Offline isolation", "Paper-only"] }],
       ca_intl_env: [{ q: `Current Affairs (${DAILY_CA_DATE}): Climate frameworks prioritize:`, a: "Emission cut & resilience", opts: ["Deforestation", "Emission cut & resilience", "Zero data", "More waste"] }],
-
-      // Global shared adaptive topics
       gl_eng_main: SHARED_GLOBAL_ADAPTIVE_ITEMS,
       gl_med_main: SHARED_GLOBAL_ADAPTIVE_ITEMS,
       gl_mgt_main: SHARED_GLOBAL_ADAPTIVE_ITEMS,
@@ -2561,13 +2435,12 @@
     }
 
     function pickUniqueAdaptiveQuestion() {
+      autoHealState();
       const effDiff = getEffectiveAdaptiveDiff();
       const pool = TOPIC_QUESTION_BANK[selectedTopicKey] || TOPIC_QUESTION_BANK.c9_m_num;
       const unseen = pool.filter((item) => !usedQuestionSignatures.has(`${item.q}::${item.a}`));
 
-      const subjLabel = activeTrack === "college"
-        ? selectedCollegeSubjectLabel
-        : `${activeTrack.toUpperCase()} • ${selectedSubjectKey.toUpperCase()}`;
+      const subjLabel = `${activeTrack.toUpperCase()} • ${selectedSubjectKey.toUpperCase()}`;
 
       if (unseen.length > 0) {
         const pick = unseen[Math.floor(Math.random() * unseen.length)];
@@ -2605,7 +2478,7 @@
 
     function prepareTopicNotesPDF() {
       const subjMap = getActiveSubjectsMap();
-      const subjInfo = subjMap[selectedSubjectKey] || { label: selectedCollegeSubjectLabel };
+      const subjInfo = subjMap[selectedSubjectKey] || { label: selectedSubjectKey };
       const topicObj = (subjInfo.topics || []).find((t) => t.key === selectedTopicKey);
       const topicLabel = topicObj ? topicObj.label : selectedTopicKey;
       const sampleQs = (TOPIC_QUESTION_BANK[selectedTopicKey] || []).slice(0, 4);
@@ -2616,9 +2489,7 @@
 
       const contextBanner = activeTrack === "school"
         ? `School Class ${selectedSchoolClass} (NCERT) • ${subjInfo.label}`
-        : activeTrack === "college"
-          ? `College (${selectedCollegeSubjectLabel})`
-          : `${activeTrack.toUpperCase()} • ${subjInfo.label}`;
+        : `${activeTrack.toUpperCase()} • ${subjInfo.label}`;
 
       const pdfHtml = `<!DOCTYPE html>
       <html>
@@ -2717,7 +2588,6 @@
       document.getElementById("gameScreen").classList.add("hidden");
       document.getElementById("gameOverScreen").classList.add("hidden");
       document.getElementById("quizHubPage").classList.remove("hidden");
-      renderCollegeAllSubjectsAndTopics();
       renderSubjectTilesAndTopics();
       updateHubAndAuthUI();
     }
@@ -2730,6 +2600,7 @@
     }
 
     function startFreshSession() {
+      autoHealState();
       initAudio();
       clearInterval(timerInterval);
       usedQuestionSignatures.clear();
@@ -2971,7 +2842,7 @@
         return `<b>📈 Improvement Feedback:</b> Attempt questions instead of skipping so we can evaluate your accuracy and speed.`;
       }
       const acc = Math.round((correctCountRun / totalAnsweredRun) * 100);
-      const accTip = acc < 70 ? `Practice more NCERT questions in <b>${selectedTopicKey}</b> to raise accuracy.` : `Strong accuracy (${acc}%)!`;
+      const accTip = acc < 70 ? `Practice more questions in <b>${selectedTopicKey}</b> to raise accuracy.` : `Strong accuracy (${acc}%)!`;
       const speedTip = fastCountRun < Math.ceil(correctCountRun / 2) ? `Try answering faster (under 35s) for full speed bonus.` : `Good answering speed!`;
       return `<b>📈 Improvement Feedback (${acc}% Accuracy):</b> ${accTip} ${speedTip}`;
     }
@@ -3052,10 +2923,10 @@
         return;
       }
       userProfile = { contactName, contactPhone, email, nationality };
-      SafeStorage.setItem("mathPuzzProfileV8", JSON.stringify(userProfile));
+      SafeStorage.setItem("mathPuzzProfileV9", JSON.stringify(userProfile));
       if (currentUser) {
         currentUser.email = email;
-        SafeStorage.setItem("mathPuzzAutoUserV8", JSON.stringify(currentUser));
+        SafeStorage.setItem("mathPuzzAutoUserV9", JSON.stringify(currentUser));
       }
       closeProfileModal();
       saveWalletAndRefreshBoard("Profile Saved");
@@ -3232,12 +3103,15 @@
     }
 
     setInterval(() => {
+      autoHealState();
       refreshLeaderboards("Realtime Tick");
     }, 8000);
 
     window.addEventListener("load", () => {
+      autoHealState();
+      if (activeTrack === "college") activeTrack = "school";
+      syncTelegramAppUpdates();
       performAutoTelegramLogin();
-      renderCollegeAllSubjectsAndTopics();
       renderSubjectTilesAndTopics();
       drawSpinWheel();
     });
