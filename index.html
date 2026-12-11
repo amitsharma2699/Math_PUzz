@@ -56,7 +56,7 @@
 
     .container {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -72,7 +72,7 @@
       gap: 12px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .brand h1 {
@@ -102,6 +102,59 @@
       font-weight: 600;
     }
 
+    .filter-panel {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .tab-btn,
+    .sub-pill {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover,
+    .sub-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tab-btn.active,
+    .sub-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #082f49;
+    }
+
     .meta-row {
       display: flex;
       justify-content: space-between;
@@ -110,6 +163,13 @@
       margin-bottom: 14px;
       font-size: 0.85rem;
       color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .badge {
@@ -120,6 +180,12 @@
       border-radius: 999px;
       font-weight: 600;
       font-size: 0.78rem;
+    }
+
+    .badge.secondary {
+      background: rgba(148, 163, 184, 0.14);
+      color: #e2e8f0;
+      border-color: var(--border);
     }
 
     .question-box {
@@ -241,12 +307,35 @@
     <div class="header">
       <div class="brand">
         <h1>Math Puzz Arena</h1>
-        <p>Daily Math, NCERT &amp; Current Affairs Quiz</p>
+        <p>Subjects • Class 9–12 • SSC • RRB • UPSC • Current Affairs</p>
       </div>
       <div class="stats">
         <div class="pill">Score: <span id="scoreValue">0</span></div>
         <div class="pill">Streak: <span id="streakValue">0</span></div>
       </div>
+    </div>
+
+    <div class="filter-panel" aria-label="Quiz Filters">
+      <div id="dayTabs" class="tab-row">
+        <span class="tab-label">Days:</span>
+        <button type="button" class="tab-btn active" data-days="ALL">All Days</button>
+        <button type="button" class="tab-btn" data-days="TODAY">Today</button>
+        <button type="button" class="tab-btn" data-days="3">Last 3 Days</button>
+        <button type="button" class="tab-btn" data-days="7">Last 7 Days</button>
+      </div>
+
+      <div id="mainTabs" class="tab-row">
+        <span class="tab-label">Sections:</span>
+        <button type="button" class="tab-btn active" data-group="ALL">All</button>
+        <button type="button" class="tab-btn" data-group="SUBJECTS">Subjects</button>
+        <button type="button" class="tab-btn" data-group="CLASSES">Class 9–12</button>
+        <button type="button" class="tab-btn" data-group="SSC">SSC</button>
+        <button type="button" class="tab-btn" data-group="RRB">RRB</button>
+        <button type="button" class="tab-btn" data-group="UPSC">UPSC</button>
+        <button type="button" class="tab-btn" data-group="CURRENT_AFFAIRS">Current Affairs</button>
+      </div>
+
+      <div id="subTabs" class="tab-row" style="display: none;"></div>
     </div>
 
     <div id="quizArea">
@@ -256,7 +345,7 @@
 
   <script>
     const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCxyGYZ0R02kVAOLkBt6NDRyu6lNK7e1Yg",
+      apiKey: "AIzaSyDGoZF4JwkIvfZz7a2LaEeoR6gT8muljLc",
       authDomain: "math-puzz-arena.firebaseapp.com",
       projectId: "math-puzz-arena",
       storageBucket: "math-puzz-arena.firebasestorage.app",
@@ -269,9 +358,47 @@
     const db = firebase.firestore();
 
     const SEEN_STORAGE_KEY = "math_puzz_seen_questions_v1";
+    const SUB_TAB_MAP = {
+      ALL: [],
+      SUBJECTS: [
+        { label: "GK", field: "subject", value: "GK" },
+        { label: "Maths", field: "subject", value: "Maths" },
+        { label: "Physics", field: "subject", value: "Physics" },
+        { label: "Chemistry", field: "subject", value: "Chemistry" },
+        { label: "Biology", field: "subject", value: "Biology" }
+      ],
+      CLASSES: [
+        { label: "Class 9", field: "classLevel", value: "Class 9" },
+        { label: "Class 10", field: "classLevel", value: "Class 10" },
+        { label: "Class 11", field: "classLevel", value: "Class 11" },
+        { label: "Class 12", field: "classLevel", value: "Class 12" }
+      ],
+      SSC: [
+        { label: "SSC CGL", field: "examTag", value: "SSC CGL" },
+        { label: "SSC CHSL", field: "examTag", value: "SSC CHSL" },
+        { label: "SSC MTS", field: "examTag", value: "SSC MTS" }
+      ],
+      RRB: [
+        { label: "RRB NTPC", field: "examTag", value: "RRB NTPC" },
+        { label: "RRB Group D", field: "examTag", value: "RRB Group D" }
+      ],
+      UPSC: [
+        { label: "All UPSC", field: "examTag", value: "UPSC" },
+        { label: "Polity", field: "subject", value: "UPSC Polity" },
+        { label: "History", field: "subject", value: "UPSC History" },
+        { label: "Geography", field: "subject", value: "UPSC Geography" },
+        { label: "Economy", field: "subject", value: "UPSC Economy" }
+      ],
+      CURRENT_AFFAIRS: [
+        { label: "Current Affairs", field: "subject", value: "Current Affairs" }
+      ]
+    };
+
     let allQuestions = [];
     let queue = [];
     let currentQuestion = null;
+    let selectedDays = "ALL";
+    let selectedSubFilter = null;
     let score = 0;
     let streak = 0;
     let questionNumber = 0;
@@ -320,6 +447,7 @@
       } catch {
         // Ignore storage errors
       }
+      questionNumber = 0;
       buildQueue();
       nextQuestion();
     }
@@ -327,6 +455,43 @@
     function updateStatsUI() {
       document.getElementById("scoreValue").textContent = score;
       document.getElementById("streakValue").textContent = streak;
+    }
+
+    function getQuestionTimestampMs(q) {
+      if (q.createdAt?.toDate) return q.createdAt.toDate().getTime();
+      if (typeof q.createdAt === "number") return q.createdAt;
+      if (q.dateKey) {
+        const parsed = Date.parse(`${q.dateKey}T00:00:00Z`);
+        if (!Number.isNaN(parsed)) return parsed;
+      }
+      return 0;
+    }
+
+    function matchesDayFilter(q) {
+      if (selectedDays === "ALL") return true;
+
+      const createdMs = getQuestionTimestampMs(q);
+      const qDateStr =
+        q.dateKey || (createdMs ? new Date(createdMs).toISOString().split("T")[0] : "");
+
+      if (selectedDays === "TODAY") {
+        const todayStr = new Date().toISOString().split("T")[0];
+        return qDateStr === todayStr;
+      }
+
+      const days = Number(selectedDays);
+      if (!Number.isFinite(days) || days <= 0) return true;
+      const baseMs = createdMs || Date.now();
+      return Date.now() - baseMs <= days * 24 * 60 * 60 * 1000;
+    }
+
+    function matchesSubFilter(q) {
+      if (!selectedSubFilter) return true;
+      if (q[selectedSubFilter.field] === selectedSubFilter.value) return true;
+
+      const cat = String(q.category || "").toLowerCase();
+      const target = String(selectedSubFilter.value || "").toLowerCase();
+      return Boolean(target && cat.includes(target));
     }
 
     function normalizeQuestion(doc) {
@@ -355,6 +520,11 @@
       return {
         id: doc.id,
         category: data.category || data.topic || data.subject || "General",
+        subject: data.subject || "",
+        classLevel: data.classLevel || "",
+        examTag: data.examTag || "",
+        dateKey: data.dateKey || "",
+        createdAt: data.createdAt || null,
         question: data.question || data.prompt || data.text || "Question text missing",
         options,
         correctIndex,
@@ -363,9 +533,78 @@
     }
 
     function buildQueue() {
+      const matching = allQuestions
+        .filter((q) => matchesDayFilter(q) && matchesSubFilter(q))
+        .sort((a, b) => getQuestionTimestampMs(b) - getQuestionTimestampMs(a));
+
+      if (!matching.length) {
+        queue = [];
+        return;
+      }
+
       const seen = getSeenIds();
-      const unseen = allQuestions.filter((q) => !seen.has(q.id));
-      queue = (unseen.length > 0 ? unseen : [...allQuestions]).sort(() => Math.random() - 0.5);
+      const unseen = matching.filter((q) => !seen.has(q.id));
+      queue = (unseen.length > 0 ? unseen : [...matching]).sort(() => Math.random() - 0.5);
+    }
+
+    function renderSubTabs(groupKey) {
+      const subTabsEl = document.getElementById("subTabs");
+      const items = SUB_TAB_MAP[groupKey] || [];
+
+      if (!items.length) {
+        subTabsEl.style.display = "none";
+        subTabsEl.innerHTML = "";
+        selectedSubFilter = null;
+        questionNumber = 0;
+        buildQueue();
+        nextQuestion();
+        return;
+      }
+
+      subTabsEl.style.display = "flex";
+      subTabsEl.innerHTML = `<span class="tab-label">Filter:</span>`;
+
+      items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `sub-pill ${idx === 0 ? "active" : ""}`;
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => {
+          subTabsEl.querySelectorAll(".sub-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedSubFilter = item;
+          questionNumber = 0;
+          buildQueue();
+          nextQuestion();
+        });
+        subTabsEl.appendChild(btn);
+      });
+
+      selectedSubFilter = items[0];
+      questionNumber = 0;
+      buildQueue();
+      nextQuestion();
+    }
+
+    function initFilterTabs() {
+      document.querySelectorAll("#dayTabs .tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#dayTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedDays = btn.dataset.days;
+          questionNumber = 0;
+          buildQueue();
+          nextQuestion();
+        });
+      });
+
+      document.querySelectorAll("#mainTabs .tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#mainTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSubTabs(btn.dataset.group);
+        });
+      });
     }
 
     function renderCompletedScreen() {
@@ -373,14 +612,13 @@
       quizArea.innerHTML = `
         <div class="status-msg">
           <h2>Quiz Session Complete!</h2>
-          <p style="margin: 10px 0;">Final Score: <strong>${score}</strong> | Best Streak: <strong>${streak}</strong></p>
-          <button class="btn btn-primary" id="restartBtn">Start Fresh Round</button>
+          <p style="margin: 10px 0;">Final Score: <strong>${score}</strong> | Streak: <strong>${streak}</strong></p>
+          <button class="btn btn-primary" id="restartBtn" type="button">Start Fresh Round</button>
         </div>
       `;
       document.getElementById("restartBtn").addEventListener("click", () => {
         score = 0;
         streak = 0;
-        questionNumber = 0;
         updateStatsUI();
         resetSeenHistory();
       });
@@ -388,7 +626,12 @@
 
     function nextQuestion() {
       if (!queue.length) {
-        renderCompletedScreen();
+        const quizArea = document.getElementById("quizArea");
+        quizArea.innerHTML = `
+          <div class="status-msg">
+            No questions matched this filter yet. Try selecting <strong>All Days</strong> or another tab.
+          </div>
+        `;
         return;
       }
 
@@ -396,10 +639,23 @@
       questionNumber += 1;
       markQuestionSeen(currentQuestion.id);
 
+      const extraTags = [
+        currentQuestion.subject,
+        currentQuestion.classLevel,
+        currentQuestion.examTag,
+        currentQuestion.dateKey
+      ]
+        .filter((v, i, arr) => v && v !== currentQuestion.category && arr.indexOf(v) === i)
+        .map((tag) => `<span class="badge secondary">${escapeHtml(tag)}</span>`)
+        .join("");
+
       const quizArea = document.getElementById("quizArea");
       quizArea.innerHTML = `
         <div class="meta-row">
-          <span class="badge">${escapeHtml(currentQuestion.category)}</span>
+          <div class="badges-wrap">
+            <span class="badge">${escapeHtml(currentQuestion.category)}</span>
+            ${extraTags}
+          </div>
           <span>Question ${questionNumber} of ${questionNumber + queue.length}</span>
         </div>
         <div class="question-box" id="questionText">${escapeHtml(currentQuestion.question)}</div>
@@ -423,10 +679,7 @@
       });
 
       document.getElementById("nextBtn").addEventListener("click", nextQuestion);
-      document.getElementById("resetHistoryBtn").addEventListener("click", () => {
-        questionNumber = 0;
-        resetSeenHistory();
-      });
+      document.getElementById("resetHistoryBtn").addEventListener("click", resetSeenHistory);
 
       renderMath([quizArea]);
     }
@@ -471,6 +724,7 @@
     }
 
     async function initQuiz() {
+      initFilterTabs();
       const quizArea = document.getElementById("quizArea");
       try {
         const snapshot = await db.collection("questions").get();
