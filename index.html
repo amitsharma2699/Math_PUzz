@@ -183,6 +183,7 @@
       font-weight: 900;
       color: var(--accent-blue);
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .header-actions {
@@ -1078,7 +1079,7 @@
 
   <div class="game-container">
     <div class="top-header">
-      <span class="app-title notranslate">⚡ Math_PUzz</span>
+      <span class="app-title notranslate" onclick="goToHomePage()" title="Go to Home Page">⚡ Math_PUzz</span>
       <div class="header-actions">
         <select id="globalLanguageSelect" class="lang-select-compact notranslate" onchange="changeGlobalLanguage(this.value)">
           <option value="en">🌐 English</option>
@@ -1118,7 +1119,7 @@
     </div>
 
     <!-- =========================================================
-         PAGE 1: DIRECT TELEGRAM AUTO-LOGIN / GOOGLE EMAIL FALLBACK
+         HOME PAGE: DIRECT TELEGRAM AUTO-LOGIN / GOOGLE EMAIL FALLBACK
          ========================================================= -->
     <div id="introAuthPage" class="overlay">
       <div class="welcome-hero">
@@ -1126,7 +1127,7 @@
         <p>NCERT & Global Adaptive Syllabus • GK, History, SST, Civics, Political, Literacy, Commerce, Management & Medical Bio-Kingdoms</p>
         <div class="feature-pills">
           <span class="f-pill">🤖 Auto Telegram Login</span>
-          <span class="f-pill">🎁 +20 Gift & Referral Pts</span>
+          <span class="f-pill">🚫 Zero Question Repeat</span>
           <span class="f-pill">🎡 Spin Wheel & Life Off</span>
           <span class="f-pill">🌿💧🕊️ Bio Kingdoms & Medical</span>
         </div>
@@ -1142,7 +1143,7 @@
         </div>
 
         <button type="button" class="primary-btn" style="margin-top:9px; margin-bottom:4px;" onclick="proceedToQuizHub()">
-          🚀 Enter Arena Directly ➔
+          🚀 Enter Arena & Select Subject ➔
         </button>
 
         <button type="button" class="google-fallback-btn" onclick="loginWithGoogleEmail()">
@@ -1161,7 +1162,7 @@
     </div>
 
     <!-- =========================================================
-         PAGE 2: SUBJECTS, CURRICULUM & DIFFICULTY HUB
+         SUBJECTS, CURRICULUM & DIFFICULTY HUB
          ========================================================= -->
     <div id="quizHubPage" class="overlay hidden">
       <div class="user-nav-bar">
@@ -1170,12 +1171,11 @@
           <span style="display:block; font-size:0.65rem; font-weight:700; color:var(--text-muted);" id="hubRoleBadge">Telegram Auto-Login</span>
         </div>
         <div style="display:flex; gap:5px;">
+          <button type="button" class="icon-btn" onclick="goToHomePage()">🏠 Home</button>
           <button type="button" class="icon-btn" onclick="openProfileModal()">👤 Profile</button>
-          <button type="button" class="icon-btn" onclick="backToIntroPage()">⬅️ Auth</button>
         </div>
       </div>
 
-      <!-- SCHOOL (NCERT PREFERENCE) vs UNIVERSAL GLOBAL ADAPTIVE DATABASE -->
       <div class="curriculum-toggle-strip">
         <button type="button" class="curr-btn active" id="currBtn-ncert" onclick="setCurriculumMode('ncert')">
           🇮🇳 School: NCERT Priority
@@ -1200,7 +1200,6 @@
         </div>
       </div>
 
-      <!-- SECTION 1: SUBJECTS -->
       <div class="section-block">
         <div class="section-header-bold">
           <span>📚 SECTION 1: SELECT SUBJECT & TOPIC</span>
@@ -1255,7 +1254,6 @@
         </div>
       </div>
 
-      <!-- SECTION 2: DIFFICULTY LEVEL -->
       <div class="section-block">
         <div class="section-header-bold">
           <span>⚡ SECTION 2: DIFFICULTY SECTION</span>
@@ -1321,7 +1319,7 @@
 
       <div class="timer-wrapper">
         <div class="timer-text">
-          <span id="timerRateHint">Auto-Adaptive (&lt;35s = +0.2 × Weightage)</span>
+          <span id="timerRateHint">No-Repeat Adaptive (&lt;35s = +0.2 × Weightage)</span>
           <span id="timeText">75s</span>
         </div>
         <div class="progress-track">
@@ -1362,20 +1360,28 @@
     </div>
 
     <!-- =========================================================
-         GAME OVER / FRESH NEW SESSION SCREEN
+         QUIZ FINISHED / SESSION ENDED: NEW SESSION OR HOME PAGE
          ========================================================= -->
     <div id="gameOverScreen" class="overlay hidden">
-      <h1 id="resultHeading" style="color: var(--accent-red);">Session Ended!</h1>
+      <h1 id="resultHeading" style="color: var(--accent-blue);">Quiz Completed!</h1>
       <p id="gameOverSubtitle" style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">
-        Lives exhausted. Start a fresh new session to play again.
+        Start a fresh new session or return to the Home Page.
       </p>
       <div class="rules-list" style="text-align: center;">
         <div>Live Rank: <b id="finalGlobalRank" style="color:var(--accent-purple);">#16</b> 🌍</div>
         <div>Reached Level: <b id="finalLevel" style="color:var(--accent-blue);">1</b></div>
         <div>Wallet Points: <b id="finalCoins" style="color:var(--accent-amber);">20.00 Pts</b></div>
-        <div>Questions Attempted: <b id="finalAttemptCount" style="color:var(--accent-green);">0</b></div>
+        <div>Unique Questions Attempted: <b id="finalAttemptCount" style="color:var(--accent-green);">0</b></div>
         <div>Best Level: <b id="bestLevel" style="color:var(--accent-green);">1</b> • Max Streak: <b id="maxStreakDisplay" style="color:#f97316;">0</b> 🔥</div>
       </div>
+
+      <button class="primary-btn" onclick="startFreshSession()">
+        🔄 Start New Session
+      </button>
+
+      <button class="profile-nav-btn" onclick="goToHomePage()">
+        🏠 Go to Home Page
+      </button>
 
       <button class="life-points-btn" id="redeemPointsLifeBtn" onclick="redeemPointsForExtraLife()">
         ❤️ Redeem Points for +1 Extra Life
@@ -1393,18 +1399,14 @@
         🖨️ Print / Download Attempted Questions
       </button>
 
-      <button class="primary-btn" onclick="startFreshSession()">
-        🔄 Start Fresh New Session
-      </button>
-
       <button class="icon-btn" style="width:100%; padding:9px;" onclick="goToQuizHub()">
-        🏠 Change Subject / Curriculum / Difficulty
+        📚 Change Subject / Curriculum / Difficulty
       </button>
     </div>
   </div>
 
   <div class="ad-banner-slot">
-    <span>Sponsored • Math_PUzz • Screenshots Disabled</span>
+    <span>Sponsored • Math_PUzz • Zero Repetition • Screenshots Disabled</span>
   </div>
 
   <!-- PROFILE MODAL -->
@@ -1477,8 +1479,8 @@
         </div>
         <div class="ref-split-info">
           • <b>Gift & Referral Points:</b> Starts with +15 Welcome Gift Pts + +5 Referral Gift Pts = 20.00 Pts.<br>
-          • <b>Spin Wheel Discount:</b> Reduces the 100-point extra life cost (25% or 50% off).<br>
-          • <b>Fresh Session:</b> After losing lives, start a fresh session or redeem/watch ad for +1 life.
+          • <b>Zero Repetition:</b> Questions are tracked so no question repeats during a session.<br>
+          • <b>After Quiz Ends:</b> Start a new session or go to the Home Page anytime.
         </div>
         <button type="button" class="life-points-btn" onclick="redeemPointsForExtraLife()">❤️ Redeem Points for +1 Extra Life</button>
       </div>
@@ -1487,7 +1489,7 @@
         <ul>
           <li><b>School vs Universal:</b> School mode prioritizes NCERT books; Universal mode adapts automatically using a global curriculum database across every subject.</li>
           <li><b>Expanded Domains:</b> GK, History & SST, Civics & Political Science, Literacy, Commerce, Management, and Medical + Plants, Animals, Water Living & Air Living kingdoms.</li>
-          <li><b>Difficulty Sections:</b> Easy (1.0x), Medium (1.5x), and Hard (2.0x) with auto-adaptive progression.</li>
+          <li><b>No Question Repetition:</b> Every question shown in a session is marked used until all available questions in the pool are covered.</li>
         </ul>
       </div>
       <div id="tab-refer" class="tab-panel hidden">
@@ -1523,7 +1525,7 @@
       </div>
       <div class="lb-list" id="leaderboardList"></div>
       <button type="button" class="primary-btn" onclick="closeLeaderboardModal(); proceedToQuizHub(); startFreshSession();">
-        🚀 Start Fresh Session & Update Rank
+        🚀 Start New Session & Update Rank
       </button>
     </div>
   </div>
@@ -1649,7 +1651,6 @@
 
     function roundPts(v) { return Math.round((Number(v) || 0) * 100) / 100; }
 
-    // Background canvas
     (() => {
       const c = document.getElementById("bgCanvas");
       const ctx = c.getContext("2d");
@@ -1696,6 +1697,7 @@
     };
     let coins = roundPts(walletState.totalPoints);
     let bestLevel = parseInt(localStorage.getItem("mathPuzzBestLvlV2") || "1", 10);
+    let curriculumMode = localStorage.getItem("mathPuzzCurrModeV2") || "ncert";
 
     const LIVE_BOARD_PLAYERS = [
       { name: "aarav_iit (TG)", country: "🇮🇳", points: 12450.5 },
@@ -2005,9 +2007,8 @@
     }
 
     // =========================================================
-    // CURRICULUM MODE (NCERT SCHOOL vs UNIVERSAL GLOBAL ADAPTIVE DB)
+    // SUBJECTS & TOPICS
     // =========================================================
-    let curriculumMode = localStorage.getItem("mathPuzzCurrModeV2") || "ncert";
     let selectedCategory = "math";
     let selectedTopicKey = "m_alg";
     let selectedDifficulty = "easy";
@@ -2039,9 +2040,7 @@
       },
       gk: {
         label: "General Knowledge",
-        topics: [
-          { key: "gk_core", label: "GK & World Facts" }
-        ]
+        topics: [{ key: "gk_core", label: "GK & World Facts" }]
       },
       history_sst: {
         label: "History & Social Studies",
@@ -2130,252 +2129,611 @@
     }
 
     // =========================================================
-    // QUESTION BANK (NCERT + GLOBAL ADAPTIVE + ALL NEW SUBJECTS)
+    // NON-REPEATING QUESTION BANK & ENGINE
     // =========================================================
     const QUESTION_BANK = {
       s_phy: {
         ncert: {
-          easy: [{ q: "NCERT Class 10 Phy: SI unit of electric current is:", a: "Ampere", opts: ["Volt", "Ampere", "Ohm", "Watt"] }],
-          medium: [{ q: "NCERT Class 11 Phy: Kinetic energy formula is:", a: "½ mv²", opts: ["mv", "½ mv²", "mgh", "F·d"] }],
-          hard: [{ q: "NCERT Class 12 Phy: Photon energy E equals:", a: "hc / λ", opts: ["hλ / c", "hc / λ", "c / hλ", "h / cλ"] }]
+          easy: [
+            { q: "NCERT Class 10 Phy: SI unit of electric current is:", a: "Ampere", opts: ["Volt", "Ampere", "Ohm", "Watt"] },
+            { q: "NCERT Class 10 Phy: SI unit of potential difference is:", a: "Volt", opts: ["Ampere", "Volt", "Joule", "Coulomb"] }
+          ],
+          medium: [
+            { q: "NCERT Class 11 Phy: Kinetic energy formula is:", a: "½ mv²", opts: ["mv", "½ mv²", "mgh", "F·d"] },
+            { q: "NCERT Class 12 Phy: SI unit of magnetic flux is:", a: "Weber", opts: ["Tesla", "Weber", "Henry", "Gauss"] }
+          ],
+          hard: [
+            { q: "NCERT Class 12 Phy: Photon energy E equals:", a: "hc / λ", opts: ["hλ / c", "hc / λ", "c / hλ", "h / cλ"] },
+            { q: "NCERT Class 12 Phy: Power of lens in dioptre equals:", a: "1 / f (in metres)", opts: ["1 / f (in cm)", "1 / f (in metres)", "f / 100", "2 / f"] }
+          ]
         },
         global: {
-          easy: [{ q: "Global Physics: Acceleration due to gravity near Earth's surface is approx:", a: "9.8 m/s²", opts: ["9.8 m/s²", "6.67 m/s²", "3.0 m/s²", "12.5 m/s²"] }],
-          medium: [{ q: "Global Physics: Ohm's Law relates voltage, current, and:", a: "Resistance", opts: ["Capacitance", "Resistance", "Inductance", "Frequency"] }],
-          hard: [{ q: "Global Physics: First Law of Thermodynamics states conservation of:", a: "Energy", opts: ["Momentum", "Entropy", "Energy", "Mass"] }]
+          easy: [
+            { q: "Global Physics: Acceleration due to gravity near Earth's surface is approx:", a: "9.8 m/s²", opts: ["9.8 m/s²", "6.67 m/s²", "3.0 m/s²", "12.5 m/s²"] },
+            { q: "Global Physics: Speed of light in vacuum is approx:", a: "3 × 10⁸ m/s", opts: ["3 × 10⁸ m/s", "3 × 10⁵ m/s", "1.5 × 10⁸ m/s", "9 × 10⁶ m/s"] }
+          ],
+          medium: [
+            { q: "Global Physics: Ohm's Law relates voltage, current, and:", a: "Resistance", opts: ["Capacitance", "Resistance", "Inductance", "Frequency"] },
+            { q: "Global Physics: Impulse equals change in:", a: "Momentum", opts: ["Acceleration", "Momentum", "Volume", "Density"] }
+          ],
+          hard: [
+            { q: "Global Physics: First Law of Thermodynamics states conservation of:", a: "Energy", opts: ["Momentum", "Entropy", "Energy", "Mass"] },
+            { q: "Global Physics: Escape velocity from Earth's surface is approx:", a: "11.2 km/s", opts: ["7.9 km/s", "11.2 km/s", "9.8 km/s", "25.0 km/s"] }
+          ]
         }
       },
       s_che: {
         ncert: {
-          easy: [{ q: "NCERT Class 10 Chem: Neutral water pH at 25°C is:", a: "7", opts: ["0", "5", "7", "14"] }],
-          medium: [{ q: "NCERT Class 11 Chem: Hybridization in CH₄ is:", a: "sp³", opts: ["sp", "sp²", "sp³", "dsp²"] }],
-          hard: [{ q: "NCERT Class 12 Chem: First-order half-life t₁/₂ is:", a: "0.693 / k", opts: ["1 / k", "0.693 / k", "2.303 / k", "k / 2"] }]
+          easy: [
+            { q: "NCERT Class 10 Chem: Neutral water pH at 25°C is:", a: "7", opts: ["0", "5", "7", "14"] },
+            { q: "NCERT Class 9 Chem: Chemical formula of quicklime is:", a: "CaO", opts: ["CaO", "Ca(OH)₂", "CaCO₃", "CaSO₄"] }
+          ],
+          medium: [
+            { q: "NCERT Class 11 Chem: Hybridization in CH₄ is:", a: "sp³", opts: ["sp", "sp²", "sp³", "dsp²"] },
+            { q: "NCERT Class 12 Chem: Molarity is moles of solute per litre of:", a: "Solution", opts: ["Solvent", "Solution", "Water only", "Gas"] }
+          ],
+          hard: [
+            { q: "NCERT Class 12 Chem: First-order half-life t₁/₂ is:", a: "0.693 / k", opts: ["1 / k", "0.693 / k", "2.303 / k", "k / 2"] },
+            { q: "NCERT Class 12 Chem: Nernst constant (2.303RT/F) at 298K is:", a: "0.059 V", opts: ["0.029 V", "0.059 V", "0.118 V", "1.00 V"] }
+          ]
         },
         global: {
-          easy: [{ q: "Global Chemistry: Chemical symbol for Gold (Aurum) is:", a: "Au", opts: ["Ag", "Au", "Gd", "Go"] }],
-          medium: [{ q: "Global Chemistry: Covalent bonds involve sharing of:", a: "Electron pairs", opts: ["Protons", "Neutrons", "Electron pairs", "Nuclei"] }],
-          hard: [{ q: "Global Chemistry: Avogadro's constant is approx:", a: "6.022 × 10²³ mol⁻¹", opts: ["6.022 × 10²³ mol⁻¹", "3.14 × 10⁸", "1.602 × 10⁻¹⁹", "9.11 × 10⁻³¹"] }]
+          easy: [
+            { q: "Global Chemistry: Chemical symbol for Gold (Aurum) is:", a: "Au", opts: ["Ag", "Au", "Gd", "Go"] },
+            { q: "Global Chemistry: Most abundant gas in Earth's atmosphere is:", a: "Nitrogen", opts: ["Oxygen", "Nitrogen", "Argon", "CO₂"] }
+          ],
+          medium: [
+            { q: "Global Chemistry: Covalent bonds involve sharing of:", a: "Electron pairs", opts: ["Protons", "Neutrons", "Electron pairs", "Nuclei"] },
+            { q: "Global Chemistry: Acids turn blue litmus paper:", a: "Red", opts: ["Green", "Red", "Yellow", "Purple"] }
+          ],
+          hard: [
+            { q: "Global Chemistry: Avogadro's constant is approx:", a: "6.022 × 10²³ mol⁻¹", opts: ["6.022 × 10²³ mol⁻¹", "3.14 × 10⁸", "1.602 × 10⁻¹⁹", "9.11 × 10⁻³¹"] },
+            { q: "Global Chemistry: Catalysts lower activation energy without changing:", a: "ΔH (enthalpy change)", opts: ["Reaction rate", "ΔH (enthalpy change)", "Collisions", "Pathway"] }
+          ]
         }
       },
       s_bio: {
         ncert: {
-          easy: [{ q: "NCERT Class 9 Bio: Powerhouse of the cell is:", a: "Mitochondria", opts: ["Ribosome", "Mitochondria", "Golgi body", "Vacuole"] }],
-          medium: [{ q: "NCERT Class 12 Bio: Enzyme joining Okazaki fragments:", a: "DNA Ligase", opts: ["Helicase", "DNA Ligase", "Primase", "Amylase"] }],
-          hard: [{ q: "NCERT Class 12 Bio: Taq polymerase comes from:", a: "Thermus aquaticus", opts: ["E. coli", "Thermus aquaticus", "Rhizobium", "Yeast"] }]
+          easy: [
+            { q: "NCERT Class 9 Bio: Powerhouse of the cell is:", a: "Mitochondria", opts: ["Ribosome", "Mitochondria", "Golgi body", "Vacuole"] },
+            { q: "NCERT Class 10 Bio: Site of photosynthesis in leaves is:", a: "Chloroplast", opts: ["Mitochondria", "Chloroplast", "Nucleus", "Vacuole"] }
+          ],
+          medium: [
+            { q: "NCERT Class 12 Bio: Enzyme joining Okazaki fragments:", a: "DNA Ligase", opts: ["Helicase", "DNA Ligase", "Primase", "Amylase"] },
+            { q: "NCERT Class 11 Bio: Crossing over occurs in:", a: "Pachytene", opts: ["Leptotene", "Zygotene", "Pachytene", "Diplotene"] }
+          ],
+          hard: [
+            { q: "NCERT Class 12 Bio: Taq polymerase comes from:", a: "Thermus aquaticus", opts: ["E. coli", "Thermus aquaticus", "Rhizobium", "Yeast"] },
+            { q: "NCERT Class 11 Bio: First stable product of C₄ cycle is:", a: "Oxaloacetic acid", opts: ["3-PGA", "Oxaloacetic acid", "RuBP", "Maltose"] }
+          ]
         },
         global: {
-          easy: [{ q: "Global Biology: Ribosomes are primarily sites of:", a: "Protein synthesis", opts: ["Lipid storage", "Protein synthesis", "Photosynthesis", "ATP breakdown"] }],
-          medium: [{ q: "Global Biology: DNA double-helix base pairing pairs A with:", a: "Thymine (T)", opts: ["Cytosine", "Guanine", "Thymine (T)", "Uracil"] }],
-          hard: [{ q: "Global Biology: Glycolysis occurs in the cell's:", a: "Cytoplasm", opts: ["Mitochondrial matrix", "Cytoplasm", "Nucleolus", "Lysosome"] }]
+          easy: [
+            { q: "Global Biology: Ribosomes are primarily sites of:", a: "Protein synthesis", opts: ["Lipid storage", "Protein synthesis", "Photosynthesis", "ATP breakdown"] },
+            { q: "Global Biology: Osmosis is movement of water across a:", a: "Semi-permeable membrane", opts: ["Cell wall only", "Semi-permeable membrane", "Vacuole", "Xylem"] }
+          ],
+          medium: [
+            { q: "Global Biology: DNA double-helix base pairing pairs A with:", a: "Thymine (T)", opts: ["Cytosine", "Guanine", "Thymine (T)", "Uracil"] },
+            { q: "Global Biology: Transcription synthesizes RNA from a:", a: "DNA template", opts: ["Protein", "DNA template", "Lipid", "Ribosome"] }
+          ],
+          hard: [
+            { q: "Global Biology: Glycolysis occurs in the cell's:", a: "Cytoplasm", opts: ["Mitochondrial matrix", "Cytoplasm", "Nucleolus", "Lysosome"] },
+            { q: "Global Biology: Krebs (citric acid) cycle takes place in:", a: "Mitochondrial matrix", opts: ["Cytoplasm", "Mitochondrial matrix", "Ribosome", "Golgi"] }
+          ]
         }
       },
       gk_core: {
         ncert: {
-          easy: [{ q: "NCERT / India GK: Capital of India is:", a: "New Delhi", opts: ["Mumbai", "New Delhi", "Kolkata", "Chennai"] }],
-          medium: [{ q: "India GK: ISRO's Chandrayaan-3 landed near the lunar:", a: "South pole", opts: ["North pole", "Equator", "South pole", "Far side"] }],
-          hard: [{ q: "Global GK: UN headquarters is located in:", a: "New York City", opts: ["Geneva", "New York City", "London", "Vienna"] }]
+          easy: [
+            { q: "India GK: Capital of India is:", a: "New Delhi", opts: ["Mumbai", "New Delhi", "Kolkata", "Chennai"] },
+            { q: "India GK: National bird of India is the:", a: "Indian Peacock", opts: ["Eagle", "Indian Peacock", "Swan", "Sparrow"] }
+          ],
+          medium: [
+            { q: "India GK: ISRO's Chandrayaan-3 landed near the lunar:", a: "South pole", opts: ["North pole", "Equator", "South pole", "Far side"] },
+            { q: "India GK: Longest river flowing within India is the:", a: "Ganga", opts: ["Yamuna", "Ganga", "Narmada", "Kaveri"] }
+          ],
+          hard: [
+            { q: "Global GK: UN headquarters is located in:", a: "New York City", opts: ["Geneva", "New York City", "London", "Vienna"] },
+            { q: "Global GK: International Court of Justice sits in:", a: "The Hague", opts: ["Brussels", "The Hague", "Zurich", "Oslo"] }
+          ]
         },
         global: {
-          easy: [{ q: "World GK: Largest ocean on Earth is the:", a: "Pacific Ocean", opts: ["Atlantic", "Indian", "Pacific Ocean", "Arctic"] }],
-          medium: [{ q: "World GK: Continent with the most sovereign nations is:", a: "Africa", opts: ["Asia", "Europe", "Africa", "South America"] }],
-          hard: [{ q: "World GK: International Court of Justice sits in:", a: "The Hague", opts: ["Brussels", "The Hague", "Zurich", "Oslo"] }]
+          easy: [
+            { q: "World GK: Largest ocean on Earth is the:", a: "Pacific Ocean", opts: ["Atlantic", "Indian", "Pacific Ocean", "Arctic"] },
+            { q: "World GK: Smallest continent by land area is:", a: "Australia", opts: ["Europe", "Australia", "Antarctica", "South America"] }
+          ],
+          medium: [
+            { q: "World GK: Continent with the most sovereign nations is:", a: "Africa", opts: ["Asia", "Europe", "Africa", "South America"] },
+            { q: "World GK: Highest mountain peak above sea level is:", a: "Mount Everest", opts: ["K2", "Mount Everest", "Kangchenjunga", "Lhotse"] }
+          ],
+          hard: [
+            { q: "World GK: International Court of Justice sits in:", a: "The Hague", opts: ["Brussels", "The Hague", "Zurich", "Oslo"] },
+            { q: "World GK: Deepest oceanic trench on Earth is:", a: "Mariana Trench", opts: ["Tonga Trench", "Mariana Trench", "Java Trench", "Philippine Trench"] }
+          ]
         }
       },
       sst_his: {
         ncert: {
-          easy: [{ q: "NCERT History: Quit India Movement started in:", a: "1942", opts: ["1930", "1940", "1942", "1947"] }],
-          medium: [{ q: "NCERT History: Author of 'Arthashastra' was:", a: "Kautilya", opts: ["Megasthenes", "Kautilya", "Kalidasa", "Al-Biruni"] }],
-          hard: [{ q: "NCERT History: Brahmi script was first deciphered by:", a: "James Prinsep", opts: ["James Prinsep", "Cunningham", "Marshall", "Wheeler"] }]
+          easy: [
+            { q: "NCERT History: Quit India Movement started in:", a: "1942", opts: ["1930", "1940", "1942", "1947"] },
+            { q: "NCERT History: Harappan civilization was a:", a: "Bronze Age civilization", opts: ["Stone Age only", "Bronze Age civilization", "Iron Age only", "Modern age"] }
+          ],
+          medium: [
+            { q: "NCERT History: Author of 'Arthashastra' was:", a: "Kautilya", opts: ["Megasthenes", "Kautilya", "Kalidasa", "Al-Biruni"] },
+            { q: "NCERT History: Dandi March (Salt Satyagraha) took place in:", a: "1930", opts: ["1919", "1922", "1930", "1935"] }
+          ],
+          hard: [
+            { q: "NCERT History: Brahmi script was first deciphered by:", a: "James Prinsep", opts: ["James Prinsep", "Cunningham", "Marshall", "Wheeler"] },
+            { q: "NCERT History: Government of India Act introducing provincial autonomy was:", a: "1935 Act", opts: ["1909 Act", "1919 Act", "1935 Act", "1858 Act"] }
+          ]
         },
         global: {
-          easy: [{ q: "World History: The Renaissance began largely in:", a: "Italy", opts: ["Greece", "Italy", "Spain", "Egypt"] }],
-          medium: [{ q: "World History: Magna Carta was signed in:", a: "1215", opts: ["1066", "1215", "1492", "1776"] }],
-          hard: [{ q: "World History: Peace of Westphalia (1648) ended the:", a: "Thirty Years' War", opts: ["Hundred Years' War", "Thirty Years' War", "Seven Years' War", "Cold War"] }]
+          easy: [
+            { q: "World History: The Renaissance began largely in:", a: "Italy", opts: ["Greece", "Italy", "Spain", "Egypt"] },
+            { q: "World History: Pyramids of Giza are located in:", a: "Egypt", opts: ["Peru", "Egypt", "Mexico", "Iraq"] }
+          ],
+          medium: [
+            { q: "World History: Magna Carta was signed in:", a: "1215", opts: ["1066", "1215", "1492", "1776"] },
+            { q: "World History: Industrial Revolution began in:", a: "Great Britain", opts: ["Japan", "Great Britain", "Brazil", "Sweden"] }
+          ],
+          hard: [
+            { q: "World History: Peace of Westphalia (1648) ended the:", a: "Thirty Years' War", opts: ["Hundred Years' War", "Thirty Years' War", "Seven Years' War", "Cold War"] },
+            { q: "World History: Treaty of Versailles was signed in:", a: "1919", opts: ["1914", "1918", "1919", "1923"] }
+          ]
         }
       },
       sst_geo: {
         ncert: {
-          easy: [{ q: "NCERT Geography: Largest state of India by area is:", a: "Rajasthan", opts: ["Madhya Pradesh", "Maharashtra", "Rajasthan", "Uttar Pradesh"] }],
-          medium: [{ q: "NCERT Geography: Black soil (Regur) is ideal for:", a: "Cotton", opts: ["Tea", "Cotton", "Jute", "Rubber"] }],
-          hard: [{ q: "Global SST: Prime Meridian (0° longitude) passes through:", a: "Greenwich", opts: ["Paris", "Greenwich", "Madrid", "Berlin"] }]
+          easy: [
+            { q: "NCERT Geography: Largest state of India by area is:", a: "Rajasthan", opts: ["Madhya Pradesh", "Maharashtra", "Rajasthan", "Uttar Pradesh"] },
+            { q: "NCERT Geography: Monsoon winds in India are seasonal:", a: "Reversing winds", opts: ["Polar winds", "Reversing winds", "Trade winds only", "Westerlies only"] }
+          ],
+          medium: [
+            { q: "NCERT Geography: Black soil (Regur) is ideal for:", a: "Cotton", opts: ["Tea", "Cotton", "Jute", "Rubber"] },
+            { q: "NCERT Geography: Standard Meridian of India is:", a: "82°30' E longitude", opts: ["77° E", "82°30' E longitude", "90° E", "68° E"] }
+          ],
+          hard: [
+            { q: "Global SST: Prime Meridian (0° longitude) passes through:", a: "Greenwich", opts: ["Paris", "Greenwich", "Madrid", "Berlin"] },
+            { q: "Global SST: Tropic of Cancer passes through how many Indian states?", a: "8 states", opts: ["6 states", "7 states", "8 states", "9 states"] }
+          ]
         },
         global: {
-          easy: [{ q: "Global Geography: Longest river in Africa is the:", a: "Nile", opts: ["Amazon", "Nile", "Congo", "Danube"] }],
-          medium: [{ q: "Global Geography: Ring of Fire surrounds the:", a: "Pacific Basin", opts: ["Atlantic Basin", "Pacific Basin", "Indian Basin", "Baltic Sea"] }],
-          hard: [{ q: "Global Geography: Atolls are ring-shaped reefs enclosing a:", a: "Lagoon", opts: ["Caldera", "Lagoon", "Fjord", "Canyon"] }]
+          easy: [
+            { q: "Global Geography: Longest river in Africa is the:", a: "Nile", opts: ["Amazon", "Nile", "Congo", "Danube"] },
+            { q: "Global Geography: Largest desert on Earth (hot) is the:", a: "Sahara", opts: ["Gobi", "Sahara", "Kalahari", "Mojave"] }
+          ],
+          medium: [
+            { q: "Global Geography: Ring of Fire surrounds the:", a: "Pacific Basin", opts: ["Atlantic Basin", "Pacific Basin", "Indian Basin", "Baltic Sea"] },
+            { q: "Global Geography: Equator is at which latitude?", a: "0°", opts: ["23.5°", "0°", "66.5°", "90°"] }
+          ],
+          hard: [
+            { q: "Global Geography: Atolls are ring-shaped reefs enclosing a:", a: "Lagoon", opts: ["Caldera", "Lagoon", "Fjord", "Canyon"] },
+            { q: "Global Geography: Karst topography is formed mainly by dissolution of:", a: "Limestone / soluble rock", opts: ["Basalt", "Limestone / soluble rock", "Granite", "Obsidian"] }
+          ]
         }
       },
       pol_civ: {
         ncert: {
-          easy: [{ q: "NCERT Civics: Father of Indian Constitution is:", a: "Dr. B.R. Ambedkar", opts: ["J.L. Nehru", "Dr. B.R. Ambedkar", "Rajendra Prasad", "Sardar Patel"] }],
-          medium: [{ q: "NCERT Civics: Right to Constitutional Remedies is Article:", a: "Article 32", opts: ["Article 14", "Article 19", "Article 21", "Article 32"] }],
-          hard: [{ q: "NCERT Polity: 42nd Amendment (1976) added:", a: "Fundamental Duties", opts: ["Right to Property", "Fundamental Duties", "Panchayati Raj", "GST"] }]
+          easy: [
+            { q: "NCERT Civics: Father of Indian Constitution is:", a: "Dr. B.R. Ambedkar", opts: ["J.L. Nehru", "Dr. B.R. Ambedkar", "Rajendra Prasad", "Sardar Patel"] },
+            { q: "NCERT Civics: Constitution of India came into effect on:", a: "26 January 1950", opts: ["15 August 1947", "26 January 1950", "26 November 1949", "2 October 1950"] }
+          ],
+          medium: [
+            { q: "NCERT Civics: Right to Constitutional Remedies is Article:", a: "Article 32", opts: ["Article 14", "Article 19", "Article 21", "Article 32"] },
+            { q: "NCERT Civics: Right to Equality is covered under:", a: "Articles 14–18", opts: ["Articles 14–18", "Articles 19–22", "Articles 23–24", "Articles 25–28"] }
+          ],
+          hard: [
+            { q: "NCERT Polity: 42nd Amendment (1976) added:", a: "Fundamental Duties", opts: ["Right to Property", "Fundamental Duties", "Panchayati Raj", "GST"] },
+            { q: "NCERT Polity: 73rd Constitutional Amendment relates to:", a: "Panchayati Raj Institutions", opts: ["Municipalities only", "Panchayati Raj Institutions", "Emergency powers", "High Courts"] }
+          ]
         },
         global: {
-          easy: [{ q: "Civics: Rule of law means all citizens are equal under:", a: "The Law", opts: ["Rulers only", "The Law", "Wealth", "Title"] }],
-          medium: [{ q: "Political Sci.: Separation of powers was theorized by:", a: "Montesquieu", opts: ["Montesquieu", "Aristotle", "Hobbes", "Rousseau"] }],
-          hard: [{ q: "Political Sci.: Bicameral legislature consists of:", a: "Two legislative houses", opts: ["Two courts", "Two legislative houses", "Two executives", "Two parties"] }]
+          easy: [
+            { q: "Civics: Rule of law means all citizens are equal under:", a: "The Law", opts: ["Rulers only", "The Law", "Wealth", "Title"] },
+            { q: "Civics: Universal adult suffrage gives voting rights to:", a: "Eligible adult citizens", opts: ["Property owners only", "Eligible adult citizens", "Graduates only", "Taxpayers only"] }
+          ],
+          medium: [
+            { q: "Political Sci.: Separation of powers was theorized by:", a: "Montesquieu", opts: ["Montesquieu", "Aristotle", "Hobbes", "Rousseau"] },
+            { q: "Political Sci.: Bicameral legislature consists of:", a: "Two legislative houses", opts: ["Two courts", "Two legislative houses", "Two executives", "Two parties"] }
+          ],
+          hard: [
+            { q: "Political Sci.: Federalism divides authority between:", a: "Central & regional units", opts: ["Media & state", "Central & regional units", "Banks & courts", "Schools & cities"] },
+            { q: "Political Sci.: Judicial review tests laws against:", a: "The Constitution", opts: ["Opinion polls", "The Constitution", "Budget targets", "Party rules"] }
+          ]
         }
       },
       pol_gov: {
         ncert: {
-          easy: [{ q: "NCERT Polity: Lower house of Indian Parliament is:", a: "Lok Sabha", opts: ["Rajya Sabha", "Lok Sabha", "Vidhan Sabha", "Cabinet"] }],
-          medium: [{ q: "NCERT Polity: Term of Lok Sabha (unless dissolved) is:", a: "5 years", opts: ["4 years", "5 years", "6 years", "3 years"] }],
-          hard: [{ q: "Political Sci.: Judicial review empowers courts to review:", a: "Constitutionality of laws", opts: ["Elections only", "Constitutionality of laws", "Tax rates", "Census"] }]
+          easy: [
+            { q: "NCERT Polity: Lower house of Indian Parliament is:", a: "Lok Sabha", opts: ["Rajya Sabha", "Lok Sabha", "Vidhan Sabha", "Cabinet"] },
+            { q: "NCERT Polity: Upper house of Indian Parliament is:", a: "Rajya Sabha", opts: ["Lok Sabha", "Rajya Sabha", "Gram Sabha", "Lok Adalat"] }
+          ],
+          medium: [
+            { q: "NCERT Polity: Normal term of Lok Sabha is:", a: "5 years", opts: ["4 years", "5 years", "6 years", "3 years"] },
+            { q: "NCERT Polity: Governor of a state is appointed by the:", a: "President of India", opts: ["Chief Minister", "President of India", "Chief Justice", "Speaker"] }
+          ],
+          hard: [
+            { q: "NCERT Polity: Money Bills can be introduced only in:", a: "Lok Sabha", opts: ["Rajya Sabha", "Lok Sabha", "Joint sitting", "Supreme Court"] },
+            { q: "Political Sci.: No-confidence motion can be moved in:", a: "Lok Sabha", opts: ["Rajya Sabha", "Lok Sabha", "Election Commission", "NITI Aayog"] }
+          ]
         },
         global: {
-          easy: [{ q: "Governance: Direct democracy involves citizens voting on:", a: "Laws/policies directly", opts: ["Courts only", "Laws/policies directly", "Taxes only", "Appointments"] }],
-          medium: [{ q: "Political Sci.: Federalism divides power between:", a: "Central & regional units", opts: ["Media & state", "Central & regional units", "Banks & courts", "Schools & cities"] }],
-          hard: [{ q: "Political Sci.: Parliamentary sovereignty is associated with:", a: "Supreme parliament", opts: ["Supreme parliament", "Military rule", "Hereditary monarchy", "Veto court"] }]
+          easy: [
+            { q: "Governance: Direct democracy involves citizens voting on:", a: "Laws/policies directly", opts: ["Courts only", "Laws/policies directly", "Taxes only", "Appointments"] },
+            { q: "Governance: Constitutional monarchy combines a monarch with:", a: "Constitutional limits/law", opts: ["No laws", "Constitutional limits/law", "One-party decree", "Military rule"] }
+          ],
+          medium: [
+            { q: "Political Sci.: Coalition government is formed by:", a: "Multiple parties together", opts: ["One judge", "Multiple parties together", "Foreign states", "Civil service"] },
+            { q: "Political Sci.: Referendum is a direct vote by:", a: "The electorate", opts: ["Ministers only", "The electorate", "Ambassadors", "Senators only"] }
+          ],
+          hard: [
+            { q: "Political Sci.: Parliamentary sovereignty is associated with:", a: "Supreme parliament", opts: ["Supreme parliament", "Military rule", "Hereditary monarchy", "Veto court"] },
+            { q: "Political Sci.: Checks and balances prevent:", a: "Concentration of power", opts: ["Elections", "Concentration of power", "Legislation", "Public debate"] }
+          ]
         }
       },
       lit_read: {
         ncert: {
-          easy: [{ q: "Literacy: Choose the correct synonym of 'RAPID':", a: "Fast", opts: ["Slow", "Fast", "Heavy", "Weak"] }],
-          medium: [{ q: "Literacy: A concise summary of a passage is a:", a: "Precis / Abstract", opts: ["Bibliography", "Precis / Abstract", "Footnote", "Appendix"] }],
-          hard: [{ q: "Literacy: 'Ambiguous' means having:", a: "Unclear or multiple meanings", opts: ["Strict rules", "Unclear or multiple meanings", "Exact proof", "Loud tone"] }]
+          easy: [
+            { q: "Literacy: Choose the synonym of 'RAPID':", a: "Fast", opts: ["Slow", "Fast", "Heavy", "Weak"] },
+            { q: "Literacy: Choose the antonym of 'ANCIENT':", a: "Modern", opts: ["Old", "Modern", "Past", "Early"] }
+          ],
+          medium: [
+            { q: "Literacy: A concise summary of a passage is a:", a: "Precis / Abstract", opts: ["Bibliography", "Precis / Abstract", "Footnote", "Appendix"] },
+            { q: "Literacy: Context clues help readers infer word:", a: "Meaning", opts: ["Font size", "Meaning", "Page count", "Margin"] }
+          ],
+          hard: [
+            { q: "Literacy: 'Ambiguous' means having:", a: "Unclear or multiple meanings", opts: ["Strict rules", "Unclear or multiple meanings", "Exact proof", "Loud tone"] },
+            { q: "Literacy: 'Eloquent' describes speech or writing that is:", a: "Fluent & persuasive", opts: ["Hesitant", "Fluent & persuasive", "Silent", "Confusing"] }
+          ]
         },
         global: {
-          easy: [{ q: "Functional Literacy: Antonym of 'EXPAND' is:", a: "Contract", opts: ["Grow", "Contract", "Widen", "Stretch"] }],
-          medium: [{ q: "Reading Literacy: Main idea of a text is its:", a: "Central message", opts: ["Word count", "Central message", "Page number", "Font style"] }],
-          hard: [{ q: "Critical Literacy: Fact vs. opinion differs by:", a: "Verifiable evidence", opts: ["Sentence length", "Verifiable evidence", "Adjectives used", "Author fame"] }]
+          easy: [
+            { q: "Functional Literacy: Antonym of 'EXPAND' is:", a: "Contract", opts: ["Grow", "Contract", "Widen", "Stretch"] },
+            { q: "Functional Literacy: Synonym of 'BEGIN' is:", a: "Commence", opts: ["Conclude", "Commence", "Delay", "Cease"] }
+          ],
+          medium: [
+            { q: "Reading Literacy: Main idea of a text is its:", a: "Central message", opts: ["Word count", "Central message", "Page number", "Font style"] },
+            { q: "Reading Literacy: Skimming a text is done to get:", a: "General overview", opts: ["Exact spelling", "General overview", "Grammar rules", "Footnotes"] }
+          ],
+          hard: [
+            { q: "Critical Literacy: Fact vs. opinion differs by:", a: "Verifiable evidence", opts: ["Sentence length", "Verifiable evidence", "Adjectives used", "Author fame"] },
+            { q: "Critical Literacy: Bias in a source refers to:", a: "Unfair slant or prejudice", opts: ["Clear index", "Unfair slant or prejudice", "Page numbers", "Title case"] }
+          ]
         }
       },
       lit_num: {
         ncert: {
-          easy: [{ q: "Numeracy: 25% of 200 equals:", a: "50", opts: ["25", "40", "50", "75"] }],
-          medium: [{ q: "Digital Literacy: 2FA stands for:", a: "Two-Factor Authentication", opts: ["Two-File Access", "Two-Factor Authentication", "Total Firewall Alert", "Two-Format App"] }],
-          hard: [{ q: "Data Literacy: Mean of 10, 20, 30 is:", a: "20", opts: ["15", "20", "25", "30"] }]
+          easy: [
+            { q: "Numeracy: 25% of 200 equals:", a: "50", opts: ["25", "40", "50", "75"] },
+            { q: "Numeracy: 3/4 of 100 equals:", a: "75", opts: ["50", "60", "75", "80"] }
+          ],
+          medium: [
+            { q: "Digital Literacy: 2FA stands for:", a: "Two-Factor Authentication", opts: ["Two-File Access", "Two-Factor Authentication", "Total Firewall Alert", "Two-Format App"] },
+            { q: "Digital Literacy: Phishing commonly targets users via:", a: "Deceptive links or messages", opts: ["Paper books", "Deceptive links or messages", "Solar panels", "Speakers"] }
+          ],
+          hard: [
+            { q: "Data Literacy: Mean of 10, 20, 30 is:", a: "20", opts: ["15", "20", "25", "30"] },
+            { q: "Data Literacy: Mode of [2, 4, 4, 7, 9] is:", a: "4", opts: ["2", "4", "7", "9"] }
+          ]
         },
         global: {
-          easy: [{ q: "Numeracy: Half of 150 is:", a: "75", opts: ["65", "70", "75", "80"] }],
-          medium: [{ q: "Digital Literacy: HTTPS encrypts data using:", a: "TLS / SSL", opts: ["FTP", "TLS / SSL", "SMTP", "RAW"] }],
-          hard: [{ q: "Data Literacy: Median of [3, 7, 9] is:", a: "7", opts: ["3", "7", "9", "6"] }]
+          easy: [
+            { q: "Numeracy: Half of 150 is:", a: "75", opts: ["65", "70", "75", "80"] },
+            { q: "Numeracy: 10% of 450 equals:", a: "45", opts: ["35", "45", "50", "55"] }
+          ],
+          medium: [
+            { q: "Digital Literacy: HTTPS encrypts data using:", a: "TLS / SSL", opts: ["FTP", "TLS / SSL", "SMTP", "RAW"] },
+            { q: "Digital Literacy: Strong passwords combine length with:", a: "Diverse character types", opts: ["Single letter", "Diverse character types", "Birthday only", "Spaces only"] }
+          ],
+          hard: [
+            { q: "Data Literacy: Median of [3, 7, 9] is:", a: "7", opts: ["3", "7", "9", "6"] },
+            { q: "Data Literacy: Range of [12, 25, 40] is:", a: "28", opts: ["13", "28", "15", "40"] }
+          ]
         }
       },
       com_acc: {
         ncert: {
-          easy: [{ q: "NCERT Accountancy: Accounting equation is Assets = Liabilities +", a: "Capital", opts: ["Revenue", "Capital", "Loss", "Discount"] }],
-          medium: [{ q: "NCERT Accountancy: Depreciation applies mainly to:", a: "Fixed tangible assets", opts: ["Cash in hand", "Fixed tangible assets", "Debtors", "Goodwill only"] }],
-          hard: [{ q: "Accountancy: Trial balance primarily checks:", a: "Arithmetical accuracy", opts: ["Fraud absence", "Arithmetical accuracy", "Market value", "Tax liability"] }]
+          easy: [
+            { q: "NCERT Accountancy: Accounting equation is Assets = Liabilities +", a: "Capital", opts: ["Revenue", "Capital", "Loss", "Discount"] },
+            { q: "NCERT Accountancy: Journal is the book of:", a: "Original entry", opts: ["Final balance", "Original entry", "Tax audit", "Share issue"] }
+          ],
+          medium: [
+            { q: "NCERT Accountancy: Depreciation applies mainly to:", a: "Fixed tangible assets", opts: ["Cash in hand", "Fixed tangible assets", "Debtors", "Goodwill only"] },
+            { q: "NCERT Accountancy: Ledger posting transfers entries from:", a: "Journal to ledger accounts", opts: ["Balance sheet to bank", "Journal to ledger accounts", "Cash to capital", "Audit to voucher"] }
+          ],
+          hard: [
+            { q: "Accountancy: Trial balance primarily checks:", a: "Arithmetical accuracy", opts: ["Fraud absence", "Arithmetical accuracy", "Market value", "Tax liability"] },
+            { q: "Accountancy: Goodwill is an:", a: "Intangible asset", opts: ["Current liability", "Intangible asset", "Operating expense", "Fictitious loss"] }
+          ]
         },
         global: {
-          easy: [{ q: "Global Accounting: Debit increases an:", a: "Asset account", opts: ["Liability account", "Asset account", "Equity account", "Revenue account"] }],
-          medium: [{ q: "Financial Accounting: Gross Profit = Net Sales −", a: "Cost of Goods Sold", opts: ["Operating Expenses", "Cost of Goods Sold", "Dividends", "Interest"] }],
-          hard: [{ q: "IFRS / GAAP: Accrual accounting records events when:", a: "Earned or incurred", opts: ["Cash is received", "Earned or incurred", "Year ends", "Invoice printed"] }]
+          easy: [
+            { q: "Global Accounting: Debit increases an:", a: "Asset account", opts: ["Liability account", "Asset account", "Equity account", "Revenue account"] },
+            { q: "Global Accounting: Accounts payable represents money:", a: "Owed to suppliers", opts: ["Received from sales", "Owed to suppliers", "In petty cash", "Invested by owners"] }
+          ],
+          medium: [
+            { q: "Financial Accounting: Gross Profit = Net Sales −", a: "Cost of Goods Sold", opts: ["Operating Expenses", "Cost of Goods Sold", "Dividends", "Interest"] },
+            { q: "Financial Accounting: Working capital equals Current Assets minus:", a: "Current Liabilities", opts: ["Fixed Assets", "Current Liabilities", "Share Capital", "Intangibles"] }
+          ],
+          hard: [
+            { q: "IFRS / GAAP: Accrual accounting records events when:", a: "Earned or incurred", opts: ["Cash is received", "Earned or incurred", "Year ends", "Invoice printed"] },
+            { q: "Financial Analysis: Liquidity ratios measure ability to meet:", a: "Short-term obligations", opts: ["Long-term debt only", "Short-term obligations", "Share price", "Tax audits"] }
+          ]
         }
       },
       com_biz: {
         ncert: {
-          easy: [{ q: "NCERT Business: Sole proprietorship has:", a: "Single owner", opts: ["Board of directors", "Single owner", "Minimum 7 members", "Public shares"] }],
-          medium: [{ q: "NCERT Economics: Law of demand (ceteris paribus): price up → demand:", a: "Falls", opts: ["Rises", "Falls", "Unchanged", "Doubles"] }],
-          hard: [{ q: "Economics: GDP measures market value of final goods in a:", a: "Specific period & territory", opts: ["Stock market", "Specific period & territory", "Bank vault", "Export list"] }]
+          easy: [
+            { q: "NCERT Business: Sole proprietorship has:", a: "Single owner", opts: ["Board of directors", "Single owner", "Minimum 7 members", "Public shares"] },
+            { q: "NCERT Economics: Goods used for further production are:", a: "Capital / intermediate goods", opts: ["Final leisure", "Capital / intermediate goods", "Free gifts", "Waste"] }
+          ],
+          medium: [
+            { q: "NCERT Economics: Law of demand (ceteris paribus): price up → demand:", a: "Falls", opts: ["Rises", "Falls", "Unchanged", "Doubles"] },
+            { q: "NCERT Business: Partnership deed defines rights and:", a: "Duties of partners", opts: ["Stock prices", "Duties of partners", "Bank interest", "Customs duty"] }
+          ],
+          hard: [
+            { q: "Economics: GDP measures market value of final goods in a:", a: "Specific period & territory", opts: ["Stock market", "Specific period & territory", "Bank vault", "Export list"] },
+            { q: "Economics: Diminishing marginal utility means extra satisfaction:", a: "Decreases with consumption", opts: ["Increases infinitely", "Decreases with consumption", "Stays constant", "Becomes negative first"] }
+          ]
         },
         global: {
-          easy: [{ q: "Commerce: B2C stands for:", a: "Business to Consumer", opts: ["Bank to Customer", "Business to Consumer", "Buyer to Carrier", "Brand to City"] }],
-          medium: [{ q: "Economics: Opportunity cost is the value of the:", a: "Next best alternative forgone", opts: ["Sunk cost", "Next best alternative forgone", "Fixed tax", "Total revenue"] }],
-          hard: [{ q: "Macroeconomics: Central banks fight inflation mainly by:", a: "Tightening interest/money supply", opts: ["Printing unlimited cash", "Tightening interest/money supply", "Banning exports", "Cutting tariffs to zero"] }]
+          easy: [
+            { q: "Commerce: B2C stands for:", a: "Business to Consumer", opts: ["Bank to Customer", "Business to Consumer", "Buyer to Carrier", "Brand to City"] },
+            { q: "Commerce: Tariff is a tax or duty on:", a: "Imports or exports", opts: ["Salaries", "Imports or exports", "Savings", "Rent"] }
+          ],
+          medium: [
+            { q: "Economics: Opportunity cost is the value of the:", a: "Next best alternative forgone", opts: ["Sunk cost", "Next best alternative forgone", "Fixed tax", "Total revenue"] },
+            { q: "Economics: Monopoly exists when there is:", a: "Single seller of a good", opts: ["Many identical sellers", "Single seller of a good", "No buyers", "Free price cap"] }
+          ],
+          hard: [
+            { q: "Macroeconomics: Central banks fight inflation mainly by:", a: "Tightening interest/money supply", opts: ["Printing unlimited cash", "Tightening interest/money supply", "Banning exports", "Cutting tariffs to zero"] },
+            { q: "Economics: Comparative advantage encourages trade based on:", a: "Lower opportunity cost", opts: ["Higher tariffs", "Lower opportunity cost", "Larger borders", "Fixed quotas"] }
+          ]
         }
       },
       mgt_prin: {
         ncert: {
-          easy: [{ q: "NCERT Biz Studies: Fayol's 'Esprit de Corps' means:", a: "Team spirit & harmony", opts: ["Division of work", "Team spirit & harmony", "Scalar chain", "Centralization"] }],
-          medium: [{ q: "Management: POSDCORB / core functions include Planning, Organizing,", a: "Leading & Controlling", opts: ["Typing & Filing", "Leading & Controlling", "Auditing & Billing", "Selling only"] }],
-          hard: [{ q: "Management: SMART goals are Specific, Measurable, Achievable, Relevant &", a: "Time-bound", opts: ["Transparent", "Time-bound", "Taxable", "Technical"] }]
+          easy: [
+            { q: "NCERT Biz Studies: Fayol's 'Esprit de Corps' means:", a: "Team spirit & harmony", opts: ["Division of work", "Team spirit & harmony", "Scalar chain", "Centralization"] },
+            { q: "Management: Planning sets objectives and:", a: "Action steps in advance", opts: ["Past losses", "Action steps in advance", "Final audits", "Court fines"] }
+          ],
+          medium: [
+            { q: "Management: Core functions include Planning, Organizing,", a: "Leading & Controlling", opts: ["Typing & Filing", "Leading & Controlling", "Auditing & Billing", "Selling only"] },
+            { q: "Management: Delegation transfers authority while retaining:", a: "Ultimate accountability", opts: ["Zero responsibility", "Ultimate accountability", "All salary", "Ownership"] }
+          ],
+          hard: [
+            { q: "Management: SMART goals are Specific, Measurable, Achievable, Relevant &", a: "Time-bound", opts: ["Transparent", "Time-bound", "Taxable", "Technical"] },
+            { q: "Management: Controlling compares actual performance against:", a: "Planned standards", opts: ["Competitor rumors", "Planned standards", "Random guesses", "Tax slabs"] }
+          ]
         },
         global: {
-          easy: [{ q: "Management: Span of control refers to subordinates managed by:", a: "One manager", opts: ["One client", "One manager", "One supplier", "One auditor"] }],
-          medium: [{ q: "Strategy: SWOT stands for Strengths, Weaknesses, Opportunities &", a: "Threats", opts: ["Targets", "Threats", "Taxes", "Trends"] }],
-          hard: [{ q: "Organizational Behavior: Maslow's highest hierarchy need is:", a: "Self-actualization", opts: ["Safety", "Belonging", "Self-actualization", "Esteem"] }]
+          easy: [
+            { q: "Management: Span of control refers to subordinates managed by:", a: "One manager", opts: ["One client", "One manager", "One supplier", "One auditor"] },
+            { q: "Management: Leadership focuses on aligning and:", a: "Inspiring people", opts: ["Hiding data", "Inspiring people", "Delaying tasks", "Cutting training"] }
+          ],
+          medium: [
+            { q: "Strategy: SWOT stands for Strengths, Weaknesses, Opportunities &", a: "Threats", opts: ["Targets", "Threats", "Taxes", "Trends"] },
+            { q: "Project Mgmt: Critical path is the longest sequence of:", a: "Dependent tasks", opts: ["Optional breaks", "Dependent tasks", "Cancelled items", "Meetings"] }
+          ],
+          hard: [
+            { q: "Organizational Behavior: Maslow's highest hierarchy need is:", a: "Self-actualization", opts: ["Safety", "Belonging", "Self-actualization", "Esteem"] },
+            { q: "Change Mgmt: Kotter's first step in organizational change is:", a: "Creating urgency", opts: ["Celebrating early", "Creating urgency", "Closing archives", "Freezing budgets"] }
+          ]
         }
       },
       mgt_mkt: {
         ncert: {
-          easy: [{ q: "NCERT Marketing: 4 Ps of marketing include Product, Price, Place &", a: "Promotion", opts: ["Profit", "Promotion", "People", "Policy"] }],
-          medium: [{ q: "HR Management: Onboarding helps new hires:", a: "Integrate into role & culture", opts: ["Retire early", "Integrate into role & culture", "Audit accounts", "Settle loans"] }],
-          hard: [{ q: "Operations: Just-In-Time (JIT) inventory aims to:", a: "Minimize holding cost & waste", opts: ["Maximize warehouse stock", "Minimize holding cost & waste", "Delay delivery", "Ignore demand"] }]
+          easy: [
+            { q: "NCERT Marketing: 4 Ps of marketing include Product, Price, Place &", a: "Promotion", opts: ["Profit", "Promotion", "People", "Policy"] },
+            { q: "HR Mgmt: Recruitment aims to attract a pool of:", a: "Qualified candidates", opts: ["Retired staff", "Qualified candidates", "Vendors only", "Auditors"] }
+          ],
+          medium: [
+            { q: "HR Management: Onboarding helps new hires:", a: "Integrate into role & culture", opts: ["Retire early", "Integrate into role & culture", "Audit accounts", "Settle loans"] },
+            { q: "Operations: Quality control monitors outputs to meet:", a: "Defined standards", opts: ["Random guesses", "Defined standards", "Higher waste", "Slower cycles"] }
+          ],
+          hard: [
+            { q: "Operations: Just-In-Time (JIT) inventory aims to:", a: "Minimize holding cost & waste", opts: ["Maximize warehouse stock", "Minimize holding cost & waste", "Delay delivery", "Ignore demand"] },
+            { q: "Operations: Six Sigma focuses on reducing:", a: "Process variation & defects", opts: ["Employee benefits", "Process variation & defects", "Product features", "Market size"] }
+          ]
         },
         global: {
-          easy: [{ q: "Marketing: Target market segmentation divides buyers by:", a: "Shared needs or traits", opts: ["Random luck", "Shared needs or traits", "Server IP", "Zip code only"] }],
-          medium: [{ q: "Operations: Bottleneck in a process is the:", a: "Lowest capacity constraint", opts: ["Fastest machine", "Lowest capacity constraint", "Largest office", "Lowest cost item"] }],
-          hard: [{ q: "Supply Chain: Bullwhip effect describes:", a: "Demand distortion upstream", opts: ["Faster shipping", "Demand distortion upstream", "Zero inventory", "Lower tariffs"] }]
+          easy: [
+            { q: "Marketing: Target market segmentation divides buyers by:", a: "Shared needs or traits", opts: ["Random luck", "Shared needs or traits", "Server IP", "Zip code only"] },
+            { q: "Marketing: Brand equity reflects the value of a:", a: "Recognized brand name", opts: ["Warehouse floor", "Recognized brand name", "Office desk", "Utility bill"] }
+          ],
+          medium: [
+            { q: "Operations: Bottleneck in a process is the:", a: "Lowest capacity constraint", opts: ["Fastest machine", "Lowest capacity constraint", "Largest office", "Lowest cost item"] },
+            { q: "Supply Chain: Lead time is total time from order to:", a: "Delivery completion", opts: ["Invoice archive", "Delivery completion", "Tax filing", "Budget approval"] }
+          ],
+          hard: [
+            { q: "Supply Chain: Bullwhip effect describes:", a: "Demand distortion upstream", opts: ["Faster shipping", "Demand distortion upstream", "Zero inventory", "Lower tariffs"] },
+            { q: "Strategy: Blue ocean strategy seeks to create:", a: "Uncontested market space", opts: ["Price wars only", "Uncontested market space", "Smaller margins", "Higher churn"] }
+          ]
         }
       },
       med_clin: {
         ncert: {
-          easy: [{ q: "NCERT / Medical: Normal human resting heart rate is approx:", a: "72 beats/min", opts: ["30 beats/min", "72 beats/min", "140 beats/min", "180 beats/min"] }],
-          medium: [{ q: "Medical Science: Red blood cells carry oxygen using:", a: "Hemoglobin", opts: ["Insulin", "Hemoglobin", "Melanin", "Keratin"] }],
-          hard: [{ q: "Medical Physiology: Structural & functional unit of kidney is:", a: "Nephron", opts: ["Neuron", "Nephron", "Alveolus", "Sarcomere"] }]
+          easy: [
+            { q: "NCERT / Medical: Normal human resting heart rate is approx:", a: "72 beats/min", opts: ["30 beats/min", "72 beats/min", "140 beats/min", "180 beats/min"] },
+            { q: "NCERT / Medical: Insulin is secreted by the:", a: "Pancreas", opts: ["Thyroid", "Pancreas", "Spleen", "Gallbladder"] }
+          ],
+          medium: [
+            { q: "Medical Science: Red blood cells carry oxygen using:", a: "Hemoglobin", opts: ["Insulin", "Hemoglobin", "Melanin", "Keratin"] },
+            { q: "Medical Physiology: Platelets are primarily involved in:", a: "Blood clotting", opts: ["Oxygen transport", "Blood clotting", "Bile storage", "Vision"] }
+          ],
+          hard: [
+            { q: "Medical Physiology: Structural & functional unit of kidney is:", a: "Nephron", opts: ["Neuron", "Nephron", "Alveolus", "Sarcomere"] },
+            { q: "Medical Neurobiology: Myelin sheath speeds up:", a: "Action potential conduction", opts: ["Digestion", "Action potential conduction", "Bone growth", "Sweating"] }
+          ]
         },
         global: {
-          easy: [{ q: "Medical Basics: Largest organ of the human body is the:", a: "Skin", opts: ["Liver", "Skin", "Heart", "Lung"] }],
-          medium: [{ q: "Medical Anatomy: Cranial nerves in humans number:", a: "12 pairs", opts: ["8 pairs", "10 pairs", "12 pairs", "24 pairs"] }],
-          hard: [{ q: "Pathology / Immunology: Antibodies are produced primarily by:", a: "B lymphocytes (plasma cells)", opts: ["Erythrocytes", "B lymphocytes (plasma cells)", "Platelets", "Osteocytes"] }]
+          easy: [
+            { q: "Medical Basics: Largest organ of the human body is the:", a: "Skin", opts: ["Liver", "Skin", "Heart", "Lung"] },
+            { q: "Medical Basics: Arteries generally carry blood:", a: "Away from the heart", opts: ["Into lungs only", "Away from the heart", "Only in limbs", "Without pressure"] }
+          ],
+          medium: [
+            { q: "Medical Anatomy: Cranial nerves in humans number:", a: "12 pairs", opts: ["8 pairs", "10 pairs", "12 pairs", "24 pairs"] },
+            { q: "Medical Physiology: Alveoli in lungs are specialized for:", a: "Gas exchange", opts: ["Hormone release", "Gas exchange", "Bile production", "Filtration"] }
+          ],
+          hard: [
+            { q: "Immunology: Antibodies are produced primarily by:", a: "B lymphocytes (plasma cells)", opts: ["Erythrocytes", "B lymphocytes (plasma cells)", "Platelets", "Osteocytes"] },
+            { q: "Cardiology: Sinoatrial (SA) node acts as the heart's:", a: "Natural pacemaker", opts: ["Valve", "Natural pacemaker", "Aorta", "Vein"] }
+          ]
         }
       },
       bio_plant: {
         ncert: {
-          easy: [{ q: "Plants Kingdom (NCERT): Xylem mainly transports:", a: "Water & minerals", opts: ["Sucrose only", "Water & minerals", "Oxygen gas", "Hormones only"] }],
-          medium: [{ q: "Plants Kingdom (NCERT): Stomata regulate gas exchange and:", a: "Transpiration", opts: ["Pollination", "Transpiration", "Fertilization", "Germination"] }],
-          hard: [{ q: "Plants Kingdom (NCERT): First stable product of C₄ cycle is:", a: "Oxaloacetic acid", opts: ["3-PGA", "Oxaloacetic acid", "RuBP", "Maltose"] }]
+          easy: [
+            { q: "Plants Kingdom (NCERT): Xylem mainly transports:", a: "Water & minerals", opts: ["Sucrose only", "Water & minerals", "Oxygen gas", "Hormones only"] },
+            { q: "Plants Kingdom (NCERT): Phloem mainly transports:", a: "Food / organic solutes", opts: ["Raw minerals", "Food / organic solutes", "Sunlight", "Nitrogen gas"] }
+          ],
+          medium: [
+            { q: "Plants Kingdom (NCERT): Stomata regulate gas exchange and:", a: "Transpiration", opts: ["Pollination", "Transpiration", "Fertilization", "Germination"] },
+            { q: "Plants Kingdom (NCERT): Gymnosperms bear:", a: "Naked seeds", opts: ["Enclosed fruits", "Naked seeds", "Spores only", "Flowers in cones"] }
+          ],
+          hard: [
+            { q: "Plants Kingdom (NCERT): First stable product of C₄ cycle is:", a: "Oxaloacetic acid", opts: ["3-PGA", "Oxaloacetic acid", "RuBP", "Maltose"] },
+            { q: "Plants Kingdom (NCERT): Photolysis of water occurs during:", a: "Light-dependent reactions", opts: ["Calvin cycle alone", "Light-dependent reactions", "Glycolysis", "Dormancy"] }
+          ]
         },
         global: {
-          easy: [{ q: "Plants Kingdom: Chlorophyll absorbs light strongly in:", a: "Blue & red wavelengths", opts: ["Green only", "Blue & red wavelengths", "Infrared only", "X-rays"] }],
-          medium: [{ q: "Botany: Bryophytes are known as amphibians of plant kingdom because:", a: "They need water for fertilization", opts: ["They swim with fins", "They need water for fertilization", "They have no cells", "They live in deserts"] }],
-          hard: [{ q: "Plant Physiology: Auxin promotes apical dominance and:", a: "Cell elongation", opts: ["Leaf fall only", "Cell elongation", "Seed dormancy", "Wilting"] }]
+          easy: [
+            { q: "Plants Kingdom: Chlorophyll absorbs light strongly in:", a: "Blue & red wavelengths", opts: ["Green only", "Blue & red wavelengths", "Infrared only", "X-rays"] },
+            { q: "Plants Kingdom: Root hairs increase surface area for:", a: "Water & mineral absorption", opts: ["Seed dispersal", "Water & mineral absorption", "Photosynthesis", "Pollination"] }
+          ],
+          medium: [
+            { q: "Botany: Bryophytes are amphibians of plant kingdom because:", a: "They need water for fertilization", opts: ["They swim with fins", "They need water for fertilization", "They have no cells", "They live in deserts"] },
+            { q: "Botany: Angiosperms are distinguished by:", a: "Flowers & enclosed seeds", opts: ["Absence of roots", "Flowers & enclosed seeds", "Marine habitat only", "Single cell"] }
+          ],
+          hard: [
+            { q: "Plant Physiology: Auxin promotes apical dominance and:", a: "Cell elongation", opts: ["Leaf fall only", "Cell elongation", "Seed dormancy", "Wilting"] },
+            { q: "Plant Physiology: Gibberellins commonly promote:", a: "Stem elongation & germination", opts: ["Leaf senescence", "Stem elongation & germination", "Stomatal closure", "Root rot"] }
+          ]
         }
       },
       bio_animal: {
         ncert: {
-          easy: [{ q: "Animals Kingdom (NCERT): Organisms with backbone are:", a: "Vertebrates", opts: ["Invertebrates", "Vertebrates", "Molluscs", "Cnidarians"] }],
-          medium: [{ q: "Animals Kingdom (NCERT): Amphibians have a:", a: "3-chambered heart", opts: ["2-chambered heart", "3-chambered heart", "4-chambered heart", "1-chambered heart"] }],
-          hard: [{ q: "Animals Kingdom (NCERT): Sponges belong to phylum:", a: "Porifera", opts: ["Arthropoda", "Porifera", "Annelida", "Chordata"] }]
+          easy: [
+            { q: "Animals Kingdom (NCERT): Organisms with backbone are:", a: "Vertebrates", opts: ["Invertebrates", "Vertebrates", "Molluscs", "Cnidarians"] },
+            { q: "Animals Kingdom (NCERT): Mammary glands are characteristic of:", a: "Mammals", opts: ["Reptiles", "Mammals", "Amphibians", "Fish"] }
+          ],
+          medium: [
+            { q: "Animals Kingdom (NCERT): Amphibians have a:", a: "3-chambered heart", opts: ["2-chambered heart", "3-chambered heart", "4-chambered heart", "1-chambered heart"] },
+            { q: "Animals Kingdom (NCERT): Birds and mammals typically have a:", a: "4-chambered heart", opts: ["2-chambered heart", "3-chambered heart", "4-chambered heart", "1-chambered heart"] }
+          ],
+          hard: [
+            { q: "Animals Kingdom (NCERT): Sponges belong to phylum:", a: "Porifera", opts: ["Arthropoda", "Porifera", "Annelida", "Chordata"] },
+            { q: "Animals Kingdom (NCERT): Canal system of pores is typical of:", a: "Porifera", opts: ["Mollusca", "Porifera", "Echinodermata", "Reptilia"] }
+          ]
         },
         global: {
-          easy: [{ q: "Animals Kingdom: Warm-blooded animals are called:", a: "Endotherms", opts: ["Ectotherms", "Endotherms", "Autotrophs", "Saprophytes"] }],
-          medium: [{ q: "Zoology: Arthropods possess jointed appendages and:", a: "Chitinous exoskeleton", opts: ["Calcium shell", "Chitinous exoskeleton", "No body segments", "Cartilage skeleton"] }],
-          hard: [{ q: "Zoology: Metamerism (true segmentation) is classic in:", a: "Annelida", opts: ["Platyhelminthes", "Annelida", "Porifera", "Cnidaria"] }]
+          easy: [
+            { q: "Animals Kingdom: Warm-blooded animals are called:", a: "Endotherms", opts: ["Ectotherms", "Endotherms", "Autotrophs", "Saprophytes"] },
+            { q: "Animals Kingdom: Herbivores feed primarily on:", a: "Plants", opts: ["Meat only", "Plants", "Rocks", "Detritus only"] }
+          ],
+          medium: [
+            { q: "Zoology: Arthropods possess jointed appendages and:", a: "Chitinous exoskeleton", opts: ["Calcium shell", "Chitinous exoskeleton", "No body segments", "Cartilage skeleton"] },
+            { q: "Zoology: Echinoderms typically exhibit:", a: "Water vascular system", opts: ["Feathers", "Water vascular system", "Gills in hair", "Exoskeleton of chitin"] }
+          ],
+          hard: [
+            { q: "Zoology: Metamerism (true segmentation) is classic in:", a: "Annelida", opts: ["Platyhelminthes", "Annelida", "Porifera", "Cnidaria"] },
+            { q: "Zoology: Notochord is a dorsal supporting rod in:", a: "Chordates", opts: ["Cnidarians", "Chordates", "Sponges", "Flatworms"] }
+          ]
         }
       },
       bio_water: {
         ncert: {
-          easy: [{ q: "Water Living Kingdom: Fish breathe dissolved oxygen using:", a: "Gills", opts: ["Lungs", "Gills", "Trachea", "Spiracles"] }],
-          medium: [{ q: "Aquatic Biology: Phytoplankton act as primary:", a: "Producers in water", opts: ["Decomposers", "Producers in water", "Apex predators", "Parasites"] }],
-          hard: [{ q: "Aquatic Ecology: Marine fish maintain water balance via:", a: "Osmoregulation", opts: ["Transpiration", "Osmoregulation", "Photosynthesis", "Hibernation"] }]
+          easy: [
+            { q: "Water Living Kingdom: Fish breathe dissolved oxygen using:", a: "Gills", opts: ["Lungs", "Gills", "Trachea", "Spiracles"] },
+            { q: "Water Living Kingdom: Streamlined body shape in aquatic animals reduces:", a: "Water drag / resistance", opts: ["Buoyancy", "Water drag / resistance", "Oxygen intake", "Salt balance"] }
+          ],
+          medium: [
+            { q: "Aquatic Biology: Phytoplankton act as primary:", a: "Producers in water", opts: ["Decomposers", "Producers in water", "Apex predators", "Parasites"] },
+            { q: "Aquatic Biology: Fins in fish help mainly with:", a: "Steering, balance & propulsion", opts: ["Digestion", "Steering, balance & propulsion", "Photosynthesis", "Hearing"] }
+          ],
+          hard: [
+            { q: "Aquatic Ecology: Marine fish maintain water balance via:", a: "Osmoregulation", opts: ["Transpiration", "Osmoregulation", "Photosynthesis", "Hibernation"] },
+            { q: "Aquatic Physiology: Swim bladder in bony fish assists with:", a: "Buoyancy control", opts: ["Venom delivery", "Buoyancy control", "Shell making", "Vision"] }
+          ]
         },
         global: {
-          easy: [{ q: "Water Living Kingdom: Dolphins and whales are aquatic:", a: "Mammals", opts: ["Fish", "Mammals", "Amphibians", "Reptiles"] }],
-          medium: [{ q: "Aquatic Kingdom: Coral reefs are built by:", a: "Cnidarian polyps", opts: ["Mollusc shells", "Cnidarian polyps", "Kelp forests", "Diatoms"] }],
-          hard: [{ q: "Marine Biology: Benthic zone refers to the:", a: "Seafloor / bottom habitat", opts: ["Open surface layer", "Seafloor / bottom habitat", "Estuary mouth", "Cloud layer"] }]
+          easy: [
+            { q: "Water Living Kingdom: Dolphins and whales are aquatic:", a: "Mammals", opts: ["Fish", "Mammals", "Amphibians", "Reptiles"] },
+            { q: "Water Living Kingdom: Freshwater habitats have low:", a: "Salinity", opts: ["Temperature", "Salinity", "Sunlight", "Water"] }
+          ],
+          medium: [
+            { q: "Aquatic Kingdom: Coral reefs are built by:", a: "Cnidarian polyps", opts: ["Mollusc shells", "Cnidarian polyps", "Kelp forests", "Diatoms"] },
+            { q: "Marine Ecology: Pelagic zone refers to:", a: "Open ocean water column", opts: ["Desert sand", "Open ocean water column", "Mountain peak", "Cave floor"] }
+          ],
+          hard: [
+            { q: "Marine Biology: Benthic zone refers to the:", a: "Seafloor / bottom habitat", opts: ["Open surface layer", "Seafloor / bottom habitat", "Estuary mouth", "Cloud layer"] },
+            { q: "Aquatic Ecology: Eutrophication often results from excess:", a: "Nutrients (nitrates/phosphates)", opts: ["Rocks", "Nutrients (nitrates/phosphates)", "Sand", "Ice"] }
+          ]
         }
       },
       bio_air: {
         ncert: {
-          easy: [{ q: "Air Living Kingdom: Birds have hollow (pneumatic) bones to:", a: "Reduce body weight for flight", opts: ["Store water", "Reduce body weight for flight", "Dig roots", "Walk underwater"] }],
-          medium: [{ q: "Aerial Biology: Insects breathe air through tiny tubes called:", a: "Tracheae & spiracles", opts: ["Gills", "Tracheae & spiracles", "Lateral line", "Swim bladder"] }],
-          hard: [{ q: "Aerial Physiology: Birds have air sacs connected to lungs for:", a: "Continuous airflow & high O₂", opts: ["Hibernation", "Continuous airflow & high O₂", "Salt excretion", "Photosynthesis"] }]
+          easy: [
+            { q: "Air Living Kingdom: Birds have hollow (pneumatic) bones to:", a: "Reduce body weight for flight", opts: ["Store water", "Reduce body weight for flight", "Dig roots", "Walk underwater"] },
+            { q: "Air Living Kingdom: Forelimbs of birds are modified into:", a: "Wings", opts: ["Fins", "Wings", "Hooves", "Antennae"] }
+          ],
+          medium: [
+            { q: "Aerial Biology: Insects breathe air through tiny tubes called:", a: "Tracheae & spiracles", opts: ["Gills", "Tracheae & spiracles", "Lateral line", "Swim bladder"] },
+            { q: "Aerial Biology: Keel on bird sternum anchors strong:", a: "Flight muscles", opts: ["Tail fins", "Flight muscles", "Roots", "Shells"] }
+          ],
+          hard: [
+            { q: "Aerial Physiology: Birds have air sacs connected to lungs for:", a: "Continuous airflow & high O₂", opts: ["Hibernation", "Continuous airflow & high O₂", "Salt excretion", "Photosynthesis"] },
+            { q: "Aerial Biomechanics: Lift on a wing arises from:", a: "Pressure/momentum deflection of air", opts: ["Magnetic pull", "Pressure/momentum deflection of air", "Gravity alone", "Water current"] }
+          ]
         },
         global: {
-          easy: [{ q: "Air Living Kingdom: Bats are the only mammals capable of:", a: "Sustained true flight", opts: ["Gliding only", "Sustained true flight", "Gills breathing", "Laying shell-less eggs"] }],
-          medium: [{ q: "Aerial Ecology: Bird feathers provide lift, insulation, and:", a: "Aerodynamic control", opts: ["Photosynthesis", "Aerodynamic control", "Calcification", "Osmosis"] }],
-          hard: [{ q: "Aerobiology: Pollen and fungal spores dispersed by wind are:", a: "Anemophilous / airborne propagules", opts: ["Hydrophilous", "Anemophilous / airborne propagules", "Benthic", "Lithotrophic"] }]
+          easy: [
+            { q: "Air Living Kingdom: Bats are the only mammals capable of:", a: "Sustained true flight", opts: ["Gliding only", "Sustained true flight", "Gills breathing", "Laying shell-less eggs"] },
+            { q: "Air Living Kingdom: Seasonal bird migration helps access:", a: "Food & breeding grounds", opts: ["Rocks", "Food & breeding grounds", "Deep ocean vents", "Subterranean caves"] }
+          ],
+          medium: [
+            { q: "Aerial Ecology: Bird feathers provide lift, insulation, and:", a: "Aerodynamic control", opts: ["Photosynthesis", "Aerodynamic control", "Calcification", "Osmosis"] },
+            { q: "Aerial Navigation: Bats and swiftlets often use:", a: "Echolocation or vision", opts: ["Gills", "Echolocation or vision", "Roots", "Shells"] }
+          ],
+          hard: [
+            { q: "Aerobiology: Pollen and fungal spores dispersed by wind are:", a: "Anemophilous / airborne propagules", opts: ["Hydrophilous", "Anemophilous / airborne propagules", "Benthic", "Lithotrophic"] },
+            { q: "Aerial Physiology: High metabolic rate in flying birds requires:", a: "Rapid O₂ delivery & efficient lungs", opts: ["Low body temp", "Rapid O₂ delivery & efficient lungs", "Anaerobic only", "No heart"] }
+          ]
         }
       }
     };
 
+    // Track seen question signatures so questions never repeat
+    let usedQuestionSignatures = new Set();
+
     function buildMathQuestion(topicKey, effDiff) {
       const m = effDiff === "easy" ? 1 : effDiff === "medium" ? 2 : 3;
       const prefix = curriculumMode === "ncert" ? "NCERT Math" : "Global Math";
-      if (topicKey === "m_geom") {
-        const b = 3 * m, h = 4 * m;
-        return { tag: `${prefix} • ${effDiff.toUpperCase()}`, html: `Area of right triangle with base ${b} & height ${h} = ?`, answer: (b * h) / 2 };
+      for (let attempt = 0; attempt < 25; attempt++) {
+        let qObj;
+        if (topicKey === "m_geom") {
+          const b = (Math.floor(Math.random() * 5) + 2) * m;
+          const h = (Math.floor(Math.random() * 5) + 3) * m;
+          qObj = { tag: `${prefix} • ${effDiff.toUpperCase()}`, html: `Area of right triangle with base ${b} & height ${h} = ?`, answer: (b * h) / 2 };
+        } else if (topicKey === "m_calc") {
+          const n = Math.floor(Math.random() * 4) + 4 + m;
+          qObj = { tag: `${prefix} • ${effDiff.toUpperCase()}`, html: `Value of <span class="q-highlight"><sup>${n}</sup>C<sub>2</sub></span> = ?`, answer: (n * (n - 1)) / 2 };
+        } else {
+          const x = Math.floor(Math.random() * 4) + 2;
+          const a = Math.floor(Math.random() * 4 * m) + 2;
+          const b = Math.floor(Math.random() * 7) + 1;
+          qObj = { tag: `${prefix} • ${effDiff.toUpperCase()}`, html: `If f(x) = ${a}x + ${b}, find <span class="q-highlight">f(${x})</span>`, answer: a * x + b };
+        }
+        const sig = `${qObj.html}::${qObj.answer}`;
+        if (!usedQuestionSignatures.has(sig)) {
+          usedQuestionSignatures.add(sig);
+          return qObj;
+        }
       }
-      if (topicKey === "m_calc") {
-        const n = 5 + m;
-        return { tag: `${prefix} • ${effDiff.toUpperCase()}`, html: `Value of <span class="q-highlight"><sup>${n}</sup>C<sub>2</sub></span> = ?`, answer: (n * (n - 1)) / 2 };
-      }
-      const x = 2 + (m % 3), a = 2 * m, b = 3;
-      return { tag: `${prefix} • ${effDiff.toUpperCase()}`, html: `If f(x) = ${a}x + ${b}, find <span class="q-highlight">f(${x})</span>`, answer: a * x + b };
+      const fallback = { tag: `${prefix} • ${effDiff.toUpperCase()}`, html: `Compute: ${m * 12} + ${usedQuestionSignatures.size + 1}`, answer: m * 12 + usedQuestionSignatures.size + 1 };
+      usedQuestionSignatures.add(`${fallback.html}::${fallback.answer}`);
+      return fallback;
     }
 
     function shuffleFour(arr) {
@@ -2390,8 +2748,10 @@
     function makeNumericOptions(ans) {
       const n = Number(ans);
       const set = new Set([n]);
-      const d = [-6, -4, -2, 2, 4, 6, 10];
-      while (set.size < 4) {
+      const d = [-7, -5, -3, -2, 2, 3, 5, 7, 11];
+      let guard = 0;
+      while (set.size < 4 && guard < 40) {
+        guard++;
         const cand = n + d[Math.floor(Math.random() * d.length)];
         if (cand !== n && (n < 0 || cand > 0)) set.add(cand);
       }
@@ -2399,7 +2759,7 @@
     }
 
     // =========================================================
-    // GAMEPLAY & FRESH NEW SESSION AFTER LOSING LIVES
+    // GAMEPLAY & FRESH NEW SESSION / HOME PAGE AFTER QUIZ ENDS
     // =========================================================
     let level = 1, wrongTries = 0, maxWrongTries = 3, freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
     let usedAdReviveThisRun = false, timeLeft = QUESTION_DURATION_SEC;
@@ -2434,22 +2794,23 @@
       osc.start(now); osc.stop(now + 0.24);
     }
 
+    function goToHomePage() {
+      clearInterval(timerInterval); clearInterval(breatherInterval);
+      isPaused = false; isBreatherPause = false; isEvaluatingAnswer = false;
+      document.getElementById("pauseBtn").classList.add("hidden");
+      document.getElementById("quizHubPage").classList.add("hidden");
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("gameOverScreen").classList.add("hidden");
+      document.getElementById("introAuthPage").classList.remove("hidden");
+      updateHubAndAuthUI();
+    }
+
     function proceedToQuizHub() {
       document.getElementById("introAuthPage").classList.add("hidden");
       document.getElementById("gameScreen").classList.add("hidden");
       document.getElementById("gameOverScreen").classList.add("hidden");
       document.getElementById("quizHubPage").classList.remove("hidden");
       renderTopicPills();
-      updateHubAndAuthUI();
-    }
-
-    function backToIntroPage() {
-      clearInterval(timerInterval); clearInterval(breatherInterval);
-      document.getElementById("pauseBtn").classList.add("hidden");
-      document.getElementById("quizHubPage").classList.add("hidden");
-      document.getElementById("gameScreen").classList.add("hidden");
-      document.getElementById("gameOverScreen").classList.add("hidden");
-      document.getElementById("introAuthPage").classList.remove("hidden");
       updateHubAndAuthUI();
     }
 
@@ -2463,6 +2824,7 @@
     function startFreshSession() {
       initAudio();
       clearInterval(timerInterval); clearInterval(breatherInterval);
+      usedQuestionSignatures.clear();
       attemptedQuestionsLog = [];
       level = 1; wrongTries = 0; maxWrongTries = 3;
       freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
@@ -2486,7 +2848,7 @@
       updateUI();
       generateQuestion();
       startQuestionTimer();
-      refreshLiveLeaderboard("Fresh Session");
+      refreshLiveLeaderboard("New Session");
     }
 
     function getAdaptiveDiff() {
@@ -2498,18 +2860,40 @@
       return order[idx];
     }
 
+    function pickUnusedBankQuestion(topicKey, effDiff) {
+      const bankEntry = QUESTION_BANK[topicKey];
+      if (!bankEntry) return null;
+
+      const modesToTry = [curriculumMode, curriculumMode === "ncert" ? "global" : "ncert"];
+      const diffsToTry = [effDiff, "easy", "medium", "hard"];
+
+      for (const mKey of modesToTry) {
+        const modePool = bankEntry[mKey];
+        if (!modePool) continue;
+        for (const dKey of diffsToTry) {
+          const list = modePool[dKey] || [];
+          const unseen = list.filter((item) => !usedQuestionSignatures.has(`${item.q}::${item.a}`));
+          if (unseen.length > 0) {
+            const pick = unseen[Math.floor(Math.random() * unseen.length)];
+            usedQuestionSignatures.add(`${pick.q}::${pick.a}`);
+            return {
+              tag: `${pick.q.split(":")[0]} • ${dKey.toUpperCase()}`,
+              html: pick.q,
+              answer: pick.a,
+              opts: shuffleFour(pick.opts)
+            };
+          }
+        }
+      }
+      return null;
+    }
+
     function generateQuestion() {
       const effDiff = getAdaptiveDiff();
       const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-      const bankEntry = QUESTION_BANK[selectedTopicKey];
 
-      let obj;
-      if (bankEntry) {
-        const modePool = bankEntry[curriculumMode] || bankEntry.global || bankEntry.ncert;
-        const diffPool = modePool[effDiff] || modePool.easy;
-        const pick = diffPool[Math.floor(Math.random() * diffPool.length)];
-        obj = { tag: `${pick.q.split(":")[0]} • ${effDiff.toUpperCase()}`, html: pick.q, answer: pick.a, opts: shuffleFour(pick.opts) };
-      } else {
+      let obj = pickUnusedBankQuestion(selectedTopicKey, effDiff);
+      if (!obj) {
         const m = buildMathQuestion(selectedTopicKey, effDiff);
         obj = { tag: m.tag, html: m.html, answer: m.answer, opts: makeNumericOptions(m.answer) };
       }
@@ -2582,7 +2966,7 @@
             speedStreak = 0;
             beep(150, "sawtooth");
             updateUI();
-            if (wrongTries >= maxWrongTries) triggerGameOver("All lives lost! Start a fresh new session.");
+            if (wrongTries >= maxWrongTries) triggerGameOver("Quiz finished! Start a New Session or go to the Home Page.");
             else { startQuestionTimer(); generateQuestion(); }
           }
           return;
@@ -2620,7 +3004,7 @@
           saveWalletAndRefreshBoard("Attempt Logged");
           updateUI();
           if (wrongTries >= maxWrongTries) {
-            triggerGameOver(`All lives lost! Ans was: ${currentAnswer}. Start a fresh new session.`);
+            triggerGameOver(`Quiz finished! Ans was: ${currentAnswer}. Start a New Session or go to Home Page.`);
           } else {
             showToast(`❌ Wrong! Ans: ${currentAnswer}`);
             startQuestionTimer(); generateQuestion();
@@ -2640,7 +3024,7 @@
         if (timeLeft <= 0) {
           wrongTries++;
           updateUI();
-          if (wrongTries >= maxWrongTries) triggerGameOver("Time & lives exhausted. Fresh session required.");
+          if (wrongTries >= maxWrongTries) triggerGameOver("Quiz finished! Start a New Session or go to Home Page.");
           else { startQuestionTimer(); generateQuestion(); }
         }
       }, 1000);
@@ -2671,7 +3055,7 @@
       clearInterval(timerInterval); clearInterval(breatherInterval);
       isEvaluatingAnswer = false; isBreatherPause = false;
       document.getElementById("pauseBtn").classList.add("hidden");
-      saveWalletAndRefreshBoard("Session Ended");
+      saveWalletAndRefreshBoard("Quiz Ended");
       document.getElementById("gameOverSubtitle").textContent = msg;
       document.getElementById("finalLevel").textContent = level;
       document.getElementById("finalCoins").textContent = `${coins.toFixed(2)} Pts`;
