@@ -440,16 +440,10 @@
       gap: 6px;
     }
 
-    .class-grid {
+    .class-grid, .degree-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-    }
-
-    .degree-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
     }
 
     .class-tile {
@@ -596,13 +590,13 @@
       border-color: var(--accent-purple);
     }
 
-    .diff-grid {
+    .diff-grid, .challenge-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
-    .diff-tile {
+    .diff-tile, .challenge-tile {
       background: var(--input-bg);
       border: 2px solid var(--card-border);
       border-radius: 10px;
@@ -611,35 +605,13 @@
       cursor: pointer;
     }
 
-    .diff-tile strong { display: block; font-size: 0.76rem; font-weight: 900; }
-    .diff-tile span { display: block; font-size: 0.62rem; color: var(--text-muted); font-weight: 800; }
+    .diff-tile strong, .challenge-tile strong { display: block; font-size: 0.74rem; font-weight: 900; color: var(--text-main); }
+    .diff-tile span, .challenge-tile span { display: block; font-size: 0.6rem; color: var(--text-muted); font-weight: 800; }
 
     .diff-tile[data-diff="easy"].selected { border-color: #16a34a; background: rgba(22, 163, 74, 0.16); color: var(--accent-green); }
     .diff-tile[data-diff="medium"].selected { border-color: #d97706; background: rgba(245, 158, 11, 0.18); color: var(--accent-amber); }
     .diff-tile[data-diff="hard"].selected { border-color: #dc2626; background: rgba(239, 68, 68, 0.18); color: var(--accent-red); }
-
-    .challenge-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .challenge-tile {
-      background: var(--input-bg);
-      border: 2px solid var(--card-border);
-      border-radius: 10px;
-      padding: 7px 4px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .challenge-tile strong { display: block; font-size: 0.72rem; font-weight: 900; color: var(--text-main); }
-    .challenge-tile span { display: block; font-size: 0.59rem; font-weight: 700; color: var(--text-muted); }
-
-    .challenge-tile.selected {
-      border-color: var(--accent-purple);
-      background: rgba(109, 40, 217, 0.15);
-    }
+    .challenge-tile.selected { border-color: var(--accent-purple); background: rgba(109, 40, 217, 0.15); }
 
     .primary-btn {
       width: 100%;
@@ -713,7 +685,7 @@
       cursor: pointer;
     }
 
-    .profile-nav-btn {
+    .profile-nav-btn, .print-report-btn {
       width: 100%;
       padding: 10px 8px;
       background: linear-gradient(135deg, #0f766e, #0284c7);
@@ -734,19 +706,6 @@
       border: none;
       border-radius: 11px;
       font-size: 0.88rem;
-      font-weight: 900;
-      cursor: pointer;
-      margin-bottom: 7px;
-    }
-
-    .print-report-btn {
-      width: 100%;
-      padding: 10px;
-      background: linear-gradient(135deg, #0f766e, #0284c7);
-      color: #ffffff;
-      border: none;
-      border-radius: 11px;
-      font-size: 0.84rem;
       font-weight: 900;
       cursor: pointer;
       margin-bottom: 7px;
@@ -1203,15 +1162,14 @@
       </div>
     </div>
 
-    <!-- HOME PAGE -->
     <div id="introAuthPage" class="overlay">
       <div class="welcome-hero">
         <h1>⚡ Math_PUzz Arena</h1>
-        <p>School 9–12, College Degrees (B.Tech, M.Tech, BCA, BA, B.Sc, B.Com, M.Com, M.Sc, MA, MCA, MBA, BBA) & Daily Current Affairs</p>
+        <p>School 9–12, College Degrees (B.Tech, M.Tech, BCA, BA, B.Sc, B.Com, M.Com, M.Sc, MA, MCA, MBA, BBA), Daily Current Affairs & Global Adaptive Topics</p>
         <div class="feature-pills">
           <span class="f-pill">🤖 Auto Telegram Login</span>
           <span class="f-pill" id="heroJoiningBadge">🎁 50.00 Joining Pts</span>
-          <span class="f-pill">🎓 School + College + CA</span>
+          <span class="f-pill">🧠 Full Adaptive Engine</span>
           <span class="f-pill">📄 PDF Notes Export</span>
         </div>
       </div>
@@ -1244,7 +1202,6 @@
       </div>
     </div>
 
-    <!-- MAIN ARENA HUB -->
     <div id="quizHubPage" class="overlay hidden">
       <div class="user-nav-bar">
         <div style="text-align:left;">
@@ -1310,7 +1267,7 @@
 
       <div class="section-block">
         <div class="section-header-bold">
-          <span>📚 SELECT SUBJECT & TOPIC</span>
+          <span>📚 SELECT SUBJECT & ALL ADAPTIVE TOPICS</span>
           <span style="color:var(--accent-purple); font-size:0.63rem;" id="activeSectionTag">Maths</span>
         </div>
 
@@ -1391,7 +1348,6 @@
       </div>
     </div>
 
-    <!-- GAMEPLAY SCREEN -->
     <div id="gameScreen" class="hidden">
       <div id="challengeScoreBar" class="challenge-scoreboard hidden">
         <span>🧑 YOU: <b id="chMyScore">0.00</b></span>
@@ -1425,7 +1381,7 @@
 
       <div class="timer-wrapper">
         <div class="timer-text">
-          <span id="timerRateHint">No-Repeat Adaptive (&lt;35s = +0.2 × Weightage)</span>
+          <span id="timerRateHint">Full Adaptive All-Tabs (&lt;35s = +0.2 × Weightage)</span>
           <span id="timeText">75s</span>
         </div>
         <div class="progress-track">
@@ -1458,7 +1414,6 @@
       </div>
     </div>
 
-    <!-- QUIZ FINISHED SCREEN -->
     <div id="gameOverScreen" class="overlay hidden">
       <h1 id="resultHeading" style="color: var(--accent-blue);">Quiz & Evaluation Complete!</h1>
       <p id="gameOverSubtitle" style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">
@@ -1488,10 +1443,9 @@
   </div>
 
   <div class="ad-banner-slot">
-    <span>Sponsored • Math_PUzz • Single-File Ready • Screenshots Disabled</span>
+    <span>Sponsored • Math_PUzz • Complete Single-File Ready</span>
   </div>
 
-  <!-- PROFILE MODAL -->
   <div id="profileModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1518,7 +1472,6 @@
     </div>
   </div>
 
-  <!-- SPIN WHEEL MODAL -->
   <div id="spinWheelModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <div class="modal-header">
@@ -1540,7 +1493,6 @@
     </div>
   </div>
 
-  <!-- INFO & FRIEND MODAL -->
   <div id="infoModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1562,8 +1514,8 @@
         </div>
         <div class="ref-split-info">
           • <b>Joining Points:</b> New users start with <b>50.00 Joining Points</b>.<br>
-          • <b>PDF Notes:</b> Click <b>Prepare Topic Notes (PDF)</b> on any subject/topic to generate structured notes ready to save/print as PDF.<br>
-          • <b>Leaderboards:</b> Check <b>Global Leaderboard</b> for universal rank or <b>Challenge Board</b> for realtime challenge rankings.
+          • <b>All Adaptive Topics:</b> Every track (School 9–12, College Degrees, Current Affairs, Universal) has full multi-topic adaptive question sets with zero repetition.<br>
+          • <b>PDF Notes:</b> Export structured study notes for any selected topic.
         </div>
       </div>
 
@@ -1597,14 +1549,13 @@
         <h3>School 9–12, College Degrees & Current Affairs</h3>
         <ul>
           <li><b>College Degrees:</b> B.Tech, M.Tech, BCA, BA, B.Sc, B.Com, M.Com, M.Sc, MA, MCA, MBA, BBA with domain subjects & topics.</li>
-          <li><b>Current Affairs:</b> Daily updated current affairs digest & quiz questions.</li>
+          <li><b>Current Affairs:</b> Daily updated current affairs digest & adaptive quiz questions.</li>
           <li><b>Zero Repetition:</b> Questions do not repeat within a session.</li>
         </ul>
       </div>
     </div>
   </div>
 
-  <!-- LEADERBOARD MODAL -->
   <div id="leaderboardModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1632,7 +1583,6 @@
     </div>
   </div>
 
-  <!-- AD MODAL -->
   <div id="rewardAdModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <h2 style="color:var(--accent-amber); margin-bottom:10px;">🎬 Sponsored Ad (+1 Extra Life)</h2>
@@ -1773,28 +1723,28 @@
       resize(); loop();
     })();
 
-    let currentUser = JSON.parse(localStorage.getItem("mathPuzzAutoUserV5") || "null");
-    let userProfile = JSON.parse(localStorage.getItem("mathPuzzProfileV5") || "null") || {
+    let currentUser = JSON.parse(localStorage.getItem("mathPuzzAutoUserV6") || "null");
+    let userProfile = JSON.parse(localStorage.getItem("mathPuzzProfileV6") || "null") || {
       contactName: "", contactPhone: "", email: "", nationality: ""
     };
-    let referralData = JSON.parse(localStorage.getItem("mathPuzzRefV5") || "null") || {
+    let referralData = JSON.parse(localStorage.getItem("mathPuzzRefV6") || "null") || {
       myCode: `MPZ-${Math.floor(1000 + Math.random() * 9000)}`,
       referredBy: "",
       invitedFriends: []
     };
-    let walletState = JSON.parse(localStorage.getItem("mathPuzzWalletV5") || "null") || {
+    let walletState = JSON.parse(localStorage.getItem("mathPuzzWalletV6") || "null") || {
       joiningPoints: NEW_USER_JOINING_POINTS,
       earnedPoints: 0.0,
       spinsLeft: 3,
       challengeAttempts: 0,
       challengeScoreTotal: 0
     };
-    let bestLevel = parseInt(localStorage.getItem("mathPuzzBestLvlV5") || "1", 10);
-    let activeTrack = localStorage.getItem("mathPuzzTrackV5") || "school";
-    let selectedSchoolClass = localStorage.getItem("mathPuzzClassV5") || "9";
-    let selectedDegree = localStorage.getItem("mathPuzzDegreeV5") || "B.TECH";
-    let selectedKnowledgeLevel = localStorage.getItem("mathPuzzKnowLvlV5") || "foundational";
-    let challengeMode = localStorage.getItem("mathPuzzChallengeModeV5") || "solo";
+    let bestLevel = parseInt(localStorage.getItem("mathPuzzBestLvlV6") || "1", 10);
+    let activeTrack = localStorage.getItem("mathPuzzTrackV6") || "school";
+    let selectedSchoolClass = localStorage.getItem("mathPuzzClassV6") || "9";
+    let selectedDegree = localStorage.getItem("mathPuzzDegreeV6") || "B.TECH";
+    let selectedKnowledgeLevel = localStorage.getItem("mathPuzzKnowLvlV6") || "foundational";
+    let challengeMode = localStorage.getItem("mathPuzzChallengeModeV6") || "solo";
     let activeLeaderboardTab = "global";
 
     function getTotalPoints() {
@@ -1928,10 +1878,10 @@
         };
       }
 
-      localStorage.setItem("mathPuzzAutoUserV5", JSON.stringify(currentUser));
-      localStorage.setItem("mathPuzzProfileV5", JSON.stringify(userProfile));
-      localStorage.setItem("mathPuzzRefV5", JSON.stringify(referralData));
-      localStorage.setItem("mathPuzzWalletV5", JSON.stringify(walletState));
+      localStorage.setItem("mathPuzzAutoUserV6", JSON.stringify(currentUser));
+      localStorage.setItem("mathPuzzProfileV6", JSON.stringify(userProfile));
+      localStorage.setItem("mathPuzzRefV6", JSON.stringify(referralData));
+      localStorage.setItem("mathPuzzWalletV6", JSON.stringify(walletState));
 
       updateHubAndAuthUI();
       refreshLeaderboards("Auto Telegram Login");
@@ -1956,8 +1906,8 @@
       userProfile.email = clean;
       if (!userProfile.contactName) userProfile.contactName = clean.split("@")[0];
 
-      localStorage.setItem("mathPuzzAutoUserV5", JSON.stringify(currentUser));
-      localStorage.setItem("mathPuzzProfileV5", JSON.stringify(userProfile));
+      localStorage.setItem("mathPuzzAutoUserV6", JSON.stringify(currentUser));
+      localStorage.setItem("mathPuzzProfileV6", JSON.stringify(userProfile));
       updateHubAndAuthUI();
       refreshLeaderboards("Google Email Login");
       proceedToQuizHub();
@@ -1966,8 +1916,8 @@
     function saveWalletAndRefreshBoard(reason = "") {
       walletState.joiningPoints = roundPts(walletState.joiningPoints);
       walletState.earnedPoints = roundPts(walletState.earnedPoints);
-      localStorage.setItem("mathPuzzWalletV5", JSON.stringify(walletState));
-      localStorage.setItem("mathPuzzRefV5", JSON.stringify(referralData));
+      localStorage.setItem("mathPuzzWalletV6", JSON.stringify(walletState));
+      localStorage.setItem("mathPuzzRefV6", JSON.stringify(referralData));
       updateHubAndAuthUI();
       refreshLeaderboards(reason);
     }
@@ -2028,82 +1978,266 @@
 
     const DEGREE_SUBJECTS = {
       "B.TECH": {
-        cs_engg: { label: "CS & Software Engg.", icon: "💻", sub: "B.Tech Core", topics: [{ key: "bt_dsa", label: "Algorithms & OS" }, { key: "bt_dbms", label: "DBMS & Networks" }] },
-        core_engg: { label: "Mech, ECE & Civil Engg.", icon: "⚙️", sub: "B.Tech Core", topics: [{ key: "bt_thermo", label: "Thermodynamics & Circuits" }] }
+        cs_engg: {
+          label: "CS & Software Engg.", icon: "💻", sub: "B.Tech Core",
+          topics: [
+            { key: "bt_dsa", label: "DSA & Algorithms" },
+            { key: "bt_os", label: "Operating Systems" },
+            { key: "bt_dbms", label: "DBMS & SQL" },
+            { key: "bt_cn", label: "Computer Networks" }
+          ]
+        },
+        core_engg: {
+          label: "Mech, ECE & Civil Engg.", icon: "⚙️", sub: "B.Tech Core",
+          topics: [
+            { key: "bt_thermo", label: "Thermodynamics" },
+            { key: "bt_ece", label: "Digital & Analog ECE" },
+            { key: "bt_mech", label: "Strength of Materials & Fluids" }
+          ]
+        }
       },
       "M.TECH": {
-        adv_research: { label: "Advanced Systems & AI", icon: "🧠", sub: "M.Tech PG", topics: [{ key: "mt_ml", label: "Distributed & ML Systems" }, { key: "mt_vlsi", label: "VLSI & Compiler Design" }] }
+        adv_research: {
+          label: "Advanced Systems & AI", icon: "🧠", sub: "M.Tech PG",
+          topics: [
+            { key: "mt_ml", label: "Machine Learning & AI" },
+            { key: "mt_dist", label: "Distributed Systems" },
+            { key: "mt_vlsi", label: "VLSI & Compilers" }
+          ]
+        }
       },
       "BCA": {
-        app_dev: { label: "Programming & Web", icon: "🌐", sub: "BCA Degree", topics: [{ key: "bca_web", label: "OOP, Web & SQL" }, { key: "bca_os", label: "OS & Data Structures" }] }
+        app_dev: {
+          label: "Programming & Web", icon: "🌐", sub: "BCA Degree",
+          topics: [
+            { key: "bca_web", label: "Web & JS/HTML/CSS" },
+            { key: "bca_oop", label: "OOP & Java/C++" },
+            { key: "bca_os", label: "OS & Data Structures" }
+          ]
+        }
       },
       "BA": {
-        arts_hum: { label: "Humanities & Pol. Sci.", icon: "🏛️", sub: "BA Degree", topics: [{ key: "ba_pol", label: "Political Theory & History" }, { key: "ba_soc", label: "Sociology & Literature" }] }
+        arts_hum: {
+          label: "Humanities & Pol. Sci.", icon: "🏛️", sub: "BA Degree",
+          topics: [
+            { key: "ba_pol", label: "Political Theory & Civics" },
+            { key: "ba_his", label: "World & Modern History" },
+            { key: "ba_soc", label: "Sociology & Literature" }
+          ]
+        }
       },
       "B.SC": {
-        pure_sci: { label: "Physics, Chem & Bio", icon: "🔬", sub: "B.Sc Degree", topics: [{ key: "bsc_phy", label: "Mechanics & Optics" }, { key: "bsc_bio", label: "Genetics & Organic Chem" }] }
+        pure_sci: {
+          label: "Physics, Chem & Bio", icon: "🔬", sub: "B.Sc Degree",
+          topics: [
+            { key: "bsc_phy", label: "Mechanics, Waves & Optics" },
+            { key: "bsc_chem", label: "Organic & Physical Chem" },
+            { key: "bsc_bio", label: "Genetics & Cell Biology" }
+          ]
+        }
       },
       "B.COM": {
-        comm_fin: { label: "Accounting & Commerce", icon: "💼", sub: "B.Com Degree", topics: [{ key: "bcom_acc", label: "Financial Accounting & Tax" }, { key: "bcom_law", label: "Corporate Law & Economics" }] }
+        comm_fin: {
+          label: "Accounting & Commerce", icon: "💼", sub: "B.Com Degree",
+          topics: [
+            { key: "bcom_acc", label: "Financial Accounting" },
+            { key: "bcom_tax", label: "Taxation & Audit" },
+            { key: "bcom_law", label: "Corporate Law & Economics" }
+          ]
+        }
       },
       "M.COM": {
-        adv_comm: { label: "Advanced Finance & Audit", icon: "📈", sub: "M.Com PG", topics: [{ key: "mcom_fin", label: "Corporate Finance & Audit" }] }
+        adv_comm: {
+          label: "Advanced Finance & Audit", icon: "📈", sub: "M.Com PG",
+          topics: [
+            { key: "mcom_fin", label: "Corporate Finance" },
+            { key: "mcom_audit", label: "Auditing & Risk Mgmt" }
+          ]
+        }
       },
       "M.SC": {
-        adv_sci: { label: "Advanced Sciences", icon: "⚛️", sub: "M.Sc PG", topics: [{ key: "msc_quant", label: "Quantum & Molecular Sci." }] }
+        adv_sci: {
+          label: "Advanced Sciences", icon: "⚛️", sub: "M.Sc PG",
+          topics: [
+            { key: "msc_quant", label: "Quantum Mechanics" },
+            { key: "msc_mol", label: "Molecular & Bio-Sciences" }
+          ]
+        }
       },
       "MA": {
-        adv_arts: { label: "Advanced Humanities", icon: "📜", sub: "MA PG", topics: [{ key: "ma_ir", label: "International Relations & Hist." }] }
+        adv_arts: {
+          label: "Advanced Humanities", icon: "📜", sub: "MA PG",
+          topics: [
+            { key: "ma_ir", label: "International Relations" },
+            { key: "ma_pol", label: "Comparative Politics & Hist." }
+          ]
+        }
       },
       "MCA": {
-        adv_cs: { label: "Enterprise Computing", icon: "🖥️", sub: "MCA PG", topics: [{ key: "mca_cloud", label: "Cloud, Microservices & DSA" }] }
+        adv_cs: {
+          label: "Enterprise Computing", icon: "🖥️", sub: "MCA PG",
+          topics: [
+            { key: "mca_cloud", label: "Cloud & Microservices" },
+            { key: "mca_dsa", label: "Advanced DSA & Security" }
+          ]
+        }
       },
       "MBA": {
-        biz_mgmt: { label: "Management & Strategy", icon: "📊", sub: "MBA PG", topics: [{ key: "mba_mkt", label: "Marketing, Finance & HR" }, { key: "mba_ops", label: "Operations & Strategy" }] }
+        biz_mgmt: {
+          label: "Management & Strategy", icon: "📊", sub: "MBA PG",
+          topics: [
+            { key: "mba_mkt", label: "Marketing & Consumer Biz" },
+            { key: "mba_fin", label: "Financial Mgmt" },
+            { key: "mba_ops", label: "Operations & HR Strategy" }
+          ]
+        }
       },
       "BBA": {
-        mgmt_base: { label: "Business Administration", icon: "🏢", sub: "BBA Degree", topics: [{ key: "bba_mgmt", label: "Management & Biz Econ" }] }
+        mgmt_base: {
+          label: "Business Administration", icon: "🏢", sub: "BBA Degree",
+          topics: [
+            { key: "bba_mgmt", label: "Principles of Management" },
+            { key: "bba_econ", label: "Micro & Macro Economics" }
+          ]
+        }
       }
     };
 
     const SCHOOL_CLASS_SYLLABUS = {
       "9": {
-        maths: { label: "Maths", icon: "📐", sub: "Class 9", topics: [{ key: "c9_m_poly", label: "Polynomials" }, { key: "c9_m_lines", label: "Lines & Triangles" }] },
-        science: { label: "Science", icon: "🔬", sub: "Class 9", topics: [{ key: "c9_s_motion", label: "Motion & Force" }, { key: "c9_s_cell", label: "Matter & Cell" }] },
-        grammar: { label: "English Grammar", icon: "📖", sub: "Class 9", topics: [{ key: "c9_g_tense", label: "Tenses & Modals" }, { key: "c9_g_voice", label: "Voice & Speech" }] }
+        maths: {
+          label: "Maths", icon: "📐", sub: "Class 9",
+          topics: [
+            { key: "c9_m_poly", label: "Polynomials & Identities" },
+            { key: "c9_m_lines", label: "Lines, Angles & Triangles" },
+            { key: "c9_m_num", label: "Number Systems & Linear Eq." }
+          ]
+        },
+        science: {
+          label: "Science", icon: "🔬", sub: "Class 9",
+          topics: [
+            { key: "c9_s_motion", label: "Motion, Force & Gravitation" },
+            { key: "c9_s_cell", label: "Matter & Cell Structure" },
+            { key: "c9_s_tiss", label: "Tissues & Sound" }
+          ]
+        },
+        grammar: {
+          label: "English Grammar", icon: "📖", sub: "Class 9",
+          topics: [
+            { key: "c9_g_tense", label: "Tenses & Modals" },
+            { key: "c9_g_voice", label: "Active-Passive & Speech" },
+            { key: "c9_g_det", label: "Determiners & Prepositions" }
+          ]
+        }
       },
       "10": {
-        maths: { label: "Maths", icon: "📐", sub: "Class 10", topics: [{ key: "c10_m_quad", label: "Quadratics & AP" }, { key: "c10_m_trig", label: "Trigonometry" }] },
-        science: { label: "Science", icon: "🔬", sub: "Class 10", topics: [{ key: "c10_s_light", label: "Light & Electricity" }, { key: "c10_s_chem", label: "Acids & Life Proc." }] },
-        grammar: { label: "English Grammar", icon: "📖", sub: "Class 10", topics: [{ key: "c10_g_det", label: "Determiners & Concord" }, { key: "c10_g_clause", label: "Clauses" }] }
+        maths: {
+          label: "Maths", icon: "📐", sub: "Class 10",
+          topics: [
+            { key: "c10_m_quad", label: "Quadratics & AP" },
+            { key: "c10_m_trig", label: "Trigonometry & Coordinate" },
+            { key: "c10_m_stat", label: "Circles, Area & Probability" }
+          ]
+        },
+        science: {
+          label: "Science", icon: "🔬", sub: "Class 10",
+          topics: [
+            { key: "c10_s_light", label: "Light, Eye & Electricity" },
+            { key: "c10_s_chem", label: "Acids, Metals & Carbon" },
+            { key: "c10_s_bio", label: "Life Processes & Heredity" }
+          ]
+        },
+        grammar: {
+          label: "English Grammar", icon: "📖", sub: "Class 10",
+          topics: [
+            { key: "c10_g_det", label: "Determiners & Subject-Verb" },
+            { key: "c10_g_clause", label: "Clauses & Reported Speech" },
+            { key: "c10_g_edit", label: "Editing, Omission & Tense" }
+          ]
+        }
       },
       "11": {
-        maths: { label: "Maths", icon: "📐", sub: "Class 11", topics: [{ key: "c11_m_sets", label: "Sets & Trig" }, { key: "c11_m_pnc", label: "P&C & Limits" }] },
-        science: { label: "Science", icon: "🔬", sub: "Class 11", topics: [{ key: "c11_s_mech", label: "Mechanics & Thermo" }, { key: "c11_s_chem_bio", label: "Bonding & Cell" }] },
-        grammar: { label: "English Grammar", icon: "📖", sub: "Class 11", topics: [{ key: "c11_g_syn", label: "Synthesis & Editing" }, { key: "c11_g_prep", label: "Prepositions & Idioms" }] }
+        maths: {
+          label: "Maths", icon: "📐", sub: "Class 11",
+          topics: [
+            { key: "c11_m_sets", label: "Sets, Relations & Trig" },
+            { key: "c11_m_pnc", label: "P&C, Binomial & Sequences" },
+            { key: "c11_m_lim", label: "Conics, Limits & Prob." }
+          ]
+        },
+        science: {
+          label: "Science", icon: "🔬", sub: "Class 11",
+          topics: [
+            { key: "c11_s_mech", label: "Mechanics, Gravitation & Thermo" },
+            { key: "c11_s_chem_bio", label: "Atomic Structure & Bonding" },
+            { key: "c11_s_bio_cell", label: "Plant & Animal Physiology" }
+          ]
+        },
+        grammar: {
+          label: "English Grammar", icon: "📖", sub: "Class 11",
+          topics: [
+            { key: "c11_g_syn", label: "Synthesis & Clauses" },
+            { key: "c11_g_prep", label: "Prepositions & Idioms" },
+            { key: "c11_g_trans", label: "Sentence Transformation" }
+          ]
+        }
       },
       "12": {
-        maths: { label: "Maths", icon: "📐", sub: "Class 12", topics: [{ key: "c12_m_mat", label: "Matrices & Det." }, { key: "c12_m_calc", label: "Calculus & Vectors" }] },
-        science: { label: "Science", icon: "🔬", sub: "Class 12", topics: [{ key: "c12_s_elec", label: "Electrostatics & Modern" }, { key: "c12_s_bio_chem", label: "Kinetics & Genetics" }] },
-        grammar: { label: "English Grammar", icon: "📖", sub: "Class 12", topics: [{ key: "c12_g_adv", label: "Conditionals & Voice" }, { key: "c12_g_cond", label: "Prepositions & Usage" }] }
+        maths: {
+          label: "Maths", icon: "📐", sub: "Class 12",
+          topics: [
+            { key: "c12_m_mat", label: "Matrices & Determinants" },
+            { key: "c12_m_calc", label: "Continuity, Calculus & Diff." },
+            { key: "c12_m_vec", label: "Vectors, 3D & Probability" }
+          ]
+        },
+        science: {
+          label: "Science", icon: "🔬", sub: "Class 12",
+          topics: [
+            { key: "c12_s_elec", label: "Electrostatics, Current & Mag." },
+            { key: "c12_s_opt_mod", label: "Optics, Atoms & Nuclei" },
+            { key: "c12_s_bio_chem", label: "Solutions, Kinetics & Genetics" }
+          ]
+        },
+        grammar: {
+          label: "English Grammar", icon: "📖", sub: "Class 12",
+          topics: [
+            { key: "c12_g_adv", label: "Conditionals, Voice & Speech" },
+            { key: "c12_g_cond", label: "Inversion & Prepositions" },
+            { key: "c12_g_vocab", label: "Synonyms, Antonyms & Usage" }
+          ]
+        }
       }
     };
 
     const CA_SYLLABUS = {
       ca_daily: {
-        label: "Daily Current Affairs",
-        icon: "📰",
-        sub: DAILY_CA_DATE,
+        label: "Daily Current Affairs", icon: "📰", sub: DAILY_CA_DATE,
         topics: [
-          { key: "ca_sci_eco", label: "Science, Economy & Policy" },
-          { key: "ca_intl_env", label: "Global Summits & Environment" }
+          { key: "ca_sci_eco", label: "Science, Space & Economy" },
+          { key: "ca_intl_env", label: "Global Summits & Climate" },
+          { key: "ca_pol_awards", label: "Governance, Awards & Sports" }
         ]
       }
     };
 
     const GLOBAL_SYLLABUS = {
-      gk: { label: "General Knowledge", icon: "🌐", sub: "World Facts", topics: [{ key: "gl_gk", label: "World GK" }] },
-      medical_bio: { label: "Medical & Bio-Kingdoms", icon: "🩺🌿💧🕊️", sub: "Med • Flora • Fauna", topics: [{ key: "gl_med", label: "Medical & Kingdoms" }] }
+      gk_sst_pol: {
+        label: "GK, History, SST & Polity", icon: "🌐🏛️⚖️", sub: "Global Adaptive",
+        topics: [
+          { key: "gl_gk", label: "World GK & Geography" },
+          { key: "gl_his", label: "World History & Civilizations" },
+          { key: "gl_pol", label: "Civics & Political Systems" }
+        ]
+      },
+      biz_lit_med: {
+        label: "Commerce, Mgmt, Lit & Med", icon: "💼📊🩺🌿", sub: "All Adaptive Domains",
+        topics: [
+          { key: "gl_biz", label: "Commerce & Management" },
+          { key: "gl_lit", label: "Literacy & Critical Logic" },
+          { key: "gl_med", label: "Medical & Bio-Kingdoms" }
+        ]
+      }
     };
 
     const DAILY_CA_DIGEST = [
@@ -2125,7 +2259,7 @@
         tile.textContent = deg;
         tile.onclick = () => {
           selectedDegree = deg;
-          localStorage.setItem("mathPuzzDegreeV5", deg);
+          localStorage.setItem("mathPuzzDegreeV6", deg);
           const dSubjs = DEGREE_SUBJECTS[deg];
           selectedSubjectKey = Object.keys(dSubjs)[0];
           selectedTopicKey = dSubjs[selectedSubjectKey].topics[0].key;
@@ -2146,7 +2280,7 @@
 
     function setActiveTrack(track) {
       activeTrack = track;
-      localStorage.setItem("mathPuzzTrackV5", track);
+      localStorage.setItem("mathPuzzTrackV6", track);
       const map = getActiveSubjectsMap();
       selectedSubjectKey = Object.keys(map)[0];
       selectedTopicKey = map[selectedSubjectKey].topics[0].key;
@@ -2160,7 +2294,7 @@
 
     function selectSchoolClass(cls, el) {
       selectedSchoolClass = cls;
-      localStorage.setItem("mathPuzzClassV5", cls);
+      localStorage.setItem("mathPuzzClassV6", cls);
       document.querySelectorAll("#classSelectorGrid .class-tile").forEach((x) => x.classList.remove("selected"));
       if (el) el.classList.add("selected");
       const map = getActiveSubjectsMap();
@@ -2172,7 +2306,7 @@
 
     function onKnowledgeLevelChange(val) {
       selectedKnowledgeLevel = val;
-      localStorage.setItem("mathPuzzKnowLvlV5", val);
+      localStorage.setItem("mathPuzzKnowLvlV6", val);
       if (val === "foundational") selectedDifficulty = "easy";
       else if (val === "intermediate") selectedDifficulty = "medium";
       else selectedDifficulty = "hard";
@@ -2185,7 +2319,7 @@
 
     function selectChallengeMode(mode, el) {
       challengeMode = mode;
-      localStorage.setItem("mathPuzzChallengeModeV5", mode);
+      localStorage.setItem("mathPuzzChallengeModeV6", mode);
       document.querySelectorAll("#challengeModeGrid .challenge-tile").forEach((x) => x.classList.remove("selected"));
       if (el) el.classList.add("selected");
     }
@@ -2228,7 +2362,7 @@
         grid.appendChild(tile);
       });
 
-      titleEl.textContent = `Topics (${selectedKnowledgeLevel.toUpperCase()} Knowledge):`;
+      titleEl.textContent = `All Topics (${selectedKnowledgeLevel.toUpperCase()} Adaptive):`;
       pillsRow.innerHTML = "";
       activeSubj.topics.forEach((tp) => {
         const b = document.createElement("button");
@@ -2244,71 +2378,86 @@
     }
 
     const TOPIC_QUESTION_BANK = {
-      c9_m_poly: [
-        { q: "Class 9 Maths: Degree of p(x) = 4x³ + 7x² − 2 is:", a: "3", opts: ["1", "2", "3", "4"] },
-        { q: "Class 9 Maths: (x + 5)(x − 5) equals:", a: "x² − 25", opts: ["x² + 25", "x² − 25", "x² − 10x", "2x − 25"] }
-      ],
-      c9_m_lines: [
-        { q: "Class 9 Maths: Sum of angles in a triangle is:", a: "180°", opts: ["90°", "180°", "270°", "360°"] },
-        { q: "Class 9 Maths: Supplement of 70° is:", a: "110°", opts: ["20°", "110°", "180°", "90°"] }
-      ],
-      c9_s_motion: [
-        { q: "Class 9 Science: SI unit of acceleration is:", a: "m/s²", opts: ["m/s", "m/s²", "N", "J"] },
-        { q: "Class 9 Science: Force equals mass ×", a: "Acceleration", opts: ["Velocity", "Acceleration", "Time", "Area"] }
-      ],
-      c9_s_cell: [
-        { q: "Class 9 Science: Powerhouse of the cell is:", a: "Mitochondria", opts: ["Ribosome", "Mitochondria", "Lysosome", "Vacuole"] },
-        { q: "Class 9 Science: Control center of a eukaryotic cell is:", a: "Nucleus", opts: ["Nucleus", "Chloroplast", "Cell wall", "Golgi"] }
-      ],
-      c9_g_tense: [
-        { q: "Class 9 Grammar: She _____ to school every day.", a: "goes", opts: ["go", "goes", "going", "gone"] },
-        { q: "Class 9 Grammar: You _____ wear a helmet while riding.", a: "must", opts: ["must", "might", "could", "used to"] }
-      ],
-      c9_g_voice: [
-        { q: "Class 9 Grammar: Passive of 'Riya sings a song':", a: "A song is sung by Riya.", opts: ["A song is sung by Riya.", "A song was sang by Riya.", "A song sung by Riya.", "A song has sing by Riya."] }
-      ],
+      c9_m_poly: [{ q: "Class 9 Maths: Degree of p(x) = 4x³ + 7x² − 2 is:", a: "3", opts: ["1", "2", "3", "4"] }],
+      c9_m_lines: [{ q: "Class 9 Maths: Sum of angles in a triangle is:", a: "180°", opts: ["90°", "180°", "270°", "360°"] }],
+      c9_m_num: [{ q: "Class 9 Maths: Rational number between 1/2 and 3/4 is:", a: "5/8", opts: ["5/8", "1/4", "7/8", "9/8"] }],
+      c9_s_motion: [{ q: "Class 9 Science: SI unit of acceleration is:", a: "m/s²", opts: ["m/s", "m/s²", "N", "J"] }],
+      c9_s_cell: [{ q: "Class 9 Science: Powerhouse of the cell is:", a: "Mitochondria", opts: ["Ribosome", "Mitochondria", "Lysosome", "Vacuole"] }],
+      c9_s_tiss: [{ q: "Class 9 Science: Xylem transports primarily:", a: "Water & minerals", opts: ["Sucrose", "Water & minerals", "Oxygen", "Hormones"] }],
+      c9_g_tense: [{ q: "Class 9 Grammar: She _____ to school every day.", a: "goes", opts: ["go", "goes", "going", "gone"] }],
+      c9_g_voice: [{ q: "Class 9 Grammar: Passive of 'Riya sings a song':", a: "A song is sung by Riya.", opts: ["A song is sung by Riya.", "A song was sang by Riya.", "A song sung by Riya.", "A song has sing by Riya."] }],
+      c9_g_det: [{ q: "Class 9 Grammar: He bought _____ umbrella yesterday.", a: "an", opts: ["a", "an", "the", "few"] }],
       c10_m_quad: [{ q: "Class 10 Maths: Discriminant of ax² + bx + c = 0 is:", a: "b² − 4ac", opts: ["b² − 4ac", "b² + 4ac", "4ac − b²", "2a"] }],
       c10_m_trig: [{ q: "Class 10 Maths: sin²θ + cos²θ equals:", a: "1", opts: ["0", "1", "2", "tan θ"] }],
+      c10_m_stat: [{ q: "Class 10 Maths: Probability of an impossible event is:", a: "0", opts: ["0", "1", "1/2", "−1"] }],
       c10_s_light: [{ q: "Class 10 Science: SI unit of current is:", a: "Ampere", opts: ["Volt", "Ampere", "Ohm", "Watt"] }],
       c10_s_chem: [{ q: "Class 10 Science: Neutral pH at 25°C is:", a: "7", opts: ["0", "5", "7", "14"] }],
+      c10_s_bio: [{ q: "Class 10 Science: Site of photosynthesis in plants is:", a: "Chloroplast", opts: ["Mitochondria", "Chloroplast", "Ribosome", "Nephron"] }],
       c10_g_det: [{ q: "Class 10 Grammar: He is _____ honest man.", a: "an", opts: ["a", "an", "the", "few"] }],
       c10_g_clause: [{ q: "Class 10 Grammar: I know the boy _____ won.", a: "who", opts: ["who", "whom", "whose", "which"] }],
+      c10_g_edit: [{ q: "Class 10 Grammar: Neither of the answers _____ correct.", a: "is", opts: ["are", "is", "were", "have"] }],
       c11_m_sets: [{ q: "Class 11 Maths: Subsets of set with n elements:", a: "2ⁿ", opts: ["n²", "2ⁿ", "2n", "n!"] }],
       c11_m_pnc: [{ q: "Class 11 Maths: 5! equals:", a: "120", opts: ["20", "60", "120", "240"] }],
+      c11_m_lim: [{ q: "Class 11 Maths: lim(x→0) (sin x)/x equals:", a: "1", opts: ["0", "1", "∞", "−1"] }],
       c11_s_mech: [{ q: "Class 11 Science: Kinetic energy equals:", a: "½ mv²", opts: ["mv", "½ mv²", "mgh", "mv²"] }],
       c11_s_chem_bio: [{ q: "Class 11 Science: Carbon hybridization in CH₄:", a: "sp³", opts: ["sp", "sp²", "sp³", "sp³d"] }],
+      c11_s_bio_cell: [{ q: "Class 11 Science: Meiosis crossing over occurs in:", a: "Pachytene", opts: ["Leptotene", "Zygotene", "Pachytene", "Anaphase"] }],
       c11_g_syn: [{ q: "Class 11 Grammar: 'Although he is rich, he is humble' shows:", a: "Contrast", opts: ["Cause", "Contrast", "Time", "Purpose"] }],
       c11_g_prep: [{ q: "Class 11 Grammar: Senior _____ me:", a: "to", opts: ["than", "to", "from", "with"] }],
+      c11_g_trans: [{ q: "Class 11 Grammar: 'Too hot to drink' means:", a: "So hot that one cannot drink it", opts: ["So hot that one cannot drink it", "Very cold", "Easy to drink", "Lukewarm"] }],
       c12_m_mat: [{ q: "Class 12 Maths: det([[2, 3], [1, 4]]) equals:", a: "5", opts: ["5", "8", "11", "−5"] }],
       c12_m_calc: [{ q: "Class 12 Maths: d/dx(x³) equals:", a: "3x²", opts: ["x²", "3x²", "3x³", "x³"] }],
+      c12_m_vec: [{ q: "Class 12 Maths: Dot product î · î equals:", a: "1", opts: ["0", "1", "2", "î"] }],
       c12_s_elec: [{ q: "Class 12 Science: Photon energy E equals:", a: "hc / λ", opts: ["hλ / c", "hc / λ", "c / hλ", "h / cλ"] }],
+      c12_s_opt_mod: [{ q: "Class 12 Science: SI unit of capacitance is:", a: "Farad", opts: ["Farad", "Henry", "Tesla", "Ohm"] }],
       c12_s_bio_chem: [{ q: "Class 12 Science: First-order half-life t₁/₂ is:", a: "0.693 / k", opts: ["1 / k", "0.693 / k", "2.303 / k", "k / 2"] }],
       c12_g_adv: [{ q: "Class 12 Grammar: If I _____ a bird, I would fly.", a: "were", opts: ["was", "were", "am", "had"] }],
       c12_g_cond: [{ q: "Class 12 Grammar: No sooner did he leave _____ it rained.", a: "than", opts: ["when", "than", "then", "while"] }],
-      bt_dsa: [{ q: "B.Tech CS: Binary search worst-case time complexity is:", a: "O(log n)", opts: ["O(1)", "O(log n)", "O(n)", "O(n²)"] }],
-      bt_dbms: [{ q: "B.Tech CS: ACID property 'I' stands for:", a: "Isolation", opts: ["Indexing", "Isolation", "Iteration", "Integration"] }],
-      bt_thermo: [{ q: "B.Tech Engg.: Zeroth law of thermodynamics defines:", a: "Temperature", opts: ["Entropy", "Temperature", "Work", "Heat"] }],
-      mt_ml: [{ q: "M.Tech: Overfitting in ML is reduced using:", a: "Regularization & cross-validation", opts: ["Zero training data", "Regularization & cross-validation", "Removing labels", "Larger learning rate only"] }],
-      mt_vlsi: [{ q: "M.Tech VLSI: Static timing analysis checks:", a: "Setup & hold timing constraints", opts: ["Battery color", "Setup & hold timing constraints", "PCB paint", "Font size"] }],
-      bca_web: [{ q: "BCA: HTTP status code for 'Not Found' is:", a: "404", opts: ["200", "301", "404", "500"] }],
-      bca_os: [{ q: "BCA: Deadlock requires hold-and-wait, no preemption, circular wait &", a: "Mutual exclusion", opts: ["Paging", "Mutual exclusion", "Spooling", "Caching"] }],
-      ba_pol: [{ q: "BA: Separation of powers divides state into legislature, executive &", a: "Judiciary", opts: ["Media", "Judiciary", "Banks", "Universities"] }],
-      ba_soc: [{ q: "BA Sociology: Socialization is the process of learning:", a: "Cultural norms & roles", opts: ["Binary code", "Cultural norms & roles", "Chemical bonds", "Tax tables"] }],
+      c12_g_vocab: [{ q: "Class 12 Grammar: Synonym of 'ABUNDANT':", a: "Plentiful", opts: ["Scarce", "Plentiful", "Tiny", "Rare"] }],
+      bt_dsa: [{ q: "B.Tech DSA: Binary search worst-case time complexity is:", a: "O(log n)", opts: ["O(1)", "O(log n)", "O(n)", "O(n²)"] }],
+      bt_os: [{ q: "B.Tech OS: Deadlock requires mutual exclusion, hold & wait, no preemption &", a: "Circular wait", opts: ["Paging", "Circular wait", "Spooling", "Virtual memory"] }],
+      bt_dbms: [{ q: "B.Tech DBMS: ACID 'I' stands for:", a: "Isolation", opts: ["Indexing", "Isolation", "Iteration", "Integration"] }],
+      bt_cn: [{ q: "B.Tech CN: TCP operates at which OSI layer?", a: "Transport layer", opts: ["Physical layer", "Transport layer", "Data link layer", "Session layer"] }],
+      bt_thermo: [{ q: "B.Tech Thermo: Zeroth law of thermodynamics defines:", a: "Temperature", opts: ["Entropy", "Temperature", "Work", "Heat"] }],
+      bt_ece: [{ q: "B.Tech ECE: Universal logic gates are:", a: "NAND & NOR", opts: ["AND & OR", "NAND & NOR", "XOR & XNOR", "NOT & AND"] }],
+      bt_mech: [{ q: "B.Tech Mech: Hooke's law relates stress and strain in the:", a: "Elastic limit", opts: ["Plastic zone", "Elastic limit", "Fracture point", "Yield drop"] }],
+      mt_ml: [{ q: "M.Tech ML: Overfitting is reduced using:", a: "Regularization & cross-validation", opts: ["Zero data", "Regularization & cross-validation", "No validation", "Over-training"] }],
+      mt_dist: [{ q: "M.Tech Distributed: CAP theorem covers Consistency, Availability &", a: "Partition tolerance", opts: ["Caching", "Partition tolerance", "Compression", "Encryption"] }],
+      mt_vlsi: [{ q: "M.Tech VLSI: Static timing analysis checks:", a: "Setup & hold timing", opts: ["Pin color", "Setup & hold timing", "Board size", "Cost"] }],
+      bca_web: [{ q: "BCA Web: HTTP 404 indicates:", a: "Resource not found", opts: ["OK", "Resource not found", "Created", "Unauthorized"] }],
+      bca_oop: [{ q: "BCA OOP: Encapsulation bundles data and:", a: "Methods / behavior", opts: ["Compilers", "Methods / behavior", "Cables", "Monitors"] }],
+      bca_os: [{ q: "BCA OS: Process scheduling queue for ready processes is:", a: "Ready queue", opts: ["Device queue", "Ready queue", "Job table", "Stack"] }],
+      ba_pol: [{ q: "BA Pol. Sci.: Separation of powers divides authority into legislature, executive &", a: "Judiciary", opts: ["Press", "Judiciary", "Banks", "Guilds"] }],
+      ba_his: [{ q: "BA History: Magna Carta was signed in:", a: "1215", opts: ["1066", "1215", "1492", "1776"] }],
+      ba_soc: [{ q: "BA Sociology: Socialization teaches:", a: "Cultural norms & roles", opts: ["Assembly code", "Cultural norms & roles", "Valence", "Tariffs"] }],
       bsc_phy: [{ q: "B.Sc Physics: De Broglie wavelength λ equals:", a: "h / p", opts: ["h · p", "h / p", "p / h", "h² / p"] }],
-      bsc_bio: [{ q: "B.Sc Bio: DNA replication is described as:", a: "Semi-conservative", opts: ["Conservative only", "Semi-conservative", "Dispersive only", "Non-enzymatic"] }],
-      bcom_acc: [{ q: "B.Com: Accounting equation is Assets = Liabilities +", a: "Capital", opts: ["Revenue", "Capital", "Loss", "Discount"] }],
-      bcom_law: [{ q: "B.Com: Consideration in a contract means:", a: "Something in return", opts: ["Free gift only", "Something in return", "Court order", "Tax slip"] }],
-      mcom_fin: [{ q: "M.Com: WACC stands for Weighted Average Cost of:", a: "Capital", opts: ["Cargo", "Capital", "Credit", "Claims"] }],
-      msc_quant: [{ q: "M.Sc: Heisenberg uncertainty principle relates Δx and:", a: "Δp", opts: ["ΔT", "Δp", "ΔV", "ΔR"] }],
-      ma_ir: [{ q: "MA: Sovereignty in international relations refers to:", a: "Supreme authority over territory", opts: ["Foreign rule", "Supreme authority over territory", "Free trade only", "UN veto"] }],
-      mca_cloud: [{ q: "MCA: Container orchestration platform widely used is:", a: "Kubernetes", opts: ["Kubernetes", "Notepad", "Paint", "DOS"] }],
-      mba_mkt: [{ q: "MBA: SWOT stands for Strengths, Weaknesses, Opportunities &", a: "Threats", opts: ["Targets", "Threats", "Taxes", "Trends"] }],
-      mba_ops: [{ q: "MBA Ops: Just-In-Time (JIT) aims to minimize:", a: "Inventory holding & waste", opts: ["Quality checks", "Inventory holding & waste", "Teamwork", "Forecasting"] }],
-      bba_mgmt: [{ q: "BBA: Span of control refers to subordinates managed by:", a: "One manager", opts: ["One client", "One manager", "One supplier", "One auditor"] }],
-      ca_sci_eco: [{ q: `Current Affairs (${DAILY_CA_DATE}): Clean grid & digital infrastructure initiatives emphasize:`, a: "Scalability & sustainability", opts: ["Higher emissions", "Scalability & sustainability", "Paper-only records", "Offline isolation"] }],
-      ca_intl_env: [{ q: `Current Affairs (${DAILY_CA_DATE}): Climate & global cooperation frameworks prioritize:`, a: "Emission reduction & resilience", opts: ["Unchecked deforestation", "Emission reduction & resilience", "Zero data sharing", "Higher waste"] }],
+      bsc_chem: [{ q: "B.Sc Chem: Avogadro constant is approx:", a: "6.022 × 10²³ mol⁻¹", opts: ["6.022 × 10²³ mol⁻¹", "3.14 × 10⁸", "1.6 × 10⁻¹⁹", "9.8"] }],
+      bsc_bio: [{ q: "B.Sc Bio: DNA replication is:", a: "Semi-conservative", opts: ["Conservative", "Semi-conservative", "Dispersive", "Static"] }],
+      bcom_acc: [{ q: "B.Com Acc: Assets = Liabilities +", a: "Capital", opts: ["Revenue", "Capital", "Loss", "Discount"] }],
+      bcom_tax: [{ q: "B.Com Tax: Direct tax burden is borne primarily by:", a: "The assessed taxpayer", opts: ["Imported goods", "The assessed taxpayer", "Toll booths", "Fuel pumps"] }],
+      bcom_law: [{ q: "B.Com Law: Valid contract requires lawful object and:", a: "Free consent", opts: ["Oral rumor", "Free consent", "Guesswork", "Delay"] }],
+      mcom_fin: [{ q: "M.Com Finance: WACC stands for Weighted Average Cost of:", a: "Capital", opts: ["Cargo", "Capital", "Credit", "Claims"] }],
+      mcom_audit: [{ q: "M.Com Audit: Vouching verifies transactions using:", a: "Supporting evidence/vouchers", opts: ["Rumors", "Supporting evidence/vouchers", "Forecasts", "Logos"] }],
+      msc_quant: [{ q: "M.Sc Quantum: Uncertainty principle relates Δx and:", a: "Δp", opts: ["ΔT", "Δp", "ΔV", "ΔR"] }],
+      msc_mol: [{ q: "M.Sc Bio: Transcription synthesizes RNA from:", a: "DNA template", opts: ["Lipid", "DNA template", "ATP", "Glucose"] }],
+      ma_ir: [{ q: "MA IR: Sovereignty means supreme authority over:", a: "Territory & governance", opts: ["Weather", "Territory & governance", "Tides", "Orbits"] }],
+      ma_pol: [{ q: "MA Polity: Bicameralism means having:", a: "Two legislative chambers", opts: ["Two currencies", "Two legislative chambers", "Two capitals", "Two flags"] }],
+      mca_cloud: [{ q: "MCA Cloud: Container orchestration platform:", a: "Kubernetes", opts: ["Kubernetes", "Notepad", "Paint", "DOS"] }],
+      mca_dsa: [{ q: "MCA DSA: Dijkstra shortest path fails with:", a: "Negative weight edges", opts: ["Trees", "Negative weight edges", "Graphs", "Vertices"] }],
+      mba_mkt: [{ q: "MBA Marketing: 4 Ps are Product, Price, Place &", a: "Promotion", opts: ["Profit", "Promotion", "People", "Policy"] }],
+      mba_fin: [{ q: "MBA Finance: NPV discounts future cash flows using:", a: "Required rate of return", opts: ["Page count", "Required rate of return", "Font size", "Headcount"] }],
+      mba_ops: [{ q: "MBA Ops: JIT inventory minimizes:", a: "Holding cost & waste", opts: ["Quality", "Holding cost & waste", "Output", "Safety"] }],
+      bba_mgmt: [{ q: "BBA Mgmt: Span of control refers to subordinates under:", a: "One manager", opts: ["One client", "One manager", "One vendor", "One auditor"] }],
+      bba_econ: [{ q: "BBA Econ: Opportunity cost is value of:", a: "Next best alternative forgone", opts: ["Sunk cost", "Next best alternative forgone", "Fixed tax", "Gross sales"] }],
+      ca_sci_eco: [{ q: `Current Affairs (${DAILY_CA_DATE}): Clean grid & digital infrastructure emphasize:`, a: "Scalability & sustainability", opts: ["Higher emissions", "Scalability & sustainability", "Offline isolation", "Paper-only"] }],
+      ca_intl_env: [{ q: `Current Affairs (${DAILY_CA_DATE}): Global climate frameworks prioritize:`, a: "Emission cut & resilience", opts: ["Deforestation", "Emission cut & resilience", "Zero data", "More waste"] }],
+      ca_pol_awards: [{ q: `Current Affairs (${DAILY_CA_DATE}): Public policy & governance reforms focus on:`, a: "Transparency & efficiency", opts: ["Secrecy", "Transparency & efficiency", "Delays", "Fragmentation"] }],
       gl_gk: [{ q: "World GK: Largest ocean on Earth is:", a: "Pacific Ocean", opts: ["Atlantic", "Indian", "Pacific Ocean", "Arctic"] }],
-      gl_med: [{ q: "Medical: Largest organ of the human body is:", a: "Skin", opts: ["Liver", "Skin", "Heart", "Lung"] }]
+      gl_his: [{ q: "World History: Renaissance began largely in:", a: "Italy", opts: ["Greece", "Italy", "Spain", "Egypt"] }],
+      gl_pol: [{ q: "Political Sci.: Rule of law means equality before:", a: "The Law", opts: ["Rulers only", "The Law", "Wealth", "Title"] }],
+      gl_biz: [{ q: "Global Mgmt: SWOT 'O' stands for:", a: "Opportunities", opts: ["Orders", "Opportunities", "Outflows", "Audits"] }],
+      gl_lit: [{ q: "Literacy: Main idea of a passage is its:", a: "Central message", opts: ["Word count", "Central message", "Page number", "Font"] }],
+      gl_med: [{ q: "Medical & Kingdoms: Largest human organ is:", a: "Skin", opts: ["Liver", "Skin", "Heart", "Lung"] }]
     };
 
     let usedQuestionSignatures = new Set();
@@ -2322,7 +2471,17 @@
       return copy;
     }
 
-    function pickUniqueQuestion() {
+    function getEffectiveAdaptiveDiff() {
+      const order = ["easy", "medium", "hard"];
+      let idx = order.indexOf(selectedDifficulty);
+      if (idx < 0) idx = 0;
+      if (speedStreak >= 3 && idx < 2) idx++;
+      else if (wrongTries >= 2 && idx > 0) idx--;
+      return order[idx];
+    }
+
+    function pickUniqueAdaptiveQuestion() {
+      const effDiff = getEffectiveAdaptiveDiff();
       const pool = TOPIC_QUESTION_BANK[selectedTopicKey] || TOPIC_QUESTION_BANK.c9_m_poly;
       const unseen = pool.filter((item) => !usedQuestionSignatures.has(`${item.q}::${item.a}`));
 
@@ -2330,24 +2489,26 @@
         const pick = unseen[Math.floor(Math.random() * unseen.length)];
         usedQuestionSignatures.add(`${pick.q}::${pick.a}`);
         return {
-          tag: `${activeTrack.toUpperCase()} • ${selectedKnowledgeLevel.toUpperCase()}`,
+          tag: `${activeTrack.toUpperCase()} • ${selectedKnowledgeLevel.toUpperCase()} • Auto-${effDiff.toUpperCase()}`,
           html: pick.q,
           answer: pick.a,
           opts: shuffleFour(pick.opts)
         };
       }
 
-      for (let k = 0; k < 25; k++) {
+      for (let k = 0; k < 30; k++) {
         const idx = usedQuestionSignatures.size + k + 1;
-        const base = idx * 4 + (selectedDifficulty === "hard" ? 10 : selectedDifficulty === "medium" ? 5 : 2);
-        const qText = `Adaptive Check #${idx} (${selectedTopicKey}): What is ${base} + ${idx * 3}?`;
-        const ans = String(base + idx * 3);
+        const mult = effDiff === "hard" ? 3 : effDiff === "medium" ? 2 : 1;
+        const aVal = idx * 2 + mult * 3;
+        const bVal = idx * 3 + mult * 2;
+        const qText = `Adaptive [${activeTrack.toUpperCase()} • ${selectedTopicKey} • ${effDiff.toUpperCase()}] #${idx}: Compute ${aVal} + ${bVal}`;
+        const ans = String(aVal + bVal);
         const sig = `${qText}::${ans}`;
         if (!usedQuestionSignatures.has(sig)) {
           usedQuestionSignatures.add(sig);
           const n = Number(ans);
           return {
-            tag: `${activeTrack.toUpperCase()} • Adaptive`,
+            tag: `${activeTrack.toUpperCase()} • ${selectedKnowledgeLevel.toUpperCase()} • Auto-${effDiff.toUpperCase()}`,
             html: qText,
             answer: ans,
             opts: shuffleFour([String(n), String(n + 2), String(n - 2), String(n + 5)])
@@ -2367,7 +2528,7 @@
 
       const qBullets = sampleQs.length
         ? sampleQs.map((item) => `<li><b>Q:</b> ${item.q}<br><b>Key Answer:</b> ${item.a}</li>`).join("")
-        : `<li><b>Core Concept:</b> Review fundamental definitions, formulas, and problem-solving patterns for ${topicLabel}.</li>`;
+        : `<li><b>Adaptive Study Guide:</b> Practice multi-step problems and concept definitions for ${topicLabel} (${selectedKnowledgeLevel}).</li>`;
 
       const contextBanner = activeTrack === "school"
         ? `School Class ${selectedSchoolClass} • ${subjInfo.label}`
@@ -2531,7 +2692,7 @@
 
     function generateQuestion() {
       const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-      const obj = pickUniqueQuestion();
+      const obj = pickUniqueAdaptiveQuestion();
       currentQuestionObj = obj;
       currentAnswer = obj.answer;
       currentOptions = obj.opts;
@@ -2805,10 +2966,10 @@
         return;
       }
       userProfile = { contactName, contactPhone, email, nationality };
-      localStorage.setItem("mathPuzzProfileV5", JSON.stringify(userProfile));
+      localStorage.setItem("mathPuzzProfileV6", JSON.stringify(userProfile));
       if (currentUser) {
         currentUser.email = email;
-        localStorage.setItem("mathPuzzAutoUserV5", JSON.stringify(currentUser));
+        localStorage.setItem("mathPuzzAutoUserV6", JSON.stringify(currentUser));
       }
       closeProfileModal();
       saveWalletAndRefreshBoard("Profile Saved");
