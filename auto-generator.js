@@ -1,3 +1,10 @@
+import admin from "firebase-admin";
+
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-2.5-flash-lite";
+const SERVICE_ACCOUNT_RAW = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+
 const SUBJECT_OPTIONS = [
   "GK",
   "Maths",
@@ -29,6 +36,92 @@ const EXAM_OPTIONS = [
   "UPSC"
 ];
 
+function initFirestore() {
+  if (!SERVICE_ACCOUNT_RAW) {
+    throw new Error("Missing FIREBASE_SERVICE_ACCOUNT_JSON environment variable.");
+  }
+
+  let serviceAccount;
+  try {
+    serviceAccount = JSON.parse(SERVICE_ACCOUNT_RAW);
+  } catch (err) {
+    throw new Error(`Invalid FIREBASE_SERVICE_ACCOUNT_JSON format: ${err.message}`);
+  }
+
+  if (!admin.apps.length) {
+    admin.initializeApp({
+      credential: admin.credential.cert(serviceAccount),
+      projectId: serviceAccount.project_id || "math-puzz-arena"
+    });
+  }
+
+  const db = admin.firestore();
+  console.log(`Initialized Firestore for project: ${serviceAccount.project_id || "math-puzz-arena"}`);
+  return db;
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function requestGeminiWithModel(modelName, prompt) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseMimeType: "application/json",
+        temperature: 0.6
+      }
+    })
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    const err = new Error(`Gemini API HTTP ${response.status} (${modelName}): ${errText}`);
+    err.statusCode = response.status;
+    throw err;
+  }
+
+  const payload = await response.json();
+  const rawJson = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!rawJson) {
+    throw new Error(`Empty response text from Gemini (${modelName}).`);
+  }
+
+  return JSON.parse(rawJson);
+}
+
+async function callGeminiJson(prompt) {
+  if (!GEMINI_API_KEY) {
+    throw new Error("Missing GEMINI_API_KEY environment variable.");
+  }
+
+  const modelsToTry = [GEMINI_MODEL, FALLBACK_MODEL].filter(Boolean);
+  let lastError = null;
+
+  for (const modelName of modelsToTry) {
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      try {
+        console.log(`Calling Gemini model: ${modelName} (attempt ${attempt})...`);
+        return await requestGeminiWithModel(modelName, prompt);
+      } catch (err) {
+        lastError = err;
+        console.warn(`Attempt ${attempt} failed on ${modelName}: ${err.message}`);
+        const isRetryable = err.statusCode === 503 || err.statusCode === 429 || err.statusCode >= 500;
+        if (!isRetryable || attempt === 4) {
+          break;
+        }
+        await sleep(attempt * 3000);
+      }
+    }
+  }
+
+  throw lastError;
+}
+
 function normalizeSubject(rawSubject, rawCategory = "") {
   const text = `${rawSubject || ""} ${rawCategory || ""}`.toLowerCase();
 
@@ -54,21 +147,19 @@ function normalizeClassLevel(rawClass, subject) {
   if (text.includes("11")) return "Class 11";
   if (text.includes("12")) return "Class 12";
 
-  // Agar class specify nahi hai aur subject core school/science/maths hai, to default Class 10 rakhein
   if (["Maths", "Physics", "Chemistry", "Biology"].includes(subject)) {
     return "Class 10";
   }
   return "General";
 }
 
-function normalizeExamTag(rawExam, subject, classLevel) {
+function normalizeExamTag(rawExam, subject) {
   if (EXAM_OPTIONS.includes(rawExam)) return rawExam;
   if (subject.startsWith("UPSC")) return "UPSC";
-  if (classLevel.startsWith("Class ")) return "NCERT";
   return "NCERT";
 }
 
-function sanitizeQuestions(parsed) {
+function sanitizeQuestions(parsed, dateKey) {
   const list = Array.isArray(parsed)
     ? parsed
     : Array.isArray(parsed?.questions)
@@ -94,13 +185,14 @@ function sanitizeQuestions(parsed) {
 
       const subject = normalizeSubject(item.subject, item.category);
       const classLevel = normalizeClassLevel(item.classLevel, subject);
-      const examTag = normalizeExamTag(item.examTag, subject, classLevel);
+      const examTag = normalizeExamTag(item.examTag, subject);
 
       return {
         category: String(item.category || `${classLevel} • ${subject}`).trim(),
         subject,
         classLevel,
         examTag,
+        dateKey,
         question: String(item.question).trim(),
         options,
         correctIndex,
@@ -122,7 +214,7 @@ Distribute questions across:
 - Classes: Class 9, Class 10, Class 11, Class 12, General
 - Exams: NCERT, SSC CGL, SSC CHSL, SSC MTS, RRB NTPC, RRB Group D, UPSC
 
-Every question MUST clearly match its "subject" and "classLevel" (for example, a "Class 10" + "Physics" question should fit Class 10 level, and a "Class 12" + "Maths" question should fit Class 12 level).
+Every question MUST clearly match its "subject" and "classLevel".
 Use valid inline LaTeX wrapped in $...$ where math or science formulas are used.
 
 Return strictly a JSON object with a single key "questions" containing an array of 20 objects.
@@ -138,7 +230,7 @@ Each object MUST have exact keys:
 `;
 
   const rawResult = await callGeminiJson(prompt);
-  const validQuestions = sanitizeQuestions(rawResult);
+  const validQuestions = sanitizeQuestions(rawResult, today);
 
   console.log(`Parsed ${validQuestions.length} valid questions from Gemini.`);
   if (validQuestions.length === 0) {
@@ -155,3 +247,8 @@ Each object MUST have exact keys:
   await batch.commit();
   console.log(`Successfully wrote ${validQuestions.length} documents to Firestore collection 'questions'.`);
 }
+
+main().catch((err) => {
+  console.error("FATAL ERROR in auto-generator.js:", err);
+  process.exit(1);
+});
