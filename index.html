@@ -5,13 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#f1f5f9" id="metaThemeColor" />
-  <title>Math_PUzz — Global NCERT, GK, Social Studies, Civics, Political & Coding Arena</title>
+  <meta name="theme-color" content="#eef2ff" id="metaThemeColor" />
+  <title>Math_PUzz — NCERT, Global, Literacy, Commerce, Management & Medical Arena</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    /* =========================================================
-       CSS VARIABLES FOR EYE-PROTECTION LIGHT & NIGHT MODES
-       ========================================================= */
     :root {
       --bg-body: #eef2ff;
       --bg-vignette: radial-gradient(circle at center, rgba(248, 250, 252, 0.25) 0%, rgba(203, 213, 225, 0.65) 100%);
@@ -36,7 +33,7 @@
       --numpad-bg: #cbd5e1;
       --modal-backdrop: rgba(15, 23, 42, 0.68);
       --modal-bg: #ffffff;
-      --container-max-w: 480px;
+      --container-max-w: 500px;
     }
 
     body.night-mode {
@@ -45,7 +42,7 @@
       --card-bg: rgba(15, 23, 42, 0.96);
       --card-border: rgba(148, 163, 184, 0.32);
       --card-shadow: 0 22px 52px rgba(0, 0, 0, 0.78);
-      --surface-muted: rgba(30, 41, 59, 0.72);
+      --surface-muted: rgba(30, 41, 59, 0.74);
       --surface-tile: #1e293b;
       --surface-tile-hover: #334155;
       --text-main: #f8fafc;
@@ -97,31 +94,17 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Layout Size / Orientation Modes */
     body.layout-portrait .game-container,
-    body.layout-portrait .ad-banner-slot {
-      max-width: 440px;
-    }
+    body.layout-portrait .ad-banner-slot { max-width: 460px; }
 
     body.layout-landscape .game-container,
-    body.layout-landscape .ad-banner-slot {
-      max-width: 820px;
-    }
+    body.layout-landscape .ad-banner-slot { max-width: 860px; }
 
-    body.layout-landscape .category-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    body.layout-landscape .options-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    body.layout-landscape .category-grid { grid-template-columns: repeat(4, 1fr); }
 
     body.layout-fit .game-container,
-    body.layout-fit .ad-banner-slot {
-      max-width: min(96vw, 920px);
-    }
+    body.layout-fit .ad-banner-slot { max-width: min(96vw, 940px); }
 
-    /* Screenshot / Capture Deterrent Overlay */
     body.screen-obscured .game-container,
     body.screen-obscured .ad-banner-slot,
     body.screen-obscured .modal-box {
@@ -145,9 +128,7 @@
     }
 
     .goog-te-banner-frame.skiptranslate,
-    body > .skiptranslate {
-      display: none !important;
-    }
+    body > .skiptranslate { display: none !important; }
     body { top: 0px !important; }
 
     .bg-video-layer {
@@ -161,11 +142,7 @@
       background: var(--bg-body);
     }
 
-    #bgCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    #bgCanvas { width: 100%; height: 100%; display: block; }
 
     .bg-vignette {
       position: fixed;
@@ -202,10 +179,9 @@
     }
 
     .app-title {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 900;
       color: var(--accent-blue);
-      letter-spacing: 0.3px;
       white-space: nowrap;
     }
 
@@ -224,7 +200,7 @@
       padding: 4px 5px;
       font-size: 0.68rem;
       font-weight: 800;
-      max-width: 86px;
+      max-width: 84px;
       cursor: pointer;
       outline: none;
     }
@@ -276,10 +252,7 @@
       flex-wrap: wrap;
     }
 
-    .layout-pills {
-      display: flex;
-      gap: 4px;
-    }
+    .layout-pills { display: flex; gap: 4px; }
 
     .layout-pill-btn {
       background: var(--input-bg);
@@ -298,9 +271,6 @@
       border-color: var(--accent-blue);
     }
 
-    /* =========================================================
-       PAGE 1: DIRECT TELEGRAM / GOOGLE ENTRY & GIFT POINTS
-       ========================================================= */
     .overlay { padding: 2px; }
 
     .welcome-hero {
@@ -311,19 +281,8 @@
       margin-bottom: 9px;
     }
 
-    .welcome-hero h1 {
-      font-size: 1.48rem;
-      font-weight: 900;
-      margin-bottom: 4px;
-      color: var(--accent-blue);
-    }
-
-    .welcome-hero p {
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      font-weight: 600;
-      line-height: 1.4;
-    }
+    .welcome-hero h1 { font-size: 1.42rem; font-weight: 900; margin-bottom: 4px; color: var(--accent-blue); }
+    .welcome-hero p { color: var(--text-secondary); font-size: 0.78rem; font-weight: 600; line-height: 1.4; }
 
     .feature-pills {
       display: flex;
@@ -337,7 +296,7 @@
       background: var(--input-bg);
       border: 1.5px solid var(--card-border);
       color: var(--text-main);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 999px;
@@ -361,11 +320,7 @@
       flex-wrap: wrap;
     }
 
-    .auth-card-title {
-      font-size: 0.84rem;
-      font-weight: 900;
-      color: var(--accent-green);
-    }
+    .auth-card-title { font-size: 0.84rem; font-weight: 900; color: var(--accent-green); }
 
     .gift-pill {
       background: linear-gradient(135deg, #d97706, #ea580c);
@@ -393,9 +348,6 @@
       margin-top: 7px;
     }
 
-    /* =========================================================
-       PAGE 2: BOLD & ATTRACTIVE QUIZ SECTIONS HUB
-       ========================================================= */
     .user-nav-bar {
       display: flex;
       justify-content: space-between;
@@ -408,6 +360,30 @@
       font-size: 0.78rem;
       gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .curriculum-toggle-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .curr-btn {
+      background: var(--input-bg);
+      border: 2px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 11px;
+      padding: 7px 6px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .curr-btn.active {
+      background: var(--accent-blue-bg);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
     }
 
     .wallet-summary-strip {
@@ -444,14 +420,13 @@
       padding: 9px;
       margin-bottom: 9px;
       text-align: left;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
     .section-header-bold {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.35px;
       color: var(--accent-blue);
       background: var(--accent-blue-bg);
       border: 1px solid var(--accent-blue);
@@ -474,7 +449,7 @@
       background: var(--input-bg);
       border: 2px solid var(--card-border);
       border-radius: 11px;
-      padding: 8px 8px;
+      padding: 8px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -483,10 +458,7 @@
       position: relative;
     }
 
-    .cat-tile:hover {
-      border-color: var(--accent-blue);
-      transform: translateY(-1px);
-    }
+    .cat-tile:hover { border-color: var(--accent-blue); transform: translateY(-1px); }
 
     .cat-tile.selected {
       border-color: var(--accent-blue);
@@ -504,9 +476,9 @@
       color: var(--accent-blue);
     }
 
-    .cat-icon { font-size: 1.2rem; flex-shrink: 0; }
-    .cat-info strong { display: block; font-size: 0.75rem; font-weight: 900; color: var(--text-main); line-height: 1.15; }
-    .cat-info span { display: block; font-size: 0.61rem; font-weight: 700; color: var(--text-muted); }
+    .cat-icon { font-size: 1.18rem; flex-shrink: 0; }
+    .cat-info strong { display: block; font-size: 0.74rem; font-weight: 900; color: var(--text-main); line-height: 1.15; }
+    .cat-info span { display: block; font-size: 0.6rem; font-weight: 700; color: var(--text-muted); }
 
     .sub-filter-box {
       margin-top: 8px;
@@ -526,7 +498,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      max-height: 92px;
+      max-height: 96px;
       overflow-y: auto;
     }
 
@@ -560,75 +532,14 @@
       padding: 7px 4px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.12s ease;
     }
 
     .diff-tile strong { display: block; font-size: 0.76rem; font-weight: 900; }
     .diff-tile span { display: block; font-size: 0.62rem; color: var(--text-muted); font-weight: 800; }
 
-    .diff-tile[data-diff="easy"].selected {
-      border-color: #16a34a;
-      background: rgba(22, 163, 74, 0.16);
-      color: var(--accent-green);
-    }
-    .diff-tile[data-diff="medium"].selected {
-      border-color: #d97706;
-      background: rgba(245, 158, 11, 0.18);
-      color: var(--accent-amber);
-    }
-    .diff-tile[data-diff="hard"].selected {
-      border-color: #dc2626;
-      background: rgba(239, 68, 68, 0.18);
-      color: var(--accent-red);
-    }
-
-    .modes-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .mode-tile {
-      background: var(--input-bg);
-      border: 2px solid var(--card-border);
-      border-radius: 10px;
-      padding: 7px 3px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .mode-tile.selected {
-      border-color: var(--accent-blue);
-      background: var(--accent-blue-bg);
-    }
-
-    .mode-tile .m-icon { font-size: 1.1rem; display: block; }
-    .mode-tile .m-title { font-size: 0.67rem; font-weight: 900; color: var(--text-main); display: block; }
-
-    .higher-tier-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      margin-top: 6px;
-    }
-
-    .tier-chip {
-      background: var(--input-bg);
-      border: 1.5px solid var(--card-border);
-      color: var(--text-main);
-      border-radius: 8px;
-      padding: 5px 4px;
-      font-size: 0.65rem;
-      font-weight: 900;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .tier-chip.active {
-      background: rgba(245, 158, 11, 0.22);
-      border-color: #f59e0b;
-      color: var(--accent-amber);
-    }
+    .diff-tile[data-diff="easy"].selected { border-color: #16a34a; background: rgba(22, 163, 74, 0.16); color: var(--accent-green); }
+    .diff-tile[data-diff="medium"].selected { border-color: #d97706; background: rgba(245, 158, 11, 0.18); color: var(--accent-amber); }
+    .diff-tile[data-diff="hard"].selected { border-color: #dc2626; background: rgba(239, 68, 68, 0.18); color: var(--accent-red); }
 
     .primary-btn {
       width: 100%;
@@ -754,26 +665,6 @@
       margin-bottom: 7px;
     }
 
-    /* =========================================================
-       GAMEPLAY SCREEN STYLES
-       ========================================================= */
-    .vs-scoreboard {
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.14), rgba(56, 189, 248, 0.16));
-      border: 1.5px solid rgba(244, 63, 94, 0.45);
-      border-radius: 11px;
-      padding: 6px 9px;
-      margin-bottom: 7px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.74rem;
-    }
-
-    .vs-side { display: flex; flex-direction: column; align-items: center; min-width: 88px; }
-    .vs-side strong { font-size: 0.94rem; color: var(--accent-blue); }
-    .vs-side.opp strong { color: #f43f5e; }
-    .vs-mid { font-weight: 900; color: var(--accent-amber); font-size: 0.76rem; }
-
     .stats-bar {
       display: flex;
       justify-content: space-between;
@@ -788,7 +679,7 @@
     }
 
     .stat-box { display: flex; flex-direction: column; align-items: center; }
-    .stat-label { font-size: 0.54rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .stat-label { font-size: 0.54rem; color: var(--text-muted); text-transform: uppercase; }
     .level-val { color: var(--accent-blue); font-size: 0.92rem; font-weight: 900; }
     .tier-sub { font-size: 0.54rem; color: var(--accent-purple); font-weight: 800; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .coins-val { color: var(--accent-amber); font-size: 0.92rem; font-weight: 900; }
@@ -807,21 +698,14 @@
       padding: 11px;
       margin-bottom: 7px;
       border: 2px solid var(--card-border);
-      transition: border-color 0.18s, transform 0.15s, background 0.2s;
       min-height: 132px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .question-card.correct-flash { border-color: #16a34a; background: rgba(22, 163, 74, 0.14); transform: scale(1.015); }
-    .question-card.wrong-flash { border-color: #dc2626; background: rgba(220, 38, 38, 0.14); animation: shake 0.3s; }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
+    .question-card.correct-flash { border-color: #16a34a; background: rgba(22, 163, 74, 0.14); }
+    .question-card.wrong-flash { border-color: #dc2626; background: rgba(220, 38, 38, 0.14); }
 
     .q-meta-strip {
       display: flex;
@@ -852,9 +736,8 @@
     }
 
     .question-text {
-      font-size: clamp(0.98rem, 3.8vw, 1.18rem);
+      font-size: clamp(0.96rem, 3.6vw, 1.14rem);
       font-weight: 800;
-      letter-spacing: 0.2px;
       line-height: 1.38;
       margin-bottom: 9px;
       color: var(--text-main);
@@ -862,8 +745,8 @@
     }
 
     .question-text .q-highlight { color: var(--accent-blue); font-weight: 900; }
-    .question-text sup { font-size: 0.82rem; color: var(--accent-amber); }
-    .question-text sub { font-size: 0.75rem; color: var(--text-muted); }
+    .question-text sup { font-size: 0.8rem; color: var(--accent-amber); }
+    .question-text sub { font-size: 0.74rem; color: var(--text-muted); }
 
     .answer-slots {
       min-height: 44px;
@@ -880,7 +763,7 @@
     .answer-value-box {
       flex: 1;
       text-align: center;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 900;
       color: var(--text-main);
       min-height: 28px;
@@ -889,11 +772,7 @@
       justify-content: center;
     }
 
-    .answer-value-box.placeholder {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
+    .answer-value-box.placeholder { font-size: 0.73rem; font-weight: 700; color: var(--text-muted); }
 
     .clear-choice-btn {
       background: rgba(239, 68, 68, 0.16);
@@ -912,15 +791,13 @@
       border: none;
       border-radius: 8px;
       padding: 7px 11px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .submit-ans-btn.skip-mode {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-    }
+    .submit-ans-btn.skip-mode { background: linear-gradient(135deg, #f59e0b, #d97706); }
 
     .options-grid {
       display: grid;
@@ -940,18 +817,12 @@
       align-items: center;
       gap: 7px;
       cursor: pointer;
-      transition: all 0.12s ease;
       text-align: left;
-      touch-action: manipulation;
     }
-
-    .option-btn:hover { border-color: var(--accent-blue); }
-    .option-btn:active { transform: scale(0.96); }
 
     .option-btn.selected {
       border-color: var(--accent-blue);
       background: var(--accent-blue-bg);
-      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.22);
     }
 
     .opt-tag {
@@ -969,19 +840,9 @@
       flex-shrink: 0;
     }
 
-    .option-btn.selected .opt-tag {
-      background: var(--accent-blue);
-      color: #ffffff;
-      border-color: var(--accent-blue);
-    }
+    .option-btn.selected .opt-tag { background: var(--accent-blue); color: #ffffff; }
 
-    .opt-val {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--text-main);
-      word-break: break-word;
-      line-height: 1.24;
-    }
+    .opt-val { font-size: 0.88rem; font-weight: 800; color: var(--text-main); line-height: 1.24; }
 
     .level-breather {
       background: var(--accent-blue-bg);
@@ -1026,13 +887,7 @@
       margin-bottom: 7px;
     }
 
-    .toast {
-      min-height: 19px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--accent-green);
-    }
+    .toast { min-height: 19px; font-size: 0.76rem; font-weight: 800; margin-bottom: 6px; color: var(--accent-green); }
 
     .rules-list {
       text-align: left;
@@ -1054,19 +909,16 @@
       border: 1.5px solid var(--card-border);
       border-radius: 12px;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       color: var(--text-muted);
       font-size: 0.7rem;
       font-weight: 700;
-      overflow: hidden;
       padding: 4px;
       position: relative;
       z-index: 1;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1093,13 +945,7 @@
       overflow-y: auto;
     }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .modal-header h2 { font-size: 1.02rem; font-weight: 900; color: var(--accent-blue); }
 
     .close-modal {
@@ -1113,14 +959,7 @@
     }
 
     .form-group { margin-bottom: 9px; }
-    .form-group label {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--text-main);
-      margin-bottom: 4px;
-      font-weight: 800;
-    }
-
+    .form-group label { display: block; font-size: 0.76rem; color: var(--text-main); margin-bottom: 4px; font-weight: 800; }
     .form-control {
       width: 100%;
       background: var(--input-bg);
@@ -1133,16 +972,7 @@
       outline: none;
     }
 
-    .form-control:focus { border-color: var(--accent-blue); }
-    textarea.form-control { resize: vertical; min-height: 70px; }
-
-    .auth-tabs {
-      display: flex;
-      gap: 5px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
+    .auth-tabs { display: flex; gap: 5px; margin-bottom: 10px; flex-wrap: wrap; }
     .tab-btn {
       flex: 1;
       background: var(--surface-tile);
@@ -1154,12 +984,7 @@
       font-weight: 800;
       cursor: pointer;
     }
-
-    .tab-btn.active {
-      background: #0284c7;
-      color: #ffffff;
-      border-color: #0284c7;
-    }
+    .tab-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
 
     .my-global-pos-banner {
       background: var(--accent-green-bg);
@@ -1172,18 +997,9 @@
       align-items: center;
       font-size: 0.8rem;
       font-weight: 900;
-      color: var(--text-main);
     }
 
-    .lb-list {
-      max-height: 260px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
+    .lb-list { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
     .lb-row {
       display: flex;
       justify-content: space-between;
@@ -1194,24 +1010,12 @@
       padding: 8px 11px;
       font-size: 0.82rem;
     }
-
-    .lb-row.me {
-      border: 2px solid var(--accent-green);
-      background: var(--accent-green-bg);
-    }
-
+    .lb-row.me { border: 2px solid var(--accent-green); background: var(--accent-green-bg); }
     .lb-rank { font-weight: 900; width: 32px; color: var(--accent-amber); }
-    .lb-name { flex: 1; font-weight: 800; color: var(--text-main); }
+    .lb-name { flex: 1; font-weight: 800; }
     .lb-pts { font-weight: 900; color: var(--accent-blue); text-align: right; }
 
-    .tab-panel {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      line-height: 1.52;
-      max-height: 62vh;
-      overflow-y: auto;
-    }
-
+    .tab-panel { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.52; max-height: 62vh; overflow-y: auto; }
     .tab-panel h3 { color: var(--accent-blue); font-size: 0.92rem; font-weight: 900; margin-bottom: 6px; }
     .tab-panel ul { padding-left: 17px; margin-bottom: 8px; }
 
@@ -1226,30 +1030,10 @@
       margin-bottom: 9px;
     }
     .ref-code-text { font-size: 1rem; font-weight: 900; color: var(--accent-green); letter-spacing: 1px; }
-    .copy-btn {
-      background: #16a34a;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.76rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
+    .copy-btn { background: #16a34a; color: #ffffff; border: none; border-radius: 8px; padding: 6px 10px; font-size: 0.76rem; font-weight: 900; cursor: pointer; }
 
-    .ref-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-bottom: 9px;
-    }
-    .ref-stat-card {
-      background: var(--surface-muted);
-      border: 1.5px solid var(--card-border);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-    }
+    .ref-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 9px; }
+    .ref-stat-card { background: var(--surface-muted); border: 1.5px solid var(--card-border); border-radius: 10px; padding: 8px; text-align: center; }
     .ref-stat-card span { display: block; font-size: 0.65rem; font-weight: 700; color: var(--text-muted); }
     .ref-stat-card strong { font-size: 0.92rem; font-weight: 900; color: var(--accent-amber); }
 
@@ -1265,35 +1049,9 @@
       margin-bottom: 9px;
     }
 
-    /* Spin Wheel Styling */
-    .wheel-stage {
-      position: relative;
-      width: 230px;
-      height: 230px;
-      margin: 8px auto 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .wheel-pointer {
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 1.5rem;
-      z-index: 5;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
-    }
-
-    #spinWheelCanvas {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      border: 4px solid var(--accent-blue);
-      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.28);
-      transition: transform 3.4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
-    }
+    .wheel-stage { position: relative; width: 224px; height: 224px; margin: 8px auto 12px; display: flex; justify-content: center; align-items: center; }
+    .wheel-pointer { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; z-index: 5; }
+    #spinWheelCanvas { width: 216px; height: 216px; border-radius: 50%; border: 4px solid var(--accent-blue); transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
 
     .inline-input-row { display: flex; gap: 7px; }
     .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -1302,37 +1060,27 @@
 </head>
 <body class="layout-portrait">
 
-  <script>
-    window.SERVER_INITIAL_REF = "";
-    window.SERVER_GOOGLE_EMAIL = "";
-  </script>
-
-  <!-- Screenshot / Screen Capture Deterrent Shield -->
   <div id="screenshotShield" class="screenshot-shield hidden">
     <div style="font-size:2.2rem;">🛡️</div>
-    <h2 style="font-size:1.15rem; font-weight:900;">Screenshots & Screen Capture Disabled</h2>
+    <h2 style="font-size:1.15rem; font-weight:900;">Screenshots & Capture Disabled</h2>
     <p style="font-size:0.84rem; max-width:340px; color:#cbd5e1;">
-      For arena integrity and privacy, screenshots and screen recording are blocked in Math_PUzz. Return to active view to continue.
+      Screen capture is restricted in Math_PUzz. Return to active view to continue.
     </p>
     <button type="button" class="primary-btn" style="max-width:220px; margin-top:6px;" onclick="dismissScreenshotShield()">
       Resume Arena
     </button>
   </div>
 
-  <!-- Hidden Google Translate Container -->
   <div id="google_translate_element" style="display:none;"></div>
 
-  <div class="bg-video-layer">
-    <canvas id="bgCanvas"></canvas>
-  </div>
+  <div class="bg-video-layer"><canvas id="bgCanvas"></canvas></div>
   <div class="bg-vignette"></div>
 
   <div class="game-container">
-    <!-- TOP HEADER BAR -->
     <div class="top-header">
       <span class="app-title notranslate">⚡ Math_PUzz</span>
       <div class="header-actions">
-        <select id="globalLanguageSelect" class="lang-select-compact notranslate" onchange="changeGlobalLanguage(this.value)" title="Select World Language">
+        <select id="globalLanguageSelect" class="lang-select-compact notranslate" onchange="changeGlobalLanguage(this.value)">
           <option value="en">🌐 English</option>
           <option value="hi">🇮🇳 हिन्दी</option>
           <option value="es">🇪🇸 Español</option>
@@ -1351,17 +1099,15 @@
           <option value="ko">🇰🇷 한국어</option>
         </select>
         <span class="combo-pill hidden" id="comboBadge">🔥 2x</span>
-        <button class="icon-btn theme-toggle-btn" id="themeToggleBtn" onclick="toggleEyeTheme()" title="Light / Night Mode">🌙</button>
-        <button class="icon-btn" onclick="openProfileModal()" title="Complete Profile">👤 Profile</button>
-        <button class="icon-btn" onclick="openLeaderboardModal()" title="Global Leaderboard">🌍</button>
-        <button class="icon-btn" onclick="openInfoModal('points')" title="Points, Spin & Rules">ℹ️ Points</button>
-        <button class="icon-btn hidden" id="pauseBtn" onclick="togglePause()" title="Pause / Resume">⏸️</button>
-        <button class="icon-btn" onclick="openFeedbackModal()" title="Feedback">💬</button>
+        <button class="icon-btn theme-toggle-btn" id="themeToggleBtn" onclick="toggleEyeTheme()">🌙</button>
+        <button class="icon-btn" onclick="openProfileModal()">👤 Profile</button>
+        <button class="icon-btn" onclick="openLeaderboardModal()">🌍</button>
+        <button class="icon-btn" onclick="openInfoModal('points')">ℹ️ Points</button>
+        <button class="icon-btn hidden" id="pauseBtn" onclick="togglePause()">⏸️</button>
         <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()">🔊</button>
       </div>
     </div>
 
-    <!-- INTERFACE SIZE / ORIENTATION BAR -->
     <div class="layout-bar">
       <span>📐 Screen Mode:</span>
       <div class="layout-pills">
@@ -1376,56 +1122,52 @@
          ========================================================= -->
     <div id="introAuthPage" class="overlay">
       <div class="welcome-hero">
-        <h1>⚡ Math_PUzz Global Arena</h1>
-        <p>NCERT, GK, History, Social Studies, Civics, Political Science, Quantum, Engineering & Coding — with Adaptive Questions & Welcome Gift Points!</p>
+        <h1>⚡ Math_PUzz Arena</h1>
+        <p>NCERT & Global Adaptive Syllabus • GK, History, SST, Civics, Political, Literacy, Commerce, Management & Medical Bio-Kingdoms</p>
         <div class="feature-pills">
-          <span class="f-pill">🎁 +15 Welcome Gift Pts</span>
-          <span class="f-pill">🤝 +5 Referral Gift Pts</span>
-          <span class="f-pill">🎡 Spin Wheel & Life Discount</span>
-          <span class="f-pill">🌍 GK • History • Civics • Pol.Sci</span>
+          <span class="f-pill">🤖 Auto Telegram Login</span>
+          <span class="f-pill">🎁 +20 Gift & Referral Pts</span>
+          <span class="f-pill">🎡 Spin Wheel & Life Off</span>
+          <span class="f-pill">🌿💧🕊️ Bio Kingdoms & Medical</span>
         </div>
       </div>
 
       <div class="auth-status-card">
         <div class="auth-badge-row">
-          <span class="auth-card-title" id="authStatusHeading">🤖 Telegram Auto-Login Active</span>
+          <span class="auth-card-title" id="authStatusHeading">🤖 Telegram Auto-Login</span>
           <span class="gift-pill" id="giftSummaryBadge">🎁 +20.00 Gift Pts</span>
         </div>
         <div id="authIdentitySummary" style="font-size:0.8rem; font-weight:700; color:var(--text-main); line-height:1.45;">
-          Checking Telegram WebApp session...
+          Authenticating via Telegram...
         </div>
 
         <button type="button" class="primary-btn" style="margin-top:9px; margin-bottom:4px;" onclick="proceedToQuizHub()">
-          🚀 Enter Quiz Arena Directly ➔
+          🚀 Enter Arena Directly ➔
         </button>
 
-        <button type="button" class="google-fallback-btn" id="googleEmailBtn" onclick="loginWithGoogleEmail()">
-          <b style="color:#ea4335; font-size:1rem;">G</b> No Telegram ID? Continue with Google Email
+        <button type="button" class="google-fallback-btn" onclick="loginWithGoogleEmail()">
+          <b style="color:#ea4335; font-size:1rem;">G</b> No Telegram ID? Login with Google Email
         </button>
       </div>
 
       <button type="button" class="profile-nav-btn" onclick="openProfileModal()">
-        📝 Complete / Edit Profile (Name, Mobile No., Email, Nationality)
+        📝 Complete Profile (Contact Name, No., Email, Nationality)
       </button>
 
       <div class="two-col-grid">
-        <button type="button" class="spin-wheel-btn" style="margin-bottom:0;" onclick="openSpinWheelModal()">
-          🎡 Spin Wheel
-        </button>
-        <button type="button" class="leader-btn" onclick="openLeaderboardModal()">
-          🌍 Global Rank (<span id="introRankBadge">#16</span>)
-        </button>
+        <button type="button" class="spin-wheel-btn" style="margin-bottom:0;" onclick="openSpinWheelModal()">🎡 Spin Wheel</button>
+        <button type="button" class="leader-btn" onclick="openLeaderboardModal()">🌍 Rank (<span id="introRankBadge">#16</span>)</button>
       </div>
     </div>
 
     <!-- =========================================================
-         PAGE 2: BOLD & ATTRACTIVE SUBJECTS, TOPICS & ARENA HUB
+         PAGE 2: SUBJECTS, CURRICULUM & DIFFICULTY HUB
          ========================================================= -->
     <div id="quizHubPage" class="overlay hidden">
       <div class="user-nav-bar">
         <div style="text-align:left;">
           <b style="color:var(--accent-blue); font-size:0.84rem;" id="hubUserDisplay">@player</b>
-          <span style="display:block; font-size:0.65rem; font-weight:700; color:var(--text-muted);" id="hubRoleBadge">Auto-Logged In</span>
+          <span style="display:block; font-size:0.65rem; font-weight:700; color:var(--text-muted);" id="hubRoleBadge">Telegram Auto-Login</span>
         </div>
         <div style="display:flex; gap:5px;">
           <button type="button" class="icon-btn" onclick="openProfileModal()">👤 Profile</button>
@@ -1433,155 +1175,100 @@
         </div>
       </div>
 
-      <!-- POINTS & LIFE DISCOUNT SUMMARY -->
+      <!-- SCHOOL (NCERT PREFERENCE) vs UNIVERSAL GLOBAL ADAPTIVE DATABASE -->
+      <div class="curriculum-toggle-strip">
+        <button type="button" class="curr-btn active" id="currBtn-ncert" onclick="setCurriculumMode('ncert')">
+          🇮🇳 School: NCERT Priority
+        </button>
+        <button type="button" class="curr-btn" id="currBtn-global" onclick="setCurriculumMode('global')">
+          🌍 Universal: Global Adaptive DB
+        </button>
+      </div>
+
       <div class="wallet-summary-strip">
         <div onclick="openInfoModal('points')" style="cursor:pointer;">
           <span>Total Points</span>
           <b style="color:var(--accent-amber); font-size:0.88rem;" id="homePointsDisplay">20.00 Pts</b>
         </div>
         <div onclick="openSpinWheelModal()" style="cursor:pointer;">
-          <span>Life Discount</span>
-          <b style="color:var(--accent-green); font-size:0.88rem;" id="homeLifeCostDisplay">100 Pts / Life</b>
+          <span>Life Price</span>
+          <b style="color:var(--accent-green); font-size:0.88rem;" id="homeLifeCostDisplay">100 Pts</b>
         </div>
         <div onclick="openLeaderboardModal()" style="cursor:pointer;">
-          <span>Global Rank 🌍</span>
+          <span>Live Rank 🌍</span>
           <b style="color:var(--accent-blue); font-size:0.88rem;" id="homeRankDisplay">#16</b>
         </div>
       </div>
 
-      <!-- SECTION 1: ALL SUBJECTS INCLUDING GK, HISTORY, SOCIAL STUDIES, CIVICS, POLITICAL -->
+      <!-- SECTION 1: SUBJECTS -->
       <div class="section-block">
         <div class="section-header-bold">
-          <span>📚 SECTION 1: SUBJECT & AUTO-ADAPTIVE TOPIC</span>
-          <span style="color:var(--accent-purple); font-size:0.64rem;" id="activeSectionTag">Mathematics (NCERT)</span>
+          <span>📚 SECTION 1: SELECT SUBJECT & TOPIC</span>
+          <span style="color:var(--accent-purple); font-size:0.63rem;" id="activeSectionTag">Mathematics</span>
         </div>
 
         <div class="category-grid" id="categorySelectorGrid">
-          <div class="cat-tile selected" data-cat="math_ncert" onclick="selectQuizCategory('math_ncert', this)">
+          <div class="cat-tile selected" data-cat="math" onclick="selectQuizCategory('math', this)">
             <span class="cat-icon">📐</span>
-            <div class="cat-info">
-              <strong>Mathematics</strong>
-              <span>NCERT 9–12 & Quant</span>
-            </div>
+            <div class="cat-info"><strong>Mathematics</strong><span>NCERT / Global Math</span></div>
           </div>
-
-          <div class="cat-tile" data-cat="science_ncert" onclick="selectQuizCategory('science_ncert', this)">
+          <div class="cat-tile" data-cat="science" onclick="selectQuizCategory('science', this)">
             <span class="cat-icon">🔬</span>
-            <div class="cat-info">
-              <strong>Science</strong>
-              <span>Physics, Chem, Bio</span>
-            </div>
+            <div class="cat-info"><strong>Science</strong><span>Phy • Chem • Bio</span></div>
           </div>
-
-          <div class="cat-tile" data-cat="gk_world" onclick="selectQuizCategory('gk_world', this)">
+          <div class="cat-tile" data-cat="gk" onclick="selectQuizCategory('gk', this)">
             <span class="cat-icon">🌐</span>
-            <div class="cat-info">
-              <strong>General Knowledge</strong>
-              <span>World, India & Facts</span>
-            </div>
+            <div class="cat-info"><strong>General Knowledge</strong><span>India & World GK</span></div>
           </div>
-
           <div class="cat-tile" data-cat="history_sst" onclick="selectQuizCategory('history_sst', this)">
             <span class="cat-icon">🏛️</span>
-            <div class="cat-info">
-              <strong>History & Social Studies</strong>
-              <span>Ancient, Modern & SST</span>
-            </div>
+            <div class="cat-info"><strong>History & SST</strong><span>History & Social Studies</span></div>
           </div>
-
           <div class="cat-tile" data-cat="civics_pol" onclick="selectQuizCategory('civics_pol', this)">
             <span class="cat-icon">⚖️</span>
-            <div class="cat-info">
-              <strong>Civics & Political Sci.</strong>
-              <span>Constitution & Polity</span>
-            </div>
+            <div class="cat-info"><strong>Civics & Political</strong><span>Constitution & Polity</span></div>
           </div>
-
-          <div class="cat-tile" data-cat="quantum_engg" onclick="selectQuizCategory('quantum_engg', this)">
-            <span class="cat-icon">⚛️</span>
-            <div class="cat-info">
-              <strong>Quantum & Engg.</strong>
-              <span>Quantum, Thermo, ECE</span>
-            </div>
+          <div class="cat-tile" data-cat="literacy" onclick="selectQuizCategory('literacy', this)">
+            <span class="cat-icon">✍️</span>
+            <div class="cat-info"><strong>Literacy</strong><span>Reading, Numeracy & Digital</span></div>
           </div>
-
-          <div class="cat-tile" data-cat="programming" onclick="selectQuizCategory('programming', this)">
-            <span class="cat-icon">💻</span>
-            <div class="cat-info">
-              <strong>Programming Langs</strong>
-              <span>Python, JS, C++, Java, SQL</span>
-            </div>
+          <div class="cat-tile" data-cat="commerce" onclick="selectQuizCategory('commerce', this)">
+            <span class="cat-icon">💼</span>
+            <div class="cat-info"><strong>Commerce</strong><span>Accounts, Biz & Econ</span></div>
           </div>
-
-          <div class="cat-tile" data-cat="english_reasoning" onclick="selectQuizCategory('english_reasoning', this)">
-            <span class="cat-icon">🧠</span>
+          <div class="cat-tile" data-cat="management" onclick="selectQuizCategory('management', this)">
+            <span class="cat-icon">📊</span>
+            <div class="cat-info"><strong>Management</strong><span>Strategy, HR & Ops</span></div>
+          </div>
+          <div class="cat-tile" data-cat="medical_bio" onclick="selectQuizCategory('medical_bio', this)" style="grid-column: span 2;">
+            <span class="cat-icon">🩺🌿💧🕊️</span>
             <div class="cat-info">
-              <strong>English & Reasoning</strong>
-              <span>Grammar & Logic</span>
+              <strong>Medical & Bio-Kingdoms (Plants, Animals, Water & Air Living)</strong>
+              <span>Clinical / Medical • Flora • Fauna • Aquatic • Aerial</span>
             </div>
           </div>
         </div>
 
-        <div class="sub-filter-box" id="dynamicTopicFilterBox">
-          <span class="sub-filter-title" id="topicFilterTitle">Select Topic / Chapter:</span>
+        <div class="sub-filter-box">
+          <span class="sub-filter-title" id="topicFilterTitle">Select Topic:</span>
           <div class="sub-pills-row" id="dynamicTopicPillsRow"></div>
         </div>
       </div>
 
-      <!-- SECTION 2: DIFFICULTY & ADAPTIVE WEIGHTAGE -->
+      <!-- SECTION 2: DIFFICULTY LEVEL -->
       <div class="section-block">
         <div class="section-header-bold">
-          <span>⚡ SECTION 2: DIFFICULTY & AUTO-ADAPTIVE LEVEL</span>
+          <span>⚡ SECTION 2: DIFFICULTY SECTION</span>
         </div>
         <div class="diff-grid" id="difficultySelectorGrid">
           <div class="diff-tile selected" data-diff="easy" onclick="selectDifficultyLevel('easy', this)">
-            <strong>🟢 Easy</strong>
-            <span>1.0x Weightage</span>
+            <strong>🟢 Easy</strong><span>1.0x Weightage</span>
           </div>
           <div class="diff-tile" data-diff="medium" onclick="selectDifficultyLevel('medium', this)">
-            <strong>🟡 Medium</strong>
-            <span>1.5x Weightage</span>
+            <strong>🟡 Medium</strong><span>1.5x Weightage</span>
           </div>
           <div class="diff-tile" data-diff="hard" onclick="selectDifficultyLevel('hard', this)">
-            <strong>🔴 Hard</strong>
-            <span>2.0x Weightage</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SECTION 3: ARENA MODE & SENIOR CHALLENGE -->
-      <div class="section-block">
-        <div class="section-header-bold">
-          <span>⚔️ SECTION 3: ARENA MODE & CHALLENGE</span>
-        </div>
-
-        <div class="modes-grid" id="modeSelectorGrid">
-          <div class="mode-tile selected" data-mode="solo" onclick="selectGameMode('solo', this)">
-            <span class="m-icon">🎮</span>
-            <span class="m-title">Solo Quiz</span>
-          </div>
-          <div class="mode-tile" data-mode="1v1" onclick="selectGameMode('1v1', this)">
-            <span class="m-icon">⚔️</span>
-            <span class="m-title">1 vs 1</span>
-          </div>
-          <div class="mode-tile" data-mode="1v2" onclick="selectGameMode('1v2', this)">
-            <span class="m-icon">🔥</span>
-            <span class="m-title">1 vs 2</span>
-          </div>
-          <div class="mode-tile" data-mode="team2" onclick="selectGameMode('team2', this)">
-            <span class="m-icon">🤝</span>
-            <span class="m-title">2 Team-Up</span>
-          </div>
-        </div>
-
-        <div id="higherLevelChallengeBox" class="hidden" style="margin-top:6px;">
-          <div style="font-size:0.65rem; font-weight:800; color:var(--text-muted); margin-bottom:4px;">
-            🎯 Challenge Higher-Level Opponent:
-          </div>
-          <div class="higher-tier-row" id="tierSelectorRow">
-            <div class="tier-chip active" data-boost="2" onclick="selectOpponentBoost(2, this)">⚡ +2 Lvls Senior</div>
-            <div class="tier-chip" data-boost="5" onclick="selectOpponentBoost(5, this)">🔥 +5 Lvls Pro</div>
-            <div class="tier-chip" data-boost="10" onclick="selectOpponentBoost(10, this)">👑 +10 Lvls Master</div>
+            <strong>🔴 Hard</strong><span>2.0x Weightage</span>
           </div>
         </div>
       </div>
@@ -1591,7 +1278,7 @@
       </button>
 
       <button class="spin-wheel-btn" onclick="openSpinWheelModal()">
-        🎡 Spin Wheel (Extra Points • Bomb • Life Discount!)
+        🎡 Spin Wheel (Extra Points • Bomb • Life Discount)
       </button>
 
       <button class="share-highlight-btn" onclick="shareBotOrWebLink()">
@@ -1599,31 +1286,15 @@
       </button>
 
       <div class="two-col-grid">
-        <button class="info-nav-btn" onclick="openInfoModal('points')">
-          ❤️ Points & Extra Life
-        </button>
-        <button class="leader-btn" onclick="openLeaderboardModal()">
-          🌍 Global Leaderboard
-        </button>
+        <button class="info-nav-btn" onclick="openInfoModal('points')">❤️ Points & Rules</button>
+        <button class="leader-btn" onclick="openLeaderboardModal()">🌍 Live Leaderboard</button>
       </div>
     </div>
 
     <!-- =========================================================
-         ACTIVE GAMEPLAY SCREEN
+         GAMEPLAY SCREEN
          ========================================================= -->
     <div id="gameScreen" class="hidden">
-      <div id="vsScoreboard" class="vs-scoreboard hidden">
-        <div class="vs-side">
-          <span style="font-size:0.62rem; color:var(--text-muted);" id="vsMyLabel">YOU</span>
-          <strong id="vsMyScore">0.0</strong>
-        </div>
-        <div class="vs-mid" id="vsRoundLabel">⚔️ 1 vs 1 (Q1/5)</div>
-        <div class="vs-side opp">
-          <span style="font-size:0.62rem; color:var(--text-muted);" id="vsOppLabel">@opponent</span>
-          <strong id="vsOppScore">0.0</strong>
-        </div>
-      </div>
-
       <div class="stats-bar">
         <div class="stat-box">
           <span class="stat-label">Level</span>
@@ -1634,7 +1305,7 @@
           <span class="stat-label">Points</span>
           <span class="coins-val" id="coinsDisplay">20.00</span>
         </div>
-        <div class="stat-box" onclick="openLeaderboardModal()" title="Global Rank">
+        <div class="stat-box" onclick="openLeaderboardModal()">
           <span class="stat-label">Rank</span>
           <span class="rank-val" id="gameGlobalRankDisplay">#16</span>
         </div>
@@ -1650,7 +1321,7 @@
 
       <div class="timer-wrapper">
         <div class="timer-text">
-          <span id="timerRateHint">Auto-Adaptive Timer (&lt;35s = +0.2 × Weightage)</span>
+          <span id="timerRateHint">Auto-Adaptive (&lt;35s = +0.2 × Weightage)</span>
           <span id="timeText">75s</span>
         </div>
         <div class="progress-track">
@@ -1658,33 +1329,22 @@
         </div>
       </div>
 
-      <div id="pauseBanner" class="pause-banner hidden">
-        ⏸️ Game Paused — Tap ▶️ to Continue
-      </div>
+      <div id="pauseBanner" class="pause-banner hidden">⏸️ Game Paused — Tap ▶️ to Continue</div>
 
       <div id="levelBreatherBox" class="level-breather hidden">
-        <div style="font-size:1.1rem; font-weight:900; color:var(--accent-blue); margin-bottom:4px;" id="breatherTitle">
-          🎉 Level 2 Unlocked!
-        </div>
-        <div style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;" id="breatherBonusText">
-          90 Seconds Rest Pause Before Next Level Starts!
-        </div>
+        <div style="font-size:1.1rem; font-weight:900; color:var(--accent-blue);" id="breatherTitle">🎉 Level 2 Unlocked!</div>
+        <div style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);" id="breatherBonusText">90 Seconds Rest Pause</div>
         <div class="breather-timer-badge" id="breatherCountdown">90s</div>
-        <div style="font-size:0.72rem; color:var(--text-muted);">
-          Next level automatically starts after 90 seconds.
-        </div>
-        <button type="button" class="skip-pause-btn" onclick="finishBreatherEarly()">
-          ▶ Start Next Level Now
-        </button>
+        <div><button type="button" class="skip-pause-btn" onclick="finishBreatherEarly()">▶ Start Next Level Now</button></div>
       </div>
 
       <div class="question-card" id="questionCard">
         <div class="q-meta-strip">
-          <span class="q-topic-chip" id="qTopicChip">NCERT • Adaptive</span>
-          <span class="q-weight-badge" id="qWeightBadge">🟢 Easy • Weightage: 1.0x</span>
+          <span class="q-topic-chip" id="qTopicChip">NCERT • Topic</span>
+          <span class="q-weight-badge" id="qWeightBadge">🟢 Easy • 1.0x</span>
         </div>
         <div class="question-text" id="questionText">Loading...</div>
-        <div class="answer-slots" id="answerDisplay">
+        <div class="answer-slots">
           <div class="answer-value-box placeholder" id="answerValueBox">Select option or keep blank to Skip</div>
           <button type="button" class="clear-choice-btn hidden" id="clearChoiceBtn" onclick="clearSelectedOption()">✕</button>
           <button type="button" class="submit-ans-btn skip-mode" id="submitAnsBtn" onclick="submitAnswer()">⏭️ SKIP</button>
@@ -1693,23 +1353,11 @@
 
       <div class="toast" id="toastMsg"></div>
 
-      <div class="options-grid" id="optionsGrid">
-        <button type="button" class="option-btn" id="optBtn0" onclick="selectOption(0)">
-          <span class="opt-tag">A</span>
-          <span class="opt-val" id="optVal0">-</span>
-        </button>
-        <button type="button" class="option-btn" id="optBtn1" onclick="selectOption(1)">
-          <span class="opt-tag">B</span>
-          <span class="opt-val" id="optVal1">-</span>
-        </button>
-        <button type="button" class="option-btn" id="optBtn2" onclick="selectOption(2)">
-          <span class="opt-tag">C</span>
-          <span class="opt-val" id="optVal2">-</span>
-        </button>
-        <button type="button" class="option-btn" id="optBtn3" onclick="selectOption(3)">
-          <span class="opt-tag">D</span>
-          <span class="opt-val" id="optVal3">-</span>
-        </button>
+      <div class="options-grid">
+        <button type="button" class="option-btn" id="optBtn0" onclick="selectOption(0)"><span class="opt-tag">A</span><span class="opt-val" id="optVal0">-</span></button>
+        <button type="button" class="option-btn" id="optBtn1" onclick="selectOption(1)"><span class="opt-tag">B</span><span class="opt-val" id="optVal1">-</span></button>
+        <button type="button" class="option-btn" id="optBtn2" onclick="selectOption(2)"><span class="opt-tag">C</span><span class="opt-val" id="optVal2">-</span></button>
+        <button type="button" class="option-btn" id="optBtn3" onclick="selectOption(3)"><span class="opt-tag">D</span><span class="opt-val" id="optVal3">-</span></button>
       </div>
     </div>
 
@@ -1719,11 +1367,10 @@
     <div id="gameOverScreen" class="overlay hidden">
       <h1 id="resultHeading" style="color: var(--accent-red);">Session Ended!</h1>
       <p id="gameOverSubtitle" style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">
-        Lives & attempts finished. Start a fresh new session or redeem points/ad for +1 life.
+        Lives exhausted. Start a fresh new session to play again.
       </p>
       <div class="rules-list" style="text-align: center;">
-        <div id="vsMatchResultLine" class="hidden" style="font-weight:900; color:var(--accent-blue); margin-bottom:4px;"></div>
-        <div>Global Rank: <b id="finalGlobalRank" style="color:var(--accent-purple);">#16</b> 🌍</div>
+        <div>Live Rank: <b id="finalGlobalRank" style="color:var(--accent-purple);">#16</b> 🌍</div>
         <div>Reached Level: <b id="finalLevel" style="color:var(--accent-blue);">1</b></div>
         <div>Wallet Points: <b id="finalCoins" style="color:var(--accent-amber);">20.00 Pts</b></div>
         <div>Questions Attempted: <b id="finalAttemptCount" style="color:var(--accent-green);">0</b></div>
@@ -1731,11 +1378,11 @@
       </div>
 
       <button class="life-points-btn" id="redeemPointsLifeBtn" onclick="redeemPointsForExtraLife()">
-        ❤️ Redeem 100 Pts for +1 Extra Life
+        ❤️ Redeem Points for +1 Extra Life
       </button>
 
       <button class="reward-btn" id="watchAdBtn" onclick="triggerRewardedAd()">
-        🎬 Watch Ad for +1 Extra Life (Free)
+        🎬 Watch Ad for +1 Extra Life
       </button>
 
       <button class="spin-wheel-btn" onclick="openSpinWheelModal()">
@@ -1743,165 +1390,116 @@
       </button>
 
       <button class="print-report-btn" onclick="printAttemptedQuestionsReport()">
-        🖨️ Print / Download Attempted Questions & Answers
+        🖨️ Print / Download Attempted Questions
       </button>
 
-      <button class="primary-btn" id="playAgainBtn" onclick="startFreshSession()">
+      <button class="primary-btn" onclick="startFreshSession()">
         🔄 Start Fresh New Session
       </button>
 
       <button class="icon-btn" style="width:100%; padding:9px;" onclick="goToQuizHub()">
-        🏠 Change Subject / Topic / Difficulty
+        🏠 Change Subject / Curriculum / Difficulty
       </button>
     </div>
   </div>
 
-  <div class="ad-banner-slot" id="bannerAdSlot">
-    <span>Sponsored • Math_PUzz Adaptive Arena • Screenshots Protected</span>
+  <div class="ad-banner-slot">
+    <span>Sponsored • Math_PUzz • Screenshots Disabled</span>
   </div>
 
-  <!-- =========================================================
-       PROFILE COMPLETION MODAL (CONTACT NAME, MOBILE, EMAIL, NATIONALITY)
-       ========================================================= -->
+  <!-- PROFILE MODAL -->
   <div id="profileModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
         <h2>👤 Complete Player Profile</h2>
         <button class="close-modal" onclick="closeProfileModal()">✕</button>
       </div>
-
       <div class="form-group">
         <label>Contact Name *</label>
-        <input type="text" id="profContactName" class="form-control" placeholder="Enter your full contact name" />
+        <input type="text" id="profContactName" class="form-control" placeholder="Full contact name" />
       </div>
-
       <div class="form-group">
         <label>Contact Number *</label>
         <input type="tel" id="profContactPhone" class="form-control" placeholder="e.g. +91 9876543210" />
       </div>
-
       <div class="form-group">
         <label>Email ID *</label>
-        <input type="email" id="profEmail" class="form-control" placeholder="e.g. name@example.com" />
+        <input type="email" id="profEmail" class="form-control" placeholder="e.g. player@gmail.com" />
       </div>
-
       <div class="form-group">
         <label>Nationality *</label>
-        <input type="text" id="profNationality" class="form-control" placeholder="e.g. Indian" />
+        <input type="text" id="profNationality" class="form-control" placeholder="e.g. Indian / Global" />
       </div>
-
-      <button type="button" class="primary-btn" onclick="saveCompletedProfile()">
-        💾 Save Complete Profile
-      </button>
+      <button type="button" class="primary-btn" onclick="saveCompletedProfile()">💾 Save Profile & Sync Rank</button>
     </div>
   </div>
 
-  <!-- =========================================================
-       SPIN WHEEL MODAL (EXTRA POINTS, BOMB & LIFE DISCOUNT)
-       ========================================================= -->
+  <!-- SPIN WHEEL MODAL -->
   <div id="spinWheelModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <div class="modal-header">
-        <h2>🎡 Math_PUzz Lucky Spin Wheel</h2>
+        <h2>🎡 Lucky Spin Wheel</h2>
         <button class="close-modal" onclick="closeSpinWheelModal()">✕</button>
       </div>
-
       <div style="font-size:0.78rem; font-weight:800; color:var(--text-secondary); margin-bottom:6px;">
-        Free Spins Left: <b style="color:var(--accent-purple);" id="spinCountDisplay">2</b> •
-        Active Life Discount: <b style="color:var(--accent-green);" id="spinDiscountDisplay">0% (100 Pts)</b>
+        Spins Left: <b style="color:var(--accent-purple);" id="spinCountDisplay">2</b> •
+        Life Discount: <b style="color:var(--accent-green);" id="spinDiscountDisplay">0% (100 Pts)</b>
       </div>
-
       <div class="wheel-stage">
         <div class="wheel-pointer">🔻</div>
-        <canvas id="spinWheelCanvas" width="220" height="220"></canvas>
+        <canvas id="spinWheelCanvas" width="216" height="216"></canvas>
       </div>
-
       <div id="spinResultBanner" style="min-height:24px; font-size:0.84rem; font-weight:900; color:var(--accent-amber); margin-bottom:10px;">
-        Tap Spin to win Extra Points, Life Discount — or beware of Bomb!
+        Spin for Extra Points, Life Discount, or watch out for Bomb!
       </div>
-
-      <button type="button" class="spin-wheel-btn" id="spinActionBtn" onclick="triggerSpinWheel()">
-        🎡 SPIN WHEEL NOW
-      </button>
+      <button type="button" class="spin-wheel-btn" id="spinActionBtn" onclick="triggerSpinWheel()">🎡 SPIN WHEEL</button>
     </div>
   </div>
 
-  <!-- =========================================================
-       INFO MODAL (POINTS, LIFE DISCOUNT, REFERRAL & RULES)
-       ========================================================= -->
+  <!-- INFO MODAL -->
   <div id="infoModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>ℹ️ Math_PUzz Points & Rules</h2>
+        <h2>ℹ️ Points, Curriculum & Rules</h2>
         <button class="close-modal" onclick="closeInfoModal()">✕</button>
       </div>
-
       <div class="auth-tabs">
-        <button type="button" class="tab-btn active" id="infoTabBtn-points" onclick="switchInfoTab('points')">❤️ Points & Life</button>
-        <button type="button" class="tab-btn" id="infoTabBtn-rules" onclick="switchInfoTab('rules')">📜 Rules & Adaptive</button>
-        <button type="button" class="tab-btn" id="infoTabBtn-refer" onclick="switchInfoTab('refer')">🎁 Referral Gift</button>
+        <button type="button" class="tab-btn active" id="infoTabBtn-points" onclick="switchInfoTab('points')">❤️ Points</button>
+        <button type="button" class="tab-btn" id="infoTabBtn-rules" onclick="switchInfoTab('rules')">📜 Rules</button>
+        <button type="button" class="tab-btn" id="infoTabBtn-refer" onclick="switchInfoTab('refer')">🎁 Referral</button>
       </div>
-
       <div id="tab-points" class="tab-panel">
         <div class="ref-stats-grid">
-          <div class="ref-stat-card">
-            <span>Total Points</span>
-            <strong style="color:var(--accent-blue);" id="modalTotalPts">20.00 Pts</strong>
-          </div>
-          <div class="ref-stat-card">
-            <span>Current Life Price</span>
-            <strong style="color:var(--accent-green);" id="modalLifeCost">100 Pts</strong>
-          </div>
-          <div class="ref-stat-card">
-            <span>Welcome + Referral Gift</span>
-            <strong id="modalGiftPts">20.00 Pts</strong>
-          </div>
-          <div class="ref-stat-card">
-            <span>Lives Redeemed</span>
-            <strong id="modalLivesRedeemed">0</strong>
-          </div>
+          <div class="ref-stat-card"><span>Points Balance</span><strong style="color:var(--accent-blue);" id="modalTotalPts">20.00 Pts</strong></div>
+          <div class="ref-stat-card"><span>Current Life Cost</span><strong style="color:var(--accent-green);" id="modalLifeCost">100 Pts</strong></div>
+          <div class="ref-stat-card"><span>Gift + Referral Pts</span><strong id="modalGiftPts">20.00 Pts</strong></div>
+          <div class="ref-stat-card"><span>Lives Redeemed</span><strong id="modalLivesRedeemed">0</strong></div>
         </div>
-
         <div class="ref-split-info">
-          • <b>Initial Gift Points:</b> Every new player starts with <b>+15.00 Welcome Gift Points</b> plus <b>+5.00 Referral Gift Points</b> (total <b>+20.00 Gift Points</b>).<br>
-          • <b>Extra Life & Spin Discount:</b> Standard cost for +1 Extra Life is <b>100 Points</b>, which can be discounted via the <b>Spin Wheel</b> (e.g., 25% or 50% off!).<br>
-          • <b>Fresh Session After Loss:</b> Losing all lives & attempts ends the run so you can begin a fresh new session.
+          • <b>Gift & Referral Points:</b> Starts with +15 Welcome Gift Pts + +5 Referral Gift Pts = 20.00 Pts.<br>
+          • <b>Spin Wheel Discount:</b> Reduces the 100-point extra life cost (25% or 50% off).<br>
+          • <b>Fresh Session:</b> After losing lives, start a fresh session or redeem/watch ad for +1 life.
         </div>
-
-        <button type="button" class="life-points-btn" onclick="redeemPointsForExtraLife()">
-          ❤️ Redeem Points for +1 Extra Life Now
-        </button>
+        <button type="button" class="life-points-btn" onclick="redeemPointsForExtraLife()">❤️ Redeem Points for +1 Extra Life</button>
       </div>
-
       <div id="tab-rules" class="tab-panel hidden">
-        <h3>Auto-Adaptive Questions & Weightage</h3>
+        <h3>NCERT & Global Adaptive System</h3>
         <ul>
-          <li><b>Subjects Covered:</b> Mathematics, Science, General Knowledge (GK), History & Social Studies, Civics & Political Science, Quantum & Engineering, Programming Languages, and English & Reasoning.</li>
-          <li><b>Auto-Adaptive Engine:</b> Your streak and level automatically adjust question complexity within your selected subject and difficulty (Easy 1.0x, Medium 1.5x, Hard 2.0x).</li>
-          <li><b>Spin Wheel:</b> Offers Extra Points, Life Discount coupons, and occasional Bomb penalties (-2.0 Pts).</li>
+          <li><b>School vs Universal:</b> School mode prioritizes NCERT books; Universal mode adapts automatically using a global curriculum database across every subject.</li>
+          <li><b>Expanded Domains:</b> GK, History & SST, Civics & Political Science, Literacy, Commerce, Management, and Medical + Plants, Animals, Water Living & Air Living kingdoms.</li>
+          <li><b>Difficulty Sections:</b> Easy (1.0x), Medium (1.5x), and Hard (2.0x) with auto-adaptive progression.</li>
         </ul>
       </div>
-
       <div id="tab-refer" class="tab-panel hidden">
-        <h3>Referral Code & Gift Points</h3>
+        <h3>Your Referral Code</h3>
         <div class="ref-code-box">
           <span class="ref-code-text" id="myRefCodeDisplay">MPZ-1000</span>
-          <button type="button" class="copy-btn" onclick="copyReferralLink()">📋 Copy Link</button>
-        </div>
-        <div class="ref-stats-grid">
-          <div class="ref-stat-card">
-            <span>Total Referrals</span>
-            <strong id="refCountDisplay">0</strong>
-          </div>
-          <div class="ref-stat-card">
-            <span>Referral Gift Pts</span>
-            <strong id="refUserEarnedDisplay">5.00 Pts</strong>
-          </div>
+          <button type="button" class="copy-btn" onclick="copyReferralLink()">📋 Copy</button>
         </div>
         <div class="form-group" id="applyRefSection">
-          <label>Apply Friend's Referral Code (+5.0 Gift Pts)</label>
+          <label>Apply Friend's Code (+5.0 Pts)</label>
           <div class="inline-input-row">
-            <input type="text" id="friendRefInput" class="form-control" placeholder="e.g. MPZ-4821" style="text-transform:uppercase;" />
+            <input type="text" id="friendRefInput" class="form-control" placeholder="MPZ-4821" style="text-transform:uppercase;" />
             <button type="button" class="copy-btn" onclick="applyFriendReferralCode()">Apply</button>
           </div>
         </div>
@@ -1909,94 +1507,48 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       GLOBAL LEADERBOARD MODAL
-       ========================================================= -->
+  <!-- AUTO-UPDATING LEADERBOARD MODAL -->
   <div id="leaderboardModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>🌍 Live Global Leaderboard</h2>
+        <h2>🌍 Live Auto-Updating Leaderboard</h2>
         <button class="close-modal" onclick="closeLeaderboardModal()">✕</button>
       </div>
       <div class="my-global-pos-banner">
-        <span>👤 Your Global Rank:</span>
+        <span>👤 Your Rank:</span>
         <span style="color:var(--accent-green); font-size:0.9rem;" id="myGlobalPosText">#16 / 16</span>
+      </div>
+      <div style="font-size:0.7rem; font-weight:700; color:var(--accent-blue); margin-bottom:6px;" id="lbSyncStatus">
+        🔄 Auto-updating on Login & Test Attempts
       </div>
       <div class="lb-list" id="leaderboardList"></div>
       <button type="button" class="primary-btn" onclick="closeLeaderboardModal(); proceedToQuizHub(); startFreshSession();">
-        🚀 Start Fresh Session & Climb Rank
+        🚀 Start Fresh Session & Update Rank
       </button>
     </div>
   </div>
 
-  <!-- =========================================================
-       FEEDBACK MODAL
-       ========================================================= -->
-  <div id="feedbackModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>💬 Math_PUzz Feedback</h2>
-        <button class="close-modal" onclick="closeFeedbackModal()">✕</button>
-      </div>
-      <div class="form-group">
-        <label>Category</label>
-        <select id="fbType" class="form-control">
-          <option value="Subject / Topic Request">📚 Subject / Adaptive Topic Request</option>
-          <option value="Bug / Problem">🐞 Bug / Display Issue</option>
-          <option value="Spin / Points Query">🎡 Spin Wheel / Points Query</option>
-          <option value="General Feedback">❤️ General Feedback</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Message</label>
-        <textarea id="fbMessage" class="form-control" placeholder="Write your feedback here..."></textarea>
-      </div>
-      <button class="share-highlight-btn" onclick="submitFeedbackWhatsApp()">📲 Send on WhatsApp & Save</button>
-      <button class="primary-btn" onclick="saveFeedbackCloudOnly()">✅ Save Feedback</button>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       REWARDED AD MODAL
-       ========================================================= -->
+  <!-- AD MODAL -->
   <div id="rewardAdModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <h2 style="color:var(--accent-amber); margin-bottom:10px;">🎬 Sponsored Ad (+1 Extra Life)</h2>
-      <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:14px;">
-        Playing sponsor message... <b id="adCountdown">5</b>s remaining for +1 Extra Life.
-      </p>
-      <div style="background:var(--surface-muted); border:1px solid var(--card-border); padding:16px; border-radius:10px; color:var(--text-muted); font-size:0.82rem;">
-        [Sponsored Video Ad Slot]
-      </div>
+      <p style="font-size:0.88rem; margin-bottom:14px;">Wait <b id="adCountdown">5</b>s for +1 Extra Life.</p>
     </div>
   </div>
 
-  <!-- GOOGLE TRANSLATE SCRIPT -->
   <script type="text/javascript">
     function googleTranslateElementInit() {
       if (window.google && google.translate) {
         new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
-        const savedLang = localStorage.getItem("mathPuzzSelectedLang");
-        if (savedLang && savedLang !== "en") {
-          setTimeout(() => applyTranslateCombo(savedLang), 250);
-        }
       }
     }
-
-    function applyTranslateCombo(langCode) {
-      const selectField = document.querySelector(".goog-te-combo");
-      if (selectField) {
-        selectField.value = langCode;
-        selectField.dispatchEvent(new Event("change"));
-      }
-    }
-
     function changeGlobalLanguage(langCode) {
       localStorage.setItem("mathPuzzSelectedLang", langCode);
       document.cookie = `googtrans=/en/${langCode}; path=/`;
-      const selectField = document.querySelector(".goog-te-combo");
-      if (selectField) {
-        applyTranslateCombo(langCode);
+      const sel = document.querySelector(".goog-te-combo");
+      if (sel) {
+        sel.value = langCode;
+        sel.dispatchEvent(new Event("change"));
       } else if (langCode !== "en") {
         location.reload();
       }
@@ -2006,29 +1558,20 @@
 
   <script>
     // =========================================================
-    // SCREENSHOT & SCREEN CAPTURE PREVENTION
+    // SCREENSHOT PREVENTION
     // =========================================================
     function showScreenshotShield() {
       document.body.classList.add("screen-obscured");
-      const shield = document.getElementById("screenshotShield");
-      if (shield) shield.classList.remove("hidden");
+      const el = document.getElementById("screenshotShield");
+      if (el) el.classList.remove("hidden");
     }
-
     function dismissScreenshotShield() {
       document.body.classList.remove("screen-obscured");
-      const shield = document.getElementById("screenshotShield");
-      if (shield) shield.classList.add("hidden");
+      const el = document.getElementById("screenshotShield");
+      if (el) el.classList.add("hidden");
     }
-
-    document.addEventListener("contextmenu", (e) => {
-      e.preventDefault();
-      showScreenshotShield();
-    });
-
-    document.addEventListener("copy", (e) => {
-      e.preventDefault();
-    });
-
+    document.addEventListener("contextmenu", (e) => { e.preventDefault(); showScreenshotShield(); });
+    document.addEventListener("copy", (e) => e.preventDefault());
     document.addEventListener("keydown", (e) => {
       if (
         e.key === "PrintScreen" ||
@@ -2040,59 +1583,42 @@
         showScreenshotShield();
       }
     });
-
-    window.addEventListener("blur", () => {
-      document.body.classList.add("screen-obscured");
-    });
-
+    window.addEventListener("blur", () => document.body.classList.add("screen-obscured"));
     window.addEventListener("focus", () => {
       if (document.getElementById("screenshotShield").classList.contains("hidden")) {
         document.body.classList.remove("screen-obscured");
       }
     });
-
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        document.body.classList.add("screen-obscured");
-      } else if (document.getElementById("screenshotShield").classList.contains("hidden")) {
+      if (document.hidden) document.body.classList.add("screen-obscured");
+      else if (document.getElementById("screenshotShield").classList.contains("hidden")) {
         document.body.classList.remove("screen-obscured");
       }
     });
 
     // =========================================================
-    // THEME & INTERFACE LAYOUT MODES (PORTRAIT / LANDSCAPE / FIT)
+    // THEME & LAYOUT MODES
     // =========================================================
     let isNightMode = localStorage.getItem("mathPuzzEyeTheme") === "night";
     let currentLayoutMode = localStorage.getItem("mathPuzzLayoutMode") || "portrait";
     const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 
     if (tgWebApp) {
-      try {
-        tgWebApp.ready();
-        tgWebApp.expand();
-      } catch (e) {}
+      try { tgWebApp.ready(); tgWebApp.expand(); } catch (e) {}
     }
 
     function applyEyeTheme() {
-      const btn = document.getElementById("themeToggleBtn");
-      const metaTheme = document.getElementById("metaThemeColor");
       document.body.classList.toggle("night-mode", isNightMode);
+      const btn = document.getElementById("themeToggleBtn");
+      const meta = document.getElementById("metaThemeColor");
       if (btn) btn.textContent = isNightMode ? "☀️" : "🌙";
-      if (metaTheme) metaTheme.setAttribute("content", isNightMode ? "#070b14" : "#eef2ff");
-      if (tgWebApp && tgWebApp.setHeaderColor) {
-        try {
-          tgWebApp.setHeaderColor(isNightMode ? "#070b14" : "#eef2ff");
-          tgWebApp.setBackgroundColor(isNightMode ? "#070b14" : "#eef2ff");
-        } catch (e) {}
-      }
+      if (meta) meta.setAttribute("content", isNightMode ? "#070b14" : "#eef2ff");
     }
-
     function toggleEyeTheme() {
       isNightMode = !isNightMode;
       localStorage.setItem("mathPuzzEyeTheme", isNightMode ? "night" : "light");
       applyEyeTheme();
     }
-
     function setInterfaceLayout(mode) {
       currentLayoutMode = mode;
       localStorage.setItem("mathPuzzLayoutMode", mode);
@@ -2103,181 +1629,184 @@
         if (b) b.classList.toggle("active", m === mode);
       });
     }
-
     applyEyeTheme();
     setInterfaceLayout(currentLayoutMode);
 
     // =========================================================
-    // CONSTANTS & INITIAL GIFT POINTS (WELCOME + REFERRAL)
+    // CONSTANTS & GIFT POINTS
     // =========================================================
-    const OWNER_WHATSAPP_NUMBER = "918059379767";
-    const TELEGRAM_BOT_USERNAME = "Math_PUzz_bot";
-
     const QUESTION_DURATION_SEC = 75;
     const LEVEL_UP_PAUSE_SEC = 90;
     const MAX_FREE_BLANK_SKIPS = 5;
-
-    const FAST_SOLVE_SEC = 35.0;
-    const MEDIUM_SOLVE_SEC = 55.0;
-    const FAST_BASE_POINTS = 0.2;
-    const MEDIUM_BASE_POINTS = 0.1;
-    const SLOW_BASE_POINTS = 0.05;
-
     const BASE_LIFE_POINTS = 100.0;
-    const INITIAL_WELCOME_GIFT_PTS = 15.0;
-    const INITIAL_REFERRAL_GIFT_PTS = 5.0;
+    const INITIAL_GIFT_PTS = 20.0;
 
     const DIFFICULTY_CONFIG = {
-      easy: { label: "🟢 Easy", weight: 1.0, badge: "🟢 Easy • Weightage: 1.0x" },
-      medium: { label: "🟡 Medium", weight: 1.5, badge: "🟡 Medium • Weightage: 1.5x" },
-      hard: { label: "🔴 Hard", weight: 2.0, badge: "🔴 Hard • Weightage: 2.0x" }
+      easy: { label: "🟢 Easy", weight: 1.0, badge: "🟢 Easy • 1.0x" },
+      medium: { label: "🟡 Medium", weight: 1.5, badge: "🟡 Medium • 1.5x" },
+      hard: { label: "🔴 Hard", weight: 2.0, badge: "🔴 Hard • 2.0x" }
     };
 
-    const HAS_GOOGLE_APPS_SCRIPT = typeof google !== "undefined" && google.script && google.script.run;
+    function roundPts(v) { return Math.round((Number(v) || 0) * 100) / 100; }
 
-    function roundPts(val) {
-      return Math.round((Number(val) || 0) * 100) / 100;
-    }
-
-    // =========================================================
-    // BACKGROUND ANIMATION ENGINE
-    // =========================================================
-    const BackgroundVideoEngine = (() => {
-      const canvas = document.getElementById("bgCanvas");
-      const ctx = canvas.getContext("2d");
-      let width = 0;
-      let height = 0;
-      let particles = [];
-
+    // Background canvas
+    (() => {
+      const c = document.getElementById("bgCanvas");
+      const ctx = c.getContext("2d");
+      let w = 0, h = 0, pts = [];
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
+        w = window.innerWidth; h = window.innerHeight;
+        c.width = w * dpr; c.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        particles = Array.from({ length: 36 }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 1.2,
-          vy: (Math.random() - 0.5) * 1.2,
-          char: ["π", "§", "⚖️", "🏛️", "🌐", "⚛️", "λ", "Δ"][Math.floor(Math.random() * 8)]
+        pts = Array.from({ length: 30 }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 1.1, vy: (Math.random() - 0.5) * 1.1,
+          ch: ["🌿", "💧", "🕊️", "⚖️", "💼", "📊", "✍️", "🩺"][Math.floor(Math.random() * 8)]
         }));
       }
-
-      function renderFrame() {
-        ctx.clearRect(0, 0, width, height);
-        const grad = ctx.createLinearGradient(0, 0, width, height);
-        if (isNightMode) {
-          grad.addColorStop(0, "#070b14");
-          grad.addColorStop(1, "#0f172a");
-        } else {
-          grad.addColorStop(0, "#eef2ff");
-          grad.addColorStop(1, "#f0fdf4");
-        }
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-        ctx.font = "bold 14px monospace";
-        particles.forEach((p) => {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-          ctx.fillStyle = isNightMode ? "rgba(56, 189, 248, 0.22)" : "rgba(2, 132, 199, 0.14)";
-          ctx.fillText(p.char, p.x, p.y);
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = "bold 14px sans-serif";
+        pts.forEach((p) => {
+          p.x = (p.x + p.vx + w) % w;
+          p.y = (p.y + p.vy + h) % h;
+          ctx.fillStyle = isNightMode ? "rgba(148,163,184,0.22)" : "rgba(2,132,199,0.15)";
+          ctx.fillText(p.ch, p.x, p.y);
         });
-        requestAnimationFrame(renderFrame);
+        requestAnimationFrame(loop);
       }
-
       window.addEventListener("resize", resize);
-      resize();
-      requestAnimationFrame(renderFrame);
-      return { nextNonRepeatingScene: () => {} };
+      resize(); loop();
     })();
 
     // =========================================================
-    // DIRECT TELEGRAM AUTO-LOGIN & GOOGLE EMAIL FALLBACK
+    // AUTO TELEGRAM LOGIN + GOOGLE EMAIL FALLBACK + LIVE LEADERBOARD
     // =========================================================
-    let currentUser = JSON.parse(localStorage.getItem("mathPuzzAutoUserV1") || "null");
-    let userProfile = JSON.parse(localStorage.getItem("mathPuzzProfileV1") || "null") || {
-      contactName: "",
-      contactPhone: "",
-      email: "",
-      nationality: ""
+    let currentUser = JSON.parse(localStorage.getItem("mathPuzzAutoUserV2") || "null");
+    let userProfile = JSON.parse(localStorage.getItem("mathPuzzProfileV2") || "null") || {
+      contactName: "", contactPhone: "", email: "", nationality: ""
     };
-
-    let referralData = JSON.parse(localStorage.getItem("mathPuzzReferralV5") || "null");
-    if (!referralData) {
-      referralData = {
-        myCode: `MPZ-${Math.floor(1000 + Math.random() * 9000)}`,
-        referredBy: "",
-        totalReferrals: 1,
-        referralPointsEarned: INITIAL_REFERRAL_GIFT_PTS
-      };
-      localStorage.setItem("mathPuzzReferralV5", JSON.stringify(referralData));
-    }
-
-    const INITIAL_TOTAL_GIFT = roundPts(INITIAL_WELCOME_GIFT_PTS + INITIAL_REFERRAL_GIFT_PTS);
-
-    let walletState = JSON.parse(localStorage.getItem("mathPuzzWalletV5") || "null");
-    if (!walletState) {
-      walletState = {
-        totalPoints: INITIAL_TOTAL_GIFT,
-        totalLivesRedeemed: 0,
-        lastFiftyMilestone: 0,
-        lifeDiscountPct: 0,
-        spinsLeft: 2
-      };
-      localStorage.setItem("mathPuzzWalletV5", JSON.stringify(walletState));
-    }
-
+    let referralData = JSON.parse(localStorage.getItem("mathPuzzRefV2") || "null") || {
+      myCode: `MPZ-${Math.floor(1000 + Math.random() * 9000)}`,
+      referredBy: "", totalReferrals: 1, referralPointsEarned: 5.0
+    };
+    let walletState = JSON.parse(localStorage.getItem("mathPuzzWalletV2") || "null") || {
+      totalPoints: INITIAL_GIFT_PTS, totalLivesRedeemed: 0, lifeDiscountPct: 0, spinsLeft: 2
+    };
     let coins = roundPts(walletState.totalPoints);
-    let bestLevel = parseInt(localStorage.getItem("mathRushBestLevel") || "1", 10);
+    let bestLevel = parseInt(localStorage.getItem("mathPuzzBestLvlV2") || "1", 10);
 
-    function initAutoTelegramLogin() {
+    const LIVE_BOARD_PLAYERS = [
+      { name: "aarav_iit (TG)", country: "🇮🇳", points: 12450.5 },
+      { name: "claire_paris (Gmail)", country: "🇫🇷", points: 11210.0 },
+      { name: "priya_med (TG)", country: "🇮🇳", points: 10820.2 },
+      { name: "david_nyc (Gmail)", country: "🇺🇸", points: 9320.8 },
+      { name: "rohan_biz (TG)", country: "🇮🇳", points: 8410.0 },
+      { name: "neha_ncert (TG)", country: "🇮🇳", points: 6290.4 },
+      { name: "vikram_mgmt (TG)", country: "🇮🇳", points: 4450.8 },
+      { name: "ananya_eco (TG)", country: "🇮🇳", points: 2980.0 },
+      { name: "kabir_lit (TG)", country: "🇮🇳", points: 1640.6 },
+      { name: "sneha_bio (TG)", country: "🇮🇳", points: 820.2 },
+      { name: "dev_aqua (TG)", country: "🇮🇳", points: 350.0 },
+      { name: "manish_gk (TG)", country: "🇮🇳", points: 120.4 },
+      { name: "pooja_sst (TG)", country: "🇮🇳", points: 65.2 },
+      { name: "tariq_pol (TG)", country: "🇮🇳", points: 42.0 },
+      { name: "meera_med (TG)", country: "🇮🇳", points: 30.0 }
+    ];
+
+    function refreshLiveLeaderboard(reasonText = "") {
+      const myLabel = currentUser
+        ? (currentUser.authType === "google" ? `${currentUser.email} (Gmail)` : `@${currentUser.username} (TG)`)
+        : referralData.myCode;
+
+      const combined = LIVE_BOARD_PLAYERS.map((p) => ({ ...p, isMe: false }));
+      combined.push({
+        name: myLabel,
+        country: userProfile.nationality ? "🌐" : "🇮🇳",
+        points: coins,
+        isMe: true
+      });
+      combined.sort((a, b) => b.points - a.points);
+
+      const idx = combined.findIndex((x) => x.isMe);
+      const rank = idx >= 0 ? idx + 1 : combined.length;
+      const total = combined.length;
+
+      ["homeRankDisplay", "introRankBadge", "gameGlobalRankDisplay"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = `#${rank}`;
+      });
+      const finalRankEl = document.getElementById("finalGlobalRank");
+      if (finalRankEl) finalRankEl.textContent = `#${rank} of ${total}`;
+      const posEl = document.getElementById("myGlobalPosText");
+      if (posEl) posEl.textContent = `#${rank} / ${total}`;
+
+      const syncStatus = document.getElementById("lbSyncStatus");
+      if (syncStatus) {
+        const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        syncStatus.textContent = `🔄 Live Updated (${ts})${reasonText ? " • " + reasonText : ""}`;
+      }
+
+      const listEl = document.getElementById("leaderboardList");
+      if (listEl) {
+        listEl.innerHTML = "";
+        combined.forEach((p, i) => {
+          const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
+          const row = document.createElement("div");
+          row.className = `lb-row${p.isMe ? " me" : ""}`;
+          row.innerHTML = `<span class="lb-rank">${medal}</span><span class="lb-name">${p.country} ${p.name}</span><span class="lb-pts">${p.points.toFixed(2)} Pts</span>`;
+          listEl.appendChild(row);
+        });
+      }
+    }
+
+    function performAutoTelegramLogin() {
       const tgUser = tgWebApp && tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.user
         ? tgWebApp.initDataUnsafe.user
         : null;
 
+      const isNonIndiaTg = tgUser && tgUser.language_code && !["hi", "en-in"].includes(tgUser.language_code.toLowerCase());
+      if (isNonIndiaTg && !localStorage.getItem("mathPuzzCurriculumChosen")) {
+        curriculumMode = "global";
+      }
+
       if (tgUser && tgUser.id) {
-        const tgName = tgUser.username || [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || `tg_${tgUser.id}`;
+        const uname = tgUser.username || [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || `tg_${tgUser.id}`;
         currentUser = {
           authType: "telegram",
           telegramId: String(tgUser.id),
-          username: tgName,
+          username: uname,
           email: (currentUser && currentUser.email) || userProfile.email || ""
         };
         if (!userProfile.contactName) {
-          userProfile.contactName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || tgName;
+          userProfile.contactName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || uname;
         }
       } else if (!currentUser) {
-        const fallbackId = `TG_AUTO_${Math.floor(100000 + Math.random() * 899999)}`;
+        const autoNum = Math.floor(100000 + Math.random() * 899999);
         currentUser = {
-          authType: "telegram_auto",
-          telegramId: fallbackId,
-          username: `tg_player_${fallbackId.slice(-4)}`,
+          authType: "telegram",
+          telegramId: `TG_${autoNum}`,
+          username: `tg_user_${String(autoNum).slice(-4)}`,
           email: userProfile.email || ""
         };
       }
 
-      if (tgUser && tgUser.language_code && !localStorage.getItem("mathPuzzSelectedLang")) {
-        const langSel = document.getElementById("globalLanguageSelect");
-        if (langSel) {
-          langSel.value = tgUser.language_code;
-        }
-      }
+      localStorage.setItem("mathPuzzAutoUserV2", JSON.stringify(currentUser));
+      localStorage.setItem("mathPuzzProfileV2", JSON.stringify(userProfile));
+      localStorage.setItem("mathPuzzRefV2", JSON.stringify(referralData));
+      localStorage.setItem("mathPuzzWalletV2", JSON.stringify(walletState));
 
-      localStorage.setItem("mathPuzzAutoUserV1", JSON.stringify(currentUser));
-      localStorage.setItem("mathPuzzProfileV1", JSON.stringify(userProfile));
-      updateAuthAndHomeUI();
+      updateHubAndAuthUI();
+      refreshLiveLeaderboard("Auto Telegram Login");
     }
 
     function loginWithGoogleEmail() {
-      const defaultMail = (currentUser && currentUser.email) || userProfile.email || window.SERVER_GOOGLE_EMAIL || "";
-      const entered = prompt("Enter your Google Email ID (used when Telegram ID is not available):", defaultMail);
-      if (!entered) return;
-      const cleanEmail = entered.trim().toLowerCase();
-      if (!cleanEmail.includes("@") || !cleanEmail.includes(".")) {
+      const seed = (currentUser && currentUser.email) || userProfile.email || "";
+      const emailInput = prompt("Enter your Google Email ID (when no Telegram ID is used):", seed);
+      if (!emailInput) return;
+      const clean = emailInput.trim().toLowerCase();
+      if (!clean.includes("@") || !clean.includes(".")) {
         alert("Please enter a valid Google Email ID.");
         return;
       }
@@ -2285,17 +1814,16 @@
       currentUser = {
         authType: "google",
         telegramId: "",
-        username: cleanEmail.split("@")[0],
-        email: cleanEmail
+        username: clean.split("@")[0],
+        email: clean
       };
-      userProfile.email = cleanEmail;
-      if (!userProfile.contactName) {
-        userProfile.contactName = cleanEmail.split("@")[0];
-      }
+      userProfile.email = clean;
+      if (!userProfile.contactName) userProfile.contactName = clean.split("@")[0];
 
-      localStorage.setItem("mathPuzzAutoUserV1", JSON.stringify(currentUser));
-      localStorage.setItem("mathPuzzProfileV1", JSON.stringify(userProfile));
-      updateAuthAndHomeUI();
+      localStorage.setItem("mathPuzzAutoUserV2", JSON.stringify(currentUser));
+      localStorage.setItem("mathPuzzProfileV2", JSON.stringify(userProfile));
+      updateHubAndAuthUI();
+      refreshLiveLeaderboard("Google Email Login");
       proceedToQuizHub();
     }
 
@@ -2304,66 +1832,55 @@
       return roundPts(BASE_LIFE_POINTS * (1 - disc / 100));
     }
 
-    function saveWalletAndReferral() {
+    function saveWalletAndRefreshBoard(reason = "") {
       coins = roundPts(coins);
       walletState.totalPoints = coins;
-      localStorage.setItem("mathPuzzWalletV5", JSON.stringify(walletState));
-      localStorage.setItem("mathPuzzReferralV5", JSON.stringify(referralData));
-      updateAuthAndHomeUI();
+      localStorage.setItem("mathPuzzWalletV2", JSON.stringify(walletState));
+      localStorage.setItem("mathPuzzRefV2", JSON.stringify(referralData));
+      updateHubAndAuthUI();
+      refreshLiveLeaderboard(reason);
     }
 
-    function updateAuthAndHomeUI() {
-      const headingEl = document.getElementById("authStatusHeading");
-      const summaryEl = document.getElementById("authIdentitySummary");
-      const giftBadge = document.getElementById("giftSummaryBadge");
-
-      if (giftBadge) {
-        giftBadge.textContent = `🎁 +${INITIAL_TOTAL_GIFT.toFixed(2)} Gift Pts Included`;
-      }
+    function updateHubAndAuthUI() {
+      const heading = document.getElementById("authStatusHeading");
+      const summary = document.getElementById("authIdentitySummary");
 
       if (currentUser && currentUser.authType === "google") {
-        if (headingEl) headingEl.textContent = "📧 Google Email Login Active";
-        if (summaryEl) {
-          summaryEl.innerHTML = `Signed in via <b>Google Email</b>: <span style="color:var(--accent-blue);">${currentUser.email}</span><br><span style="color:var(--accent-green);">Welcome + Referral Gift Points credited!</span>`;
-        }
+        if (heading) heading.textContent = "📧 Google Email Login Active";
+        if (summary) summary.innerHTML = `Account: <b>${currentUser.email}</b><br><span style="color:var(--accent-green);">Gift Points (+20.00 Pts) active!</span>`;
       } else {
-        if (headingEl) headingEl.textContent = "🤖 Telegram Auto-Login Active";
-        if (summaryEl) {
-          summaryEl.innerHTML = `Telegram ID: <b style="color:var(--accent-blue);">${currentUser.telegramId}</b> (@${currentUser.username})<br><span style="color:var(--accent-green);">Auto-logged in with +${INITIAL_TOTAL_GIFT.toFixed(0)} Gift Points!</span>`;
-        }
+        if (heading) heading.textContent = "🤖 Telegram Auto-Login Active";
+        if (summary) summary.innerHTML = `Telegram ID: <b>${currentUser.telegramId}</b> (@${currentUser.username})<br><span style="color:var(--accent-green);">Gift Points (+20.00 Pts) active!</span>`;
       }
 
-      const hubUserEl = document.getElementById("hubUserDisplay");
-      const hubRoleEl = document.getElementById("hubRoleBadge");
-      if (hubUserEl && currentUser) {
-        hubUserEl.textContent = currentUser.authType === "google" ? currentUser.email : `@${currentUser.username}`;
+      const hubUser = document.getElementById("hubUserDisplay");
+      const hubRole = document.getElementById("hubRoleBadge");
+      if (hubUser && currentUser) {
+        hubUser.textContent = currentUser.authType === "google" ? currentUser.email : `@${currentUser.username}`;
       }
-      if (hubRoleEl && currentUser) {
-        hubRoleEl.textContent = currentUser.authType === "google"
-          ? "Google Email Session"
-          : `Telegram ID: ${currentUser.telegramId}`;
+      if (hubRole && currentUser) {
+        hubRole.textContent = currentUser.authType === "google" ? "Google Login" : `TG ID: ${currentUser.telegramId}`;
       }
 
       const lifeCost = getEffectiveLifeCost();
-      const homePts = document.getElementById("homePointsDisplay");
-      const homeCost = document.getElementById("homeLifeCostDisplay");
-      if (homePts) homePts.textContent = `${coins.toFixed(2)} Pts`;
-      if (homeCost) {
-        homeCost.textContent = walletState.lifeDiscountPct > 0
+      const hp = document.getElementById("homePointsDisplay");
+      const hc = document.getElementById("homeLifeCostDisplay");
+      if (hp) hp.textContent = `${coins.toFixed(2)} Pts`;
+      if (hc) {
+        hc.textContent = walletState.lifeDiscountPct > 0
           ? `${lifeCost.toFixed(0)} Pts (-${walletState.lifeDiscountPct}%)`
-          : `${lifeCost.toFixed(0)} Pts / Life`;
+          : `${lifeCost.toFixed(0)} Pts`;
       }
 
-      const redeemBtn = document.getElementById("redeemPointsLifeBtn");
-      if (redeemBtn) {
-        redeemBtn.textContent = `❤️ Redeem ${lifeCost.toFixed(0)} Pts for +1 Extra Life (Bal: ${coins.toFixed(2)} Pts)`;
-      }
+      const rBtn = document.getElementById("redeemPointsLifeBtn");
+      if (rBtn) rBtn.textContent = `❤️ Redeem ${lifeCost.toFixed(0)} Pts for +1 Extra Life (Bal: ${coins.toFixed(2)} Pts)`;
 
-      updateLeaderboardRankBadge();
+      document.getElementById("currBtn-ncert").classList.toggle("active", curriculumMode === "ncert");
+      document.getElementById("currBtn-global").classList.toggle("active", curriculumMode === "global");
     }
 
     // =========================================================
-    // PROFILE COMPLETION MODAL
+    // PROFILE MODAL
     // =========================================================
     function openProfileModal() {
       document.getElementById("profContactName").value = userProfile.contactName || "";
@@ -2372,607 +1889,525 @@
       document.getElementById("profNationality").value = userProfile.nationality || "";
       document.getElementById("profileModal").classList.remove("hidden");
     }
-
-    function closeProfileModal() {
-      document.getElementById("profileModal").classList.add("hidden");
-    }
-
+    function closeProfileModal() { document.getElementById("profileModal").classList.add("hidden"); }
     function saveCompletedProfile() {
       const contactName = document.getElementById("profContactName").value.trim();
       const contactPhone = document.getElementById("profContactPhone").value.trim();
       const email = document.getElementById("profEmail").value.trim();
       const nationality = document.getElementById("profNationality").value.trim();
-
       if (!contactName || !contactPhone || !email || !nationality) {
-        alert("Please fill Contact Name, Contact Number, Email ID, and Nationality.");
+        alert("Please enter Contact Name, Contact Number, Email ID, and Nationality.");
         return;
       }
-
       userProfile = { contactName, contactPhone, email, nationality };
-      localStorage.setItem("mathPuzzProfileV1", JSON.stringify(userProfile));
+      localStorage.setItem("mathPuzzProfileV2", JSON.stringify(userProfile));
       if (currentUser) {
         currentUser.email = email;
-        localStorage.setItem("mathPuzzAutoUserV1", JSON.stringify(currentUser));
+        localStorage.setItem("mathPuzzAutoUserV2", JSON.stringify(currentUser));
       }
       closeProfileModal();
-      updateAuthAndHomeUI();
-      showToast("✅ Profile saved successfully!");
+      saveWalletAndRefreshBoard("Profile Saved");
+      showToast("✅ Profile saved!");
     }
 
     // =========================================================
-    // SPIN WHEEL (EXTRA POINTS, BOMB & LIFE DISCOUNT)
+    // SPIN WHEEL (POINTS, BOMB, LIFE DISCOUNT)
     // =========================================================
-    const SPIN_SEGMENTS = [
-      { label: "+10 Pts", color: "#0284c7", type: "points", value: 10 },
-      { label: "💣 BOMB -2", color: "#dc2626", type: "bomb", value: -2 },
-      { label: "25% Life Off", color: "#16a34a", type: "discount", value: 25 },
-      { label: "+5 Pts", color: "#7c3aed", type: "points", value: 5 },
-      { label: "💣 BOMB -3", color: "#991b1b", type: "bomb", value: -3 },
-      { label: "50% Life Off", color: "#d97706", type: "discount", value: 50 },
-      { label: "+15 Pts", color: "#0d9488", type: "points", value: 15 },
-      { label: "💣 BOMB -2", color: "#b91c1c", type: "bomb", value: -2 }
+    const SPIN_ITEMS = [
+      { label: "+10 Pts", color: "#0284c7", type: "points", val: 10 },
+      { label: "💣 BOMB -2", color: "#dc2626", type: "bomb", val: -2 },
+      { label: "25% Life Off", color: "#16a34a", type: "disc", val: 25 },
+      { label: "+5 Pts", color: "#7c3aed", type: "points", val: 5 },
+      { label: "💣 BOMB -3", color: "#991b1b", type: "bomb", val: -3 },
+      { label: "50% Life Off", color: "#d97706", type: "disc", val: 50 },
+      { label: "+15 Pts", color: "#0d9488", type: "points", val: 15 },
+      { label: "💣 BOMB -2", color: "#b91c1c", type: "bomb", val: -2 }
     ];
-
-    let wheelRotationDeg = 0;
-    let isSpinningWheel = false;
+    let wheelDeg = 0;
+    let isSpinning = false;
 
     function drawSpinWheel() {
       const canvas = document.getElementById("spinWheelCanvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      const radius = cx - 4;
-      const sliceAngle = (2 * Math.PI) / SPIN_SEGMENTS.length;
-
+      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 4;
+      const step = (2 * Math.PI) / SPIN_ITEMS.length;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      SPIN_SEGMENTS.forEach((seg, i) => {
-        const startAngle = i * sliceAngle;
-        const endAngle = startAngle + sliceAngle;
-
+      SPIN_ITEMS.forEach((s, i) => {
         ctx.beginPath();
         ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.arc(cx, cy, r, i * step, (i + 1) * step);
         ctx.closePath();
-        ctx.fillStyle = seg.color;
+        ctx.fillStyle = s.color;
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = "#ffffff";
+        ctx.strokeStyle = "#fff";
         ctx.stroke();
 
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(startAngle + sliceAngle / 2);
-        ctx.fillStyle = "#ffffff";
+        ctx.rotate(i * step + step / 2);
+        ctx.fillStyle = "#fff";
         ctx.font = "bold 10px sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(seg.label, radius - 10, 4);
+        ctx.fillText(s.label, r - 10, 4);
         ctx.restore();
       });
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, 18, 0, 2 * Math.PI);
-      ctx.fillStyle = "#0f172a";
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "#fbbf24";
-      ctx.stroke();
     }
 
     function openSpinWheelModal() {
       drawSpinWheel();
-      refreshSpinWheelUI();
+      refreshSpinUI();
       document.getElementById("spinWheelModal").classList.remove("hidden");
     }
+    function closeSpinWheelModal() { document.getElementById("spinWheelModal").classList.add("hidden"); }
 
-    function closeSpinWheelModal() {
-      document.getElementById("spinWheelModal").classList.add("hidden");
-    }
-
-    function refreshSpinWheelUI() {
+    function refreshSpinUI() {
       const left = Number(walletState.spinsLeft) || 0;
       const disc = Number(walletState.lifeDiscountPct) || 0;
-      const cost = getEffectiveLifeCost();
-      const spinCntEl = document.getElementById("spinCountDisplay");
-      const discEl = document.getElementById("spinDiscountDisplay");
-      const btn = document.getElementById("spinActionBtn");
-      if (spinCntEl) spinCntEl.textContent = left;
-      if (discEl) discEl.textContent = `${disc}% (${cost.toFixed(0)} Pts)`;
-      if (btn) btn.disabled = isSpinningWheel || left <= 0;
+      document.getElementById("spinCountDisplay").textContent = left;
+      document.getElementById("spinDiscountDisplay").textContent = `${disc}% (${getEffectiveLifeCost().toFixed(0)} Pts)`;
+      document.getElementById("spinActionBtn").disabled = isSpinning || left <= 0;
     }
 
     function triggerSpinWheel() {
-      if (isSpinningWheel) return;
-      if ((walletState.spinsLeft || 0) <= 0) {
-        alert("No free spins left in this cycle! Earn points in quizzes to get more spins.");
-        return;
-      }
-
-      isSpinningWheel = true;
+      if (isSpinning || (walletState.spinsLeft || 0) <= 0) return;
+      isSpinning = true;
       walletState.spinsLeft = Math.max(0, (walletState.spinsLeft || 0) - 1);
-      refreshSpinWheelUI();
+      refreshSpinUI();
 
-      const idx = Math.floor(Math.random() * SPIN_SEGMENTS.length);
-      const chosen = SPIN_SEGMENTS[idx];
-      const sliceDeg = 360 / SPIN_SEGMENTS.length;
-      const targetAngle = 360 - (idx * sliceDeg + sliceDeg / 2);
-      wheelRotationDeg += 360 * 5 + targetAngle;
-
-      const wheelCanvas = document.getElementById("spinWheelCanvas");
-      if (wheelCanvas) {
-        wheelCanvas.style.transform = `rotate(${wheelRotationDeg}deg)`;
-      }
+      const idx = Math.floor(Math.random() * SPIN_ITEMS.length);
+      const item = SPIN_ITEMS[idx];
+      const slice = 360 / SPIN_ITEMS.length;
+      wheelDeg += 360 * 5 + (360 - (idx * slice + slice / 2));
+      document.getElementById("spinWheelCanvas").style.transform = `rotate(${wheelDeg}deg)`;
 
       setTimeout(() => {
-        const resBanner = document.getElementById("spinResultBanner");
-        if (chosen.type === "points") {
-          coins = roundPts(coins + chosen.value);
-          saveWalletAndReferral();
-          playTingSound(3);
-          if (resBanner) {
-            resBanner.style.color = "var(--accent-green)";
-            resBanner.textContent = `🎉 Won +${chosen.value} Extra Points! Balance: ${coins.toFixed(2)} Pts`;
-          }
-        } else if (chosen.type === "discount") {
-          walletState.lifeDiscountPct = Math.max(walletState.lifeDiscountPct || 0, chosen.value);
-          saveWalletAndReferral();
-          playLevelUpTune();
-          if (resBanner) {
-            resBanner.style.color = "var(--accent-blue)";
-            resBanner.textContent = `🏷️ Unlocked ${chosen.value}% Extra Life Discount! Life cost: ${getEffectiveLifeCost().toFixed(0)} Pts`;
-          }
+        const banner = document.getElementById("spinResultBanner");
+        if (item.type === "points") {
+          coins = roundPts(coins + item.val);
+          banner.style.color = "var(--accent-green)";
+          banner.textContent = `🎉 Won +${item.val} Points! Balance: ${coins.toFixed(2)} Pts`;
+        } else if (item.type === "disc") {
+          walletState.lifeDiscountPct = Math.max(walletState.lifeDiscountPct || 0, item.val);
+          banner.style.color = "var(--accent-blue)";
+          banner.textContent = `🏷️ ${item.val}% Life Discount! New Life Cost: ${getEffectiveLifeCost().toFixed(0)} Pts`;
         } else {
-          coins = roundPts(Math.max(0, coins + chosen.value));
-          saveWalletAndReferral();
-          playBuzzSound();
-          if (resBanner) {
-            resBanner.style.color = "var(--accent-red)";
-            resBanner.textContent = `💣 BOOM! Bomb hit: ${chosen.value} Points! Balance: ${coins.toFixed(2)} Pts`;
-          }
+          coins = roundPts(Math.max(0, coins + item.val));
+          banner.style.color = "var(--accent-red)";
+          banner.textContent = `💣 Bomb hit (${item.val} Pts)! Balance: ${coins.toFixed(2)} Pts`;
         }
-        isSpinningWheel = false;
-        refreshSpinWheelUI();
+        saveWalletAndRefreshBoard("Spin Wheel");
+        isSpinning = false;
+        refreshSpinUI();
         updateUI();
-      }, 3450);
+      }, 3250);
     }
 
     // =========================================================
-    // SUBJECTS, TOPICS (INCLUDING GK, HISTORY, SST, CIVICS, POL.SCI)
+    // CURRICULUM MODE (NCERT SCHOOL vs UNIVERSAL GLOBAL ADAPTIVE DB)
     // =========================================================
-    const SUBJECT_TOPICS_MAP = {
-      math_ncert: {
+    let curriculumMode = localStorage.getItem("mathPuzzCurrModeV2") || "ncert";
+    let selectedCategory = "math";
+    let selectedTopicKey = "m_alg";
+    let selectedDifficulty = "easy";
+
+    function setCurriculumMode(mode) {
+      curriculumMode = mode;
+      localStorage.setItem("mathPuzzCurrModeV2", mode);
+      localStorage.setItem("mathPuzzCurriculumChosen", "1");
+      updateHubAndAuthUI();
+      renderTopicPills();
+    }
+
+    const SUBJECT_TOPICS = {
+      math: {
         label: "Mathematics",
         topics: [
-          { key: "m_c9", label: "Class 9 Polynomials" },
-          { key: "m_c10", label: "Class 10 AP & Quadratics" },
-          { key: "m_c11", label: "Class 11 Combinations" },
-          { key: "m_c12", label: "Class 12 Determinants" },
-          { key: "m_comp", label: "Commercial Quant" }
+          { key: "m_alg", label: "Algebra & Quadratics" },
+          { key: "m_geom", label: "Geometry & Trigonometry" },
+          { key: "m_calc", label: "Calculus & Probability" }
         ]
       },
-      science_ncert: {
+      science: {
         label: "Science",
         topics: [
-          { key: "s_phys", label: "Physics (NCERT)" },
-          { key: "s_chem", label: "Chemistry (NCERT)" },
-          { key: "s_bio", label: "Biology (NCERT)" }
+          { key: "s_phy", label: "Physics" },
+          { key: "s_che", label: "Chemistry" },
+          { key: "s_bio", label: "General Biology" }
         ]
       },
-      gk_world: {
+      gk: {
         label: "General Knowledge",
         topics: [
-          { key: "gk_all", label: "Auto-Adaptive GK Mix" },
-          { key: "gk_india", label: "Indian GK & Awards" },
-          { key: "gk_world", label: "World Geography & Facts" }
+          { key: "gk_core", label: "GK & World Facts" }
         ]
       },
       history_sst: {
         label: "History & Social Studies",
         topics: [
-          { key: "sst_all", label: "Auto-Adaptive History & SST" },
-          { key: "his_ancient", label: "Ancient & Medieval History" },
-          { key: "his_modern", label: "Modern History & Freedom" }
+          { key: "sst_his", label: "History & Civilization" },
+          { key: "sst_geo", label: "Social Studies & Geography" }
         ]
       },
       civics_pol: {
         label: "Civics & Political Sci.",
         topics: [
-          { key: "pol_all", label: "Auto-Adaptive Civics & Polity" },
-          { key: "pol_const", label: "Constitution & Fundamental Rights" },
-          { key: "pol_gov", label: "Parliament, Democracy & Governance" }
+          { key: "pol_civ", label: "Civics & Constitution" },
+          { key: "pol_gov", label: "Political Systems & Governance" }
         ]
       },
-      quantum_engg: {
-        label: "Quantum & Engineering",
+      literacy: {
+        label: "Literacy",
         topics: [
-          { key: "qe_quantum", label: "Quantum Physics" },
-          { key: "qe_thermo", label: "Thermodynamics" },
-          { key: "qe_ece", label: "Digital Electronics" }
+          { key: "lit_read", label: "Reading, Comprehension & Vocab" },
+          { key: "lit_num", label: "Functional & Digital Literacy" }
         ]
       },
-      programming: {
-        label: "Programming Langs",
+      commerce: {
+        label: "Commerce",
         topics: [
-          { key: "prog_all", label: "All Coding Languages" },
-          { key: "prog_python", label: "Python" },
-          { key: "prog_js", label: "JavaScript" },
-          { key: "prog_cpp", label: "C / C++" },
-          { key: "prog_java", label: "Java" },
-          { key: "prog_sql", label: "SQL" },
-          { key: "prog_dsa", label: "DSA" }
+          { key: "com_acc", label: "Accounting & Bookkeeping" },
+          { key: "com_biz", label: "Business Studies & Economics" }
         ]
       },
-      english_reasoning: {
-        label: "English & Reasoning",
+      management: {
+        label: "Management",
         topics: [
-          { key: "eng_all", label: "English Grammar & Vocab" },
-          { key: "r_all", label: "Logical Reasoning" }
+          { key: "mgt_prin", label: "Principles of Management" },
+          { key: "mgt_mkt", label: "Marketing, HR & Operations" }
+        ]
+      },
+      medical_bio: {
+        label: "Medical & Bio-Kingdoms",
+        topics: [
+          { key: "med_clin", label: "Medical & Human Anatomy" },
+          { key: "bio_plant", label: "Plants Kingdom (Flora & Botany)" },
+          { key: "bio_animal", label: "Animals Kingdom (Fauna & Zoology)" },
+          { key: "bio_water", label: "Water Living Kingdom (Aquatic)" },
+          { key: "bio_air", label: "Air Living Kingdom (Aerial & Flight)" }
         ]
       }
     };
 
-    let selectedCategory = "math_ncert";
-    let selectedTopicKey = "m_c9";
-    let selectedDifficulty = "easy";
-    let selectedHomeMode = "solo";
-    let selectedOpponentBoost = 2;
-
-    function getActiveTopicLabel() {
-      const catObj = SUBJECT_TOPICS_MAP[selectedCategory];
-      if (!catObj) return "Adaptive Arena";
-      const found = catObj.topics.find((t) => t.key === selectedTopicKey);
-      return found ? `${catObj.label} • ${found.label}` : catObj.label;
-    }
-
     function renderTopicPills() {
-      const catObj = SUBJECT_TOPICS_MAP[selectedCategory];
+      const cat = SUBJECT_TOPICS[selectedCategory];
       const row = document.getElementById("dynamicTopicPillsRow");
       const title = document.getElementById("topicFilterTitle");
-      if (!catObj || !row) return;
-      title.textContent = `Select ${catObj.label} Topic (Auto-Adaptive):`;
+      if (!cat || !row) return;
+      const sourceLabel = curriculumMode === "ncert" ? "NCERT School Priority" : "Universal Global Adaptive DB";
+      title.textContent = `${cat.label} Topics (${sourceLabel}):`;
       row.innerHTML = "";
-      catObj.topics.forEach((topic) => {
+      cat.topics.forEach((t) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "sub-pill" + (topic.key === selectedTopicKey ? " active" : "");
-        btn.textContent = topic.label;
+        btn.className = "sub-pill" + (t.key === selectedTopicKey ? " active" : "");
+        btn.textContent = t.label;
         btn.onclick = () => {
-          selectedTopicKey = topic.key;
+          selectedTopicKey = t.key;
           renderTopicPills();
-          updateStartButtonLabel();
         };
         row.appendChild(btn);
       });
     }
 
-    function selectQuizCategory(cat, tileEl) {
+    function selectQuizCategory(cat, el) {
       selectedCategory = cat;
-      document.querySelectorAll("#categorySelectorGrid .cat-tile").forEach((el) => el.classList.remove("selected"));
-      if (tileEl) tileEl.classList.add("selected");
-      const catObj = SUBJECT_TOPICS_MAP[cat];
-      if (catObj && catObj.topics.length > 0) {
-        selectedTopicKey = catObj.topics[0].key;
-      }
+      document.querySelectorAll("#categorySelectorGrid .cat-tile").forEach((x) => x.classList.remove("selected"));
+      if (el) el.classList.add("selected");
+      const first = SUBJECT_TOPICS[cat].topics[0];
+      selectedTopicKey = first ? first.key : "";
+      document.getElementById("activeSectionTag").textContent = SUBJECT_TOPICS[cat].label;
       renderTopicPills();
-      updateStartButtonLabel();
     }
 
-    function selectDifficultyLevel(diff, tileEl) {
+    function selectDifficultyLevel(diff, el) {
       selectedDifficulty = diff;
-      document.querySelectorAll("#difficultySelectorGrid .diff-tile").forEach((el) => el.classList.remove("selected"));
-      if (tileEl) tileEl.classList.add("selected");
-      updateStartButtonLabel();
-    }
-
-    function selectGameMode(mode, tileEl) {
-      selectedHomeMode = mode;
-      document.querySelectorAll("#modeSelectorGrid .mode-tile").forEach((el) => el.classList.remove("selected"));
-      if (tileEl) tileEl.classList.add("selected");
-      const higherBox = document.getElementById("higherLevelChallengeBox");
-      if (higherBox) higherBox.classList.toggle("hidden", mode === "solo");
-      updateStartButtonLabel();
-    }
-
-    function selectOpponentBoost(boostVal, chipEl) {
-      selectedOpponentBoost = boostVal;
-      document.querySelectorAll("#tierSelectorRow .tier-chip").forEach((el) => el.classList.remove("active"));
-      if (chipEl) chipEl.classList.add("active");
-    }
-
-    function updateStartButtonLabel() {
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-      const catObj = SUBJECT_TOPICS_MAP[selectedCategory];
-      const startBtn = document.getElementById("mainStartBtn");
-      const tagEl = document.getElementById("activeSectionTag");
-      if (tagEl && catObj) tagEl.textContent = catObj.label;
-      if (startBtn) {
-        startBtn.textContent = `🚀 Start Fresh ${diffCfg.label} Quiz (${diffCfg.weight.toFixed(1)}x)`;
-      }
+      document.querySelectorAll("#difficultySelectorGrid .diff-tile").forEach((x) => x.classList.remove("selected"));
+      if (el) el.classList.add("selected");
+      const cfg = DIFFICULTY_CONFIG[diff];
+      document.getElementById("mainStartBtn").textContent = `🚀 Start Fresh ${cfg.label} Quiz (${cfg.weight.toFixed(1)}x)`;
     }
 
     // =========================================================
-    // QUESTION BANK (GK, HISTORY, SST, CIVICS, POLITICAL + ADAPTIVE)
+    // QUESTION BANK (NCERT + GLOBAL ADAPTIVE + ALL NEW SUBJECTS)
     // =========================================================
     const QUESTION_BANK = {
-      gk_india: {
-        easy: [
-          { tag: "GK • India", q: "Which city is known as the 'Pink City' of India?", a: "Jaipur", opts: ["Udaipur", "Jaipur", "Jodhpur", "Bhopal"] },
-          { tag: "GK • National Symbols", q: "What is the National River of India?", a: "Ganga", opts: ["Yamuna", "Brahmaputra", "Ganga", "Godavari"] }
-        ],
-        medium: [
-          { tag: "GK • Space & Science", q: "Which Indian space mission successfully landed near the lunar south pole in 2023?", a: "Chandrayaan-3", opts: ["Mangalyaan", "Chandrayaan-2", "Chandrayaan-3", "Aditya-L1"] }
-        ],
-        hard: [
-          { tag: "GK • International Bodies", q: "Where is the headquarters of the International Court of Justice (ICJ) located?", a: "The Hague", opts: ["Geneva", "Vienna", "The Hague", "Paris"] }
-        ]
+      s_phy: {
+        ncert: {
+          easy: [{ q: "NCERT Class 10 Phy: SI unit of electric current is:", a: "Ampere", opts: ["Volt", "Ampere", "Ohm", "Watt"] }],
+          medium: [{ q: "NCERT Class 11 Phy: Kinetic energy formula is:", a: "½ mv²", opts: ["mv", "½ mv²", "mgh", "F·d"] }],
+          hard: [{ q: "NCERT Class 12 Phy: Photon energy E equals:", a: "hc / λ", opts: ["hλ / c", "hc / λ", "c / hλ", "h / cλ"] }]
+        },
+        global: {
+          easy: [{ q: "Global Physics: Acceleration due to gravity near Earth's surface is approx:", a: "9.8 m/s²", opts: ["9.8 m/s²", "6.67 m/s²", "3.0 m/s²", "12.5 m/s²"] }],
+          medium: [{ q: "Global Physics: Ohm's Law relates voltage, current, and:", a: "Resistance", opts: ["Capacitance", "Resistance", "Inductance", "Frequency"] }],
+          hard: [{ q: "Global Physics: First Law of Thermodynamics states conservation of:", a: "Energy", opts: ["Momentum", "Entropy", "Energy", "Mass"] }]
+        }
       },
-      gk_world: {
-        easy: [
-          { tag: "GK • World Geography", q: "Which is the largest ocean on Earth?", a: "Pacific Ocean", opts: ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"] }
-        ],
-        medium: [
-          { tag: "GK • World Continents", q: "Which continent has the largest number of sovereign countries?", a: "Africa", opts: ["Asia", "Europe", "Africa", "South America"] }
-        ],
-        hard: [
-          { tag: "GK • World Geography", q: "Which strait separates Asia and North America?", a: "Bering Strait", opts: ["Gibraltar Strait", "Bering Strait", "Malacca Strait", "Hormuz Strait"] }
-        ]
-      },
-      his_ancient: {
-        easy: [
-          { tag: "History & SST • Ancient", q: "The Indus Valley Civilization was primarily a:", a: "Bronze Age urban civilization", opts: ["Iron Age nomadic society", "Bronze Age urban civilization", "Paleolithic cave culture", "Maritime feudal empire"] }
-        ],
-        medium: [
-          { tag: "History & SST • Mauryan", q: "Who authored the 'Arthashastra', a treatise on statecraft and economics?", a: "Kautilya (Chanakya)", opts: ["Megasthenes", "Kautilya (Chanakya)", "Banabhatta", "Kalidasa"] }
-        ],
-        hard: [
-          { tag: "History & SST • Epigraphy", q: "Who first deciphered Ashokan Brahmi inscriptions in 1837?", a: "James Prinsep", opts: ["Alexander Cunningham", "James Prinsep", "John Marshall", "Mortimer Wheeler"] }
-        ]
-      },
-      his_modern: {
-        easy: [
-          { tag: "History & SST • Modern", q: "In which year did the Quit India Movement begin?", a: "1942", opts: ["1930", "1940", "1942", "1947"] }
-        ],
-        medium: [
-          { tag: "History & SST • Social Studies", q: "The Dandi March (Salt Satyagraha) of 1930 was led by:", a: "Mahatma Gandhi", opts: ["Subhas Chandra Bose", "Mahatma Gandhi", "Bhagat Singh", "Jawaharlal Nehru"] }
-        ],
-        hard: [
-          { tag: "History & SST • Constitutional History", q: "Which Act introduced dyarchy at the provincial level in British India?", a: "Government of India Act 1919", opts: ["Indian Councils Act 1909", "Government of India Act 1919", "Government of India Act 1935", "Regulating Act 1773"] }
-        ]
-      },
-      pol_const: {
-        easy: [
-          { tag: "Civics & Political Sci. • Constitution", q: "Who is known as the Father of the Indian Constitution?", a: "Dr. B.R. Ambedkar", opts: ["Jawaharlal Nehru", "Dr. B.R. Ambedkar", "Rajendra Prasad", "Sardar Patel"] }
-        ],
-        medium: [
-          { tag: "Civics & Political Sci. • Fundamental Rights", q: "Right to Constitutional Remedies is guaranteed under which Article of India?", a: "Article 32", opts: ["Article 14", "Article 19", "Article 21", "Article 32"] }
-        ],
-        hard: [
-          { tag: "Civics & Political Sci. • Polity", q: "Which Constitutional Amendment added Fundamental Duties to the Indian Constitution?", a: "42nd Amendment (1976)", opts: ["24th Amendment", "42nd Amendment (1976)", "44th Amendment (1978)", "86th Amendment"] }
-        ]
-      },
-      pol_gov: {
-        easy: [
-          { tag: "Civics & Political Sci. • Democracy", q: "In a parliamentary democracy, the lower house of India's Parliament is the:", a: "Lok Sabha", opts: ["Rajya Sabha", "Lok Sabha", "Vidhan Parishad", "Supreme Court"] }
-        ],
-        medium: [
-          { tag: "Political Science • Separation of Powers", q: "Which thinker is famously associated with the theory of Separation of Powers?", a: "Montesquieu", opts: ["Montesquieu", "Machiavelli", "Hobbes", "Locke"] }
-        ],
-        hard: [
-          { tag: "Political Science • Federalism", q: "Which schedule of the Indian Constitution distributes legislative powers (Union, State, Concurrent)?", a: "Seventh Schedule", opts: ["Fifth Schedule", "Seventh Schedule", "Ninth Schedule", "Tenth Schedule"] }
-        ]
-      },
-      s_phys: {
-        easy: [{ tag: "NCERT Physics", q: "SI unit of electric current is:", a: "Ampere", opts: ["Volt", "Ampere", "Ohm", "Watt"] }],
-        medium: [{ tag: "NCERT Physics", q: "Kinetic energy of mass m and velocity v is:", a: "½ mv²", opts: ["mv", "½ mv²", "mgh", "mv²"] }],
-        hard: [{ tag: "NCERT Physics", q: "Photon energy E in terms of wavelength λ is:", a: "hc / λ", opts: ["hλ / c", "hc / λ", "c / hλ", "h / cλ"] }]
-      },
-      s_chem: {
-        easy: [{ tag: "NCERT Chemistry", q: "pH of pure neutral water at 25°C is:", a: "7", opts: ["0", "5", "7", "14"] }],
-        medium: [{ tag: "NCERT Chemistry", q: "Chemical formula of washing soda decahydrate is:", a: "Na₂CO₃·10H₂O", opts: ["NaHCO₃", "Na₂CO₃·10H₂O", "CaOCl₂", "NaOH"] }],
-        hard: [{ tag: "NCERT Chemistry", q: "First-order reaction half-life t₁/₂ equals:", a: "0.693 / k", opts: ["1 / k", "0.693 / k", "2.303 / k", "k / 0.693"] }]
+      s_che: {
+        ncert: {
+          easy: [{ q: "NCERT Class 10 Chem: Neutral water pH at 25°C is:", a: "7", opts: ["0", "5", "7", "14"] }],
+          medium: [{ q: "NCERT Class 11 Chem: Hybridization in CH₄ is:", a: "sp³", opts: ["sp", "sp²", "sp³", "dsp²"] }],
+          hard: [{ q: "NCERT Class 12 Chem: First-order half-life t₁/₂ is:", a: "0.693 / k", opts: ["1 / k", "0.693 / k", "2.303 / k", "k / 2"] }]
+        },
+        global: {
+          easy: [{ q: "Global Chemistry: Chemical symbol for Gold (Aurum) is:", a: "Au", opts: ["Ag", "Au", "Gd", "Go"] }],
+          medium: [{ q: "Global Chemistry: Covalent bonds involve sharing of:", a: "Electron pairs", opts: ["Protons", "Neutrons", "Electron pairs", "Nuclei"] }],
+          hard: [{ q: "Global Chemistry: Avogadro's constant is approx:", a: "6.022 × 10²³ mol⁻¹", opts: ["6.022 × 10²³ mol⁻¹", "3.14 × 10⁸", "1.602 × 10⁻¹⁹", "9.11 × 10⁻³¹"] }]
+        }
       },
       s_bio: {
-        easy: [{ tag: "NCERT Biology", q: "Powerhouse of the cell is:", a: "Mitochondria", opts: ["Ribosome", "Mitochondria", "Golgi body", "Vacuole"] }],
-        medium: [{ tag: "NCERT Biology", q: "Enzyme joining Okazaki fragments is:", a: "DNA Ligase", opts: ["Helicase", "DNA Ligase", "Primase", "Amylase"] }],
-        hard: [{ tag: "NCERT Biology", q: "First stable product of C₄ pathway is:", a: "Oxaloacetic acid", opts: ["3-PGA", "Oxaloacetic acid", "RuBP", "Pyruvate"] }]
+        ncert: {
+          easy: [{ q: "NCERT Class 9 Bio: Powerhouse of the cell is:", a: "Mitochondria", opts: ["Ribosome", "Mitochondria", "Golgi body", "Vacuole"] }],
+          medium: [{ q: "NCERT Class 12 Bio: Enzyme joining Okazaki fragments:", a: "DNA Ligase", opts: ["Helicase", "DNA Ligase", "Primase", "Amylase"] }],
+          hard: [{ q: "NCERT Class 12 Bio: Taq polymerase comes from:", a: "Thermus aquaticus", opts: ["E. coli", "Thermus aquaticus", "Rhizobium", "Yeast"] }]
+        },
+        global: {
+          easy: [{ q: "Global Biology: Ribosomes are primarily sites of:", a: "Protein synthesis", opts: ["Lipid storage", "Protein synthesis", "Photosynthesis", "ATP breakdown"] }],
+          medium: [{ q: "Global Biology: DNA double-helix base pairing pairs A with:", a: "Thymine (T)", opts: ["Cytosine", "Guanine", "Thymine (T)", "Uracil"] }],
+          hard: [{ q: "Global Biology: Glycolysis occurs in the cell's:", a: "Cytoplasm", opts: ["Mitochondrial matrix", "Cytoplasm", "Nucleolus", "Lysosome"] }]
+        }
       },
-      qe_quantum: {
-        easy: [{ tag: "Quantum", q: "Discrete packet of light energy is a:", a: "Photon", opts: ["Phonon", "Photon", "Neutron", "Muon"] }],
-        medium: [{ tag: "Quantum", q: "de Broglie wavelength λ equals:", a: "h / p", opts: ["h · p", "h / p", "p / h", "h² / p"] }],
-        hard: [{ tag: "Quantum", q: "Total probability ∫|ψ|² dx for normalized ψ is:", a: "1", opts: ["0", "1", "∞", "ℏ"] }]
+      gk_core: {
+        ncert: {
+          easy: [{ q: "NCERT / India GK: Capital of India is:", a: "New Delhi", opts: ["Mumbai", "New Delhi", "Kolkata", "Chennai"] }],
+          medium: [{ q: "India GK: ISRO's Chandrayaan-3 landed near the lunar:", a: "South pole", opts: ["North pole", "Equator", "South pole", "Far side"] }],
+          hard: [{ q: "Global GK: UN headquarters is located in:", a: "New York City", opts: ["Geneva", "New York City", "London", "Vienna"] }]
+        },
+        global: {
+          easy: [{ q: "World GK: Largest ocean on Earth is the:", a: "Pacific Ocean", opts: ["Atlantic", "Indian", "Pacific Ocean", "Arctic"] }],
+          medium: [{ q: "World GK: Continent with the most sovereign nations is:", a: "Africa", opts: ["Asia", "Europe", "Africa", "South America"] }],
+          hard: [{ q: "World GK: International Court of Justice sits in:", a: "The Hague", opts: ["Brussels", "The Hague", "Zurich", "Oslo"] }]
+        }
       },
-      qe_thermo: {
-        easy: [{ tag: "Thermodynamics", q: "Zeroth Law defines:", a: "Temperature", opts: ["Entropy", "Temperature", "Work", "Heat"] }],
-        medium: [{ tag: "Fluids", q: "Bernoulli equation expresses conservation of:", a: "Energy", opts: ["Mass", "Energy", "Volume", "Charge"] }],
-        hard: [{ tag: "Carnot Cycle", q: "Carnot efficiency between 600K and 300K is:", a: "50%", opts: ["25%", "50%", "66%", "75%"] }]
+      sst_his: {
+        ncert: {
+          easy: [{ q: "NCERT History: Quit India Movement started in:", a: "1942", opts: ["1930", "1940", "1942", "1947"] }],
+          medium: [{ q: "NCERT History: Author of 'Arthashastra' was:", a: "Kautilya", opts: ["Megasthenes", "Kautilya", "Kalidasa", "Al-Biruni"] }],
+          hard: [{ q: "NCERT History: Brahmi script was first deciphered by:", a: "James Prinsep", opts: ["James Prinsep", "Cunningham", "Marshall", "Wheeler"] }]
+        },
+        global: {
+          easy: [{ q: "World History: The Renaissance began largely in:", a: "Italy", opts: ["Greece", "Italy", "Spain", "Egypt"] }],
+          medium: [{ q: "World History: Magna Carta was signed in:", a: "1215", opts: ["1066", "1215", "1492", "1776"] }],
+          hard: [{ q: "World History: Peace of Westphalia (1648) ended the:", a: "Thirty Years' War", opts: ["Hundred Years' War", "Thirty Years' War", "Seven Years' War", "Cold War"] }]
+        }
       },
-      qe_ece: {
-        easy: [{ tag: "Digital Engg.", q: "Gate outputting 1 only when all inputs are 1:", a: "AND", opts: ["OR", "AND", "XOR", "NAND"] }],
-        medium: [{ tag: "Universal Gates", q: "Universal logic gates are:", a: "NAND & NOR", opts: ["AND & OR", "NAND & NOR", "XOR & XNOR", "NOT & AND"] }],
-        hard: [{ tag: "Sampling", q: "Nyquist rate is at least:", a: "2 × f_max", opts: ["f_max", "2 × f_max", "0.5 × f_max", "4 × f_max"] }]
+      sst_geo: {
+        ncert: {
+          easy: [{ q: "NCERT Geography: Largest state of India by area is:", a: "Rajasthan", opts: ["Madhya Pradesh", "Maharashtra", "Rajasthan", "Uttar Pradesh"] }],
+          medium: [{ q: "NCERT Geography: Black soil (Regur) is ideal for:", a: "Cotton", opts: ["Tea", "Cotton", "Jute", "Rubber"] }],
+          hard: [{ q: "Global SST: Prime Meridian (0° longitude) passes through:", a: "Greenwich", opts: ["Paris", "Greenwich", "Madrid", "Berlin"] }]
+        },
+        global: {
+          easy: [{ q: "Global Geography: Longest river in Africa is the:", a: "Nile", opts: ["Amazon", "Nile", "Congo", "Danube"] }],
+          medium: [{ q: "Global Geography: Ring of Fire surrounds the:", a: "Pacific Basin", opts: ["Atlantic Basin", "Pacific Basin", "Indian Basin", "Baltic Sea"] }],
+          hard: [{ q: "Global Geography: Atolls are ring-shaped reefs enclosing a:", a: "Lagoon", opts: ["Caldera", "Lagoon", "Fjord", "Canyon"] }]
+        }
       },
-      prog_python: {
-        easy: [{ tag: "Python", q: "Integer floor division 17 // 5 gives:", a: "3", opts: ["3.4", "3", "2", "4"] }],
-        medium: [{ tag: "Python", q: "Keyword for anonymous function in Python:", a: "lambda", opts: ["def", "lambda", "anon", "fn"] }],
-        hard: [{ tag: "Python", q: "Keyword creating a generator function:", a: "yield", opts: ["return", "yield", "next", "iter"] }]
+      pol_civ: {
+        ncert: {
+          easy: [{ q: "NCERT Civics: Father of Indian Constitution is:", a: "Dr. B.R. Ambedkar", opts: ["J.L. Nehru", "Dr. B.R. Ambedkar", "Rajendra Prasad", "Sardar Patel"] }],
+          medium: [{ q: "NCERT Civics: Right to Constitutional Remedies is Article:", a: "Article 32", opts: ["Article 14", "Article 19", "Article 21", "Article 32"] }],
+          hard: [{ q: "NCERT Polity: 42nd Amendment (1976) added:", a: "Fundamental Duties", opts: ["Right to Property", "Fundamental Duties", "Panchayati Raj", "GST"] }]
+        },
+        global: {
+          easy: [{ q: "Civics: Rule of law means all citizens are equal under:", a: "The Law", opts: ["Rulers only", "The Law", "Wealth", "Title"] }],
+          medium: [{ q: "Political Sci.: Separation of powers was theorized by:", a: "Montesquieu", opts: ["Montesquieu", "Aristotle", "Hobbes", "Rousseau"] }],
+          hard: [{ q: "Political Sci.: Bicameral legislature consists of:", a: "Two legislative houses", opts: ["Two courts", "Two legislative houses", "Two executives", "Two parties"] }]
+        }
       },
-      prog_js: {
-        easy: [{ tag: "JavaScript", q: "Block-scoped constant keyword in JS:", a: "const", opts: ["var", "let", "const", "def"] }],
-        medium: [{ tag: "JavaScript", q: "typeof null in JavaScript is:", a: "'object'", opts: ["'null'", "'undefined'", "'object'", "'number'"] }],
-        hard: [{ tag: "JavaScript", q: "Promises execute in the:", a: "Microtask Queue", opts: ["Macrotask Queue", "Microtask Queue", "DOM Queue", "Heap"] }]
+      pol_gov: {
+        ncert: {
+          easy: [{ q: "NCERT Polity: Lower house of Indian Parliament is:", a: "Lok Sabha", opts: ["Rajya Sabha", "Lok Sabha", "Vidhan Sabha", "Cabinet"] }],
+          medium: [{ q: "NCERT Polity: Term of Lok Sabha (unless dissolved) is:", a: "5 years", opts: ["4 years", "5 years", "6 years", "3 years"] }],
+          hard: [{ q: "Political Sci.: Judicial review empowers courts to review:", a: "Constitutionality of laws", opts: ["Elections only", "Constitutionality of laws", "Tax rates", "Census"] }]
+        },
+        global: {
+          easy: [{ q: "Governance: Direct democracy involves citizens voting on:", a: "Laws/policies directly", opts: ["Courts only", "Laws/policies directly", "Taxes only", "Appointments"] }],
+          medium: [{ q: "Political Sci.: Federalism divides power between:", a: "Central & regional units", opts: ["Media & state", "Central & regional units", "Banks & courts", "Schools & cities"] }],
+          hard: [{ q: "Political Sci.: Parliamentary sovereignty is associated with:", a: "Supreme parliament", opts: ["Supreme parliament", "Military rule", "Hereditary monarchy", "Veto court"] }]
+        }
       },
-      prog_cpp: {
-        easy: [{ tag: "C / C++", q: "Address-of operator in C/C++ is:", a: "&", opts: ["*", "&", "->", "::"] }],
-        medium: [{ tag: "C++", q: "Keyword enabling runtime polymorphism:", a: "virtual", opts: ["static", "virtual", "friend", "const"] }],
-        hard: [{ tag: "C++ STL", q: "std::map lookup time complexity is:", a: "O(log n)", opts: ["O(1)", "O(log n)", "O(n)", "O(n log n)"] }]
+      lit_read: {
+        ncert: {
+          easy: [{ q: "Literacy: Choose the correct synonym of 'RAPID':", a: "Fast", opts: ["Slow", "Fast", "Heavy", "Weak"] }],
+          medium: [{ q: "Literacy: A concise summary of a passage is a:", a: "Precis / Abstract", opts: ["Bibliography", "Precis / Abstract", "Footnote", "Appendix"] }],
+          hard: [{ q: "Literacy: 'Ambiguous' means having:", a: "Unclear or multiple meanings", opts: ["Strict rules", "Unclear or multiple meanings", "Exact proof", "Loud tone"] }]
+        },
+        global: {
+          easy: [{ q: "Functional Literacy: Antonym of 'EXPAND' is:", a: "Contract", opts: ["Grow", "Contract", "Widen", "Stretch"] }],
+          medium: [{ q: "Reading Literacy: Main idea of a text is its:", a: "Central message", opts: ["Word count", "Central message", "Page number", "Font style"] }],
+          hard: [{ q: "Critical Literacy: Fact vs. opinion differs by:", a: "Verifiable evidence", opts: ["Sentence length", "Verifiable evidence", "Adjectives used", "Author fame"] }]
+        }
       },
-      prog_java: {
-        easy: [{ tag: "Java", q: "Runs Java bytecode across platforms:", a: "JVM", opts: ["JVM", "GCC", "Node", "SQLite"] }],
-        medium: [{ tag: "Java", q: "Keyword for class inheritance in Java:", a: "extends", opts: ["implements", "extends", "inherits", "super"] }],
-        hard: [{ tag: "Java", q: "Ensures cross-thread visibility of variable:", a: "volatile", opts: ["transient", "volatile", "native", "strictfp"] }]
+      lit_num: {
+        ncert: {
+          easy: [{ q: "Numeracy: 25% of 200 equals:", a: "50", opts: ["25", "40", "50", "75"] }],
+          medium: [{ q: "Digital Literacy: 2FA stands for:", a: "Two-Factor Authentication", opts: ["Two-File Access", "Two-Factor Authentication", "Total Firewall Alert", "Two-Format App"] }],
+          hard: [{ q: "Data Literacy: Mean of 10, 20, 30 is:", a: "20", opts: ["15", "20", "25", "30"] }]
+        },
+        global: {
+          easy: [{ q: "Numeracy: Half of 150 is:", a: "75", opts: ["65", "70", "75", "80"] }],
+          medium: [{ q: "Digital Literacy: HTTPS encrypts data using:", a: "TLS / SSL", opts: ["FTP", "TLS / SSL", "SMTP", "RAW"] }],
+          hard: [{ q: "Data Literacy: Median of [3, 7, 9] is:", a: "7", opts: ["3", "7", "9", "6"] }]
+        }
       },
-      prog_sql: {
-        easy: [{ tag: "SQL", q: "SQL clause to filter rows before grouping:", a: "WHERE", opts: ["WHERE", "HAVING", "GROUP BY", "ORDER BY"] }],
-        medium: [{ tag: "SQL", q: "SQL clause to filter grouped aggregates:", a: "HAVING", opts: ["WHERE", "HAVING", "FROM", "SELECT"] }],
-        hard: [{ tag: "DBMS", q: "3NF removes which dependency?", a: "Transitive dependency", opts: ["Partial dependency", "Transitive dependency", "Join dependency", "None"] }]
+      com_acc: {
+        ncert: {
+          easy: [{ q: "NCERT Accountancy: Accounting equation is Assets = Liabilities +", a: "Capital", opts: ["Revenue", "Capital", "Loss", "Discount"] }],
+          medium: [{ q: "NCERT Accountancy: Depreciation applies mainly to:", a: "Fixed tangible assets", opts: ["Cash in hand", "Fixed tangible assets", "Debtors", "Goodwill only"] }],
+          hard: [{ q: "Accountancy: Trial balance primarily checks:", a: "Arithmetical accuracy", opts: ["Fraud absence", "Arithmetical accuracy", "Market value", "Tax liability"] }]
+        },
+        global: {
+          easy: [{ q: "Global Accounting: Debit increases an:", a: "Asset account", opts: ["Liability account", "Asset account", "Equity account", "Revenue account"] }],
+          medium: [{ q: "Financial Accounting: Gross Profit = Net Sales −", a: "Cost of Goods Sold", opts: ["Operating Expenses", "Cost of Goods Sold", "Dividends", "Interest"] }],
+          hard: [{ q: "IFRS / GAAP: Accrual accounting records events when:", a: "Earned or incurred", opts: ["Cash is received", "Earned or incurred", "Year ends", "Invoice printed"] }]
+        }
       },
-      prog_dsa: {
-        easy: [{ tag: "DSA", q: "LIFO data structure is:", a: "Stack", opts: ["Queue", "Stack", "Tree", "Heap"] }],
-        medium: [{ tag: "DSA", q: "Binary search worst-case complexity:", a: "O(log n)", opts: ["O(n)", "O(log n)", "O(n²)", "O(1)"] }],
-        hard: [{ tag: "DSA", q: "Dijkstra fails with:", a: "Negative weight edges", opts: ["Cycles", "Negative weight edges", "Trees", "DAGs"] }]
+      com_biz: {
+        ncert: {
+          easy: [{ q: "NCERT Business: Sole proprietorship has:", a: "Single owner", opts: ["Board of directors", "Single owner", "Minimum 7 members", "Public shares"] }],
+          medium: [{ q: "NCERT Economics: Law of demand (ceteris paribus): price up → demand:", a: "Falls", opts: ["Rises", "Falls", "Unchanged", "Doubles"] }],
+          hard: [{ q: "Economics: GDP measures market value of final goods in a:", a: "Specific period & territory", opts: ["Stock market", "Specific period & territory", "Bank vault", "Export list"] }]
+        },
+        global: {
+          easy: [{ q: "Commerce: B2C stands for:", a: "Business to Consumer", opts: ["Bank to Customer", "Business to Consumer", "Buyer to Carrier", "Brand to City"] }],
+          medium: [{ q: "Economics: Opportunity cost is the value of the:", a: "Next best alternative forgone", opts: ["Sunk cost", "Next best alternative forgone", "Fixed tax", "Total revenue"] }],
+          hard: [{ q: "Macroeconomics: Central banks fight inflation mainly by:", a: "Tightening interest/money supply", opts: ["Printing unlimited cash", "Tightening interest/money supply", "Banning exports", "Cutting tariffs to zero"] }]
+        }
       },
-      eng_all: {
-        easy: [{ tag: "English", q: "Synonym of 'ABUNDANT':", a: "Plentiful", opts: ["Scarce", "Plentiful", "Tiny", "Rare"] }],
-        medium: [{ tag: "English", q: "By the time we arrived, the train _____.", a: "had left", opts: ["leaves", "had left", "is leaving", "leave"] }],
-        hard: [{ tag: "English", q: "If I _____ you, I would accept it.", a: "were", opts: ["was", "were", "am", "be"] }]
+      mgt_prin: {
+        ncert: {
+          easy: [{ q: "NCERT Biz Studies: Fayol's 'Esprit de Corps' means:", a: "Team spirit & harmony", opts: ["Division of work", "Team spirit & harmony", "Scalar chain", "Centralization"] }],
+          medium: [{ q: "Management: POSDCORB / core functions include Planning, Organizing,", a: "Leading & Controlling", opts: ["Typing & Filing", "Leading & Controlling", "Auditing & Billing", "Selling only"] }],
+          hard: [{ q: "Management: SMART goals are Specific, Measurable, Achievable, Relevant &", a: "Time-bound", opts: ["Transparent", "Time-bound", "Taxable", "Technical"] }]
+        },
+        global: {
+          easy: [{ q: "Management: Span of control refers to subordinates managed by:", a: "One manager", opts: ["One client", "One manager", "One supplier", "One auditor"] }],
+          medium: [{ q: "Strategy: SWOT stands for Strengths, Weaknesses, Opportunities &", a: "Threats", opts: ["Targets", "Threats", "Taxes", "Trends"] }],
+          hard: [{ q: "Organizational Behavior: Maslow's highest hierarchy need is:", a: "Self-actualization", opts: ["Safety", "Belonging", "Self-actualization", "Esteem"] }]
+        }
       },
-      r_all: {
-        easy: [{ tag: "Reasoning", q: "Series: 2, 4, 8, 16, ?", a: "32", opts: ["24", "30", "32", "36"] }],
-        medium: [{ tag: "Reasoning", q: "Angle between clock hands at 3:00 is:", a: "90°", opts: ["60°", "90°", "120°", "180°"] }],
-        hard: [{ tag: "Reasoning", q: "Series: 3, 7, 15, 31, ?", a: "63", opts: ["47", "55", "63", "71"] }]
+      mgt_mkt: {
+        ncert: {
+          easy: [{ q: "NCERT Marketing: 4 Ps of marketing include Product, Price, Place &", a: "Promotion", opts: ["Profit", "Promotion", "People", "Policy"] }],
+          medium: [{ q: "HR Management: Onboarding helps new hires:", a: "Integrate into role & culture", opts: ["Retire early", "Integrate into role & culture", "Audit accounts", "Settle loans"] }],
+          hard: [{ q: "Operations: Just-In-Time (JIT) inventory aims to:", a: "Minimize holding cost & waste", opts: ["Maximize warehouse stock", "Minimize holding cost & waste", "Delay delivery", "Ignore demand"] }]
+        },
+        global: {
+          easy: [{ q: "Marketing: Target market segmentation divides buyers by:", a: "Shared needs or traits", opts: ["Random luck", "Shared needs or traits", "Server IP", "Zip code only"] }],
+          medium: [{ q: "Operations: Bottleneck in a process is the:", a: "Lowest capacity constraint", opts: ["Fastest machine", "Lowest capacity constraint", "Largest office", "Lowest cost item"] }],
+          hard: [{ q: "Supply Chain: Bullwhip effect describes:", a: "Demand distortion upstream", opts: ["Faster shipping", "Demand distortion upstream", "Zero inventory", "Lower tariffs"] }]
+        }
+      },
+      med_clin: {
+        ncert: {
+          easy: [{ q: "NCERT / Medical: Normal human resting heart rate is approx:", a: "72 beats/min", opts: ["30 beats/min", "72 beats/min", "140 beats/min", "180 beats/min"] }],
+          medium: [{ q: "Medical Science: Red blood cells carry oxygen using:", a: "Hemoglobin", opts: ["Insulin", "Hemoglobin", "Melanin", "Keratin"] }],
+          hard: [{ q: "Medical Physiology: Structural & functional unit of kidney is:", a: "Nephron", opts: ["Neuron", "Nephron", "Alveolus", "Sarcomere"] }]
+        },
+        global: {
+          easy: [{ q: "Medical Basics: Largest organ of the human body is the:", a: "Skin", opts: ["Liver", "Skin", "Heart", "Lung"] }],
+          medium: [{ q: "Medical Anatomy: Cranial nerves in humans number:", a: "12 pairs", opts: ["8 pairs", "10 pairs", "12 pairs", "24 pairs"] }],
+          hard: [{ q: "Pathology / Immunology: Antibodies are produced primarily by:", a: "B lymphocytes (plasma cells)", opts: ["Erythrocytes", "B lymphocytes (plasma cells)", "Platelets", "Osteocytes"] }]
+        }
+      },
+      bio_plant: {
+        ncert: {
+          easy: [{ q: "Plants Kingdom (NCERT): Xylem mainly transports:", a: "Water & minerals", opts: ["Sucrose only", "Water & minerals", "Oxygen gas", "Hormones only"] }],
+          medium: [{ q: "Plants Kingdom (NCERT): Stomata regulate gas exchange and:", a: "Transpiration", opts: ["Pollination", "Transpiration", "Fertilization", "Germination"] }],
+          hard: [{ q: "Plants Kingdom (NCERT): First stable product of C₄ cycle is:", a: "Oxaloacetic acid", opts: ["3-PGA", "Oxaloacetic acid", "RuBP", "Maltose"] }]
+        },
+        global: {
+          easy: [{ q: "Plants Kingdom: Chlorophyll absorbs light strongly in:", a: "Blue & red wavelengths", opts: ["Green only", "Blue & red wavelengths", "Infrared only", "X-rays"] }],
+          medium: [{ q: "Botany: Bryophytes are known as amphibians of plant kingdom because:", a: "They need water for fertilization", opts: ["They swim with fins", "They need water for fertilization", "They have no cells", "They live in deserts"] }],
+          hard: [{ q: "Plant Physiology: Auxin promotes apical dominance and:", a: "Cell elongation", opts: ["Leaf fall only", "Cell elongation", "Seed dormancy", "Wilting"] }]
+        }
+      },
+      bio_animal: {
+        ncert: {
+          easy: [{ q: "Animals Kingdom (NCERT): Organisms with backbone are:", a: "Vertebrates", opts: ["Invertebrates", "Vertebrates", "Molluscs", "Cnidarians"] }],
+          medium: [{ q: "Animals Kingdom (NCERT): Amphibians have a:", a: "3-chambered heart", opts: ["2-chambered heart", "3-chambered heart", "4-chambered heart", "1-chambered heart"] }],
+          hard: [{ q: "Animals Kingdom (NCERT): Sponges belong to phylum:", a: "Porifera", opts: ["Arthropoda", "Porifera", "Annelida", "Chordata"] }]
+        },
+        global: {
+          easy: [{ q: "Animals Kingdom: Warm-blooded animals are called:", a: "Endotherms", opts: ["Ectotherms", "Endotherms", "Autotrophs", "Saprophytes"] }],
+          medium: [{ q: "Zoology: Arthropods possess jointed appendages and:", a: "Chitinous exoskeleton", opts: ["Calcium shell", "Chitinous exoskeleton", "No body segments", "Cartilage skeleton"] }],
+          hard: [{ q: "Zoology: Metamerism (true segmentation) is classic in:", a: "Annelida", opts: ["Platyhelminthes", "Annelida", "Porifera", "Cnidaria"] }]
+        }
+      },
+      bio_water: {
+        ncert: {
+          easy: [{ q: "Water Living Kingdom: Fish breathe dissolved oxygen using:", a: "Gills", opts: ["Lungs", "Gills", "Trachea", "Spiracles"] }],
+          medium: [{ q: "Aquatic Biology: Phytoplankton act as primary:", a: "Producers in water", opts: ["Decomposers", "Producers in water", "Apex predators", "Parasites"] }],
+          hard: [{ q: "Aquatic Ecology: Marine fish maintain water balance via:", a: "Osmoregulation", opts: ["Transpiration", "Osmoregulation", "Photosynthesis", "Hibernation"] }]
+        },
+        global: {
+          easy: [{ q: "Water Living Kingdom: Dolphins and whales are aquatic:", a: "Mammals", opts: ["Fish", "Mammals", "Amphibians", "Reptiles"] }],
+          medium: [{ q: "Aquatic Kingdom: Coral reefs are built by:", a: "Cnidarian polyps", opts: ["Mollusc shells", "Cnidarian polyps", "Kelp forests", "Diatoms"] }],
+          hard: [{ q: "Marine Biology: Benthic zone refers to the:", a: "Seafloor / bottom habitat", opts: ["Open surface layer", "Seafloor / bottom habitat", "Estuary mouth", "Cloud layer"] }]
+        }
+      },
+      bio_air: {
+        ncert: {
+          easy: [{ q: "Air Living Kingdom: Birds have hollow (pneumatic) bones to:", a: "Reduce body weight for flight", opts: ["Store water", "Reduce body weight for flight", "Dig roots", "Walk underwater"] }],
+          medium: [{ q: "Aerial Biology: Insects breathe air through tiny tubes called:", a: "Tracheae & spiracles", opts: ["Gills", "Tracheae & spiracles", "Lateral line", "Swim bladder"] }],
+          hard: [{ q: "Aerial Physiology: Birds have air sacs connected to lungs for:", a: "Continuous airflow & high O₂", opts: ["Hibernation", "Continuous airflow & high O₂", "Salt excretion", "Photosynthesis"] }]
+        },
+        global: {
+          easy: [{ q: "Air Living Kingdom: Bats are the only mammals capable of:", a: "Sustained true flight", opts: ["Gliding only", "Sustained true flight", "Gills breathing", "Laying shell-less eggs"] }],
+          medium: [{ q: "Aerial Ecology: Bird feathers provide lift, insulation, and:", a: "Aerodynamic control", opts: ["Photosynthesis", "Aerodynamic control", "Calcification", "Osmosis"] }],
+          hard: [{ q: "Aerobiology: Pollen and fungal spores dispersed by wind are:", a: "Anemophilous / airborne propagules", opts: ["Hydrophilous", "Anemophilous / airborne propagules", "Benthic", "Lithotrophic"] }]
+        }
       }
     };
 
-    function getAdaptiveDifficulty() {
-      const baseOrder = ["easy", "medium", "hard"];
-      let idx = baseOrder.indexOf(selectedDifficulty);
-      if (idx === -1) idx = 0;
-      if (speedStreak >= 3 && idx < 2) idx++;
-      else if (wrongTries >= 2 && idx > 0) idx--;
-      return baseOrder[idx];
+    function buildMathQuestion(topicKey, effDiff) {
+      const m = effDiff === "easy" ? 1 : effDiff === "medium" ? 2 : 3;
+      const prefix = curriculumMode === "ncert" ? "NCERT Math" : "Global Math";
+      if (topicKey === "m_geom") {
+        const b = 3 * m, h = 4 * m;
+        return { tag: `${prefix} • ${effDiff.toUpperCase()}`, html: `Area of right triangle with base ${b} & height ${h} = ?`, answer: (b * h) / 2 };
+      }
+      if (topicKey === "m_calc") {
+        const n = 5 + m;
+        return { tag: `${prefix} • ${effDiff.toUpperCase()}`, html: `Value of <span class="q-highlight"><sup>${n}</sup>C<sub>2</sub></span> = ?`, answer: (n * (n - 1)) / 2 };
+      }
+      const x = 2 + (m % 3), a = 2 * m, b = 3;
+      return { tag: `${prefix} • ${effDiff.toUpperCase()}`, html: `If f(x) = ${a}x + ${b}, find <span class="q-highlight">f(${x})</span>`, answer: a * x + b };
     }
 
-    function buildMathAdaptiveQuestion(topicKey, effDiff) {
-      const mult = effDiff === "easy" ? 1 : effDiff === "medium" ? 2 : 3;
-      if (topicKey === "m_c10") {
-        const a = Math.floor(Math.random() * 6) + 2;
-        const d = Math.floor(Math.random() * 4 * mult) + 2;
-        const n = Math.floor(Math.random() * 4) + 5;
-        return {
-          tag: `NCERT AP • Adaptive (${effDiff.toUpperCase()})`,
-          html: `AP: ${a}, ${a + d}, ${a + 2 * d}, ... Find <span class="q-highlight">${n}<sup>th</sup> term</span>`,
-          answer: a + (n - 1) * d
-        };
-      }
-      if (topicKey === "m_c11") {
-        const n = Math.floor(Math.random() * 4) + 5 + mult;
-        return {
-          tag: `NCERT Combinations • Adaptive (${effDiff.toUpperCase()})`,
-          html: `Find <span class="q-highlight"><sup>${n}</sup>C<sub>2</sub></span>`,
-          answer: (n * (n - 1)) / 2
-        };
-      }
-      if (topicKey === "m_c12") {
-        const a = Math.floor(Math.random() * 4 * mult) + 2;
-        const b = Math.floor(Math.random() * 3) + 1;
-        const c = Math.floor(Math.random() * 3) + 2;
-        const d = Math.floor(Math.random() * 4 * mult) + 3;
-        return {
-          tag: `NCERT Determinants • Adaptive (${effDiff.toUpperCase()})`,
-          html: `Determinant of [[${a}, ${b}], [${c}, ${d}]] = ?`,
-          answer: a * d - b * c
-        };
-      }
-      if (topicKey === "m_comp") {
-        const cp = (Math.floor(Math.random() * 8 * mult) + 5) * 20;
-        const pct = effDiff === "easy" ? 10 : effDiff === "medium" ? 15 : 25;
-        return {
-          tag: `Commercial Quant • Adaptive (${effDiff.toUpperCase()})`,
-          html: `CP = ₹${cp}, Profit = ${pct}%. Find <span class="q-highlight">SP (₹)</span>`,
-          answer: cp + (cp * pct) / 100
-        };
-      }
-      const coeff = Math.floor(Math.random() * 2 * mult) + 2;
-      const b = Math.floor(Math.random() * 5) + 1;
-      const x = Math.floor(Math.random() * 3) + 2;
-      return {
-        tag: `NCERT Polynomials • Adaptive (${effDiff.toUpperCase()})`,
-        html: `P(x) = ${coeff}x<sup>2</sup> + ${b}x − 2. Find <span class="q-highlight">P(${x})</span>`,
-        answer: coeff * x * x + b * x - 2
-      };
-    }
-
-    function generateFourOptions(correctAns, customOptions = null) {
-      if (Array.isArray(customOptions) && customOptions.length === 4) {
-        const arr = [...customOptions];
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        return arr;
-      }
-      const numAns = Number(correctAns);
-      const set = new Set([numAns]);
-      const deltas = [-8, -5, -3, -2, 2, 3, 5, 8, 12];
-      while (set.size < 4) {
-        const cand = numAns + deltas[Math.floor(Math.random() * deltas.length)];
-        if (cand !== numAns && (numAns < 0 || cand > 0)) set.add(cand);
-      }
-      const arr = Array.from(set);
-      for (let i = arr.length - 1; i > 0; i--) {
+    function shuffleFour(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      return arr;
+      return copy;
     }
 
-    let currentOptions = [];
-    let selectedOptionIndex = null;
-    let currentQuestionObj = null;
-    let attemptedQuestionsLog = [];
-
-    function generateQuestion() {
-      const effDiff = getAdaptiveDifficulty();
-      let topic = selectedTopicKey;
-
-      if (topic === "gk_all") topic = ["gk_india", "gk_world"][Math.floor(Math.random() * 2)];
-      else if (topic === "sst_all") topic = ["his_ancient", "his_modern"][Math.floor(Math.random() * 2)];
-      else if (topic === "pol_all") topic = ["pol_const", "pol_gov"][Math.floor(Math.random() * 2)];
-      else if (topic === "prog_all") {
-        const list = ["prog_python", "prog_js", "prog_cpp", "prog_java", "prog_sql", "prog_dsa"];
-        topic = list[Math.floor(Math.random() * list.length)];
+    function makeNumericOptions(ans) {
+      const n = Number(ans);
+      const set = new Set([n]);
+      const d = [-6, -4, -2, 2, 4, 6, 10];
+      while (set.size < 4) {
+        const cand = n + d[Math.floor(Math.random() * d.length)];
+        if (cand !== n && (n < 0 || cand > 0)) set.add(cand);
       }
-
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-      let candidate;
-
-      if (QUESTION_BANK[topic]) {
-        const bucket = QUESTION_BANK[topic][effDiff] || QUESTION_BANK[topic].easy;
-        const item = bucket[Math.floor(Math.random() * bucket.length)];
-        candidate = {
-          tag: `${item.tag} • Auto-${effDiff.toUpperCase()}`,
-          html: item.q,
-          answer: item.a,
-          options: item.opts
-        };
-      } else {
-        candidate = buildMathAdaptiveQuestion(topic, effDiff);
-      }
-
-      currentQuestionObj = candidate;
-      currentAnswer = candidate.answer;
-      document.getElementById("qTopicChip").textContent = candidate.tag;
-      document.getElementById("qWeightBadge").textContent = diffCfg.badge;
-      questionText.innerHTML = candidate.html;
-
-      currentOptions = generateFourOptions(currentAnswer, candidate.options || null);
-      selectedOptionIndex = null;
-      isEvaluatingAnswer = false;
-      questionStartTime = Date.now();
-
-      for (let i = 0; i < 4; i++) {
-        document.getElementById(`optVal${i}`).textContent = currentOptions[i];
-        document.getElementById(`optBtn${i}`).classList.remove("selected");
-      }
-      renderAnswerDisplay();
+      return shuffleFour(Array.from(set));
     }
 
     // =========================================================
     // GAMEPLAY & FRESH NEW SESSION AFTER LOSING LIVES
     // =========================================================
-    let soundEnabled = true;
-    let audioCtx = null;
+    let level = 1, wrongTries = 0, maxWrongTries = 3, freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
+    let usedAdReviveThisRun = false, timeLeft = QUESTION_DURATION_SEC;
+    let timerInterval = null, breatherInterval = null;
+    let isPaused = false, isBreatherPause = false, isEvaluatingAnswer = false;
+    let currentAnswer = 0, currentOptions = [], selectedOptionIndex = null;
+    let currentQuestionObj = null, questionStartTime = 0, speedStreak = 0, maxSpeedStreak = 0;
+    let attemptedQuestionsLog = [], soundEnabled = true, audioCtx = null;
 
     function initAudio() {
       try {
@@ -2980,264 +2415,154 @@
         if (audioCtx.state === "suspended") audioCtx.resume();
       } catch (e) {}
     }
-
     function toggleSound() {
       soundEnabled = !soundEnabled;
       document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊" : "🔇";
     }
-
-    function playTingSound(combo = 0) {
+    function beep(freq, type = "sine") {
       if (!soundEnabled) return;
       initAudio();
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.frequency.setValueAtTime(980 + Math.min(combo * 50, 350), now);
-      gain.gain.setValueAtTime(0.22, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.25);
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.24);
     }
-
-    function playBuzzSound() {
-      if (!soundEnabled) return;
-      initAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(150, now);
-      gain.gain.setValueAtTime(0.22, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.25);
-    }
-
-    function playLevelUpTune() {
-      if (!soundEnabled) return;
-      initAudio();
-      if (!audioCtx) return;
-      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-        const t = audioCtx.currentTime + idx * 0.09;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.22, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(t);
-        osc.stop(t + 0.22);
-      });
-    }
-
-    let level = 1;
-    let wrongTries = 0;
-    let maxWrongTries = 3;
-    let freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
-    let usedAdReviveThisRun = false;
-    let timeLeft = QUESTION_DURATION_SEC;
-    let timerInterval = null;
-    let breatherInterval = null;
-    let vsBotTimer = null;
-    let isPaused = false;
-    let isBreatherPause = false;
-    let isEvaluatingAnswer = false;
-    let currentAnswer = 0;
-    let questionStartTime = 0;
-    let speedStreak = 0;
-    let maxSpeedStreak = 0;
-    let runPointsEarned = 0;
-
-    const introAuthPage = document.getElementById("introAuthPage");
-    const quizHubPage = document.getElementById("quizHubPage");
-    const gameScreen = document.getElementById("gameScreen");
-    const gameOverScreen = document.getElementById("gameOverScreen");
 
     function proceedToQuizHub() {
-      introAuthPage.classList.add("hidden");
-      gameScreen.classList.add("hidden");
-      gameOverScreen.classList.add("hidden");
-      quizHubPage.classList.remove("hidden");
+      document.getElementById("introAuthPage").classList.add("hidden");
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("gameOverScreen").classList.add("hidden");
+      document.getElementById("quizHubPage").classList.remove("hidden");
       renderTopicPills();
-      updateAuthAndHomeUI();
-      updateStartButtonLabel();
+      updateHubAndAuthUI();
     }
 
     function backToIntroPage() {
-      clearInterval(timerInterval);
-      clearInterval(breatherInterval);
-      clearInterval(vsBotTimer);
+      clearInterval(timerInterval); clearInterval(breatherInterval);
       document.getElementById("pauseBtn").classList.add("hidden");
-      quizHubPage.classList.add("hidden");
-      gameScreen.classList.add("hidden");
-      gameOverScreen.classList.add("hidden");
-      introAuthPage.classList.remove("hidden");
-      updateAuthAndHomeUI();
+      document.getElementById("quizHubPage").classList.add("hidden");
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("gameOverScreen").classList.add("hidden");
+      document.getElementById("introAuthPage").classList.remove("hidden");
+      updateHubAndAuthUI();
     }
 
     function goToQuizHub() {
-      clearInterval(timerInterval);
-      clearInterval(breatherInterval);
-      clearInterval(vsBotTimer);
-      isPaused = false;
-      isBreatherPause = false;
+      clearInterval(timerInterval); clearInterval(breatherInterval);
+      isPaused = false; isBreatherPause = false;
       document.getElementById("pauseBtn").classList.add("hidden");
       proceedToQuizHub();
     }
 
-    // Fresh new session after losing lives or starting a run
     function startFreshSession() {
       initAudio();
-      clearInterval(timerInterval);
-      clearInterval(breatherInterval);
-      clearInterval(vsBotTimer);
-
+      clearInterval(timerInterval); clearInterval(breatherInterval);
       attemptedQuestionsLog = [];
-      level = 1;
-      runPointsEarned = 0;
-      wrongTries = 0;
-      maxWrongTries = 3;
+      level = 1; wrongTries = 0; maxWrongTries = 3;
       freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
       usedAdReviveThisRun = false;
       walletState.spinsLeft = Math.max(walletState.spinsLeft || 0, 1);
-      speedStreak = 0;
-      maxSpeedStreak = 0;
+      speedStreak = 0; maxSpeedStreak = 0;
       selectedOptionIndex = null;
-      isPaused = false;
-      isBreatherPause = false;
-      isEvaluatingAnswer = false;
+      isPaused = false; isBreatherPause = false; isEvaluatingAnswer = false;
 
       document.getElementById("pauseBanner").classList.add("hidden");
       document.getElementById("levelBreatherBox").classList.add("hidden");
       document.getElementById("questionCard").classList.remove("hidden");
-      document.getElementById("vsScoreboard").classList.add("hidden");
+      document.getElementById("pauseBtn").textContent = "⏸️";
+      document.getElementById("pauseBtn").classList.remove("hidden");
 
-      const pauseBtn = document.getElementById("pauseBtn");
-      pauseBtn.textContent = "⏸️";
-      pauseBtn.classList.remove("hidden");
-
-      introAuthPage.classList.add("hidden");
-      quizHubPage.classList.add("hidden");
-      gameOverScreen.classList.add("hidden");
-      gameScreen.classList.remove("hidden");
-
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-      document.getElementById("timerRateHint").textContent = `Auto-Adaptive (<35s = +${(0.2 * diffCfg.weight).toFixed(2)} Pts)`;
-      showToast(`🆕 Fresh Session Started: ${getActiveTopicLabel()}`);
+      document.getElementById("introAuthPage").classList.add("hidden");
+      document.getElementById("quizHubPage").classList.add("hidden");
+      document.getElementById("gameOverScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
 
       updateUI();
       generateQuestion();
       startQuestionTimer();
+      refreshLiveLeaderboard("Fresh Session");
     }
 
-    function togglePause() {
-      if (gameScreen.classList.contains("hidden") || isBreatherPause) return;
-      isPaused = !isPaused;
-      document.getElementById("pauseBtn").textContent = isPaused ? "▶️" : "⏸️";
-      document.getElementById("pauseBanner").classList.toggle("hidden", !isPaused);
-      if (!isPaused) questionStartTime = Date.now();
+    function getAdaptiveDiff() {
+      const order = ["easy", "medium", "hard"];
+      let idx = order.indexOf(selectedDifficulty);
+      if (idx < 0) idx = 0;
+      if (speedStreak >= 3 && idx < 2) idx++;
+      else if (wrongTries >= 2 && idx > 0) idx--;
+      return order[idx];
     }
 
-    function startQuestionTimer() {
-      clearInterval(timerInterval);
-      timeLeft = QUESTION_DURATION_SEC;
-      updateTimerUI();
-      timerInterval = setInterval(() => {
-        if (isPaused || isBreatherPause) return;
-        timeLeft--;
-        updateTimerUI();
-        if (timeLeft <= 0) handleTimeOut();
-      }, 1000);
-    }
+    function generateQuestion() {
+      const effDiff = getAdaptiveDiff();
+      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
+      const bankEntry = QUESTION_BANK[selectedTopicKey];
 
-    function updateTimerUI() {
-      document.getElementById("timeText").textContent = `${timeLeft}s`;
-      const pct = (timeLeft / QUESTION_DURATION_SEC) * 100;
-      const bar = document.getElementById("progressBar");
-      bar.style.width = `${pct}%`;
-      if (timeLeft > 40) bar.style.background = "linear-gradient(90deg, #16a34a, #0284c7)";
-      else if (timeLeft >= 20) bar.style.background = "#f59e0b";
-      else bar.style.background = "#dc2626";
-    }
-
-    function handleTimeOut() {
-      logAttemptedQuestion("Time Out", false, "⏰ Time Out");
-      playBuzzSound();
-      speedStreak = 0;
-      wrongTries++;
-      flashCard("wrong-flash");
-      updateUI();
-      if (wrongTries >= maxWrongTries) {
-        triggerGameOver("Time ran out and all lives were exhausted. Fresh session required.");
+      let obj;
+      if (bankEntry) {
+        const modePool = bankEntry[curriculumMode] || bankEntry.global || bankEntry.ncert;
+        const diffPool = modePool[effDiff] || modePool.easy;
+        const pick = diffPool[Math.floor(Math.random() * diffPool.length)];
+        obj = { tag: `${pick.q.split(":")[0]} • ${effDiff.toUpperCase()}`, html: pick.q, answer: pick.a, opts: shuffleFour(pick.opts) };
       } else {
-        showToast(`⏰ Time Up! Ans: ${currentAnswer}`);
-        startQuestionTimer();
-        generateQuestion();
+        const m = buildMathQuestion(selectedTopicKey, effDiff);
+        obj = { tag: m.tag, html: m.html, answer: m.answer, opts: makeNumericOptions(m.answer) };
       }
+
+      currentQuestionObj = obj;
+      currentAnswer = obj.answer;
+      currentOptions = obj.opts;
+      selectedOptionIndex = null;
+      isEvaluatingAnswer = false;
+      questionStartTime = Date.now();
+
+      document.getElementById("qTopicChip").textContent = obj.tag;
+      document.getElementById("qWeightBadge").textContent = diffCfg.badge;
+      document.getElementById("questionText").innerHTML = obj.html;
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`optVal${i}`).textContent = currentOptions[i];
+        document.getElementById(`optBtn${i}`).classList.remove("selected");
+      }
+      renderAnswerBox();
     }
 
-    function selectOption(idx) {
+    function selectOption(i) {
       if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
-      selectedOptionIndex = idx;
-      for (let i = 0; i < 4; i++) {
-        document.getElementById(`optBtn${i}`).classList.toggle("selected", i === idx);
-      }
-      renderAnswerDisplay();
+      selectedOptionIndex = i;
+      for (let k = 0; k < 4; k++) document.getElementById(`optBtn${k}`).classList.toggle("selected", k === i);
+      renderAnswerBox();
     }
 
     function clearSelectedOption() {
       if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
       selectedOptionIndex = null;
-      for (let i = 0; i < 4; i++) {
-        document.getElementById(`optBtn${i}`).classList.remove("selected");
-      }
-      renderAnswerDisplay();
+      for (let k = 0; k < 4; k++) document.getElementById(`optBtn${k}`).classList.remove("selected");
+      renderAnswerBox();
     }
 
-    function renderAnswerDisplay() {
-      const letters = ["A", "B", "C", "D"];
+    function renderAnswerBox() {
       const box = document.getElementById("answerValueBox");
-      const clearBtn = document.getElementById("clearChoiceBtn");
-      const submitBtn = document.getElementById("submitAnsBtn");
-
+      const clr = document.getElementById("clearChoiceBtn");
+      const sub = document.getElementById("submitAnsBtn");
       if (selectedOptionIndex === null) {
-        box.textContent = freeSkipsRemaining > 0
-          ? `Blank = Skip (${freeSkipsRemaining} Free Left)`
-          : "⚠️ 0 Skips Left! Blank = -1 Life";
+        box.textContent = freeSkipsRemaining > 0 ? `Blank = Skip (${freeSkipsRemaining} Left)` : "⚠️ 0 Skips! Blank = -1 Life";
         box.classList.add("placeholder");
-        clearBtn.classList.add("hidden");
-        submitBtn.textContent = "⏭️ SKIP";
-        submitBtn.classList.add("skip-mode");
+        clr.classList.add("hidden");
+        sub.textContent = "⏭️ SKIP";
+        sub.classList.add("skip-mode");
       } else {
-        box.textContent = `Option ${letters[selectedOptionIndex]}: ${currentOptions[selectedOptionIndex]}`;
+        box.textContent = `Option ${["A", "B", "C", "D"][selectedOptionIndex]}: ${currentOptions[selectedOptionIndex]}`;
         box.classList.remove("placeholder");
-        clearBtn.classList.remove("hidden");
-        submitBtn.textContent = "✓ OK";
-        submitBtn.classList.remove("skip-mode");
+        clr.classList.remove("hidden");
+        sub.textContent = "✓ OK";
+        sub.classList.remove("skip-mode");
       }
-    }
-
-    function logAttemptedQuestion(userAnswerStr, isCorrect, statusStr) {
-      if (!currentQuestionObj) return;
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-      attemptedQuestionsLog.push({
-        qNo: attemptedQuestionsLog.length + 1,
-        tag: currentQuestionObj.tag,
-        weight: `${diffCfg.label} (${diffCfg.weight.toFixed(1)}x)`,
-        question: currentQuestionObj.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
-        userAnswer: userAnswerStr,
-        correctAnswer: String(currentAnswer),
-        isCorrect,
-        status: statusStr
-      });
     }
 
     function submitAnswer() {
@@ -3247,102 +2572,91 @@
       setTimeout(() => {
         if (selectedOptionIndex === null) {
           if (freeSkipsRemaining > 0) {
-            logAttemptedQuestion("Skipped (Blank)", false, "⏭️ Skipped");
             freeSkipsRemaining--;
             speedStreak = 0;
             updateUI();
             showToast(`⏭️ Skipped (${freeSkipsRemaining} left)`);
-            startQuestionTimer();
-            generateQuestion();
+            startQuestionTimer(); generateQuestion();
           } else {
-            logAttemptedQuestion("Blank (0 Skips)", false, "❌ Life Lost");
-            playBuzzSound();
-            speedStreak = 0;
             wrongTries++;
-            flashCard("wrong-flash");
+            speedStreak = 0;
+            beep(150, "sawtooth");
             updateUI();
-            if (wrongTries >= maxWrongTries) {
-              triggerGameOver("All lives lost! Start a fresh new session to play again.");
-            } else {
-              startQuestionTimer();
-              generateQuestion();
-            }
+            if (wrongTries >= maxWrongTries) triggerGameOver("All lives lost! Start a fresh new session.");
+            else { startQuestionTimer(); generateQuestion(); }
           }
           return;
         }
 
         const chosen = currentOptions[selectedOptionIndex];
-        const isRight = String(chosen) === String(currentAnswer);
-        logAttemptedQuestion(String(chosen), isRight, isRight ? "✅ Correct" : "❌ Wrong");
+        const ok = String(chosen) === String(currentAnswer);
+        attemptedQuestionsLog.push({
+          qNo: attemptedQuestionsLog.length + 1,
+          tag: currentQuestionObj.tag,
+          question: currentQuestionObj.html.replace(/<[^>]+>/g, " ").trim(),
+          userAnswer: String(chosen),
+          correctAnswer: String(currentAnswer),
+          status: ok ? "✅ Correct" : "❌ Wrong"
+        });
 
-        if (isRight) {
-          const elapsed = (Date.now() - questionStartTime) / 1000;
+        if (ok) {
+          const sec = (Date.now() - questionStartTime) / 1000;
           const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-          let base = SLOW_BASE_POINTS;
-          if (elapsed <= FAST_SOLVE_SEC) {
-            base = FAST_BASE_POINTS;
-            speedStreak++;
-            if (speedStreak > maxSpeedStreak) maxSpeedStreak = speedStreak;
-          } else if (elapsed <= MEDIUM_SOLVE_SEC) {
-            base = MEDIUM_BASE_POINTS;
-            speedStreak = 0;
-          } else {
-            speedStreak = 0;
-          }
+          const base = sec <= 35 ? 0.2 : sec <= 55 ? 0.1 : 0.05;
+          if (sec <= 35) { speedStreak++; maxSpeedStreak = Math.max(maxSpeedStreak, speedStreak); }
+          else speedStreak = 0;
 
           const gain = roundPts(base * diffCfg.weight);
           coins = roundPts(coins + gain);
-          runPointsEarned = roundPts(runPointsEarned + gain);
-          if (runPointsEarned >= 1.0 && level === 1) {
-            level = 2;
-            if (level > bestLevel) {
-              bestLevel = level;
-              localStorage.setItem("mathRushBestLevel", String(bestLevel));
-            }
-            playLevelUpTune();
-            triggerLevelUpBreather("Level 2 Unlocked!");
-            return;
-          }
-          saveWalletAndReferral();
-          playTingSound(speedStreak);
-          flashCard("correct-flash");
-          showToast(`✅ Correct! +${gain.toFixed(2)} Pts`);
+          beep(980, "sine");
+          saveWalletAndRefreshBoard("Question Solved");
           updateUI();
-          startQuestionTimer();
-          generateQuestion();
+          showToast(`✅ +${gain.toFixed(2)} Pts`);
+          startQuestionTimer(); generateQuestion();
         } else {
-          playBuzzSound();
-          speedStreak = 0;
           wrongTries++;
-          flashCard("wrong-flash");
+          speedStreak = 0;
+          beep(150, "sawtooth");
+          saveWalletAndRefreshBoard("Attempt Logged");
           updateUI();
           if (wrongTries >= maxWrongTries) {
-            triggerGameOver("All lives lost! Start a fresh new session to play again.");
+            triggerGameOver(`All lives lost! Ans was: ${currentAnswer}. Start a fresh new session.`);
           } else {
             showToast(`❌ Wrong! Ans: ${currentAnswer}`);
-            startQuestionTimer();
-            generateQuestion();
+            startQuestionTimer(); generateQuestion();
           }
         }
       }, 90);
     }
 
-    function triggerLevelUpBreather(msg) {
-      isBreatherPause = true;
-      isEvaluatingAnswer = false;
-      document.getElementById("breatherTitle").textContent = `🎉 Level ${level} Unlocked!`;
-      document.getElementById("breatherBonusText").textContent = msg;
-      document.getElementById("questionCard").classList.add("hidden");
-      const box = document.getElementById("levelBreatherBox");
-      box.classList.remove("hidden");
-      let sec = LEVEL_UP_PAUSE_SEC;
-      document.getElementById("breatherCountdown").textContent = `${sec}s`;
-      clearInterval(breatherInterval);
-      breatherInterval = setInterval(() => {
-        sec--;
-        if (sec > 0) document.getElementById("breatherCountdown").textContent = `${sec}s`;
-        else finishBreatherEarly();
+    function startQuestionTimer() {
+      clearInterval(timerInterval);
+      timeLeft = QUESTION_DURATION_SEC;
+      updateTimerBar();
+      timerInterval = setInterval(() => {
+        if (isPaused || isBreatherPause) return;
+        timeLeft--;
+        updateTimerBar();
+        if (timeLeft <= 0) {
+          wrongTries++;
+          updateUI();
+          if (wrongTries >= maxWrongTries) triggerGameOver("Time & lives exhausted. Fresh session required.");
+          else { startQuestionTimer(); generateQuestion(); }
+        }
       }, 1000);
+    }
+
+    function updateTimerBar() {
+      document.getElementById("timeText").textContent = `${timeLeft}s`;
+      document.getElementById("progressBar").style.width = `${(timeLeft / QUESTION_DURATION_SEC) * 100}%`;
+    }
+
+    function togglePause() {
+      if (document.getElementById("gameScreen").classList.contains("hidden") || isBreatherPause) return;
+      isPaused = !isPaused;
+      document.getElementById("pauseBtn").textContent = isPaused ? "▶️" : "⏸️";
+      document.getElementById("pauseBanner").classList.toggle("hidden", !isPaused);
+      if (!isPaused) questionStartTime = Date.now();
     }
 
     function finishBreatherEarly() {
@@ -3350,78 +2664,63 @@
       isBreatherPause = false;
       document.getElementById("levelBreatherBox").classList.add("hidden");
       document.getElementById("questionCard").classList.remove("hidden");
-      updateUI();
-      startQuestionTimer();
-      generateQuestion();
+      startQuestionTimer(); generateQuestion();
     }
 
-    function triggerGameOver(reasonMsg) {
-      clearInterval(timerInterval);
-      clearInterval(breatherInterval);
-      clearInterval(vsBotTimer);
-      isEvaluatingAnswer = false;
-      isBreatherPause = false;
+    function triggerGameOver(msg) {
+      clearInterval(timerInterval); clearInterval(breatherInterval);
+      isEvaluatingAnswer = false; isBreatherPause = false;
       document.getElementById("pauseBtn").classList.add("hidden");
-      saveWalletAndReferral();
-
-      document.getElementById("gameOverSubtitle").textContent = reasonMsg;
+      saveWalletAndRefreshBoard("Session Ended");
+      document.getElementById("gameOverSubtitle").textContent = msg;
       document.getElementById("finalLevel").textContent = level;
       document.getElementById("finalCoins").textContent = `${coins.toFixed(2)} Pts`;
       document.getElementById("finalAttemptCount").textContent = attemptedQuestionsLog.length;
       document.getElementById("bestLevel").textContent = bestLevel;
       document.getElementById("maxStreakDisplay").textContent = maxSpeedStreak;
       document.getElementById("watchAdBtn").classList.toggle("hidden", usedAdReviveThisRun);
-
-      gameScreen.classList.add("hidden");
-      gameOverScreen.classList.remove("hidden");
-      updateAuthAndHomeUI();
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("gameOverScreen").classList.remove("hidden");
     }
 
     function redeemPointsForExtraLife() {
       const cost = getEffectiveLifeCost();
       if (coins < cost) {
-        alert(`Need ${cost.toFixed(0)} Points for +1 Extra Life. Current balance: ${coins.toFixed(2)} Pts.`);
+        alert(`Need ${cost.toFixed(0)} Points. Current balance: ${coins.toFixed(2)} Pts.`);
         return;
       }
       coins = roundPts(coins - cost);
       walletState.totalLivesRedeemed = (walletState.totalLivesRedeemed || 0) + 1;
       walletState.lifeDiscountPct = 0;
-      saveWalletAndReferral();
-      grantExtraLifeReward("❤️ Redeemed Points for +1 Extra Life!");
+      saveWalletAndRefreshBoard("Life Redeemed");
+      revivePlayer("❤️ +1 Extra Life Redeemed!");
     }
 
     function triggerRewardedAd() {
       const modal = document.getElementById("rewardAdModal");
-      const cntEl = document.getElementById("adCountdown");
       modal.classList.remove("hidden");
-      let sec = 5;
-      cntEl.textContent = sec;
+      let s = 5;
+      document.getElementById("adCountdown").textContent = s;
       const t = setInterval(() => {
-        sec--;
-        cntEl.textContent = sec;
-        if (sec <= 0) {
+        s--;
+        document.getElementById("adCountdown").textContent = s;
+        if (s <= 0) {
           clearInterval(t);
           modal.classList.add("hidden");
           usedAdReviveThisRun = true;
-          grantExtraLifeReward("❤️ +1 Extra Life from Ad!");
+          revivePlayer("❤️ +1 Extra Life from Ad!");
         }
       }, 1000);
     }
 
-    function grantExtraLifeReward(msg) {
+    function revivePlayer(toast) {
       wrongTries = Math.max(0, maxWrongTries - 1);
-      isPaused = false;
-      isBreatherPause = false;
-      isEvaluatingAnswer = false;
+      isPaused = false; isBreatherPause = false; isEvaluatingAnswer = false;
       document.getElementById("pauseBtn").classList.remove("hidden");
-      document.getElementById("levelBreatherBox").classList.add("hidden");
-      document.getElementById("questionCard").classList.remove("hidden");
-      gameOverScreen.classList.add("hidden");
-      gameScreen.classList.remove("hidden");
-      updateUI();
-      generateQuestion();
-      startQuestionTimer();
-      showToast(msg);
+      document.getElementById("gameOverScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+      updateUI(); generateQuestion(); startQuestionTimer();
+      showToast(toast);
     }
 
     function updateUI() {
@@ -3432,109 +2731,31 @@
       document.getElementById("skipsDisplay").textContent = `${freeSkipsRemaining}/${MAX_FREE_BLANK_SKIPS}`;
       const rem = Math.max(0, maxWrongTries - wrongTries);
       document.getElementById("livesDisplay").textContent = "❤️".repeat(rem) + "🖤".repeat(Math.min(maxWrongTries, wrongTries));
-      const comboBadge = document.getElementById("comboBadge");
-      if (speedStreak >= 2) {
-        comboBadge.textContent = `🔥 ${speedStreak}x`;
-        comboBadge.classList.remove("hidden");
-      } else {
-        comboBadge.classList.add("hidden");
-      }
-      renderAnswerDisplay();
-      updateAuthAndHomeUI();
+      const badge = document.getElementById("comboBadge");
+      if (speedStreak >= 2) { badge.textContent = `🔥 ${speedStreak}x`; badge.classList.remove("hidden"); }
+      else badge.classList.add("hidden");
+      renderAnswerBox();
+      updateHubAndAuthUI();
     }
 
-    function flashCard(cls) {
-      const card = document.getElementById("questionCard");
-      card.classList.remove("correct-flash", "wrong-flash");
-      void card.offsetWidth;
-      card.classList.add(cls);
-    }
-
-    function showToast(msg) {
-      document.getElementById("toastMsg").textContent = msg;
-    }
-
-    // =========================================================
-    // LEADERBOARD, INFO, REFERRALS, FEEDBACK & PRINT SHEET
-    // =========================================================
-    const GLOBAL_MOCK_PLAYERS = [
-      { name: "aarav_iit", country: "🇮🇳", points: 12450.5 },
-      { name: "lucas_berlin", country: "🇩🇪", points: 11210.0 },
-      { name: "priya_neet", country: "🇮🇳", points: 10820.2 },
-      { name: "alex_mit", country: "🇺🇸", points: 9320.8 },
-      { name: "rohan_jee", country: "🇮🇳", points: 8410.0 },
-      { name: "neha_ncert", country: "🇮🇳", points: 6290.4 },
-      { name: "vikram_py", country: "🇮🇳", points: 4450.8 },
-      { name: "ananya_99", country: "🇮🇳", points: 2980.0 },
-      { name: "kabir_cpp", country: "🇮🇳", points: 1640.6 },
-      { name: "sneha_rank1", country: "🇮🇳", points: 820.2 },
-      { name: "dev_quantum", country: "🇮🇳", points: 350.0 },
-      { name: "manish_quiz", country: "🇮🇳", points: 120.4 },
-      { name: "pooja_fast", country: "🇮🇳", points: 65.2 },
-      { name: "tariq_gk", country: "🇮🇳", points: 42.0 },
-      { name: "meera_sst", country: "🇮🇳", points: 30.0 }
-    ];
-
-    function getSortedLeaderboard() {
-      const myLabel = currentUser
-        ? (currentUser.authType === "google" ? currentUser.email : `@${currentUser.username}`)
-        : referralData.myCode;
-      const list = GLOBAL_MOCK_PLAYERS.map((p) => ({ ...p, isMe: false }));
-      list.push({ name: myLabel, country: "🌐", points: coins, isMe: true });
-      list.sort((a, b) => b.points - a.points);
-      return list;
-    }
-
-    function updateLeaderboardRankBadge() {
-      const sorted = getSortedLeaderboard();
-      const idx = sorted.findIndex((x) => x.isMe);
-      const rank = idx >= 0 ? idx + 1 : sorted.length;
-      const total = sorted.length;
-      ["homeRankDisplay", "introRankBadge", "gameGlobalRankDisplay"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = `#${rank}`;
-      });
-      const finalRank = document.getElementById("finalGlobalRank");
-      if (finalRank) finalRank.textContent = `#${rank} of ${total}`;
-      const posText = document.getElementById("myGlobalPosText");
-      if (posText) posText.textContent = `#${rank} / ${total}`;
-    }
+    function showToast(m) { document.getElementById("toastMsg").textContent = m; }
 
     function openLeaderboardModal() {
-      const sorted = getSortedLeaderboard();
-      const listEl = document.getElementById("leaderboardList");
-      listEl.innerHTML = "";
-      sorted.forEach((p, i) => {
-        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
-        const row = document.createElement("div");
-        row.className = `lb-row${p.isMe ? " me" : ""}`;
-        row.innerHTML = `<span class="lb-rank">${medal}</span><span class="lb-name">${p.country} ${p.name}</span><span class="lb-pts">${p.points.toFixed(2)} Pts</span>`;
-        listEl.appendChild(row);
-      });
-      updateLeaderboardRankBadge();
+      refreshLiveLeaderboard("Viewing Leaderboard");
       document.getElementById("leaderboardModal").classList.remove("hidden");
     }
-
-    function closeLeaderboardModal() {
-      document.getElementById("leaderboardModal").classList.add("hidden");
-    }
+    function closeLeaderboardModal() { document.getElementById("leaderboardModal").classList.add("hidden"); }
 
     function openInfoModal(tab = "points") {
       document.getElementById("modalTotalPts").textContent = `${coins.toFixed(2)} Pts`;
       document.getElementById("modalLifeCost").textContent = `${getEffectiveLifeCost().toFixed(0)} Pts`;
-      document.getElementById("modalGiftPts").textContent = `${INITIAL_TOTAL_GIFT.toFixed(2)} Pts`;
+      document.getElementById("modalGiftPts").textContent = `${INITIAL_GIFT_PTS.toFixed(2)} Pts`;
       document.getElementById("modalLivesRedeemed").textContent = `${walletState.totalLivesRedeemed || 0}`;
       document.getElementById("myRefCodeDisplay").textContent = referralData.myCode;
-      document.getElementById("refCountDisplay").textContent = referralData.totalReferrals;
-      document.getElementById("refUserEarnedDisplay").textContent = `${roundPts(referralData.referralPointsEarned).toFixed(2)} Pts`;
       switchInfoTab(tab);
       document.getElementById("infoModal").classList.remove("hidden");
     }
-
-    function closeInfoModal() {
-      document.getElementById("infoModal").classList.add("hidden");
-    }
-
+    function closeInfoModal() { document.getElementById("infoModal").classList.add("hidden"); }
     function switchInfoTab(tab) {
       ["points", "rules", "refer"].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
@@ -3542,114 +2763,60 @@
       });
     }
 
-    function getShareableGameLink() {
-      if (window.location.href.startsWith("http")) {
-        return `${window.location.origin}${window.location.pathname}?ref=${referralData.myCode}`;
-      }
-      return `https://t.me/${TELEGRAM_BOT_USERNAME}/play?startapp=${referralData.myCode}`;
-    }
-
     function copyReferralLink() {
-      const link = getShareableGameLink();
+      const link = `${window.location.origin}${window.location.pathname}?ref=${referralData.myCode}`;
       if (navigator.clipboard) navigator.clipboard.writeText(link);
-      showToast(`📋 Referral link copied (${referralData.myCode})`);
+      showToast(`📋 Copied ${referralData.myCode}`);
     }
 
     function applyFriendReferralCode() {
       const code = document.getElementById("friendRefInput").value.trim().toUpperCase();
-      if (!code || code === referralData.myCode || referralData.referredBy) {
-        alert("Enter a valid friend referral code not already applied.");
-        return;
-      }
+      if (!code || code === referralData.myCode || referralData.referredBy) return;
       referralData.referredBy = code;
-      referralData.referralPointsEarned = roundPts(referralData.referralPointsEarned + 5.0);
       coins = roundPts(coins + 5.0);
-      saveWalletAndReferral();
+      saveWalletAndRefreshBoard("Referral Applied");
       openInfoModal("refer");
-      showToast("🎁 +5.0 Referral Gift Points credited!");
     }
 
     function shareBotOrWebLink() {
-      const link = getShareableGameLink();
-      const msg = `⚡ Join *Math_PUzz* (${getActiveTopicLabel()}) with Referral Code *${referralData.myCode}* for Gift Points: ${link}`;
+      const link = `${window.location.origin}${window.location.pathname}?ref=${referralData.myCode}`;
+      const msg = `⚡ Join Math_PUzz with code ${referralData.myCode}: ${link}`;
       if (tgWebApp && tgWebApp.openTelegramLink) {
         tgWebApp.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(msg)}`);
-      } else {
-        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg);
+        showToast("📋 Invite link copied!");
       }
-    }
-
-    function openFeedbackModal() {
-      document.getElementById("feedbackModal").classList.remove("hidden");
-    }
-
-    function closeFeedbackModal() {
-      document.getElementById("feedbackModal").classList.add("hidden");
-    }
-
-    function submitFeedbackWhatsApp() {
-      const type = document.getElementById("fbType").value;
-      const message = document.getElementById("fbMessage").value.trim();
-      if (!message) {
-        alert("Please enter your message.");
-        return;
-      }
-      const url = `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(`⚡ Math_PUzz (${type}): ${message}`)}`;
-      window.open(url, "_blank");
-      saveFeedbackCloudOnly(true);
-    }
-
-    function saveFeedbackCloudOnly(silent = false) {
-      const type = document.getElementById("fbType").value;
-      const message = document.getElementById("fbMessage").value.trim();
-      if (!message) {
-        if (!silent) alert("Please enter your message.");
-        return;
-      }
-      const logs = JSON.parse(localStorage.getItem("mathRushFeedbackLogs") || "[]");
-      logs.push({ date: new Date().toISOString(), type, message });
-      localStorage.setItem("mathRushFeedbackLogs", JSON.stringify(logs));
-      document.getElementById("fbMessage").value = "";
-      closeFeedbackModal();
-      showToast("✅ Feedback saved!");
     }
 
     function printAttemptedQuestionsReport() {
-      if (attemptedQuestionsLog.length === 0) {
-        alert("No attempted questions in this session yet.");
+      if (!attemptedQuestionsLog.length) {
+        alert("No attempted questions yet.");
         return;
       }
-      const rows = attemptedQuestionsLog.map((item) => `
+      const rows = attemptedQuestionsLog.map((r) => `
         <tr>
-          <td style="padding:7px;border:1px solid #cbd5e1;">${item.qNo}</td>
-          <td style="padding:7px;border:1px solid #cbd5e1;"><b>${item.tag}</b> (${item.weight})<br>${item.question}</td>
-          <td style="padding:7px;border:1px solid #cbd5e1;">${item.userAnswer}</td>
-          <td style="padding:7px;border:1px solid #cbd5e1;">${item.correctAnswer}</td>
-          <td style="padding:7px;border:1px solid #cbd5e1;">${item.status}</td>
-        </tr>
-      `).join("");
-
-      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Math_PUzz Attempt Sheet</title></head><body style="font-family:sans-serif;padding:20px;">
-        <h2>Math_PUzz — Attempted Questions Report</h2>
-        <p><b>Name:</b> ${userProfile.contactName || currentUser.username} | <b>Nationality:</b> ${userProfile.nationality || "N/A"} | <b>Points:</b> ${coins.toFixed(2)}</p>
-        <table style="width:100%;border-collapse:collapse;font-size:13px;">
-          <thead><tr><th style="padding:8px;border:1px solid #cbd5e1;">#</th><th style="padding:8px;border:1px solid #cbd5e1;">Question</th><th style="padding:8px;border:1px solid #cbd5e1;">Your Answer</th><th style="padding:8px;border:1px solid #cbd5e1;">Correct</th><th style="padding:8px;border:1px solid #cbd5e1;">Status</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </body></html>`;
-
+          <td style="padding:6px;border:1px solid #cbd5e1;">${r.qNo}</td>
+          <td style="padding:6px;border:1px solid #cbd5e1;"><b>${r.tag}</b><br>${r.question}</td>
+          <td style="padding:6px;border:1px solid #cbd5e1;">${r.userAnswer}</td>
+          <td style="padding:6px;border:1px solid #cbd5e1;">${r.correctAnswer}</td>
+          <td style="padding:6px;border:1px solid #cbd5e1;">${r.status}</td>
+        </tr>`).join("");
       const win = window.open("", "_blank");
       if (win) {
-        win.document.write(html);
+        win.document.write(`<!DOCTYPE html><html><body style="font-family:sans-serif;padding:18px;"><h2>Math_PUzz Attempt Sheet</h2><table style="width:100%;border-collapse:collapse;">${rows}</table></body></html>`);
         win.document.close();
-        setTimeout(() => win.print(), 300);
+        setTimeout(() => win.print(), 250);
       }
     }
 
+    setInterval(() => {
+      refreshLiveLeaderboard("Auto Sync");
+    }, 10000);
+
     window.addEventListener("load", () => {
-      initAutoTelegramLogin();
+      performAutoTelegramLogin();
       renderTopicPills();
-      updateStartButtonLabel();
       drawSpinWheel();
     });
   </script>
