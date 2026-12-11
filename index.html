@@ -542,6 +542,29 @@
     .diff-tile[data-diff="medium"].selected { border-color: #d97706; background: rgba(245, 158, 11, 0.18); color: var(--accent-amber); }
     .diff-tile[data-diff="hard"].selected { border-color: #dc2626; background: rgba(239, 68, 68, 0.18); color: var(--accent-red); }
 
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .challenge-tile {
+      background: var(--input-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 10px;
+      padding: 7px 4px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .challenge-tile strong { display: block; font-size: 0.72rem; font-weight: 900; color: var(--text-main); }
+    .challenge-tile span { display: block; font-size: 0.59rem; font-weight: 700; color: var(--text-muted); }
+
+    .challenge-tile.selected {
+      border-color: var(--accent-purple);
+      background: rgba(109, 40, 217, 0.15);
+    }
+
     .primary-btn {
       width: 100%;
       padding: 12px;
@@ -664,6 +687,19 @@
       font-weight: 900;
       cursor: pointer;
       margin-bottom: 7px;
+    }
+
+    .challenge-scoreboard {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.14), rgba(2, 132, 199, 0.15));
+      border: 1.5px solid var(--accent-purple);
+      border-radius: 12px;
+      padding: 6px 10px;
+      margin-bottom: 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
     }
 
     .stats-bar {
@@ -902,6 +938,18 @@
       line-height: 1.54;
     }
 
+    .improvement-box {
+      text-align: left;
+      background: var(--accent-blue-bg);
+      border: 1.5px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      line-height: 1.48;
+    }
+
     .ad-banner-slot {
       width: 100%;
       max-width: var(--container-max-w);
@@ -1050,6 +1098,19 @@
       margin-bottom: 9px;
     }
 
+    .friend-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-muted);
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
     .wheel-stage { position: relative; width: 224px; height: 224px; margin: 8px auto 12px; display: flex; justify-content: center; align-items: center; }
     .wheel-pointer { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; z-index: 5; }
     #spinWheelCanvas { width: 216px; height: 216px; border-radius: 50%; border: 4px solid var(--accent-blue); transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
@@ -1127,16 +1188,16 @@
         <p>NCERT & Global Adaptive Syllabus • GK, History, SST, Civics, Political, Literacy, Commerce, Management & Medical Bio-Kingdoms</p>
         <div class="feature-pills">
           <span class="f-pill">🤖 Auto Telegram Login</span>
-          <span class="f-pill">🚫 Zero Question Repeat</span>
-          <span class="f-pill">🎡 Spin Wheel & Life Off</span>
-          <span class="f-pill">🌿💧🕊️ Bio Kingdoms & Medical</span>
+          <span class="f-pill" id="heroJoiningBadge">🎁 50.00 Joining Pts</span>
+          <span class="f-pill">⚔️ 1v1 & Human vs AI</span>
+          <span class="f-pill">🎡 Spin Wheel Points</span>
         </div>
       </div>
 
       <div class="auth-status-card">
         <div class="auth-badge-row">
           <span class="auth-card-title" id="authStatusHeading">🤖 Telegram Auto-Login</span>
-          <span class="gift-pill" id="giftSummaryBadge">🎁 +20.00 Gift Pts</span>
+          <span class="gift-pill" id="giftSummaryBadge">🎁 Joining Pts: 50.00</span>
         </div>
         <div id="authIdentitySummary" style="font-size:0.8rem; font-weight:700; color:var(--text-main); line-height:1.45;">
           Authenticating via Telegram...
@@ -1162,7 +1223,7 @@
     </div>
 
     <!-- =========================================================
-         SUBJECTS, CURRICULUM & DIFFICULTY HUB
+         SUBJECTS, CURRICULUM, CHALLENGE & DIFFICULTY HUB
          ========================================================= -->
     <div id="quizHubPage" class="overlay hidden">
       <div class="user-nav-bar">
@@ -1187,12 +1248,12 @@
 
       <div class="wallet-summary-strip">
         <div onclick="openInfoModal('points')" style="cursor:pointer;">
-          <span>Total Points</span>
-          <b style="color:var(--accent-amber); font-size:0.88rem;" id="homePointsDisplay">20.00 Pts</b>
+          <span>Earned & Total Pts</span>
+          <b style="color:var(--accent-amber); font-size:0.88rem;" id="homePointsDisplay">50.00 Pts</b>
         </div>
-        <div onclick="openSpinWheelModal()" style="cursor:pointer;">
-          <span>Life Price</span>
-          <b style="color:var(--accent-green); font-size:0.88rem;" id="homeLifeCostDisplay">100 Pts</b>
+        <div onclick="openInfoModal('points')" style="cursor:pointer;">
+          <span>Quiz Earned Pts</span>
+          <b style="color:var(--accent-green); font-size:0.88rem;" id="homeEarnedOnlyDisplay">0.00 Pts</b>
         </div>
         <div onclick="openLeaderboardModal()" style="cursor:pointer;">
           <span>Live Rank 🌍</span>
@@ -1256,7 +1317,27 @@
 
       <div class="section-block">
         <div class="section-header-bold">
-          <span>⚡ SECTION 2: DIFFICULTY SECTION</span>
+          <span>⚔️ SECTION 2: QUIZ CHALLENGE MODE</span>
+        </div>
+        <div class="challenge-grid" id="challengeModeGrid">
+          <div class="challenge-tile selected" data-ch="solo" onclick="selectChallengeMode('solo', this)">
+            <strong>🎯 Solo Practice</strong>
+            <span>Self Evaluation</span>
+          </div>
+          <div class="challenge-tile" data-ch="1v1" onclick="selectChallengeMode('1v1', this)">
+            <strong>⚔️ 1 VS 1</strong>
+            <span>Head-to-Head</span>
+          </div>
+          <div class="challenge-tile" data-ch="ai" onclick="selectChallengeMode('ai', this)">
+            <strong>🤖 Human VS AI</strong>
+            <span>Compete & Evaluate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-header-bold">
+          <span>⚡ SECTION 3: DIFFICULTY SECTION</span>
         </div>
         <div class="diff-grid" id="difficultySelectorGrid">
           <div class="diff-tile selected" data-diff="easy" onclick="selectDifficultyLevel('easy', this)">
@@ -1276,16 +1357,16 @@
       </button>
 
       <button class="spin-wheel-btn" onclick="openSpinWheelModal()">
-        🎡 Spin Wheel (Extra Points • Bomb • Life Discount)
+        🎡 Spin Wheel (Win / Lose Points Directly)
       </button>
 
-      <button class="share-highlight-btn" onclick="shareBotOrWebLink()">
-        📲 Share & Earn Referral Gift Points (+5.0 Pts)
+      <button class="share-highlight-btn" onclick="openInfoModal('refer')">
+        👥 Add / Refer / Invite Friends (Telegram @user or Contact)
       </button>
 
       <div class="two-col-grid">
-        <button class="info-nav-btn" onclick="openInfoModal('points')">❤️ Points & Rules</button>
-        <button class="leader-btn" onclick="openLeaderboardModal()">🌍 Live Leaderboard</button>
+        <button class="info-nav-btn" onclick="openInfoModal('points')">💎 Earned Points & Guide</button>
+        <button class="leader-btn" onclick="openLeaderboardModal()">🌍 Challenge Leaderboard</button>
       </div>
     </div>
 
@@ -1293,6 +1374,12 @@
          GAMEPLAY SCREEN
          ========================================================= -->
     <div id="gameScreen" class="hidden">
+      <div id="challengeScoreBar" class="challenge-scoreboard hidden">
+        <span>🧑 YOU: <b id="chMyScore">0.00</b></span>
+        <span id="chRoundInfo">Q1/5</span>
+        <span id="chOppLabel">🤖 AI: <b id="chOppScore">0.00</b></span>
+      </div>
+
       <div class="stats-bar">
         <div class="stat-box">
           <span class="stat-label">Level</span>
@@ -1301,7 +1388,7 @@
         </div>
         <div class="stat-box">
           <span class="stat-label">Points</span>
-          <span class="coins-val" id="coinsDisplay">20.00</span>
+          <span class="coins-val" id="coinsDisplay">50.00</span>
         </div>
         <div class="stat-box" onclick="openLeaderboardModal()">
           <span class="stat-label">Rank</span>
@@ -1360,17 +1447,22 @@
     </div>
 
     <!-- =========================================================
-         QUIZ FINISHED / SESSION ENDED: NEW SESSION OR HOME PAGE
+         QUIZ FINISHED / EVALUATION & IMPROVEMENT FEEDBACK SCREEN
          ========================================================= -->
     <div id="gameOverScreen" class="overlay hidden">
-      <h1 id="resultHeading" style="color: var(--accent-blue);">Quiz Completed!</h1>
+      <h1 id="resultHeading" style="color: var(--accent-blue);">Quiz & Evaluation Complete!</h1>
       <p id="gameOverSubtitle" style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">
-        Start a fresh new session or return to the Home Page.
+        Review your improvement feedback, start a new session, or go to the Home Page.
       </p>
+
+      <div class="improvement-box" id="improvementFeedbackBox">
+        <b>📈 Improvement Feedback:</b> Complete questions to receive personalized topic & speed guidance.
+      </div>
+
       <div class="rules-list" style="text-align: center;">
         <div>Live Rank: <b id="finalGlobalRank" style="color:var(--accent-purple);">#16</b> 🌍</div>
         <div>Reached Level: <b id="finalLevel" style="color:var(--accent-blue);">1</b></div>
-        <div>Wallet Points: <b id="finalCoins" style="color:var(--accent-amber);">20.00 Pts</b></div>
+        <div>Total Points: <b id="finalCoins" style="color:var(--accent-amber);">50.00 Pts</b> (Earned This Run: <b id="finalRunEarned" style="color:var(--accent-green);">0.00 Pts</b>)</div>
         <div>Unique Questions Attempted: <b id="finalAttemptCount" style="color:var(--accent-green);">0</b></div>
         <div>Best Level: <b id="bestLevel" style="color:var(--accent-green);">1</b> • Max Streak: <b id="maxStreakDisplay" style="color:#f97316;">0</b> 🔥</div>
       </div>
@@ -1383,16 +1475,12 @@
         🏠 Go to Home Page
       </button>
 
-      <button class="life-points-btn" id="redeemPointsLifeBtn" onclick="redeemPointsForExtraLife()">
-        ❤️ Redeem Points for +1 Extra Life
-      </button>
-
       <button class="reward-btn" id="watchAdBtn" onclick="triggerRewardedAd()">
         🎬 Watch Ad for +1 Extra Life
       </button>
 
       <button class="spin-wheel-btn" onclick="openSpinWheelModal()">
-        🎡 Spin Wheel (Points / Bomb / Life Discount)
+        🎡 Spin Wheel (Points Situation)
       </button>
 
       <button class="print-report-btn" onclick="printAttemptedQuestionsReport()">
@@ -1400,7 +1488,7 @@
       </button>
 
       <button class="icon-btn" style="width:100%; padding:9px;" onclick="goToQuizHub()">
-        📚 Change Subject / Curriculum / Difficulty
+        📚 Change Subject / Challenge / Difficulty
       </button>
     </div>
   </div>
@@ -1436,7 +1524,7 @@
     </div>
   </div>
 
-  <!-- SPIN WHEEL MODAL -->
+  <!-- SPIN WHEEL MODAL (POINTS AFFECTED DIRECTLY BY SITUATION) -->
   <div id="spinWheelModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <div class="modal-header">
@@ -1445,83 +1533,96 @@
       </div>
       <div style="font-size:0.78rem; font-weight:800; color:var(--text-secondary); margin-bottom:6px;">
         Spins Left: <b style="color:var(--accent-purple);" id="spinCountDisplay">2</b> •
-        Life Discount: <b style="color:var(--accent-green);" id="spinDiscountDisplay">0% (100 Pts)</b>
+        Current Points: <b style="color:var(--accent-amber);" id="spinPtsBalanceDisplay">50.00 Pts</b>
       </div>
       <div class="wheel-stage">
         <div class="wheel-pointer">🔻</div>
         <canvas id="spinWheelCanvas" width="216" height="216"></canvas>
       </div>
-      <div id="spinResultBanner" style="min-height:24px; font-size:0.84rem; font-weight:900; color:var(--accent-amber); margin-bottom:10px;">
-        Spin for Extra Points, Life Discount, or watch out for Bomb!
+      <div id="spinResultBanner" style="min-height:26px; font-size:0.84rem; font-weight:900; color:var(--accent-amber); margin-bottom:10px;">
+        Spin to see how the situation affects your Points!
       </div>
       <button type="button" class="spin-wheel-btn" id="spinActionBtn" onclick="triggerSpinWheel()">🎡 SPIN WHEEL</button>
     </div>
   </div>
 
-  <!-- INFO MODAL -->
+  <!-- INFO & FRIEND REFERRAL / INVITE MODAL -->
   <div id="infoModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>ℹ️ Points, Curriculum & Rules</h2>
+        <h2>ℹ️ Points, Challenge & Friends</h2>
         <button class="close-modal" onclick="closeInfoModal()">✕</button>
       </div>
       <div class="auth-tabs">
-        <button type="button" class="tab-btn active" id="infoTabBtn-points" onclick="switchInfoTab('points')">❤️ Points</button>
-        <button type="button" class="tab-btn" id="infoTabBtn-rules" onclick="switchInfoTab('rules')">📜 Rules</button>
-        <button type="button" class="tab-btn" id="infoTabBtn-refer" onclick="switchInfoTab('refer')">🎁 Referral</button>
+        <button type="button" class="tab-btn active" id="infoTabBtn-points" onclick="switchInfoTab('points')">💎 Earned Pts</button>
+        <button type="button" class="tab-btn" id="infoTabBtn-refer" onclick="switchInfoTab('refer')">👥 Add / Invite Friend</button>
+        <button type="button" class="tab-btn" id="infoTabBtn-rules" onclick="switchInfoTab('rules')">📜 Guide</button>
       </div>
+
       <div id="tab-points" class="tab-panel">
         <div class="ref-stats-grid">
-          <div class="ref-stat-card"><span>Points Balance</span><strong style="color:var(--accent-blue);" id="modalTotalPts">20.00 Pts</strong></div>
-          <div class="ref-stat-card"><span>Current Life Cost</span><strong style="color:var(--accent-green);" id="modalLifeCost">100 Pts</strong></div>
-          <div class="ref-stat-card"><span>Gift + Referral Pts</span><strong id="modalGiftPts">20.00 Pts</strong></div>
-          <div class="ref-stat-card"><span>Lives Redeemed</span><strong id="modalLivesRedeemed">0</strong></div>
+          <div class="ref-stat-card"><span>Joining Points</span><strong style="color:var(--accent-purple);" id="modalJoiningPts">50.00 Pts</strong></div>
+          <div class="ref-stat-card"><span>Earned Quiz / Spin Pts</span><strong style="color:var(--accent-green);" id="modalEarnedPts">0.00 Pts</strong></div>
+          <div class="ref-stat-card"><span>Total Points</span><strong style="color:var(--accent-blue);" id="modalTotalPts">50.00 Pts</strong></div>
+          <div class="ref-stat-card"><span>Challenge Attempts</span><strong id="modalChallengeAttempts">0</strong></div>
         </div>
         <div class="ref-split-info">
-          • <b>Gift & Referral Points:</b> Starts with +15 Welcome Gift Pts + +5 Referral Gift Pts = 20.00 Pts.<br>
-          • <b>Zero Repetition:</b> Questions are tracked so no question repeats during a session.<br>
-          • <b>After Quiz Ends:</b> Start a new session or go to the Home Page anytime.
+          • <b>Joining Points:</b> New users start with <b>50.00 Joining Points</b> visible right away.<br>
+          • <b>Earned Points:</b> Every correct quiz answer, challenge win, referral, and spin wheel situation directly updates your earned & total points.<br>
+          • <b>Evaluation Feedback:</b> After a session, you get actionable feedback on which subject or speed area to improve.
         </div>
-        <button type="button" class="life-points-btn" onclick="redeemPointsForExtraLife()">❤️ Redeem Points for +1 Extra Life</button>
       </div>
-      <div id="tab-rules" class="tab-panel hidden">
-        <h3>NCERT & Global Adaptive System</h3>
-        <ul>
-          <li><b>School vs Universal:</b> School mode prioritizes NCERT books; Universal mode adapts automatically using a global curriculum database across every subject.</li>
-          <li><b>Expanded Domains:</b> GK, History & SST, Civics & Political Science, Literacy, Commerce, Management, and Medical + Plants, Animals, Water Living & Air Living kingdoms.</li>
-          <li><b>No Question Repetition:</b> Every question shown in a session is marked used until all available questions in the pool are covered.</li>
-        </ul>
-      </div>
+
       <div id="tab-refer" class="tab-panel hidden">
-        <h3>Your Referral Code</h3>
+        <h3>Refer or Invite Friends (Telegram @user or Contact)</h3>
         <div class="ref-code-box">
           <span class="ref-code-text" id="myRefCodeDisplay">MPZ-1000</span>
-          <button type="button" class="copy-btn" onclick="copyReferralLink()">📋 Copy</button>
+          <button type="button" class="copy-btn" onclick="copyReferralLink()">📋 Copy Code</button>
         </div>
+
+        <div class="form-group">
+          <label>Add Friend by Telegram @username or Contact (Phone / Email)</label>
+          <div class="inline-input-row">
+            <input type="text" id="friendTargetInput" class="form-control" placeholder="@username or +91 9876543210" />
+            <button type="button" class="copy-btn" onclick="addAndInviteFriend()">+ Add & Invite</button>
+          </div>
+        </div>
+
+        <div id="addedFriendsList" style="margin-bottom:8px;"></div>
+
         <div class="form-group" id="applyRefSection">
-          <label>Apply Friend's Code (+5.0 Pts)</label>
+          <label>Apply Friend's Referral Code (+5.0 Earned Pts)</label>
           <div class="inline-input-row">
             <input type="text" id="friendRefInput" class="form-control" placeholder="MPZ-4821" style="text-transform:uppercase;" />
             <button type="button" class="copy-btn" onclick="applyFriendReferralCode()">Apply</button>
           </div>
         </div>
       </div>
+
+      <div id="tab-rules" class="tab-panel hidden">
+        <h3>Modes, Auto-Adaptive & Zero Repetition</h3>
+        <ul>
+          <li><b>Solo, 1 VS 1 & Human VS AI:</b> Compete against AI or 1v1 and review your improvement feedback after the session.</li>
+          <li><b>Auto-Adaptive NCERT & Global DB:</b> Adapts difficulty automatically based on your streak and accuracy with zero question repetition per session.</li>
+        </ul>
+      </div>
     </div>
   </div>
 
-  <!-- AUTO-UPDATING LEADERBOARD MODAL -->
+  <!-- CHALLENGE & SCOREBOARD LEADERBOARD MODAL (POINTS ONLY, NO LIFE COLUMN) -->
   <div id="leaderboardModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>🌍 Live Auto-Updating Leaderboard</h2>
+        <h2>🌍 Challenge & Points Leaderboard</h2>
         <button class="close-modal" onclick="closeLeaderboardModal()">✕</button>
       </div>
       <div class="my-global-pos-banner">
         <span>👤 Your Rank:</span>
         <span style="color:var(--accent-green); font-size:0.9rem;" id="myGlobalPosText">#16 / 16</span>
       </div>
-      <div style="font-size:0.7rem; font-weight:700; color:var(--accent-blue); margin-bottom:6px;" id="lbSyncStatus">
-        🔄 Auto-updating on Login & Test Attempts
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.7rem; font-weight:800; color:var(--accent-blue); margin-bottom:6px;">
+        <span id="lbSyncStatus">🔄 Auto-updating</span>
+        <span id="lbAttemptFilterBadge">Challenges: 0</span>
       </div>
       <div class="lb-list" id="leaderboardList"></div>
       <button type="button" class="primary-btn" onclick="closeLeaderboardModal(); proceedToQuizHub(); startFreshSession();">
@@ -1635,13 +1736,12 @@
     setInterfaceLayout(currentLayoutMode);
 
     // =========================================================
-    // CONSTANTS & GIFT POINTS
+    // CONSTANTS & 50.00 NEW USER JOINING POINTS
     // =========================================================
     const QUESTION_DURATION_SEC = 75;
     const LEVEL_UP_PAUSE_SEC = 90;
     const MAX_FREE_BLANK_SKIPS = 5;
-    const BASE_LIFE_POINTS = 100.0;
-    const INITIAL_GIFT_PTS = 20.0;
+    const NEW_USER_JOINING_POINTS = 50.0;
 
     const DIFFICULTY_CONFIG = {
       easy: { label: "🟢 Easy", weight: 1.0, badge: "🟢 Easy • 1.0x" },
@@ -1682,54 +1782,72 @@
     })();
 
     // =========================================================
-    // AUTO TELEGRAM LOGIN + GOOGLE EMAIL FALLBACK + LIVE LEADERBOARD
+    // AUTO TELEGRAM LOGIN + GOOGLE EMAIL FALLBACK + POINTS STATE
     // =========================================================
-    let currentUser = JSON.parse(localStorage.getItem("mathPuzzAutoUserV2") || "null");
-    let userProfile = JSON.parse(localStorage.getItem("mathPuzzProfileV2") || "null") || {
+    let currentUser = JSON.parse(localStorage.getItem("mathPuzzAutoUserV3") || "null");
+    let userProfile = JSON.parse(localStorage.getItem("mathPuzzProfileV3") || "null") || {
       contactName: "", contactPhone: "", email: "", nationality: ""
     };
-    let referralData = JSON.parse(localStorage.getItem("mathPuzzRefV2") || "null") || {
+    let referralData = JSON.parse(localStorage.getItem("mathPuzzRefV3") || "null") || {
       myCode: `MPZ-${Math.floor(1000 + Math.random() * 9000)}`,
-      referredBy: "", totalReferrals: 1, referralPointsEarned: 5.0
+      referredBy: "",
+      invitedFriends: []
     };
-    let walletState = JSON.parse(localStorage.getItem("mathPuzzWalletV2") || "null") || {
-      totalPoints: INITIAL_GIFT_PTS, totalLivesRedeemed: 0, lifeDiscountPct: 0, spinsLeft: 2
+    let walletState = JSON.parse(localStorage.getItem("mathPuzzWalletV3") || "null") || {
+      joiningPoints: NEW_USER_JOINING_POINTS,
+      earnedPoints: 0.0,
+      spinsLeft: 3,
+      challengeAttempts: 0
     };
-    let coins = roundPts(walletState.totalPoints);
-    let bestLevel = parseInt(localStorage.getItem("mathPuzzBestLvlV2") || "1", 10);
-    let curriculumMode = localStorage.getItem("mathPuzzCurrModeV2") || "ncert";
+    let bestLevel = parseInt(localStorage.getItem("mathPuzzBestLvlV3") || "1", 10);
+    let curriculumMode = localStorage.getItem("mathPuzzCurrModeV3") || "ncert";
+    let challengeMode = localStorage.getItem("mathPuzzChallengeModeV3") || "solo";
+
+    function getTotalPoints() {
+      return roundPts((Number(walletState.joiningPoints) || 0) + (Number(walletState.earnedPoints) || 0));
+    }
+
+    function addEarnedPoints(delta) {
+      walletState.earnedPoints = roundPts(Math.max(0, (Number(walletState.earnedPoints) || 0) + Number(delta)));
+      saveWalletAndRefreshBoard("Points Updated");
+    }
 
     const LIVE_BOARD_PLAYERS = [
-      { name: "aarav_iit (TG)", country: "🇮🇳", points: 12450.5 },
-      { name: "claire_paris (Gmail)", country: "🇫🇷", points: 11210.0 },
-      { name: "priya_med (TG)", country: "🇮🇳", points: 10820.2 },
-      { name: "david_nyc (Gmail)", country: "🇺🇸", points: 9320.8 },
-      { name: "rohan_biz (TG)", country: "🇮🇳", points: 8410.0 },
-      { name: "neha_ncert (TG)", country: "🇮🇳", points: 6290.4 },
-      { name: "vikram_mgmt (TG)", country: "🇮🇳", points: 4450.8 },
-      { name: "ananya_eco (TG)", country: "🇮🇳", points: 2980.0 },
-      { name: "kabir_lit (TG)", country: "🇮🇳", points: 1640.6 },
-      { name: "sneha_bio (TG)", country: "🇮🇳", points: 820.2 },
-      { name: "dev_aqua (TG)", country: "🇮🇳", points: 350.0 },
-      { name: "manish_gk (TG)", country: "🇮🇳", points: 120.4 },
-      { name: "pooja_sst (TG)", country: "🇮🇳", points: 65.2 },
-      { name: "tariq_pol (TG)", country: "🇮🇳", points: 42.0 },
-      { name: "meera_med (TG)", country: "🇮🇳", points: 30.0 }
+      { name: "aarav_iit (TG)", country: "🇮🇳", points: 12450.5, challenges: 48 },
+      { name: "claire_paris (Gmail)", country: "🇫🇷", points: 11210.0, challenges: 41 },
+      { name: "priya_med (TG)", country: "🇮🇳", points: 10820.2, challenges: 39 },
+      { name: "david_nyc (Gmail)", country: "🇺🇸", points: 9320.8, challenges: 35 },
+      { name: "rohan_biz (TG)", country: "🇮🇳", points: 8410.0, challenges: 31 },
+      { name: "neha_ncert (TG)", country: "🇮🇳", points: 6290.4, challenges: 26 },
+      { name: "vikram_mgmt (TG)", country: "🇮🇳", points: 4450.8, challenges: 22 },
+      { name: "ananya_eco (TG)", country: "🇮🇳", points: 2980.0, challenges: 18 },
+      { name: "kabir_lit (TG)", country: "🇮🇳", points: 1640.6, challenges: 14 },
+      { name: "sneha_bio (TG)", country: "🇮🇳", points: 820.2, challenges: 11 },
+      { name: "dev_aqua (TG)", country: "🇮🇳", points: 350.0, challenges: 8 },
+      { name: "manish_gk (TG)", country: "🇮🇳", points: 120.4, challenges: 5 },
+      { name: "pooja_sst (TG)", country: "🇮🇳", points: 82.0, challenges: 4 },
+      { name: "tariq_pol (TG)", country: "🇮🇳", points: 64.0, challenges: 2 },
+      { name: "meera_med (TG)", country: "🇮🇳", points: 55.0, challenges: 1 }
     ];
 
     function refreshLiveLeaderboard(reasonText = "") {
       const myLabel = currentUser
         ? (currentUser.authType === "google" ? `${currentUser.email} (Gmail)` : `@${currentUser.username} (TG)`)
         : referralData.myCode;
+      const totalPts = getTotalPoints();
+      const myChCount = Number(walletState.challengeAttempts) || 0;
 
       const combined = LIVE_BOARD_PLAYERS.map((p) => ({ ...p, isMe: false }));
       combined.push({
         name: myLabel,
         country: userProfile.nationality ? "🌐" : "🇮🇳",
-        points: coins,
+        points: totalPts,
+        challenges: myChCount,
         isMe: true
       });
-      combined.sort((a, b) => b.points - a.points);
+
+      // Rank primarily by challenge attempts & points so leaderboard reflects challenge activity + score
+      combined.sort((a, b) => (b.challenges - a.challenges) || (b.points - a.points));
 
       const idx = combined.findIndex((x) => x.isMe);
       const rank = idx >= 0 ? idx + 1 : combined.length;
@@ -1744,10 +1862,13 @@
       const posEl = document.getElementById("myGlobalPosText");
       if (posEl) posEl.textContent = `#${rank} / ${total}`;
 
+      const chBadge = document.getElementById("lbAttemptFilterBadge");
+      if (chBadge) chBadge.textContent = `Your Challenges: ${myChCount}`;
+
       const syncStatus = document.getElementById("lbSyncStatus");
       if (syncStatus) {
         const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        syncStatus.textContent = `🔄 Live Updated (${ts})${reasonText ? " • " + reasonText : ""}`;
+        syncStatus.textContent = `🔄 Live (${ts})${reasonText ? " • " + reasonText : ""}`;
       }
 
       const listEl = document.getElementById("leaderboardList");
@@ -1757,7 +1878,7 @@
           const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
           const row = document.createElement("div");
           row.className = `lb-row${p.isMe ? " me" : ""}`;
-          row.innerHTML = `<span class="lb-rank">${medal}</span><span class="lb-name">${p.country} ${p.name}</span><span class="lb-pts">${p.points.toFixed(2)} Pts</span>`;
+          row.innerHTML = `<span class="lb-rank">${medal}</span><span class="lb-name">${p.country} ${p.name} <small style="color:var(--text-muted);">(${p.challenges} Ch.)</small></span><span class="lb-pts">${Number(p.points).toFixed(2)} Pts</span>`;
           listEl.appendChild(row);
         });
       }
@@ -1769,7 +1890,7 @@
         : null;
 
       const isNonIndiaTg = tgUser && tgUser.language_code && !["hi", "en-in"].includes(tgUser.language_code.toLowerCase());
-      if (isNonIndiaTg && !localStorage.getItem("mathPuzzCurriculumChosen")) {
+      if (isNonIndiaTg && !localStorage.getItem("mathPuzzCurriculumChosenV3")) {
         curriculumMode = "global";
       }
 
@@ -1794,10 +1915,10 @@
         };
       }
 
-      localStorage.setItem("mathPuzzAutoUserV2", JSON.stringify(currentUser));
-      localStorage.setItem("mathPuzzProfileV2", JSON.stringify(userProfile));
-      localStorage.setItem("mathPuzzRefV2", JSON.stringify(referralData));
-      localStorage.setItem("mathPuzzWalletV2", JSON.stringify(walletState));
+      localStorage.setItem("mathPuzzAutoUserV3", JSON.stringify(currentUser));
+      localStorage.setItem("mathPuzzProfileV3", JSON.stringify(userProfile));
+      localStorage.setItem("mathPuzzRefV3", JSON.stringify(referralData));
+      localStorage.setItem("mathPuzzWalletV3", JSON.stringify(walletState));
 
       updateHubAndAuthUI();
       refreshLiveLeaderboard("Auto Telegram Login");
@@ -1822,23 +1943,18 @@
       userProfile.email = clean;
       if (!userProfile.contactName) userProfile.contactName = clean.split("@")[0];
 
-      localStorage.setItem("mathPuzzAutoUserV2", JSON.stringify(currentUser));
-      localStorage.setItem("mathPuzzProfileV2", JSON.stringify(userProfile));
+      localStorage.setItem("mathPuzzAutoUserV3", JSON.stringify(currentUser));
+      localStorage.setItem("mathPuzzProfileV3", JSON.stringify(userProfile));
       updateHubAndAuthUI();
       refreshLiveLeaderboard("Google Email Login");
       proceedToQuizHub();
     }
 
-    function getEffectiveLifeCost() {
-      const disc = Math.min(75, Math.max(0, Number(walletState.lifeDiscountPct) || 0));
-      return roundPts(BASE_LIFE_POINTS * (1 - disc / 100));
-    }
-
     function saveWalletAndRefreshBoard(reason = "") {
-      coins = roundPts(coins);
-      walletState.totalPoints = coins;
-      localStorage.setItem("mathPuzzWalletV2", JSON.stringify(walletState));
-      localStorage.setItem("mathPuzzRefV2", JSON.stringify(referralData));
+      walletState.joiningPoints = roundPts(walletState.joiningPoints);
+      walletState.earnedPoints = roundPts(walletState.earnedPoints);
+      localStorage.setItem("mathPuzzWalletV3", JSON.stringify(walletState));
+      localStorage.setItem("mathPuzzRefV3", JSON.stringify(referralData));
       updateHubAndAuthUI();
       refreshLiveLeaderboard(reason);
     }
@@ -1846,13 +1962,19 @@
     function updateHubAndAuthUI() {
       const heading = document.getElementById("authStatusHeading");
       const summary = document.getElementById("authIdentitySummary");
+      const joinVal = roundPts(walletState.joiningPoints).toFixed(2);
+      const earnedVal = roundPts(walletState.earnedPoints).toFixed(2);
+      const totalVal = getTotalPoints().toFixed(2);
+
+      document.getElementById("heroJoiningBadge").textContent = `🎁 ${joinVal} Joining Pts`;
+      document.getElementById("giftSummaryBadge").textContent = `🎁 Joining Pts: ${joinVal}`;
 
       if (currentUser && currentUser.authType === "google") {
         if (heading) heading.textContent = "📧 Google Email Login Active";
-        if (summary) summary.innerHTML = `Account: <b>${currentUser.email}</b><br><span style="color:var(--accent-green);">Gift Points (+20.00 Pts) active!</span>`;
+        if (summary) summary.innerHTML = `Account: <b>${currentUser.email}</b><br><span style="color:var(--accent-green);">Joining Points: ${joinVal} Pts • Earned: ${earnedVal} Pts</span>`;
       } else {
         if (heading) heading.textContent = "🤖 Telegram Auto-Login Active";
-        if (summary) summary.innerHTML = `Telegram ID: <b>${currentUser.telegramId}</b> (@${currentUser.username})<br><span style="color:var(--accent-green);">Gift Points (+20.00 Pts) active!</span>`;
+        if (summary) summary.innerHTML = `Telegram ID: <b>${currentUser.telegramId}</b> (@${currentUser.username})<br><span style="color:var(--accent-green);">Joining Points: ${joinVal} Pts • Earned: ${earnedVal} Pts</span>`;
       }
 
       const hubUser = document.getElementById("hubUserDisplay");
@@ -1864,21 +1986,16 @@
         hubRole.textContent = currentUser.authType === "google" ? "Google Login" : `TG ID: ${currentUser.telegramId}`;
       }
 
-      const lifeCost = getEffectiveLifeCost();
       const hp = document.getElementById("homePointsDisplay");
-      const hc = document.getElementById("homeLifeCostDisplay");
-      if (hp) hp.textContent = `${coins.toFixed(2)} Pts`;
-      if (hc) {
-        hc.textContent = walletState.lifeDiscountPct > 0
-          ? `${lifeCost.toFixed(0)} Pts (-${walletState.lifeDiscountPct}%)`
-          : `${lifeCost.toFixed(0)} Pts`;
-      }
-
-      const rBtn = document.getElementById("redeemPointsLifeBtn");
-      if (rBtn) rBtn.textContent = `❤️ Redeem ${lifeCost.toFixed(0)} Pts for +1 Extra Life (Bal: ${coins.toFixed(2)} Pts)`;
+      const he = document.getElementById("homeEarnedOnlyDisplay");
+      if (hp) hp.textContent = `${totalVal} Pts`;
+      if (he) he.textContent = `${earnedVal} Pts`;
 
       document.getElementById("currBtn-ncert").classList.toggle("active", curriculumMode === "ncert");
       document.getElementById("currBtn-global").classList.toggle("active", curriculumMode === "global");
+      document.querySelectorAll("#challengeModeGrid .challenge-tile").forEach((el) => {
+        el.classList.toggle("selected", el.dataset.ch === challengeMode);
+      });
     }
 
     // =========================================================
@@ -1902,10 +2019,10 @@
         return;
       }
       userProfile = { contactName, contactPhone, email, nationality };
-      localStorage.setItem("mathPuzzProfileV2", JSON.stringify(userProfile));
+      localStorage.setItem("mathPuzzProfileV3", JSON.stringify(userProfile));
       if (currentUser) {
         currentUser.email = email;
-        localStorage.setItem("mathPuzzAutoUserV2", JSON.stringify(currentUser));
+        localStorage.setItem("mathPuzzAutoUserV3", JSON.stringify(currentUser));
       }
       closeProfileModal();
       saveWalletAndRefreshBoard("Profile Saved");
@@ -1913,17 +2030,17 @@
     }
 
     // =========================================================
-    // SPIN WHEEL (POINTS, BOMB, LIFE DISCOUNT)
+    // SPIN WHEEL — SITUATION DIRECTLY AFFECTS USER POINTS
     // =========================================================
-    const SPIN_ITEMS = [
-      { label: "+10 Pts", color: "#0284c7", type: "points", val: 10 },
-      { label: "💣 BOMB -2", color: "#dc2626", type: "bomb", val: -2 },
-      { label: "25% Life Off", color: "#16a34a", type: "disc", val: 25 },
-      { label: "+5 Pts", color: "#7c3aed", type: "points", val: 5 },
-      { label: "💣 BOMB -3", color: "#991b1b", type: "bomb", val: -3 },
-      { label: "50% Life Off", color: "#d97706", type: "disc", val: 50 },
-      { label: "+15 Pts", color: "#0d9488", type: "points", val: 15 },
-      { label: "💣 BOMB -2", color: "#b91c1c", type: "bomb", val: -2 }
+    const SPIN_SITUATIONS = [
+      { label: "⚡ Fast Bonus +12", color: "#0284c7", delta: 12, msg: "⚡ Fast Streak Situation! +12.00 Points added!" },
+      { label: "💣 Mine Blast -6", color: "#dc2626", delta: -6, msg: "💣 Mine Blast Situation! -6.00 Points deducted!" },
+      { label: "🏆 Jackpot +20", color: "#16a34a", delta: 20, msg: "🏆 Jackpot Situation! +20.00 Points added!" },
+      { label: "🔥 Combo +8", color: "#7c3aed", delta: 8, msg: "🔥 Combo Boost Situation! +8.00 Points added!" },
+      { label: "💥 Trap -4", color: "#991b1b", delta: -4, msg: "💥 Trap Situation! -4.00 Points deducted!" },
+      { label: "🌟 Lucky +15", color: "#d97706", delta: 15, msg: "🌟 Lucky Situation! +15.00 Points added!" },
+      { label: "🎯 Precision +6", color: "#0d9488", delta: 6, msg: "🎯 Precision Situation! +6.00 Points added!" },
+      { label: "⚠️ Penalty -3", color: "#b91c1c", delta: -3, msg: "⚠️ Penalty Situation! -3.00 Points deducted!" }
     ];
     let wheelDeg = 0;
     let isSpinning = false;
@@ -1933,9 +2050,9 @@
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 4;
-      const step = (2 * Math.PI) / SPIN_ITEMS.length;
+      const step = (2 * Math.PI) / SPIN_SITUATIONS.length;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      SPIN_ITEMS.forEach((s, i) => {
+      SPIN_SITUATIONS.forEach((s, i) => {
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, r, i * step, (i + 1) * step);
@@ -1950,9 +2067,9 @@
         ctx.translate(cx, cy);
         ctx.rotate(i * step + step / 2);
         ctx.fillStyle = "#fff";
-        ctx.font = "bold 10px sans-serif";
+        ctx.font = "bold 9.5px sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(s.label, r - 10, 4);
+        ctx.fillText(s.label, r - 8, 4);
         ctx.restore();
       });
     }
@@ -1966,9 +2083,8 @@
 
     function refreshSpinUI() {
       const left = Number(walletState.spinsLeft) || 0;
-      const disc = Number(walletState.lifeDiscountPct) || 0;
       document.getElementById("spinCountDisplay").textContent = left;
-      document.getElementById("spinDiscountDisplay").textContent = `${disc}% (${getEffectiveLifeCost().toFixed(0)} Pts)`;
+      document.getElementById("spinPtsBalanceDisplay").textContent = `${getTotalPoints().toFixed(2)} Pts`;
       document.getElementById("spinActionBtn").disabled = isSpinning || left <= 0;
     }
 
@@ -1978,28 +2094,25 @@
       walletState.spinsLeft = Math.max(0, (walletState.spinsLeft || 0) - 1);
       refreshSpinUI();
 
-      const idx = Math.floor(Math.random() * SPIN_ITEMS.length);
-      const item = SPIN_ITEMS[idx];
-      const slice = 360 / SPIN_ITEMS.length;
+      const idx = Math.floor(Math.random() * SPIN_SITUATIONS.length);
+      const sit = SPIN_SITUATIONS[idx];
+      const slice = 360 / SPIN_SITUATIONS.length;
       wheelDeg += 360 * 5 + (360 - (idx * slice + slice / 2));
       document.getElementById("spinWheelCanvas").style.transform = `rotate(${wheelDeg}deg)`;
 
       setTimeout(() => {
+        const currentTotal = getTotalPoints();
+        const actualDelta = sit.delta < 0 ? Math.max(-currentTotal, sit.delta) : sit.delta;
+        walletState.earnedPoints = roundPts((Number(walletState.earnedPoints) || 0) + actualDelta);
+        saveWalletAndRefreshBoard("Spin Situation");
+
         const banner = document.getElementById("spinResultBanner");
-        if (item.type === "points") {
-          coins = roundPts(coins + item.val);
-          banner.style.color = "var(--accent-green)";
-          banner.textContent = `🎉 Won +${item.val} Points! Balance: ${coins.toFixed(2)} Pts`;
-        } else if (item.type === "disc") {
-          walletState.lifeDiscountPct = Math.max(walletState.lifeDiscountPct || 0, item.val);
-          banner.style.color = "var(--accent-blue)";
-          banner.textContent = `🏷️ ${item.val}% Life Discount! New Life Cost: ${getEffectiveLifeCost().toFixed(0)} Pts`;
-        } else {
-          coins = roundPts(Math.max(0, coins + item.val));
-          banner.style.color = "var(--accent-red)";
-          banner.textContent = `💣 Bomb hit (${item.val} Pts)! Balance: ${coins.toFixed(2)} Pts`;
-        }
-        saveWalletAndRefreshBoard("Spin Wheel");
+        banner.style.color = actualDelta >= 0 ? "var(--accent-green)" : "var(--accent-red)";
+        banner.textContent = `${sit.msg} (${actualDelta >= 0 ? "+" : ""}${actualDelta.toFixed(2)} Pts) • Total: ${getTotalPoints().toFixed(2)} Pts`;
+
+        if (actualDelta >= 0) beep(980, "sine");
+        else beep(150, "sawtooth");
+
         isSpinning = false;
         refreshSpinUI();
         updateUI();
@@ -2007,7 +2120,7 @@
     }
 
     // =========================================================
-    // SUBJECTS & TOPICS
+    // SUBJECTS, TOPICS & CHALLENGE SELECTION
     // =========================================================
     let selectedCategory = "math";
     let selectedTopicKey = "m_alg";
@@ -2015,10 +2128,17 @@
 
     function setCurriculumMode(mode) {
       curriculumMode = mode;
-      localStorage.setItem("mathPuzzCurrModeV2", mode);
-      localStorage.setItem("mathPuzzCurriculumChosen", "1");
+      localStorage.setItem("mathPuzzCurrModeV3", mode);
+      localStorage.setItem("mathPuzzCurriculumChosenV3", "1");
       updateHubAndAuthUI();
       renderTopicPills();
+    }
+
+    function selectChallengeMode(mode, el) {
+      challengeMode = mode;
+      localStorage.setItem("mathPuzzChallengeModeV3", mode);
+      document.querySelectorAll("#challengeModeGrid .challenge-tile").forEach((x) => x.classList.remove("selected"));
+      if (el) el.classList.add("selected");
     }
 
     const SUBJECT_TOPICS = {
@@ -2129,7 +2249,7 @@
     }
 
     // =========================================================
-    // NON-REPEATING QUESTION BANK & ENGINE
+    // QUESTION BANK & ZERO-REPETITION ENGINE
     // =========================================================
     const QUESTION_BANK = {
       s_phy: {
@@ -2704,7 +2824,6 @@
       }
     };
 
-    // Track seen question signatures so questions never repeat
     let usedQuestionSignatures = new Set();
 
     function buildMathQuestion(topicKey, effDiff) {
@@ -2759,7 +2878,7 @@
     }
 
     // =========================================================
-    // GAMEPLAY & FRESH NEW SESSION / HOME PAGE AFTER QUIZ ENDS
+    // GAMEPLAY, 1v1 / HUMAN VS AI & IMPROVEMENT FEEDBACK
     // =========================================================
     let level = 1, wrongTries = 0, maxWrongTries = 3, freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
     let usedAdReviveThisRun = false, timeLeft = QUESTION_DURATION_SEC;
@@ -2767,6 +2886,9 @@
     let isPaused = false, isBreatherPause = false, isEvaluatingAnswer = false;
     let currentAnswer = 0, currentOptions = [], selectedOptionIndex = null;
     let currentQuestionObj = null, questionStartTime = 0, speedStreak = 0, maxSpeedStreak = 0;
+    let runEarnedPts = 0, correctCountRun = 0, totalAnsweredRun = 0, fastCountRun = 0;
+    let chMyScore = 0, chOppScore = 0, chQuestionIdx = 1;
+    const CHALLENGE_MAX_Q = 5;
     let attemptedQuestionsLog = [], soundEnabled = true, audioCtx = null;
 
     function initAudio() {
@@ -2829,10 +2951,28 @@
       level = 1; wrongTries = 0; maxWrongTries = 3;
       freeSkipsRemaining = MAX_FREE_BLANK_SKIPS;
       usedAdReviveThisRun = false;
-      walletState.spinsLeft = Math.max(walletState.spinsLeft || 0, 1);
+      walletState.spinsLeft = Math.max(walletState.spinsLeft || 0, 2);
       speedStreak = 0; maxSpeedStreak = 0;
+      runEarnedPts = 0; correctCountRun = 0; totalAnsweredRun = 0; fastCountRun = 0;
+      chMyScore = 0; chOppScore = 0; chQuestionIdx = 1;
       selectedOptionIndex = null;
       isPaused = false; isBreatherPause = false; isEvaluatingAnswer = false;
+
+      if (challengeMode !== "solo") {
+        walletState.challengeAttempts = (Number(walletState.challengeAttempts) || 0) + 1;
+      }
+      saveWalletAndRefreshBoard("Session Started");
+
+      const chBar = document.getElementById("challengeScoreBar");
+      if (challengeMode === "solo") {
+        chBar.classList.add("hidden");
+      } else {
+        chBar.classList.remove("hidden");
+        document.getElementById("chMyScore").textContent = "0.00";
+        document.getElementById("chOppScore").textContent = "0.00";
+        document.getElementById("chRoundInfo").textContent = `${challengeMode === "ai" ? "🤖 AI" : "⚔️ 1v1"} • Q1/${CHALLENGE_MAX_Q}`;
+        document.getElementById("chOppLabel").innerHTML = `${challengeMode === "ai" ? "🤖 AI" : "⚔️ Rival"}: <b id="chOppScore">0.00</b>`;
+      }
 
       document.getElementById("pauseBanner").classList.add("hidden");
       document.getElementById("levelBreatherBox").classList.add("hidden");
@@ -2848,7 +2988,6 @@
       updateUI();
       generateQuestion();
       startQuestionTimer();
-      refreshLiveLeaderboard("New Session");
     }
 
     function getAdaptiveDiff() {
@@ -2949,6 +3088,36 @@
       }
     }
 
+    function handleChallengeTurn(userPtsGain) {
+      if (challengeMode === "solo") return false;
+      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
+      const oppRate = challengeMode === "ai" ? 0.16 * diffCfg.weight : 0.14 * diffCfg.weight;
+      const oppScored = Math.random() < (selectedDifficulty === "hard" ? 0.72 : selectedDifficulty === "medium" ? 0.58 : 0.45);
+      if (oppScored) {
+        chOppScore = roundPts(chOppScore + oppRate);
+      }
+      chMyScore = roundPts(chMyScore + userPtsGain);
+      document.getElementById("chMyScore").textContent = chMyScore.toFixed(2);
+      document.getElementById("chOppScore").textContent = chOppScore.toFixed(2);
+
+      if (chQuestionIdx >= CHALLENGE_MAX_Q) {
+        const won = chMyScore >= chOppScore;
+        const bonus = won ? 2.0 : 0.5;
+        walletState.earnedPoints = roundPts((Number(walletState.earnedPoints) || 0) + bonus);
+        runEarnedPts = roundPts(runEarnedPts + bonus);
+        triggerGameOver(
+          won
+            ? `🏆 You won the ${challengeMode.toUpperCase()} challenge (${chMyScore.toFixed(2)} vs ${chOppScore.toFixed(2)})! +${bonus.toFixed(2)} Bonus Pts!`
+            : `⚔️ Rival/AI scored ${chOppScore.toFixed(2)} vs your ${chMyScore.toFixed(2)}. +${bonus.toFixed(2)} participation Pts!`
+        );
+        return true;
+      }
+
+      chQuestionIdx++;
+      document.getElementById("chRoundInfo").textContent = `${challengeMode === "ai" ? "🤖 AI" : "⚔️ 1v1"} • Q${chQuestionIdx}/${CHALLENGE_MAX_Q}`;
+      return false;
+    }
+
     function submitAnswer() {
       if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
       isEvaluatingAnswer = true;
@@ -2960,18 +3129,19 @@
             speedStreak = 0;
             updateUI();
             showToast(`⏭️ Skipped (${freeSkipsRemaining} left)`);
-            startQuestionTimer(); generateQuestion();
+            if (!handleChallengeTurn(0)) { startQuestionTimer(); generateQuestion(); }
           } else {
             wrongTries++;
             speedStreak = 0;
             beep(150, "sawtooth");
             updateUI();
             if (wrongTries >= maxWrongTries) triggerGameOver("Quiz finished! Start a New Session or go to the Home Page.");
-            else { startQuestionTimer(); generateQuestion(); }
+            else if (!handleChallengeTurn(0)) { startQuestionTimer(); generateQuestion(); }
           }
           return;
         }
 
+        totalAnsweredRun++;
         const chosen = currentOptions[selectedOptionIndex];
         const ok = String(chosen) === String(currentAnswer);
         attemptedQuestionsLog.push({
@@ -2984,19 +3154,26 @@
         });
 
         if (ok) {
+          correctCountRun++;
           const sec = (Date.now() - questionStartTime) / 1000;
           const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
           const base = sec <= 35 ? 0.2 : sec <= 55 ? 0.1 : 0.05;
-          if (sec <= 35) { speedStreak++; maxSpeedStreak = Math.max(maxSpeedStreak, speedStreak); }
-          else speedStreak = 0;
+          if (sec <= 35) {
+            fastCountRun++;
+            speedStreak++;
+            maxSpeedStreak = Math.max(maxSpeedStreak, speedStreak);
+          } else {
+            speedStreak = 0;
+          }
 
           const gain = roundPts(base * diffCfg.weight);
-          coins = roundPts(coins + gain);
+          walletState.earnedPoints = roundPts((Number(walletState.earnedPoints) || 0) + gain);
+          runEarnedPts = roundPts(runEarnedPts + gain);
           beep(980, "sine");
           saveWalletAndRefreshBoard("Question Solved");
           updateUI();
           showToast(`✅ +${gain.toFixed(2)} Pts`);
-          startQuestionTimer(); generateQuestion();
+          if (!handleChallengeTurn(gain)) { startQuestionTimer(); generateQuestion(); }
         } else {
           wrongTries++;
           speedStreak = 0;
@@ -3007,7 +3184,7 @@
             triggerGameOver(`Quiz finished! Ans was: ${currentAnswer}. Start a New Session or go to Home Page.`);
           } else {
             showToast(`❌ Wrong! Ans: ${currentAnswer}`);
-            startQuestionTimer(); generateQuestion();
+            if (!handleChallengeTurn(0)) { startQuestionTimer(); generateQuestion(); }
           }
         }
       }, 90);
@@ -3025,7 +3202,7 @@
           wrongTries++;
           updateUI();
           if (wrongTries >= maxWrongTries) triggerGameOver("Quiz finished! Start a New Session or go to Home Page.");
-          else { startQuestionTimer(); generateQuestion(); }
+          else if (!handleChallengeTurn(0)) { startQuestionTimer(); generateQuestion(); }
         }
       }, 1000);
     }
@@ -3051,33 +3228,38 @@
       startQuestionTimer(); generateQuestion();
     }
 
+    function buildImprovementFeedback() {
+      const catLabel = SUBJECT_TOPICS[selectedCategory]?.label || "Selected Subject";
+      if (totalAnsweredRun === 0) {
+        return `<b>📈 Improvement Feedback:</b> Try answering questions in <b>${catLabel}</b> instead of skipping so we can diagnose your accuracy and speed.`;
+      }
+      const acc = Math.round((correctCountRun / totalAnsweredRun) * 100);
+      const speedAdvice = fastCountRun < Math.ceil(correctCountRun / 2)
+        ? `Aim to solve more questions under <b>35 seconds</b> to earn full speed bonus points.`
+        : `Great answering speed! Keep maintaining your quick decision-making.`;
+      const accAdvice = acc < 70
+        ? `Focus on revising core concepts in <b>${catLabel}</b> at <b>Easy / Medium</b> before moving up.`
+        : `Strong accuracy (${acc}%) in <b>${catLabel}</b>! Try challenging <b>Human VS AI</b> or higher difficulty.`;
+      return `<b>📈 Improvement Feedback (${catLabel} • ${acc}% Accuracy):</b> ${accAdvice} ${speedAdvice}`;
+    }
+
     function triggerGameOver(msg) {
       clearInterval(timerInterval); clearInterval(breatherInterval);
       isEvaluatingAnswer = false; isBreatherPause = false;
       document.getElementById("pauseBtn").classList.add("hidden");
       saveWalletAndRefreshBoard("Quiz Ended");
+
+      document.getElementById("improvementFeedbackBox").innerHTML = buildImprovementFeedback();
       document.getElementById("gameOverSubtitle").textContent = msg;
       document.getElementById("finalLevel").textContent = level;
-      document.getElementById("finalCoins").textContent = `${coins.toFixed(2)} Pts`;
+      document.getElementById("finalCoins").textContent = `${getTotalPoints().toFixed(2)} Pts`;
+      document.getElementById("finalRunEarned").textContent = `${runEarnedPts.toFixed(2)} Pts`;
       document.getElementById("finalAttemptCount").textContent = attemptedQuestionsLog.length;
       document.getElementById("bestLevel").textContent = bestLevel;
       document.getElementById("maxStreakDisplay").textContent = maxSpeedStreak;
       document.getElementById("watchAdBtn").classList.toggle("hidden", usedAdReviveThisRun);
       document.getElementById("gameScreen").classList.add("hidden");
       document.getElementById("gameOverScreen").classList.remove("hidden");
-    }
-
-    function redeemPointsForExtraLife() {
-      const cost = getEffectiveLifeCost();
-      if (coins < cost) {
-        alert(`Need ${cost.toFixed(0)} Points. Current balance: ${coins.toFixed(2)} Pts.`);
-        return;
-      }
-      coins = roundPts(coins - cost);
-      walletState.totalLivesRedeemed = (walletState.totalLivesRedeemed || 0) + 1;
-      walletState.lifeDiscountPct = 0;
-      saveWalletAndRefreshBoard("Life Redeemed");
-      revivePlayer("❤️ +1 Extra Life Redeemed!");
     }
 
     function triggerRewardedAd() {
@@ -3111,7 +3293,7 @@
       const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
       document.getElementById("levelDisplay").textContent = level;
       document.getElementById("tierDisplay").textContent = `${diffCfg.label} ${diffCfg.weight}x`;
-      document.getElementById("coinsDisplay").textContent = coins.toFixed(2);
+      document.getElementById("coinsDisplay").textContent = getTotalPoints().toFixed(2);
       document.getElementById("skipsDisplay").textContent = `${freeSkipsRemaining}/${MAX_FREE_BLANK_SKIPS}`;
       const rem = Math.max(0, maxWrongTries - wrongTries);
       document.getElementById("livesDisplay").textContent = "❤️".repeat(rem) + "🖤".repeat(Math.min(maxWrongTries, wrongTries));
@@ -3130,18 +3312,46 @@
     }
     function closeLeaderboardModal() { document.getElementById("leaderboardModal").classList.add("hidden"); }
 
+    function renderAddedFriends() {
+      const box = document.getElementById("addedFriendsList");
+      if (!box) return;
+      const list = referralData.invitedFriends || [];
+      if (!list.length) {
+        box.innerHTML = `<div style="font-size:0.72rem;color:var(--text-muted);">No invited friends added yet.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((f) => `<div class="friend-item"><span>👤 ${f.contact}</span><span style="color:var(--accent-green);">Invited (+5 Pts)</span></div>`).join("");
+    }
+
+    function addAndInviteFriend() {
+      const inp = document.getElementById("friendTargetInput");
+      const val = inp.value.trim();
+      if (!val) {
+        alert("Enter a Telegram @username or contact number/email.");
+        return;
+      }
+      referralData.invitedFriends = referralData.invitedFriends || [];
+      referralData.invitedFriends.push({ contact: val, date: new Date().toISOString() });
+      walletState.earnedPoints = roundPts((Number(walletState.earnedPoints) || 0) + 5.0);
+      inp.value = "";
+      saveWalletAndRefreshBoard("Friend Invited");
+      renderAddedFriends();
+      showToast(`🎉 Invited ${val} (+5.00 Earned Pts)!`);
+    }
+
     function openInfoModal(tab = "points") {
-      document.getElementById("modalTotalPts").textContent = `${coins.toFixed(2)} Pts`;
-      document.getElementById("modalLifeCost").textContent = `${getEffectiveLifeCost().toFixed(0)} Pts`;
-      document.getElementById("modalGiftPts").textContent = `${INITIAL_GIFT_PTS.toFixed(2)} Pts`;
-      document.getElementById("modalLivesRedeemed").textContent = `${walletState.totalLivesRedeemed || 0}`;
+      document.getElementById("modalJoiningPts").textContent = `${roundPts(walletState.joiningPoints).toFixed(2)} Pts`;
+      document.getElementById("modalEarnedPts").textContent = `${roundPts(walletState.earnedPoints).toFixed(2)} Pts`;
+      document.getElementById("modalTotalPts").textContent = `${getTotalPoints().toFixed(2)} Pts`;
+      document.getElementById("modalChallengeAttempts").textContent = `${walletState.challengeAttempts || 0}`;
       document.getElementById("myRefCodeDisplay").textContent = referralData.myCode;
+      renderAddedFriends();
       switchInfoTab(tab);
       document.getElementById("infoModal").classList.remove("hidden");
     }
     function closeInfoModal() { document.getElementById("infoModal").classList.add("hidden"); }
     function switchInfoTab(tab) {
-      ["points", "rules", "refer"].forEach((t) => {
+      ["points", "refer", "rules"].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
         document.getElementById(`infoTabBtn-${t}`).classList.toggle("active", t === tab);
       });
@@ -3157,20 +3367,9 @@
       const code = document.getElementById("friendRefInput").value.trim().toUpperCase();
       if (!code || code === referralData.myCode || referralData.referredBy) return;
       referralData.referredBy = code;
-      coins = roundPts(coins + 5.0);
+      walletState.earnedPoints = roundPts((Number(walletState.earnedPoints) || 0) + 5.0);
       saveWalletAndRefreshBoard("Referral Applied");
       openInfoModal("refer");
-    }
-
-    function shareBotOrWebLink() {
-      const link = `${window.location.origin}${window.location.pathname}?ref=${referralData.myCode}`;
-      const msg = `⚡ Join Math_PUzz with code ${referralData.myCode}: ${link}`;
-      if (tgWebApp && tgWebApp.openTelegramLink) {
-        tgWebApp.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(msg)}`);
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(msg);
-        showToast("📋 Invite link copied!");
-      }
     }
 
     function printAttemptedQuestionsReport() {
@@ -3188,7 +3387,7 @@
         </tr>`).join("");
       const win = window.open("", "_blank");
       if (win) {
-        win.document.write(`<!DOCTYPE html><html><body style="font-family:sans-serif;padding:18px;"><h2>Math_PUzz Attempt Sheet</h2><table style="width:100%;border-collapse:collapse;">${rows}</table></body></html>`);
+        win.document.write(`<!DOCTYPE html><html><body style="font-family:sans-serif;padding:18px;"><h2>Math_PUzz Attempt Sheet</h2><p>${buildImprovementFeedback().replace(/<[^>]+>/g, "")}</p><table style="width:100%;border-collapse:collapse;">${rows}</table></body></html>`);
         win.document.close();
         setTimeout(() => win.print(), 250);
       }
