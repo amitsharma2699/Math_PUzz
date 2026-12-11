@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#eef2ff" id="metaThemeColor" />
-  <title>Math_PUzz — School (NCERT), SSC, RRB NTPC, Banking, UPSC & Govt. Exam Arena</title>
+  <title>Math_PUzz — School (NCERT), UPSC, Banking, SSC, RRB & Govt. Exam Arena</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -385,6 +385,31 @@
       background: var(--accent-blue);
       color: #ffffff;
       border-color: var(--accent-blue);
+    }
+
+    .sub-exam-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .exam-sub-btn {
+      background: var(--input-bg);
+      border: 1.5px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 9px;
+      padding: 6px 3px;
+      font-size: 0.62rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .exam-sub-btn.active {
+      background: var(--accent-purple);
+      color: #ffffff;
+      border-color: var(--accent-purple);
     }
 
     .wallet-summary-strip {
@@ -1166,11 +1191,11 @@
     <div id="introAuthPage" class="overlay">
       <div class="welcome-hero">
         <h1>⚡ Math_PUzz Arena</h1>
-        <p>School (NCERT 9–12), SSC CHSL/MTS/CGL, RRB NTPC, Banking, UPSC & All Govt. Exams</p>
+        <p>School (NCERT 9–12), Banking, UPSC, SSC (CHSL, MTS, CGL), RRB NTPC & All Govt. Exams</p>
         <div class="feature-pills">
           <span class="f-pill" id="tgSyncStatusPill">🤖 Telegram Live Sync</span>
           <span class="f-pill" id="heroJoiningBadge">🎁 50.00 Joining Pts</span>
-          <span class="f-pill">🏛️ SSC • NTPC • Bank • UPSC</span>
+          <span class="f-pill">🏛️ Banking • UPSC • SSC • RRB</span>
           <span class="f-pill">🛡️ Auto Bug-Fix</span>
         </div>
       </div>
@@ -1203,7 +1228,7 @@
       </div>
     </div>
 
-    <!-- MAIN ARENA HUB: SCHOOL, COMPETITIVE (SSC, NTPC, BANKING, UPSC, GOVT), CURRENT AFFAIRS, GLOBAL -->
+    <!-- MAIN ARENA HUB -->
     <div id="quizHubPage" class="overlay hidden">
       <div class="user-nav-bar">
         <div style="text-align:left;">
@@ -1238,6 +1263,7 @@
         </div>
       </div>
 
+      <!-- SCHOOL TAB: COMPLETE NCERT (9–12) -->
       <div class="section-block" id="schoolClassSection">
         <div class="section-header-bold">
           <span>🎓 SCHOOL (COMPLETE NCERT 9–12)</span>
@@ -1251,6 +1277,22 @@
         </div>
       </div>
 
+      <!-- COMPETITIVE TABS: BANKING, UPSC, SSC, RRB, GOVT -->
+      <div class="section-block hidden" id="competitiveExamTabsSection">
+        <div class="section-header-bold">
+          <span>🏛️ COMPETITIVE EXAM TABS (ADAPTIVE)</span>
+          <span style="color:var(--accent-purple); font-size:0.62rem;" id="activeCompExamBadge">BANKING</span>
+        </div>
+        <div class="sub-exam-tabs" id="competitiveExamTabsRow">
+          <button type="button" class="exam-sub-btn active" data-exam="banking" onclick="selectCompetitiveExamTab('banking', this)">🏦 Banking</button>
+          <button type="button" class="exam-sub-btn" data-exam="upsc" onclick="selectCompetitiveExamTab('upsc', this)">⚖️ UPSC</button>
+          <button type="button" class="exam-sub-btn" data-exam="ssc" onclick="selectCompetitiveExamTab('ssc', this)">📋 SSC</button>
+          <button type="button" class="exam-sub-btn" data-exam="rrb" onclick="selectCompetitiveExamTab('rrb', this)">🚂 RRB</button>
+          <button type="button" class="exam-sub-btn" data-exam="govt" onclick="selectCompetitiveExamTab('govt', this)">🏛️ Govt.</button>
+        </div>
+      </div>
+
+      <!-- CURRENT AFFAIRS TAB -->
       <div class="section-block hidden" id="currentAffairsSection">
         <div class="section-header-bold">
           <span>📰 DAILY CURRENT AFFAIRS (DEC 11, 2026)</span>
@@ -1259,6 +1301,7 @@
         <div class="ca-digest-card" id="caDailyDigestText"></div>
       </div>
 
+      <!-- SUBJECTS & TOPICS SECTION -->
       <div class="section-block" id="subjectTopicsBlock">
         <div class="section-header-bold">
           <span>📚 SUBJECTS & AUTO-ADAPTIVE TOPICS</span>
@@ -1513,8 +1556,8 @@
         </div>
         <div class="ref-split-info">
           • <b>Joining Points:</b> New users start with <b>50.00 Joining Points</b>.<br>
-          • <b>Competitive Subjects:</b> Separate auto-adaptive quizzes for Banking, UPSC, SSC (CHSL, MTS, CGL), RRB NTPC, and All Govt. Exams.<br>
-          • <b>Telegram Live Update & Auto Bug-Fix:</b> Automatically tracks Telegram updates and heals runtime issues.
+          • <b>Competitive Tabs:</b> Separate auto-adaptive quizzes for Banking, UPSC, SSC (CHSL, MTS, CGL), RRB (NTPC, MTS) & All Govt. Exams.<br>
+          • <b>Telegram Live Update & Auto Bug-Fix:</b> Automatically reflects Telegram updates and heals runtime errors.
         </div>
       </div>
 
@@ -1545,9 +1588,9 @@
       </div>
 
       <div id="tab-rules" class="tab-panel hidden">
-        <h3>Competitive & NCERT Adaptive Formula</h3>
+        <h3>Adaptive Formula & Exam Tabs</h3>
         <ul>
-          <li><b>Auto-Adaptive Formula:</b> Adjusts difficulty step-up/down dynamically from your speed streak & accuracy across Banking, UPSC, SSC CHSL/MTS/CGL, RRB NTPC & All Govt. Exams.</li>
+          <li><b>Competitive Tabs:</b> Banking, UPSC, SSC (CHSL, MTS, CGL), RRB (NTPC, MTS) & All Govt. Exams each run separate subject quizzes with auto-adaptive difficulty.</li>
           <li><b>Zero Repetition:</b> Questions do not repeat within a session.</li>
         </ul>
       </div>
@@ -1797,27 +1840,28 @@
       resize(); loop();
     })();
 
-    let currentUser = safeParseJSON(SafeStorage.getItem("mathPuzzAutoUserV10"), null);
-    let userProfile = safeParseJSON(SafeStorage.getItem("mathPuzzProfileV10"), {
+    let currentUser = safeParseJSON(SafeStorage.getItem("mathPuzzAutoUserV11"), null);
+    let userProfile = safeParseJSON(SafeStorage.getItem("mathPuzzProfileV11"), {
       contactName: "", contactPhone: "", email: "", nationality: ""
     });
-    let referralData = safeParseJSON(SafeStorage.getItem("mathPuzzRefV10"), {
+    let referralData = safeParseJSON(SafeStorage.getItem("mathPuzzRefV11"), {
       myCode: `MPZ-${Math.floor(1000 + Math.random() * 9000)}`,
       referredBy: "",
       invitedFriends: []
     });
-    let walletState = safeParseJSON(SafeStorage.getItem("mathPuzzWalletV10"), {
+    let walletState = safeParseJSON(SafeStorage.getItem("mathPuzzWalletV11"), {
       joiningPoints: NEW_USER_JOINING_POINTS,
       earnedPoints: 0.0,
       spinsLeft: 3,
       challengeAttempts: 0,
       challengeScoreTotal: 0
     });
-    let bestLevel = parseInt(SafeStorage.getItem("mathPuzzBestLvlV10") || "1", 10) || 1;
-    let activeTrack = SafeStorage.getItem("mathPuzzTrackV10") || "school";
-    let selectedSchoolClass = SafeStorage.getItem("mathPuzzClassV10") || "9";
-    let selectedKnowledgeLevel = SafeStorage.getItem("mathPuzzKnowLvlV10") || "foundational";
-    let challengeMode = SafeStorage.getItem("mathPuzzChallengeModeV10") || "solo";
+    let bestLevel = parseInt(SafeStorage.getItem("mathPuzzBestLvlV11") || "1", 10) || 1;
+    let activeTrack = SafeStorage.getItem("mathPuzzTrackV11") || "school";
+    let selectedCompExamTab = SafeStorage.getItem("mathPuzzCompExamV11") || "banking";
+    let selectedSchoolClass = SafeStorage.getItem("mathPuzzClassV11") || "9";
+    let selectedKnowledgeLevel = SafeStorage.getItem("mathPuzzKnowLvlV11") || "foundational";
+    let challengeMode = SafeStorage.getItem("mathPuzzChallengeModeV11") || "solo";
     let activeLeaderboardTab = "global";
     let realtimeChallengeJitter = 0;
 
@@ -1950,10 +1994,10 @@
         };
       }
 
-      SafeStorage.setItem("mathPuzzAutoUserV10", JSON.stringify(currentUser));
-      SafeStorage.setItem("mathPuzzProfileV10", JSON.stringify(userProfile));
-      SafeStorage.setItem("mathPuzzRefV10", JSON.stringify(referralData));
-      SafeStorage.setItem("mathPuzzWalletV10", JSON.stringify(walletState));
+      SafeStorage.setItem("mathPuzzAutoUserV11", JSON.stringify(currentUser));
+      SafeStorage.setItem("mathPuzzProfileV11", JSON.stringify(userProfile));
+      SafeStorage.setItem("mathPuzzRefV11", JSON.stringify(referralData));
+      SafeStorage.setItem("mathPuzzWalletV11", JSON.stringify(walletState));
 
       updateHubAndAuthUI();
       refreshLeaderboards("Auto Telegram Login");
@@ -1978,8 +2022,8 @@
       userProfile.email = clean;
       if (!userProfile.contactName) userProfile.contactName = clean.split("@")[0];
 
-      SafeStorage.setItem("mathPuzzAutoUserV10", JSON.stringify(currentUser));
-      SafeStorage.setItem("mathPuzzProfileV10", JSON.stringify(userProfile));
+      SafeStorage.setItem("mathPuzzAutoUserV11", JSON.stringify(currentUser));
+      SafeStorage.setItem("mathPuzzProfileV11", JSON.stringify(userProfile));
       updateHubAndAuthUI();
       refreshLeaderboards("Google Email Login");
       proceedToQuizHub();
@@ -1989,8 +2033,8 @@
       autoHealState();
       walletState.joiningPoints = roundPts(walletState.joiningPoints);
       walletState.earnedPoints = roundPts(walletState.earnedPoints);
-      SafeStorage.setItem("mathPuzzWalletV10", JSON.stringify(walletState));
-      SafeStorage.setItem("mathPuzzRefV10", JSON.stringify(referralData));
+      SafeStorage.setItem("mathPuzzWalletV11", JSON.stringify(walletState));
+      SafeStorage.setItem("mathPuzzRefV11", JSON.stringify(referralData));
       updateHubAndAuthUI();
       refreshLeaderboards(reason);
     }
@@ -2031,12 +2075,17 @@
       });
 
       document.getElementById("schoolClassSection").classList.toggle("hidden", activeTrack !== "school");
+      document.getElementById("competitiveExamTabsSection").classList.toggle("hidden", activeTrack !== "competitive");
       document.getElementById("currentAffairsSection").classList.toggle("hidden", activeTrack !== "ca");
       document.getElementById("activeClassLabel").textContent = `Class ${selectedSchoolClass}`;
+      document.getElementById("activeCompExamBadge").textContent = selectedCompExamTab.toUpperCase();
       document.getElementById("knowledgeLevelSelect").value = selectedKnowledgeLevel;
 
       document.querySelectorAll("#classSelectorGrid .class-tile").forEach((el) => {
         el.classList.toggle("selected", el.dataset.cls === selectedSchoolClass);
+      });
+      document.querySelectorAll("#competitiveExamTabsRow .exam-sub-btn").forEach((el) => {
+        el.classList.toggle("active", el.dataset.exam === selectedCompExamTab);
       });
       document.querySelectorAll("#challengeModeGrid .challenge-tile").forEach((el) => {
         el.classList.toggle("selected", el.dataset.ch === challengeMode);
@@ -2044,7 +2093,7 @@
     }
 
     // =========================================================
-    // SUBJECTS & TOPICS FOR SCHOOL (NCERT), COMPETITIVE (SSC, NTPC, BANKING, UPSC, GOVT), CA & GLOBAL
+    // SCHOOL (NCERT 9–12), COMPETITIVE EXAM TABS (BANKING, UPSC, SSC, RRB, GOVT), CA & GLOBAL
     // =========================================================
     const SCHOOL_CLASS_SYLLABUS = {
       "9": {
@@ -2074,9 +2123,7 @@
         },
         grammar: {
           label: "English Grammar", icon: "📖", sub: "Class 9 Complete",
-          topics: [
-            { key: "c9_g_tense", label: "Tenses, Modals & Voice" }
-          ]
+          topics: [{ key: "c9_g_tense", label: "Tenses, Modals & Voice" }]
         }
       },
       "10": {
@@ -2106,9 +2153,7 @@
         },
         grammar: {
           label: "English Grammar", icon: "📖", sub: "Class 10 Complete",
-          topics: [
-            { key: "c10_g_det", label: "Determiners, Concord & Clauses" }
-          ]
+          topics: [{ key: "c10_g_det", label: "Determiners, Concord & Clauses" }]
         }
       },
       "11": {
@@ -2165,42 +2210,37 @@
       }
     };
 
-    // Separate auto-adaptive subject quizzes for UPSC, Banking, SSC (CHSL, MTS, CGL), RRB NTPC & All Govt. Exams
-    const COMPETITIVE_EXAMS_SYLLABUS = {
-      upsc_civils: {
-        label: "UPSC Civil Services", icon: "⚖️", sub: "Polity • Eco • GS",
-        topics: [
-          { key: "upsc_const", label: "Constitution, FR & Parliament" },
-          { key: "upsc_eco_env", label: "Economy, History & Ecology" }
-        ]
+    // Separate subject quizzes per competitive exam tab: Banking, UPSC, SSC (CHSL, MTS, CGL), RRB (NTPC, MTS), Govt.
+    const COMPETITIVE_BY_EXAM_TAB = {
+      banking: {
+        bank_quant: { label: "Quant & DI", icon: "🧮", sub: "Banking Quiz", topics: [{ key: "bank_quant_di", label: "Percentage, Ratio, SI/CI & DI" }] },
+        bank_reason: { label: "Reasoning", icon: "🧠", sub: "Banking Quiz", topics: [{ key: "bank_logic_fin", label: "Syllogism, Seating & Puzzles" }] },
+        bank_aware: { label: "Banking Aware.", icon: "🏦", sub: "RBI & Economy", topics: [{ key: "bank_fin_aware", label: "Monetary Policy & Banking Terms" }] },
+        bank_eng: { label: "Bank English", icon: "📖", sub: "Cloze & Grammar", topics: [{ key: "bank_eng_top", label: "Error Spotting & Comprehension" }] }
       },
-      banking_exams: {
-        label: "Banking Exams", icon: "🏦", sub: "IBPS • SBI • RBI",
-        topics: [
-          { key: "bank_quant_di", label: "Quant, Ratio & Interest" },
-          { key: "bank_logic_fin", label: "Reasoning & Banking Aware." }
-        ]
+      upsc: {
+        upsc_polity: { label: "Polity & Const.", icon: "⚖️", sub: "UPSC Quiz", topics: [{ key: "upsc_const", label: "Constitution, FR, DPSP & Writ" }] },
+        upsc_econ: { label: "Economy", icon: "📈", sub: "UPSC Quiz", topics: [{ key: "upsc_eco_env", label: "Budget, Fiscal Policy & Growth" }] },
+        upsc_his_geo: { label: "History & Geo", icon: "🏛️", sub: "UPSC Quiz", topics: [{ key: "upsc_his_env", label: "Modern History, Geo & Env." }] },
+        upsc_csat: { label: "CSAT Aptitude", icon: "🔢", sub: "UPSC Quiz", topics: [{ key: "upsc_csat_top", label: "Numeracy & Logical Reasoning" }] }
       },
-      ssc_exams: {
-        label: "SSC (CHSL, MTS, CGL)", icon: "📋", sub: "CHSL • MTS • CGL",
-        topics: [
-          { key: "ssc_quant_alg", label: "SSC Quant, Algebra & Trig" },
-          { key: "ssc_eng_gk", label: "SSC Reasoning, English & GK" }
-        ]
+      ssc: {
+        ssc_cgl_quant: { label: "SSC CGL/CHSL Quant", icon: "📐", sub: "CGL • CHSL • MTS", topics: [{ key: "ssc_quant_alg", label: "Algebra, Trig, Ratio & Mensuration" }] },
+        ssc_mts_reason: { label: "SSC Reasoning", icon: "🧩", sub: "CHSL • MTS • CGL", topics: [{ key: "ssc_reason_top", label: "Analogy, Series & Coding" }] },
+        ssc_eng: { label: "SSC English", icon: "✍️", sub: "CGL • CHSL • MTS", topics: [{ key: "ssc_eng_gk", label: "Grammar, Idioms & Vocab" }] },
+        ssc_gk: { label: "SSC General Aware.", icon: "🌐", sub: "CGL • CHSL • MTS", topics: [{ key: "ssc_gk_top", label: "Static GK, Polity & Science" }] }
       },
-      rrb_ntpc: {
-        label: "RRB NTPC", icon: "🚂", sub: "Railway NTPC",
-        topics: [
-          { key: "rrb_math_logic", label: "NTPC Maths & Reasoning" },
-          { key: "rrb_ga_sci", label: "NTPC General Awareness & Sci." }
-        ]
+      rrb: {
+        rrb_ntpc_math: { label: "RRB NTPC Maths", icon: "🚂", sub: "NTPC • MTS", topics: [{ key: "rrb_math_logic", label: "Time-Speed-Work, LCM/HCF & Ratio" }] },
+        rrb_ntpc_logic: { label: "RRB Reasoning", icon: "🔀", sub: "NTPC • MTS", topics: [{ key: "rrb_reason_top", label: "Venn, Series, Syllogism & Coding" }] },
+        rrb_sci: { label: "RRB Gen. Science", icon: "🔬", sub: "NTPC • MTS", topics: [{ key: "rrb_ga_sci", label: "Physics, Chemistry & Biology" }] },
+        rrb_ga: { label: "RRB Gen. Aware.", icon: "🇮🇳", sub: "NTPC • MTS", topics: [{ key: "rrb_ga_top", label: "Indian Polity, History & Geography" }] }
       },
-      all_govt_exams: {
-        label: "All Govt. Exams", icon: "🏛️", sub: "State & Central",
-        topics: [
-          { key: "govt_gs_pol", label: "Govt. GS, Polity & History" },
-          { key: "govt_quant_eng", label: "Govt. Quant, Logic & English" }
-        ]
+      govt: {
+        govt_pol_his: { label: "Polity & History", icon: "🏛️", sub: "All Govt. Exams", topics: [{ key: "govt_gs_pol", label: "Constitution, Acts & Freedom" }] },
+        govt_quant: { label: "Quant & Reasoning", icon: "🧮", sub: "All Govt. Exams", topics: [{ key: "govt_quant_eng", label: "Averages, Percentages & Logic" }] },
+        govt_sci_gk: { label: "GS & General Sci.", icon: "🔬", sub: "All Govt. Exams", topics: [{ key: "govt_sci_top", label: "Everyday Science & GK" }] },
+        govt_eng: { label: "English & Usage", icon: "📖", sub: "All Govt. Exams", topics: [{ key: "govt_eng_top", label: "Tenses, Voice & Vocabulary" }] }
       }
     };
 
@@ -2232,14 +2272,14 @@
 
     function getActiveSubjectsMap() {
       if (activeTrack === "school") return SCHOOL_CLASS_SYLLABUS[selectedSchoolClass] || SCHOOL_CLASS_SYLLABUS["9"];
-      if (activeTrack === "competitive") return COMPETITIVE_EXAMS_SYLLABUS;
+      if (activeTrack === "competitive") return COMPETITIVE_BY_EXAM_TAB[selectedCompExamTab] || COMPETITIVE_BY_EXAM_TAB.banking;
       if (activeTrack === "ca") return CA_SYLLABUS;
       return GLOBAL_DOMAINS_SYLLABUS;
     }
 
     function setActiveTrack(track) {
       activeTrack = track;
-      SafeStorage.setItem("mathPuzzTrackV10", track);
+      SafeStorage.setItem("mathPuzzTrackV11", track);
       const map = getActiveSubjectsMap();
       selectedSubjectKey = Object.keys(map)[0];
       selectedTopicKey = map[selectedSubjectKey].topics[0].key;
@@ -2250,9 +2290,21 @@
       renderSubjectTilesAndTopics();
     }
 
+    function selectCompetitiveExamTab(examKey, el) {
+      selectedCompExamTab = examKey;
+      SafeStorage.setItem("mathPuzzCompExamV11", examKey);
+      document.querySelectorAll("#competitiveExamTabsRow .exam-sub-btn").forEach((x) => x.classList.remove("active"));
+      if (el) el.classList.add("active");
+      const map = COMPETITIVE_BY_EXAM_TAB[examKey] || COMPETITIVE_BY_EXAM_TAB.banking;
+      selectedSubjectKey = Object.keys(map)[0];
+      selectedTopicKey = map[selectedSubjectKey].topics[0].key;
+      updateHubAndAuthUI();
+      renderSubjectTilesAndTopics();
+    }
+
     function selectSchoolClass(cls, el) {
       selectedSchoolClass = cls;
-      SafeStorage.setItem("mathPuzzClassV10", cls);
+      SafeStorage.setItem("mathPuzzClassV11", cls);
       document.querySelectorAll("#classSelectorGrid .class-tile").forEach((x) => x.classList.remove("selected"));
       if (el) el.classList.add("selected");
       const map = getActiveSubjectsMap();
@@ -2264,7 +2316,7 @@
 
     function onKnowledgeLevelChange(val) {
       selectedKnowledgeLevel = val;
-      SafeStorage.setItem("mathPuzzKnowLvlV10", val);
+      SafeStorage.setItem("mathPuzzKnowLvlV11", val);
       if (val === "foundational") selectedDifficulty = "easy";
       else if (val === "intermediate") selectedDifficulty = "medium";
       else selectedDifficulty = "hard";
@@ -2277,7 +2329,7 @@
 
     function selectChallengeMode(mode, el) {
       challengeMode = mode;
-      SafeStorage.setItem("mathPuzzChallengeModeV10", mode);
+      SafeStorage.setItem("mathPuzzChallengeModeV11", mode);
       document.querySelectorAll("#challengeModeGrid .challenge-tile").forEach((x) => x.classList.remove("selected"));
       if (el) el.classList.add("selected");
     }
@@ -2304,7 +2356,7 @@
       tagEl.textContent = activeTrack === "school"
         ? `Class ${selectedSchoolClass} • ${activeSubj.label}`
         : activeTrack === "competitive"
-          ? `Comp. • ${activeSubj.label}`
+          ? `${selectedCompExamTab.toUpperCase()} • ${activeSubj.label}`
           : activeSubj.label;
 
       grid.innerHTML = "";
@@ -2385,17 +2437,35 @@
       c12_c_kin: [{ q: "NCERT Class 12 Chemistry: First-order half-life t₁/₂ is:", a: "0.693 / k", opts: ["1 / k", "0.693 / k", "2.303 / k", "k / 2"] }],
       c12_c_org: [{ q: "NCERT Class 12 Chemistry: Tollens' reagent tests for:", a: "Aldehydes", opts: ["Aldehydes", "Ethers", "Alkanes", "Esters"] }],
 
-      // UPSC, Banking, SSC (CHSL, MTS, CGL), RRB NTPC & All Govt. Exams
+      // Banking
+      bank_quant_di: [{ q: "Banking Quant: 20% of 250 is:", a: "50", opts: ["40", "50", "60", "75"] }],
+      bank_logic_fin: [{ q: "Banking Reasoning: All pens are books and some books are rulers. Thus:", a: "Some books are pens", opts: ["Some books are pens", "All rulers are pens", "No book is pen", "All pens are rulers"] }],
+      bank_fin_aware: [{ q: "Banking Awareness: Repo rate is the rate at which RBI:", a: "Lends to commercial banks", opts: ["Lends to commercial banks", "Accepts retail deposits", "Prints coins", "Issues passports"] }],
+      bank_eng_top: [{ q: "Banking English: Choose the correct preposition: 'He is senior _____ me.'", a: "to", opts: ["than", "to", "from", "with"] }],
+
+      // UPSC
       upsc_const: [{ q: "UPSC Polity: Writ issued to release unlawful detention is:", a: "Habeas Corpus", opts: ["Habeas Corpus", "Mandamus", "Certiorari", "Quo Warranto"] }],
       upsc_eco_env: [{ q: "UPSC Economy: Fiscal deficit measures excess of total expenditure over:", a: "Total non-debt receipts", opts: ["Total non-debt receipts", "Tax revenue only", "Capital imports", "Forex reserves"] }],
-      bank_quant_di: [{ q: "Banking Quant: 20% of 250 is:", a: "50", opts: ["40", "50", "60", "75"] }],
-      bank_logic_fin: [{ q: "Banking Awareness: Repo rate is the rate at which RBI:", a: "Lends to commercial banks", opts: ["Lends to commercial banks", "Accepts retail deposits", "Prints coins", "Issues passports"] }],
+      upsc_his_env: [{ q: "UPSC Env & Geo: Ramsar Convention pertains to conservation of:", a: "Wetlands", opts: ["Wetlands", "Polar ice", "Deserts", "Coral atolls"] }],
+      upsc_csat_top: [{ q: "UPSC CSAT: Average of first 9 natural numbers is:", a: "5", opts: ["4.5", "5", "5.5", "9"] }],
+
+      // SSC (CHSL, MTS, CGL)
       ssc_quant_alg: [{ q: "SSC CGL/CHSL/MTS Quant: If x + 1/x = 4, then x² + 1/x² equals:", a: "14", opts: ["12", "14", "16", "18"] }],
-      ssc_eng_gk: [{ q: "SSC CGL/CHSL/MTS GK: Standard Meridian of India is:", a: "82°30' E longitude", opts: ["82°30' E longitude", "75° E longitude", "90° E longitude", "68° E longitude"] }],
-      rrb_math_logic: [{ q: "RRB NTPC Maths: Train 180m long crosses a pole in 9s. Speed is:", a: "20 m/s (72 km/h)", opts: ["20 m/s (72 km/h)", "15 m/s", "25 m/s", "18 m/s"] }],
-      rrb_ga_sci: [{ q: "RRB NTPC General Science: SI unit of power is:", a: "Watt", opts: ["Joule", "Watt", "Newton", "Pascal"] }],
-      govt_gs_pol: [{ q: "All Govt. Exams GS: Fundamental Rights are enshrined in Part:", a: "Part III", opts: ["Part II", "Part III", "Part IV", "Part V"] }],
-      govt_quant_eng: [{ q: "All Govt. Exams Quant: Average of 12, 18, and 24 is:", a: "18", opts: ["16", "18", "20", "22"] }],
+      ssc_reason_top: [{ q: "SSC CHSL/MTS/CGL Reasoning: Next term in 2, 6, 12, 20, ? is:", a: "30", opts: ["26", "28", "30", "32"] }],
+      ssc_eng_gk: [{ q: "SSC CGL/CHSL/MTS English: Synonym of 'BENEVOLENT' is:", a: "Kind & charitable", opts: ["Kind & charitable", "Cruel", "Selfish", "Harsh"] }],
+      ssc_gk_top: [{ q: "SSC GK: Standard Meridian of India is:", a: "82°30' E longitude", opts: ["82°30' E longitude", "75° E longitude", "90° E longitude", "68° E longitude"] }],
+
+      // RRB (NTPC, MTS)
+      rrb_math_logic: [{ q: "RRB NTPC/MTS Maths: Train 180m long crosses a pole in 9s. Speed is:", a: "20 m/s", opts: ["15 m/s", "20 m/s", "25 m/s", "30 m/s"] }],
+      rrb_reason_top: [{ q: "RRB NTPC/MTS Reasoning: Mirror image of '3:15' on a 12-hour clock is:", a: "8:45", opts: ["8:45", "9:45", "7:45", "8:15"] }],
+      rrb_ga_sci: [{ q: "RRB NTPC/MTS Science: SI unit of power is:", a: "Watt", opts: ["Joule", "Watt", "Newton", "Pascal"] }],
+      rrb_ga_top: [{ q: "RRB NTPC/MTS GA: Indian Railways nationalization year was:", a: "1951", opts: ["1947", "1950", "1951", "1956"] }],
+
+      // All Govt. Exams
+      govt_gs_pol: [{ q: "Govt. Exams GS: Fundamental Rights are in Part:", a: "Part III", opts: ["Part II", "Part III", "Part IV", "Part V"] }],
+      govt_quant_eng: [{ q: "Govt. Exams Quant: Average of 12, 18, and 24 is:", a: "18", opts: ["16", "18", "20", "22"] }],
+      govt_sci_top: [{ q: "Govt. Exams Science: Vitamin C deficiency causes:", a: "Scurvy", opts: ["Rickets", "Scurvy", "Beriberi", "Night blindness"] }],
+      govt_eng_top: [{ q: "Govt. Exams English: Antonym of 'TRANSPARENT' is:", a: "Opaque", opts: ["Clear", "Opaque", "Lucid", "Bright"] }],
 
       // Current Affairs & Global
       ca_sci_eco: [{ q: `Current Affairs (${DAILY_CA_DATE}): Clean grid & digital infrastructure emphasize:`, a: "Scalability & sustainability", opts: ["Higher emissions", "Scalability & sustainability", "Offline isolation", "Paper-only"] }],
@@ -2417,7 +2487,6 @@
       return copy;
     }
 
-    // Auto-adaptive formula: adapts difficulty from speed streak & errors, then generates unique questions
     function getEffectiveAdaptiveDiff() {
       const order = ["easy", "medium", "hard"];
       let idx = order.indexOf(selectedDifficulty);
@@ -2433,7 +2502,9 @@
       const pool = TOPIC_QUESTION_BANK[selectedTopicKey] || TOPIC_QUESTION_BANK.c9_m_num;
       const unseen = pool.filter((item) => !usedQuestionSignatures.has(`${item.q}::${item.a}`));
 
-      const subjLabel = `${activeTrack.toUpperCase()} • ${selectedSubjectKey.toUpperCase()}`;
+      const subjLabel = activeTrack === "competitive"
+        ? `${selectedCompExamTab.toUpperCase()} • ${selectedSubjectKey.toUpperCase()}`
+        : `${activeTrack.toUpperCase()} • ${selectedSubjectKey.toUpperCase()}`;
 
       if (unseen.length > 0) {
         const pick = unseen[Math.floor(Math.random() * unseen.length)];
@@ -2451,7 +2522,7 @@
         const idx = usedQuestionSignatures.size + k + 1;
         const aVal = idx * (2 * mult) + 4;
         const bVal = idx * (3 * mult) + 6;
-        const qText = `Auto-Adaptive [${selectedTopicKey} • ${effDiff.toUpperCase()}] #${idx}: Solve ${aVal} + ${bVal}`;
+        const qText = `Auto-Adaptive [${subjLabel} • ${effDiff.toUpperCase()}] #${idx}: Solve ${aVal} + ${bVal}`;
         const ans = String(aVal + bVal);
         const sig = `${qText}::${ans}`;
         if (!usedQuestionSignatures.has(sig)) {
@@ -2482,7 +2553,9 @@
 
       const contextBanner = activeTrack === "school"
         ? `School Class ${selectedSchoolClass} (NCERT) • ${subjInfo.label}`
-        : `${activeTrack.toUpperCase()} • ${subjInfo.label}`;
+        : activeTrack === "competitive"
+          ? `${selectedCompExamTab.toUpperCase()} • ${subjInfo.label}`
+          : `${activeTrack.toUpperCase()} • ${subjInfo.label}`;
 
       const pdfHtml = `<!DOCTYPE html>
       <html>
@@ -2921,10 +2994,10 @@
         return;
       }
       userProfile = { contactName, contactPhone, email, nationality };
-      SafeStorage.setItem("mathPuzzProfileV10", JSON.stringify(userProfile));
+      SafeStorage.setItem("mathPuzzProfileV11", JSON.stringify(userProfile));
       if (currentUser) {
         currentUser.email = email;
-        SafeStorage.setItem("mathPuzzAutoUserV10", JSON.stringify(currentUser));
+        SafeStorage.setItem("mathPuzzAutoUserV11", JSON.stringify(currentUser));
       }
       closeProfileModal();
       saveWalletAndRefreshBoard("Profile Saved");
