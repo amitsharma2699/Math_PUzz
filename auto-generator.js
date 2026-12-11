@@ -64,6 +64,46 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function escapeInvalidJsonBackslashes(str) {
+  let out = "";
+  let inString = false;
+
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+
+    if (ch === '"') {
+      // Count consecutive preceding backslashes
+      let backslashes = 0;
+      for (let j = i - 1; j >= 0 && str[j] === "\\"; j--) {
+        backslashes++;
+      }
+      if (backslashes % 2 === 0) {
+        inString = !inString;
+      }
+      out += ch;
+      continue;
+    }
+
+    if (inString && ch === "\\") {
+      const next = str[i + 1] || "";
+      const validEscape = ['"', "\\", "/", "b", "f", "n", "r", "t", "u"].includes(next);
+      if (!validEscape) {
+        out += "\\\\";
+        continue;
+      }
+    }
+
+    if (inString && (ch === "\n" || ch === "\r")) {
+      out += ch === "\n" ? "\\n" : "\\r";
+      continue;
+    }
+
+    out += ch;
+  }
+
+  return out;
+}
+
 function parseGeminiJsonSafe(rawText) {
   let cleaned = String(rawText || "").trim();
   cleaned = cleaned
@@ -75,10 +115,8 @@ function parseGeminiJsonSafe(rawText) {
   try {
     return JSON.parse(cleaned);
   } catch (_) {
-    const sanitized = cleaned
-      .replace(/[\u0000-\u001F]+/g, " ")
-      .replace(/\\(?!["\\/bfnrtu])/g, "\\\\");
-    return JSON.parse(sanitized);
+    const fixed = escapeInvalidJsonBackslashes(cleaned);
+    return JSON.parse(fixed);
   }
 }
 
@@ -226,19 +264,16 @@ async function main() {
   const today = new Date().toISOString().split("T")[0];
 
   const prompt = `
-Generate 20 unique multiple-choice quiz questions for Indian students and exam aspirants on ${today}.
+Generate 16 unique multiple-choice quiz questions for Indian students and exam aspirants on ${today}.
 Distribute questions across:
 - Subjects: GK, Maths, Physics, Chemistry, Biology, Current Affairs, UPSC Polity, UPSC History, UPSC Geography, UPSC Economy
 - Classes: Class 9, Class 10, Class 11, Class 12, General
 - Exams: NCERT, SSC CGL, SSC CHSL, SSC MTS, RRB NTPC, RRB Group D, UPSC
 
 Every question MUST clearly match its "subject" and "classLevel".
+Avoid raw backslashes like \\frac or \\sqrt inside strings; use clean plain-text math notation like "x^2 - 5x + 6 = 0", "22/7", "sqrt(144)", "v = u + at", "H2SO4".
 
-Important formatting rule for valid JSON:
-Do NOT use raw backslashes like \\frac, \\sqrt, \\theta, or \\text inside JSON strings.
-Write math/science expressions cleanly in plain text or ASCII notation (for example: "x^2 - 5x + 6 = 0", "22/7", "sqrt(144)", "v = u + at", "H2SO4").
-
-Return strictly a JSON object with a single key "questions" containing an array of 20 objects.
+Return strictly a JSON object with a single key "questions" containing an array of 16 objects.
 Each object MUST have exact keys:
 - "subject": exact string from ${JSON.stringify(SUBJECT_OPTIONS)}
 - "classLevel": exact string from ${JSON.stringify(CLASS_OPTIONS)}
