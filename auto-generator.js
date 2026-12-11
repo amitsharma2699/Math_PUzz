@@ -1,102 +1,85 @@
-import admin from "firebase-admin";
+const SUBJECT_OPTIONS = [
+  "GK",
+  "Maths",
+  "Physics",
+  "Chemistry",
+  "Biology",
+  "Current Affairs",
+  "UPSC Polity",
+  "UPSC History",
+  "UPSC Geography",
+  "UPSC Economy"
+];
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-2.5-flash-lite";
-const SERVICE_ACCOUNT_RAW = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+const CLASS_OPTIONS = [
+  "Class 9",
+  "Class 10",
+  "Class 11",
+  "Class 12",
+  "General"
+];
 
-function initFirestore() {
-  if (!SERVICE_ACCOUNT_RAW) {
-    throw new Error("Missing FIREBASE_SERVICE_ACCOUNT_JSON environment variable.");
-  }
+const EXAM_OPTIONS = [
+  "NCERT",
+  "SSC CGL",
+  "SSC CHSL",
+  "SSC MTS",
+  "RRB NTPC",
+  "RRB Group D",
+  "UPSC"
+];
 
-  let serviceAccount;
-  try {
-    serviceAccount = JSON.parse(SERVICE_ACCOUNT_RAW);
-  } catch (err) {
-    throw new Error(`Invalid FIREBASE_SERVICE_ACCOUNT_JSON format: ${err.message}`);
-  }
+function normalizeSubject(rawSubject, rawCategory = "") {
+  const text = `${rawSubject || ""} ${rawCategory || ""}`.toLowerCase();
 
-  if (!admin.apps.length) {
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount),
-      projectId: serviceAccount.project_id || "math-puzz-arena"
-    });
-  }
-
-  const db = admin.firestore();
-  console.log(`Initialized Firestore for project: ${serviceAccount.project_id || "math-puzz-arena"}`);
-  return db;
+  if (SUBJECT_OPTIONS.includes(rawSubject)) return rawSubject;
+  if (text.includes("math")) return "Maths";
+  if (text.includes("phys")) return "Physics";
+  if (text.includes("chem")) return "Chemistry";
+  if (text.includes("bio")) return "Biology";
+  if (text.includes("current")) return "Current Affairs";
+  if (text.includes("polity")) return "UPSC Polity";
+  if (text.includes("history")) return "UPSC History";
+  if (text.includes("geo")) return "UPSC Geography";
+  if (text.includes("econ")) return "UPSC Economy";
+  return "GK";
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function normalizeClassLevel(rawClass, subject) {
+  const text = String(rawClass || "").toLowerCase();
+
+  if (CLASS_OPTIONS.includes(rawClass)) return rawClass;
+  if (text.includes("9")) return "Class 9";
+  if (text.includes("10")) return "Class 10";
+  if (text.includes("11")) return "Class 11";
+  if (text.includes("12")) return "Class 12";
+
+  // Agar class specify nahi hai aur subject core school/science/maths hai, to default Class 10 rakhein
+  if (["Maths", "Physics", "Chemistry", "Biology"].includes(subject)) {
+    return "Class 10";
+  }
+  return "General";
 }
 
-async function requestGeminiWithModel(modelName, prompt) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: "application/json",
-        temperature: 0.6
-      }
-    })
-  });
-
-  if (!response.ok) {
-    const errText = await response.text();
-    const err = new Error(`Gemini API HTTP ${response.status} (${modelName}): ${errText}`);
-    err.statusCode = response.status;
-    throw err;
-  }
-
-  const payload = await response.json();
-  const rawJson = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!rawJson) {
-    throw new Error(`Empty response text from Gemini (${modelName}).`);
-  }
-
-  return JSON.parse(rawJson);
-}
-
-async function callGeminiJson(prompt) {
-  if (!GEMINI_API_KEY) {
-    throw new Error("Missing GEMINI_API_KEY environment variable.");
-  }
-
-  const modelsToTry = [GEMINI_MODEL, FALLBACK_MODEL].filter(Boolean);
-  let lastError = null;
-
-  for (const modelName of modelsToTry) {
-    for (let attempt = 1; attempt <= 4; attempt++) {
-      try {
-        console.log(`Calling Gemini model: ${modelName} (attempt ${attempt})...`);
-        return await requestGeminiWithModel(modelName, prompt);
-      } catch (err) {
-        lastError = err;
-        console.warn(`Attempt ${attempt} failed on ${modelName}: ${err.message}`);
-        const isRetryable = err.statusCode === 503 || err.statusCode === 429 || err.statusCode >= 500;
-        if (!isRetryable || attempt === 4) {
-          break;
-        }
-        await sleep(attempt * 3000);
-      }
-    }
-  }
-
-  throw lastError;
+function normalizeExamTag(rawExam, subject, classLevel) {
+  if (EXAM_OPTIONS.includes(rawExam)) return rawExam;
+  if (subject.startsWith("UPSC")) return "UPSC";
+  if (classLevel.startsWith("Class ")) return "NCERT";
+  return "NCERT";
 }
 
 function sanitizeQuestions(parsed) {
-  const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.questions) ? parsed.questions : [];
+  const list = Array.isArray(parsed)
+    ? parsed
+    : Array.isArray(parsed?.questions)
+    ? parsed.questions
+    : [];
 
   return list
     .map((item) => {
-      const options = Array.isArray(item.options) ? item.options.map((o) => String(o).trim()).filter(Boolean) : [];
+      const options = Array.isArray(item.options)
+        ? item.options.map((o) => String(o).trim()).filter(Boolean)
+        : [];
       const correctIndex = Number(item.correctIndex);
 
       if (
@@ -109,8 +92,15 @@ function sanitizeQuestions(parsed) {
         return null;
       }
 
+      const subject = normalizeSubject(item.subject, item.category);
+      const classLevel = normalizeClassLevel(item.classLevel, subject);
+      const examTag = normalizeExamTag(item.examTag, subject, classLevel);
+
       return {
-        category: String(item.category || "Mathematics").trim(),
+        category: String(item.category || `${classLevel} • ${subject}`).trim(),
+        subject,
+        classLevel,
+        examTag,
         question: String(item.question).trim(),
         options,
         correctIndex,
@@ -123,22 +113,28 @@ function sanitizeQuestions(parsed) {
 
 async function main() {
   const db = initFirestore();
-
   const today = new Date().toISOString().split("T")[0];
-  const prompt = `
-Generate 12 unique, high-quality multiple-choice quiz questions for Indian students on ${today}.
-Mix categories evenly across:
-1. Quantitative Aptitude & Math Puzzles
-2. NCERT Class 9-12 Mathematics & Science (use valid LaTeX inline formulas wrapped in $...$ where helpful, e.g. $x^2 - 5x + 6 = 0$)
-3. India & World General Knowledge / Current Affairs
 
-Return strictly a JSON object with a single key "questions" containing an array of 12 objects.
+  const prompt = `
+Generate 20 unique multiple-choice quiz questions for Indian students and exam aspirants on ${today}.
+Distribute questions across:
+- Subjects: GK, Maths, Physics, Chemistry, Biology, Current Affairs, UPSC Polity, UPSC History, UPSC Geography, UPSC Economy
+- Classes: Class 9, Class 10, Class 11, Class 12, General
+- Exams: NCERT, SSC CGL, SSC CHSL, SSC MTS, RRB NTPC, RRB Group D, UPSC
+
+Every question MUST clearly match its "subject" and "classLevel" (for example, a "Class 10" + "Physics" question should fit Class 10 level, and a "Class 12" + "Maths" question should fit Class 12 level).
+Use valid inline LaTeX wrapped in $...$ where math or science formulas are used.
+
+Return strictly a JSON object with a single key "questions" containing an array of 20 objects.
 Each object MUST have exact keys:
-- "category": string ("Math Puzzle", "NCERT Math", "NCERT Science", or "General Knowledge")
+- "subject": exact string from ${JSON.stringify(SUBJECT_OPTIONS)}
+- "classLevel": exact string from ${JSON.stringify(CLASS_OPTIONS)}
+- "examTag": exact string from ${JSON.stringify(EXAM_OPTIONS)}
+- "category": string (e.g. "Class 10 • Physics" or "SSC CGL • GK")
 - "question": string
-- "options": array of exactly 4 distinct strings
+- "options": array of 4 distinct strings
 - "correctIndex": integer (0, 1, 2, or 3)
-- "explanation": string (concise step-by-step solution or fact)
+- "explanation": string
 `;
 
   const rawResult = await callGeminiJson(prompt);
@@ -153,15 +149,9 @@ Each object MUST have exact keys:
   const collectionRef = db.collection("questions");
 
   for (const q of validQuestions) {
-    const docRef = collectionRef.doc();
-    batch.set(docRef, q);
+    batch.set(collectionRef.doc(), q);
   }
 
   await batch.commit();
   console.log(`Successfully wrote ${validQuestions.length} documents to Firestore collection 'questions'.`);
 }
-
-main().catch((err) => {
-  console.error("FATAL ERROR in auto-generator.js:", err);
-  process.exit(1);
-});
