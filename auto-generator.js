@@ -33,7 +33,7 @@ function normalizeText(text) {
 
 function loadPdfConceptQuestions(defaultDateKey) {
   if (!fs.existsSync(PDF_QUESTIONS_FILE)) {
-    console.log("No PDF JSON file found at data/rakesh_yadav_questions.json");
+    console.log("No PDF JSON file found at:", PDF_QUESTIONS_FILE);
     return [];
   }
 
