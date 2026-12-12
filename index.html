@@ -1528,7 +1528,7 @@
             <span class="cat-icon">🌟</span>
             <div class="cat-info">
               <strong>All Sections</strong>
-              <span>Firestore + All Bank</span>
+              <span>Firestore Questions</span>
             </div>
           </div>
 
@@ -1923,10 +1923,10 @@
       </div>
 
       <div id="tab-rules" class="tab-panel hidden">
-        <h3>Firestore Questions + Auto-Adaptive Weightage</h3>
+        <h3>Firestore Questions + Anti-Repeat Queue</h3>
         <ul>
-          <li><b>Live Database + Fallback Bank:</b> Questions load from Firebase Firestore <code>questions</code> collection with date & category/sub-filter support, plus built-in backup questions if a filter is empty.</li>
-          <li><b>Auto-Adaptive Engine:</b> Your streak and wrong attempts adjust question difficulty within your selected level (Easy 1.0x, Medium 1.5x, Hard 2.0x).</li>
+          <li><b>No Silent Repeat:</b> Seen questions are tracked in <code>math_puzz_seen_questions_v1</code>; unseen questions come first and never immediately repeat.</li>
+          <li><b>Pool Exhausted Prompt:</b> Jab selected filter ke saare unseen questions poore ho jaate hain, to <b>Reset Seen</b> ya filter change karne ka clear option aata hai.</li>
           <li><b>Spin Wheel:</b> Offers Extra Points, Life Discount coupons, and occasional Bomb penalties (-2 / -3 Pts).</li>
         </ul>
       </div>
@@ -2752,8 +2752,11 @@
     }
 
     // =========================================================
-    // MATHJAX & SEEN STORAGE HELPERS (EXACT LOGIC FROM Game.html)
+    // MATHJAX & ANTI-REPEAT SEEN STORAGE (SEEN_STORAGE_KEY)
     // =========================================================
+    let lastShownQuestionId = null;
+    let poolExhaustedForCurrentFilter = false;
+
     function renderMath(elements = []) {
       const runTypeset = () => {
         if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
@@ -2798,8 +2801,11 @@
       } catch {
         // Ignore storage errors
       }
+      lastShownQuestionId = null;
+      poolExhaustedForCurrentFilter = false;
       questionNumber = 0;
-      buildQueue();
+      buildQueue(false);
+      startQuestionTimer();
       nextQuestion();
     }
 
@@ -2878,48 +2884,6 @@
       };
     }
 
-    const FALLBACK_QUESTIONS = [
-      {
-        id: "fb_polity_1",
-        category: "UPSC Polity",
-        subject: "UPSC Polity",
-        classLevel: "Class 12",
-        examTag: "UPSC",
-        dateKey: new Date().toISOString().split("T")[0],
-        createdAt: Date.now(),
-        question: "Which Article of the Indian Constitution is known as the Right to Constitutional Remedies?",
-        options: ["Article 19", "Article 21", "Article 32", "Article 44"],
-        correctIndex: 2,
-        explanation: "Article 32 empowers citizens to move the Supreme Court directly for enforcement of Fundamental Rights."
-      },
-      {
-        id: "fb_math_1",
-        category: "Maths",
-        subject: "Maths",
-        classLevel: "Class 10",
-        examTag: "SSC CGL",
-        dateKey: new Date().toISOString().split("T")[0],
-        createdAt: Date.now(),
-        question: "If $\\alpha + \\beta = 6$ and $\\alpha\\beta = 8$, find $\\alpha^2 + \\beta^2$.",
-        options: ["20", "36", "28", "44"],
-        correctIndex: 0,
-        explanation: "$\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 36 - 16 = 20$."
-      },
-      {
-        id: "fb_phy_1",
-        category: "Physics",
-        subject: "Physics",
-        classLevel: "Class 11",
-        examTag: "RRB NTPC",
-        dateKey: new Date().toISOString().split("T")[0],
-        createdAt: Date.now(),
-        question: "What is the SI unit of electric current?",
-        options: ["Volt", "Ampere", "Ohm", "Watt"],
-        correctIndex: 1,
-        explanation: "The SI base unit of electric current is the Ampere (A)."
-      }
-    ];
-
     let allQuestions = [];
     let queue = [];
     let currentQuestion = null;
@@ -2928,20 +2892,40 @@
     let attemptedQuestionsLog = [];
     let firestoreErrorMsg = "";
 
-    function buildQueue() {
-      let matching = allQuestions
+    function buildQueue(allowReplaySeen = false) {
+      const matching = allQuestions
         .filter((q) => matchesDayFilter(q) && matchesSubFilter(q))
         .sort((a, b) => getQuestionTimestampMs(b) - getQuestionTimestampMs(a));
 
-      if (!matching.length && allQuestions.length) {
-        matching = [...allQuestions].sort((a, b) => getQuestionTimestampMs(b) - getQuestionTimestampMs(a));
-      } else if (!matching.length) {
-        matching = [...FALLBACK_QUESTIONS];
+      if (!matching.length) {
+        queue = [];
+        poolExhaustedForCurrentFilter = false;
+        return;
       }
 
       const seen = getSeenIds();
       const unseen = matching.filter((q) => !seen.has(q.id));
-      queue = (unseen.length > 0 ? unseen : [...matching]).sort(() => Math.random() - 0.5);
+
+      if (unseen.length > 0) {
+        poolExhaustedForCurrentFilter = false;
+        queue = unseen.sort(() => Math.random() - 0.5);
+        if (queue.length > 1 && queue[0].id === lastShownQuestionId) {
+          queue.push(queue.shift());
+        }
+        return;
+      }
+
+      // All questions for this filter have already been seen
+      if (allowReplaySeen) {
+        poolExhaustedForCurrentFilter = false;
+        queue = [...matching].sort(() => Math.random() - 0.5);
+        if (queue.length > 1 && queue[0].id === lastShownQuestionId) {
+          queue.push(queue.shift());
+        }
+      } else {
+        poolExhaustedForCurrentFilter = true;
+        queue = [];
+      }
     }
 
     // =========================================================
@@ -3108,7 +3092,7 @@
       document.getElementById("timerRateHint").textContent = `Auto-Adaptive (<35s = +${(0.2 * diffCfg.weight).toFixed(2)} Pts)`;
       showToast(`🆕 Fresh Session Started: ${getActiveTopicLabel()}`);
 
-      buildQueue();
+      buildQueue(false);
       updateUI();
       nextQuestion();
       startQuestionTimer();
@@ -3169,18 +3153,27 @@
     function nextQuestion() {
       const quizArea = document.getElementById("quizArea");
       if (!queue.length) {
-        buildQueue();
+        buildQueue(false);
         if (!queue.length) {
-          quizArea.innerHTML = `
-            <div class="status-msg">
-              No questions matched this filter yet. Try selecting <strong>All Days</strong> or another tab.
-            </div>
-          `;
+          clearInterval(timerInterval);
+          const msgHtml = poolExhaustedForCurrentFilter
+            ? `Is filter (<strong>${escapeHtml(getActiveTopicLabel())} • ${escapeHtml(selectedDays)}</strong>) ke saare unseen questions poore ho chuke hain!
+               <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                 <button class="icon-btn" type="button" onclick="resetSeenHistory()">🔄 Reset Seen Pool</button>
+                 <button class="icon-btn" type="button" onclick="buildQueue(true); startQuestionTimer(); nextQuestion();">🔁 Replay Seen</button>
+                 <button class="icon-btn" type="button" onclick="goToQuizHub()">🏠 Change Filter</button>
+               </div>`
+            : `No questions matched this filter yet. Try selecting <strong>All Days</strong> or another tab.
+               <div style="margin-top:10px;">
+                 <button class="icon-btn" type="button" onclick="goToQuizHub()">🏠 Change Filter</button>
+               </div>`;
+          quizArea.innerHTML = `<div class="status-msg">${msgHtml}</div>`;
           return;
         }
       }
 
       currentQuestion = queue.shift();
+      lastShownQuestionId = currentQuestion.id;
       questionNumber += 1;
       selectedOptionIndex = null;
       isEvaluatingAnswer = false;
@@ -3205,7 +3198,7 @@
             ${extraTags}
             <span class="badge secondary">${escapeHtml(diffCfg.badge)}</span>
           </div>
-          <span>Q ${questionNumber} (${queue.length} left)</span>
+          <span>Q ${questionNumber} (${queue.length} unseen left)</span>
         </div>
         <div class="question-card" id="questionCard">
           <div class="question-text" id="questionText">${escapeHtml(currentQuestion.question)}</div>
@@ -3760,7 +3753,7 @@
           return;
         }
 
-        buildQueue();
+        buildQueue(false);
       } catch (err) {
         firestoreErrorMsg = err.message || String(err);
         if (loadingBox) {
@@ -3782,3 +3775,4 @@
   </script>
 </body>
 </html>
+```[cite: 1, 2]
