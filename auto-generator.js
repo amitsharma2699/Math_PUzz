@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from ""C:\Users\amits\Downloads\30a21107-34b3-4a3b-a9d3-742db129ae5b.pdf"";
+import { fileURLToPath } from "url";
 import admin from "firebase-admin";
 
 const __filename = fileURLToPath(import.meta.url);
