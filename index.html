@@ -6,11 +6,33 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f1f5f9" id="metaThemeColor" />
-  <title>Math_PUzz — Global NCERT, GK, Social Studies, Civics, Political & Coding Arena</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <title>Math_PUzz — Global Arena & Daily Quiz</title>
+
+  <!-- MathJax v3 for Math & NCERT Formulas -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
   <style>
+    /* =========================================================
+       CSS VARIABLES FOR EYE-PROTECTION LIGHT & NIGHT MODES
+       ========================================================= */
     :root {
       --bg-body: #eef2ff;
       --bg-vignette: radial-gradient(circle at center, rgba(248, 250, 252, 0.25) 0%, rgba(203, 213, 225, 0.65) 100%);
@@ -295,6 +317,9 @@
       border-color: var(--accent-blue);
     }
 
+    /* =========================================================
+       PAGE 1: DIRECT TELEGRAM / GOOGLE ENTRY & GIFT POINTS
+       ========================================================= */
     .overlay { padding: 2px; }
 
     .welcome-hero {
@@ -387,6 +412,9 @@
       margin-top: 7px;
     }
 
+    /* =========================================================
+       PAGE 2: BOLD & ATTRACTIVE QUIZ SECTIONS HUB
+       ========================================================= */
     .user-nav-bar {
       display: flex;
       justify-content: space-between;
@@ -745,6 +773,9 @@
       margin-bottom: 7px;
     }
 
+    /* =========================================================
+       GAMEPLAY SCREEN STYLES
+       ========================================================= */
     .vs-scoreboard {
       background: linear-gradient(135deg, rgba(244, 63, 94, 0.14), rgba(56, 189, 248, 0.16));
       border: 1.5px solid rgba(244, 63, 94, 0.45);
@@ -789,6 +820,40 @@
     .progress-track { width: 100%; height: 7px; background: var(--numpad-bg); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #16a34a, #0284c7); transition: width 0.25s linear; }
 
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .badge {
+      background: var(--accent-blue-bg);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.62rem;
+    }
+
+    .badge.secondary {
+      background: var(--surface-tile);
+      color: var(--text-secondary);
+      border-color: var(--card-border);
+    }
+
     .question-card {
       background: var(--surface-muted);
       border-radius: 15px;
@@ -796,7 +861,7 @@
       margin-bottom: 7px;
       border: 2px solid var(--card-border);
       transition: border-color 0.18s, transform 0.15s, background 0.2s;
-      min-height: 132px;
+      min-height: 118px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -811,42 +876,14 @@
       75% { transform: translateX(6px); }
     }
 
-    .q-meta-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .q-topic-chip {
-      background: var(--accent-blue-bg);
-      color: var(--accent-blue);
-      font-size: 0.62rem;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .q-weight-badge {
-      background: rgba(124, 58, 237, 0.16);
-      color: var(--accent-purple);
-      border: 1px solid rgba(124, 58, 237, 0.4);
-      font-size: 0.61rem;
-      font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
     .question-text {
-      font-size: clamp(0.98rem, 3.8vw, 1.18rem);
+      font-size: clamp(0.96rem, 3.6vw, 1.12rem);
       font-weight: 800;
-      letter-spacing: 0.2px;
-      line-height: 1.38;
+      line-height: 1.45;
       margin-bottom: 9px;
       color: var(--text-main);
       word-break: break-word;
+      text-align: left;
     }
 
     .answer-slots {
@@ -864,7 +901,7 @@
     .answer-value-box {
       flex: 1;
       text-align: center;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 900;
       color: var(--text-main);
       min-height: 28px;
@@ -874,7 +911,7 @@
     }
 
     .answer-value-box.placeholder {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-muted);
     }
@@ -906,11 +943,10 @@
       background: linear-gradient(135deg, #f59e0b, #d97706);
     }
 
-    .options-grid {
+    .options-list {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 7px;
-      margin-bottom: 4px;
+      margin-bottom: 7px;
     }
 
     .option-btn {
@@ -918,24 +954,37 @@
       color: var(--text-main);
       border: 1.5px solid var(--card-border);
       border-radius: 12px;
-      min-height: 50px;
-      padding: 7px 9px;
+      min-height: 48px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       cursor: pointer;
       transition: all 0.12s ease;
       text-align: left;
       touch-action: manipulation;
     }
 
-    .option-btn:hover { border-color: var(--accent-blue); }
-    .option-btn:active { transform: scale(0.96); }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent-blue); }
+    .option-btn:active:not(:disabled) { transform: scale(0.98); }
+    .option-btn:disabled { cursor: default; }
 
     .option-btn.selected {
       border-color: var(--accent-blue);
       background: var(--accent-blue-bg);
       box-shadow: 0 3px 10px rgba(2, 132, 199, 0.22);
+    }
+
+    .option-btn.correct {
+      background: rgba(22, 163, 74, 0.2);
+      border-color: #16a34a;
+      color: var(--accent-green);
+    }
+
+    .option-btn.wrong {
+      background: rgba(220, 38, 38, 0.2);
+      border-color: #dc2626;
+      color: var(--accent-red);
     }
 
     .opt-tag {
@@ -964,7 +1013,28 @@
       font-weight: 800;
       color: var(--text-main);
       word-break: break-word;
-      line-height: 1.24;
+      line-height: 1.3;
+    }
+
+    .explanation-box {
+      background: var(--surface-muted);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .game-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      flex-wrap: wrap;
     }
 
     .level-breather {
@@ -1011,12 +1081,25 @@
     }
 
     .toast {
-      min-height: 22px;
-      font-size: 0.75rem;
+      min-height: 19px;
+      font-size: 0.76rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-top: 4px;
       color: var(--accent-green);
-      line-height: 1.35;
+    }
+
+    .status-msg {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-muted);
+      border: 1.5px solid var(--card-border);
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .error-text {
+      color: var(--accent-red);
     }
 
     .rules-list {
@@ -1051,6 +1134,7 @@
       z-index: 1;
     }
 
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1285,6 +1369,12 @@
 </head>
 <body class="layout-portrait">
 
+  <script>
+    window.SERVER_INITIAL_REF = "";
+    window.SERVER_GOOGLE_EMAIL = "";
+  </script>
+
+  <!-- Screenshot / Screen Capture Deterrent Shield -->
   <div id="screenshotShield" class="screenshot-shield hidden">
     <div style="font-size:2.2rem;">🛡️</div>
     <h2 style="font-size:1.15rem; font-weight:900;">Screenshots & Screen Capture Disabled</h2>
@@ -1296,6 +1386,7 @@
     </button>
   </div>
 
+  <!-- Hidden Google Translate Container -->
   <div id="google_translate_element" style="display:none;"></div>
 
   <div class="bg-video-layer">
@@ -1304,6 +1395,7 @@
   <div class="bg-vignette"></div>
 
   <div class="game-container">
+    <!-- TOP HEADER BAR -->
     <div class="top-header">
       <span class="app-title notranslate">⚡ Math_PUzz</span>
       <div class="header-actions">
@@ -1336,6 +1428,7 @@
       </div>
     </div>
 
+    <!-- INTERFACE SIZE / ORIENTATION BAR -->
     <div class="layout-bar">
       <span>📐 Screen Mode:</span>
       <div class="layout-pills">
@@ -1345,16 +1438,18 @@
       </div>
     </div>
 
-    <!-- PAGE 1: AUTH -->
+    <!-- =========================================================
+         PAGE 1: DIRECT TELEGRAM / GOOGLE ENTRY & GIFT POINTS
+         ========================================================= -->
     <div id="introAuthPage" class="overlay">
       <div class="welcome-hero">
         <h1>⚡ Math_PUzz Global Arena</h1>
-        <p>Firestore-powered GK, Maths, Physics, Chemistry, Biology, Class 9–12, SSC, RRB, UPSC & Current Affairs with Adaptive Gameplay!</p>
+        <p>Subjects, Class 9–12, SSC, RRB, UPSC, Current Affairs & Firestore Daily Quiz — with Adaptive Weightage & Welcome Gift Points!</p>
         <div class="feature-pills">
           <span class="f-pill">🎁 +15 Welcome Gift Pts</span>
           <span class="f-pill">🤝 +5 Referral Gift Pts</span>
-          <span class="f-pill">📚 Firestore Bank (<span id="introDbCount">0</span> Qs)</span>
-          <span class="f-pill">🎯 Class 9–12 • SSC • RRB • UPSC</span>
+          <span class="f-pill">🎡 Spin Wheel & Life Discount</span>
+          <span class="f-pill">📚 Firestore + Exam Bank</span>
         </div>
       </div>
 
@@ -1390,7 +1485,9 @@
       </div>
     </div>
 
-    <!-- PAGE 2: QUIZ HUB -->
+    <!-- =========================================================
+         PAGE 2: BOLD & ATTRACTIVE SUBJECTS, TOPICS & ARENA HUB
+         ========================================================= -->
     <div id="quizHubPage" class="overlay hidden">
       <div class="user-nav-bar">
         <div style="text-align:left;">
@@ -1403,6 +1500,7 @@
         </div>
       </div>
 
+      <!-- POINTS & LIFE DISCOUNT SUMMARY -->
       <div class="wallet-summary-strip">
         <div onclick="openInfoModal('points')" style="cursor:pointer;">
           <span>Total Points</span>
@@ -1413,28 +1511,28 @@
           <b style="color:var(--accent-green); font-size:0.88rem;" id="homeLifeCostDisplay">100 Pts / Life</b>
         </div>
         <div onclick="openLeaderboardModal()" style="cursor:pointer;">
-          <span>Matched Qs</span>
-          <b style="color:var(--accent-blue); font-size:0.88rem;" id="hubMatchedCountDisplay">0 Qs</b>
+          <span>Global Rank 🌍</span>
+          <b style="color:var(--accent-blue); font-size:0.88rem;" id="homeRankDisplay">#16</b>
         </div>
       </div>
 
-      <!-- SECTION 1: SUBJECT / CLASS / EXAM / DAYS -->
+      <!-- SECTION 1: ALL SUBJECTS & EXAM GROUPS (FIRESTORE + TOPICS) -->
       <div class="section-block">
         <div class="section-header-bold">
-          <span>📚 SECTION 1: SUBJECT, CLASS & EXAM</span>
-          <span style="color:var(--accent-purple); font-size:0.64rem;" id="activeSectionTag">All Bank</span>
+          <span>📚 SECTION 1: SECTION / SUBJECT & TOPIC</span>
+          <span style="color:var(--accent-purple); font-size:0.64rem;" id="activeSectionTag">All Sections</span>
         </div>
 
         <div class="category-grid" id="categorySelectorGrid">
-          <div class="cat-tile selected" data-cat="all_bank" onclick="selectQuizCategory('all_bank', this)">
+          <div class="cat-tile selected" data-cat="ALL" onclick="selectQuizCategory('ALL', this)">
             <span class="cat-icon">🌟</span>
             <div class="cat-info">
-              <strong>All Bank</strong>
-              <span>All Subjects & Exams</span>
+              <strong>All Sections</strong>
+              <span>Firestore + All Bank</span>
             </div>
           </div>
 
-          <div class="cat-tile" data-cat="subjects" onclick="selectQuizCategory('subjects', this)">
+          <div class="cat-tile" data-cat="SUBJECTS" onclick="selectQuizCategory('SUBJECTS', this)">
             <span class="cat-icon">🔬</span>
             <div class="cat-info">
               <strong>Subjects</strong>
@@ -1442,15 +1540,15 @@
             </div>
           </div>
 
-          <div class="cat-tile" data-cat="classes" onclick="selectQuizCategory('classes', this)">
-            <span class="cat-icon">🎓</span>
+          <div class="cat-tile" data-cat="CLASSES" onclick="selectQuizCategory('CLASSES', this)">
+            <span class="cat-icon">📐</span>
             <div class="cat-info">
               <strong>Class 9–12</strong>
-              <span>Class 9, 10, 11, 12</span>
+              <span>NCERT & School Levels</span>
             </div>
           </div>
 
-          <div class="cat-tile" data-cat="ssc_exam" onclick="selectQuizCategory('ssc_exam', this)">
+          <div class="cat-tile" data-cat="SSC" onclick="selectQuizCategory('SSC', this)">
             <span class="cat-icon">🏛️</span>
             <div class="cat-info">
               <strong>SSC Exams</strong>
@@ -1458,7 +1556,7 @@
             </div>
           </div>
 
-          <div class="cat-tile" data-cat="rrb_exam" onclick="selectQuizCategory('rrb_exam', this)">
+          <div class="cat-tile" data-cat="RRB" onclick="selectQuizCategory('RRB', this)">
             <span class="cat-icon">🚆</span>
             <div class="cat-info">
               <strong>RRB Exams</strong>
@@ -1466,51 +1564,51 @@
             </div>
           </div>
 
-          <div class="cat-tile" data-cat="upsc_exam" onclick="selectQuizCategory('upsc_exam', this)">
+          <div class="cat-tile" data-cat="UPSC" onclick="selectQuizCategory('UPSC', this)">
             <span class="cat-icon">⚖️</span>
             <div class="cat-info">
-              <strong>UPSC</strong>
+              <strong>UPSC & Polity</strong>
               <span>Polity, History, Geo, Eco</span>
             </div>
           </div>
 
-          <div class="cat-tile" data-cat="current_affairs" onclick="selectQuizCategory('current_affairs', this)">
+          <div class="cat-tile" data-cat="CURRENT_AFFAIRS" onclick="selectQuizCategory('CURRENT_AFFAIRS', this)">
             <span class="cat-icon">📰</span>
             <div class="cat-info">
               <strong>Current Affairs</strong>
-              <span>Latest Daily Updates</span>
+              <span>Daily & Recent Updates</span>
             </div>
           </div>
 
-          <div class="cat-tile" data-cat="ncert_tag" onclick="selectQuizCategory('ncert_tag', this)">
-            <span class="cat-icon">📐</span>
+          <div class="cat-tile" data-cat="TECH_QUANT" onclick="selectQuizCategory('TECH_QUANT', this)">
+            <span class="cat-icon">💻</span>
             <div class="cat-info">
-              <strong>NCERT Tag</strong>
-              <span>School Curriculum</span>
+              <strong>Coding & Engg.</strong>
+              <span>Python, JS, DSA, Quantum</span>
             </div>
           </div>
         </div>
 
         <div class="sub-filter-box" id="dynamicTopicFilterBox">
-          <span class="sub-filter-title" id="topicFilterTitle">Select Sub-Filter:</span>
+          <span class="sub-filter-title" id="topicFilterTitle">Select Sub-Filter / Topic:</span>
           <div class="sub-pills-row" id="dynamicTopicPillsRow"></div>
         </div>
 
         <div class="sub-filter-box" id="dayFilterBox">
-          <span class="sub-filter-title">🗓️ Day Window (Today + Previous Days):</span>
+          <span class="sub-filter-title">📅 Date / Days Filter (Firestore):</span>
           <div class="sub-pills-row" id="dayPillsRow">
-            <button type="button" class="sub-pill active" data-days="ALL" onclick="selectDayWindow('ALL', this)">All Days</button>
-            <button type="button" class="sub-pill" data-days="TODAY" onclick="selectDayWindow('TODAY', this)">Today</button>
-            <button type="button" class="sub-pill" data-days="3" onclick="selectDayWindow('3', this)">Last 3 Days</button>
-            <button type="button" class="sub-pill" data-days="7" onclick="selectDayWindow('7', this)">Last 7 Days</button>
+            <button type="button" class="sub-pill active" data-days="ALL" onclick="selectDayFilter('ALL', this)">All Days</button>
+            <button type="button" class="sub-pill" data-days="TODAY" onclick="selectDayFilter('TODAY', this)">Today</button>
+            <button type="button" class="sub-pill" data-days="3" onclick="selectDayFilter('3', this)">Last 3 Days</button>
+            <button type="button" class="sub-pill" data-days="7" onclick="selectDayFilter('7', this)">Last 7 Days</button>
           </div>
         </div>
       </div>
 
-      <!-- SECTION 2: DIFFICULTY -->
+      <!-- SECTION 2: DIFFICULTY & ADAPTIVE WEIGHTAGE -->
       <div class="section-block">
         <div class="section-header-bold">
-          <span>⚡ SECTION 2: DIFFICULTY & WEIGHTAGE</span>
+          <span>⚡ SECTION 2: DIFFICULTY & AUTO-ADAPTIVE LEVEL</span>
         </div>
         <div class="diff-grid" id="difficultySelectorGrid">
           <div class="diff-tile selected" data-diff="easy" onclick="selectDifficultyLevel('easy', this)">
@@ -1528,7 +1626,7 @@
         </div>
       </div>
 
-      <!-- SECTION 3: ARENA MODE -->
+      <!-- SECTION 3: ARENA MODE & SENIOR CHALLENGE -->
       <div class="section-block">
         <div class="section-header-bold">
           <span>⚔️ SECTION 3: ARENA MODE & CHALLENGE</span>
@@ -1587,14 +1685,16 @@
       </div>
     </div>
 
-    <!-- ACTIVE GAMEPLAY SCREEN -->
+    <!-- =========================================================
+         ACTIVE GAMEPLAY SCREEN
+         ========================================================= -->
     <div id="gameScreen" class="hidden">
       <div id="vsScoreboard" class="vs-scoreboard hidden">
         <div class="vs-side">
           <span style="font-size:0.62rem; color:var(--text-muted);" id="vsMyLabel">YOU</span>
           <strong id="vsMyScore">0.0</strong>
         </div>
-        <div class="vs-mid" id="vsRoundLabel">⚔️ Arena</div>
+        <div class="vs-mid" id="vsRoundLabel">⚔️ 1 vs 1</div>
         <div class="vs-side opp">
           <span style="font-size:0.62rem; color:var(--text-muted);" id="vsOppLabel">@opponent</span>
           <strong id="vsOppScore">0.0</strong>
@@ -1655,42 +1755,16 @@
         </button>
       </div>
 
-      <div class="question-card" id="questionCard">
-        <div class="q-meta-strip">
-          <span class="q-topic-chip" id="qTopicChip">Firestore • Bank</span>
-          <span class="q-weight-badge" id="qWeightBadge">🟢 Easy • Weightage: 1.0x</span>
-        </div>
-        <div class="question-text" id="questionText">Loading...</div>
-        <div class="answer-slots" id="answerDisplay">
-          <div class="answer-value-box placeholder" id="answerValueBox">Select option or keep blank to Skip</div>
-          <button type="button" class="clear-choice-btn hidden" id="clearChoiceBtn" onclick="clearSelectedOption()">✕</button>
-          <button type="button" class="submit-ans-btn skip-mode" id="submitAnsBtn" onclick="submitAnswer()">⏭️ SKIP</button>
-        </div>
+      <div id="quizArea">
+        <div class="status-msg" id="loadingBox">Loading questions from Firestore...</div>
       </div>
 
       <div class="toast" id="toastMsg"></div>
-
-      <div class="options-grid" id="optionsGrid">
-        <button type="button" class="option-btn" id="optBtn0" onclick="selectOption(0)">
-          <span class="opt-tag">A</span>
-          <span class="opt-val" id="optVal0">-</span>
-        </button>
-        <button type="button" class="option-btn" id="optBtn1" onclick="selectOption(1)">
-          <span class="opt-tag">B</span>
-          <span class="opt-val" id="optVal1">-</span>
-        </button>
-        <button type="button" class="option-btn" id="optBtn2" onclick="selectOption(2)">
-          <span class="opt-tag">C</span>
-          <span class="opt-val" id="optVal2">-</span>
-        </button>
-        <button type="button" class="option-btn" id="optBtn3" onclick="selectOption(3)">
-          <span class="opt-tag">D</span>
-          <span class="opt-val" id="optVal3">-</span>
-        </button>
-      </div>
     </div>
 
-    <!-- GAME OVER SCREEN -->
+    <!-- =========================================================
+         GAME OVER / FRESH NEW SESSION SCREEN
+         ========================================================= -->
     <div id="gameOverScreen" class="overlay hidden">
       <h1 id="resultHeading" style="color: var(--accent-red);">Session Ended!</h1>
       <p id="gameOverSubtitle" style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">
@@ -1718,7 +1792,7 @@
       </button>
 
       <button class="print-report-btn" onclick="printAttemptedQuestionsReport()">
-        🖨️ Print / Download Attempted Questions & Explanations
+        🖨️ Print / Download Attempted Questions & Answers
       </button>
 
       <button class="primary-btn" id="playAgainBtn" onclick="startFreshSession()">
@@ -1726,80 +1800,97 @@
       </button>
 
       <button class="icon-btn" style="width:100%; padding:9px;" onclick="goToQuizHub()">
-        🏠 Change Subject / Class / Exam / Days
+        🏠 Change Subject / Topic / Difficulty
       </button>
     </div>
   </div>
 
   <div class="ad-banner-slot" id="bannerAdSlot">
-    <span>Sponsored • Math_PUzz Firestore Adaptive Arena • Screenshots Protected</span>
+    <span>Sponsored • Math_PUzz Arena • Firestore + MathJax Connected</span>
   </div>
 
-  <!-- PROFILE MODAL -->
+  <!-- =========================================================
+       PROFILE COMPLETION MODAL
+       ========================================================= -->
   <div id="profileModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
         <h2>👤 Complete Player Profile</h2>
         <button class="close-modal" onclick="closeProfileModal()">✕</button>
       </div>
+
       <div class="form-group">
         <label>Contact Name *</label>
         <input type="text" id="profContactName" class="form-control" placeholder="Enter your full contact name" />
       </div>
+
       <div class="form-group">
         <label>Contact Number *</label>
         <input type="tel" id="profContactPhone" class="form-control" placeholder="e.g. +91 9876543210" />
       </div>
+
       <div class="form-group">
         <label>Email ID *</label>
         <input type="email" id="profEmail" class="form-control" placeholder="e.g. name@example.com" />
       </div>
+
       <div class="form-group">
         <label>Nationality *</label>
         <input type="text" id="profNationality" class="form-control" placeholder="e.g. Indian" />
       </div>
+
       <button type="button" class="primary-btn" onclick="saveCompletedProfile()">
         💾 Save Complete Profile
       </button>
     </div>
   </div>
 
-  <!-- SPIN WHEEL MODAL -->
+  <!-- =========================================================
+       SPIN WHEEL MODAL
+       ========================================================= -->
   <div id="spinWheelModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <div class="modal-header">
         <h2>🎡 Math_PUzz Lucky Spin Wheel</h2>
         <button class="close-modal" onclick="closeSpinWheelModal()">✕</button>
       </div>
+
       <div style="font-size:0.78rem; font-weight:800; color:var(--text-secondary); margin-bottom:6px;">
         Free Spins Left: <b style="color:var(--accent-purple);" id="spinCountDisplay">2</b> •
         Active Life Discount: <b style="color:var(--accent-green);" id="spinDiscountDisplay">0% (100 Pts)</b>
       </div>
+
       <div class="wheel-stage">
         <div class="wheel-pointer">🔻</div>
         <canvas id="spinWheelCanvas" width="220" height="220"></canvas>
       </div>
+
       <div id="spinResultBanner" style="min-height:24px; font-size:0.84rem; font-weight:900; color:var(--accent-amber); margin-bottom:10px;">
         Tap Spin to win Extra Points, Life Discount — or beware of Bomb!
       </div>
+
       <button type="button" class="spin-wheel-btn" id="spinActionBtn" onclick="triggerSpinWheel()">
         🎡 SPIN WHEEL NOW
       </button>
     </div>
   </div>
 
-  <!-- INFO MODAL -->
+  <!-- =========================================================
+       INFO MODAL
+       ========================================================= -->
   <div id="infoModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
         <h2>ℹ️ Math_PUzz Points & Rules</h2>
         <button class="close-modal" onclick="closeInfoModal()">✕</button>
       </div>
+
       <div class="auth-tabs">
         <button type="button" class="tab-btn active" id="infoTabBtn-points" onclick="switchInfoTab('points')">❤️ Points & Life</button>
-        <button type="button" class="tab-btn" id="infoTabBtn-rules" onclick="switchInfoTab('rules')">📜 Rules & Bank</button>
+        <button type="button" class="tab-btn" id="infoTabBtn-rules" onclick="switchInfoTab('rules')">📜 Rules & Adaptive</button>
         <button type="button" class="tab-btn" id="infoTabBtn-refer" onclick="switchInfoTab('refer')">🎁 Referral Gift</button>
       </div>
+
       <div id="tab-points" class="tab-panel">
         <div class="ref-stats-grid">
           <div class="ref-stat-card">
@@ -1819,23 +1910,27 @@
             <strong id="modalLivesRedeemed">0</strong>
           </div>
         </div>
+
         <div class="ref-split-info">
           • <b>Initial Gift Points:</b> Every new player starts with <b>+15.00 Welcome Gift Points</b> plus <b>+5.00 Referral Gift Points</b> (total <b>+20.00 Gift Points</b>).<br>
-          • <b>Extra Life & Spin Discount:</b> Standard cost for +1 Extra Life is <b>100 Points</b>, which can be discounted via the <b>Spin Wheel</b>.<br>
-          • <b>Fresh Session After Loss:</b> Losing all lives ends the run so you can begin a fresh new session.
+          • <b>Extra Life & Spin Discount:</b> Standard cost for +1 Extra Life is <b>100 Points</b>, which can be discounted via the <b>Spin Wheel</b> (e.g., 25% or 50% off!).<br>
+          • <b>Fresh Session After Loss:</b> Losing all lives & attempts ends the run so you can begin a fresh new session.
         </div>
+
         <button type="button" class="life-points-btn" onclick="redeemPointsForExtraLife()">
           ❤️ Redeem Points for +1 Extra Life Now
         </button>
       </div>
+
       <div id="tab-rules" class="tab-panel hidden">
-        <h3>Firestore Dataset & Filtering</h3>
+        <h3>Firestore Questions + Auto-Adaptive Weightage</h3>
         <ul>
-          <li><b>Live Collection:</b> Questions are loaded from Firestore <code>questions</code> in project <code>math-puzz-arena</code>.</li>
-          <li><b>Filters:</b> Filter by Subject, Class (Class 9–12), Exam (SSC CGL/CHSL/MTS, RRB NTPC/Group D, UPSC, NCERT), and Day Window (Today, Last 3 Days, Last 7 Days, All Days).</li>
-          <li><b>Difficulty Weightage:</b> Easy (1.0x), Medium (1.5x), Hard (2.0x).</li>
+          <li><b>Live Database + Fallback Bank:</b> Questions load from Firebase Firestore <code>questions</code> collection with date & category/sub-filter support, plus built-in backup questions if a filter is empty.</li>
+          <li><b>Auto-Adaptive Engine:</b> Your streak and wrong attempts adjust question difficulty within your selected level (Easy 1.0x, Medium 1.5x, Hard 2.0x).</li>
+          <li><b>Spin Wheel:</b> Offers Extra Points, Life Discount coupons, and occasional Bomb penalties (-2 / -3 Pts).</li>
         </ul>
       </div>
+
       <div id="tab-refer" class="tab-panel hidden">
         <h3>Referral Code & Gift Points</h3>
         <div class="ref-code-box">
@@ -1863,7 +1958,9 @@
     </div>
   </div>
 
-  <!-- LEADERBOARD MODAL -->
+  <!-- =========================================================
+       GLOBAL LEADERBOARD MODAL
+       ========================================================= -->
   <div id="leaderboardModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1881,7 +1978,9 @@
     </div>
   </div>
 
-  <!-- FEEDBACK MODAL -->
+  <!-- =========================================================
+       FEEDBACK MODAL
+       ========================================================= -->
   <div id="feedbackModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1891,7 +1990,7 @@
       <div class="form-group">
         <label>Category</label>
         <select id="fbType" class="form-control">
-          <option value="Subject / Topic Request">📚 Subject / Class / Exam Request</option>
+          <option value="Subject / Topic Request">📚 Subject / Adaptive Topic Request</option>
           <option value="Bug / Problem">🐞 Bug / Display Issue</option>
           <option value="Spin / Points Query">🎡 Spin Wheel / Points Query</option>
           <option value="General Feedback">❤️ General Feedback</option>
@@ -1906,7 +2005,9 @@
     </div>
   </div>
 
-  <!-- REWARDED AD MODAL -->
+  <!-- =========================================================
+       REWARDED AD MODAL
+       ========================================================= -->
   <div id="rewardAdModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <h2 style="color:var(--accent-amber); margin-bottom:10px;">🎬 Sponsored Ad (+1 Extra Life)</h2>
@@ -1919,6 +2020,7 @@
     </div>
   </div>
 
+  <!-- GOOGLE TRANSLATE SCRIPT -->
   <script type="text/javascript">
     function googleTranslateElementInit() {
       if (window.google && google.translate) {
@@ -1952,14 +2054,69 @@
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
   <script>
+    // =========================================================
+    // EXACT FIREBASE & STORAGE IDENTIFIERS FROM Game.html
+    // =========================================================
     const FIREBASE_CONFIG = {
-      projectId: "math-puzz-arena"
+      apiKey: "AIzaSyDGoZF4JwkIvfZz7a2LaEeoR6gT8muljLc",
+      authDomain: "math-puzz-arena.firebaseapp.com",
+      projectId: "math-puzz-arena",
+      storageBucket: "math-puzz-arena.firebasestorage.app",
+      messagingSenderId: "839439860271",
+      appId: "1:839439860271:web:0a700db4633752ba997cda",
+      measurementId: "G-2L24MZ82Q2"
     };
-    if (!firebase.apps.length) {
-      firebase.initializeApp(FIREBASE_CONFIG);
-    }
+
+    firebase.initializeApp(FIREBASE_CONFIG);
     const db = firebase.firestore();
 
+    const SEEN_STORAGE_KEY = "math_puzz_seen_questions_v1";
+
+    const SUB_TAB_MAP = {
+      ALL: [],
+      SUBJECTS: [
+        { label: "GK", field: "subject", value: "GK" },
+        { label: "Maths", field: "subject", value: "Maths" },
+        { label: "Physics", field: "subject", value: "Physics" },
+        { label: "Chemistry", field: "subject", value: "Chemistry" },
+        { label: "Biology", field: "subject", value: "Biology" }
+      ],
+      CLASSES: [
+        { label: "Class 9", field: "classLevel", value: "Class 9" },
+        { label: "Class 10", field: "classLevel", value: "Class 10" },
+        { label: "Class 11", field: "classLevel", value: "Class 11" },
+        { label: "Class 12", field: "classLevel", value: "Class 12" }
+      ],
+      SSC: [
+        { label: "SSC CGL", field: "examTag", value: "SSC CGL" },
+        { label: "SSC CHSL", field: "examTag", value: "SSC CHSL" },
+        { label: "SSC MTS", field: "examTag", value: "SSC MTS" }
+      ],
+      RRB: [
+        { label: "RRB NTPC", field: "examTag", value: "RRB NTPC" },
+        { label: "RRB Group D", field: "examTag", value: "RRB Group D" }
+      ],
+      UPSC: [
+        { label: "All UPSC", field: "examTag", value: "UPSC" },
+        { label: "Polity", field: "subject", value: "UPSC Polity" },
+        { label: "History", field: "subject", value: "UPSC History" },
+        { label: "Geography", field: "subject", value: "UPSC Geography" },
+        { label: "Economy", field: "subject", value: "UPSC Economy" }
+      ],
+      CURRENT_AFFAIRS: [
+        { label: "Current Affairs", field: "subject", value: "Current Affairs" }
+      ],
+      TECH_QUANT: [
+        { label: "Python", field: "subject", value: "Python" },
+        { label: "JavaScript", field: "subject", value: "JavaScript" },
+        { label: "DSA", field: "subject", value: "DSA" },
+        { label: "Quantum", field: "subject", value: "Quantum" }
+      ]
+    };
+
+    // =========================================================
+    // SCREENSHOT & SCREEN CAPTURE PREVENTION
+    // =========================================================
     function showScreenshotShield() {
       document.body.classList.add("screen-obscured");
       const shield = document.getElementById("screenshotShield");
@@ -1976,7 +2133,11 @@
       e.preventDefault();
       showScreenshotShield();
     });
-    document.addEventListener("copy", (e) => e.preventDefault());
+
+    document.addEventListener("copy", (e) => {
+      e.preventDefault();
+    });
+
     document.addEventListener("keydown", (e) => {
       if (
         e.key === "PrintScreen" ||
@@ -1988,19 +2149,28 @@
         showScreenshotShield();
       }
     });
-    window.addEventListener("blur", () => document.body.classList.add("screen-obscured"));
+
+    window.addEventListener("blur", () => {
+      document.body.classList.add("screen-obscured");
+    });
+
     window.addEventListener("focus", () => {
       if (document.getElementById("screenshotShield").classList.contains("hidden")) {
         document.body.classList.remove("screen-obscured");
       }
     });
+
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) document.body.classList.add("screen-obscured");
-      else if (document.getElementById("screenshotShield").classList.contains("hidden")) {
+      if (document.hidden) {
+        document.body.classList.add("screen-obscured");
+      } else if (document.getElementById("screenshotShield").classList.contains("hidden")) {
         document.body.classList.remove("screen-obscured");
       }
     });
 
+    // =========================================================
+    // THEME & INTERFACE LAYOUT MODES (PORTRAIT / LANDSCAPE / FIT)
+    // =========================================================
     let isNightMode = localStorage.getItem("mathPuzzEyeTheme") === "night";
     let currentLayoutMode = localStorage.getItem("mathPuzzLayoutMode") || "portrait";
     const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -2018,6 +2188,12 @@
       document.body.classList.toggle("night-mode", isNightMode);
       if (btn) btn.textContent = isNightMode ? "☀️" : "🌙";
       if (metaTheme) metaTheme.setAttribute("content", isNightMode ? "#070b14" : "#eef2ff");
+      if (tgWebApp && tgWebApp.setHeaderColor) {
+        try {
+          tgWebApp.setHeaderColor(isNightMode ? "#070b14" : "#eef2ff");
+          tgWebApp.setBackgroundColor(isNightMode ? "#070b14" : "#eef2ff");
+        } catch (e) {}
+      }
     }
 
     function toggleEyeTheme() {
@@ -2040,16 +2216,22 @@
     applyEyeTheme();
     setInterfaceLayout(currentLayoutMode);
 
+    // =========================================================
+    // CONSTANTS & INITIAL GIFT POINTS (WELCOME + REFERRAL)
+    // =========================================================
     const OWNER_WHATSAPP_NUMBER = "918059379767";
     const TELEGRAM_BOT_USERNAME = "Math_PUzz_bot";
+
     const QUESTION_DURATION_SEC = 75;
     const LEVEL_UP_PAUSE_SEC = 90;
     const MAX_FREE_BLANK_SKIPS = 5;
+
     const FAST_SOLVE_SEC = 35.0;
     const MEDIUM_SOLVE_SEC = 55.0;
     const FAST_BASE_POINTS = 0.2;
     const MEDIUM_BASE_POINTS = 0.1;
     const SLOW_BASE_POINTS = 0.05;
+
     const BASE_LIFE_POINTS = 100.0;
     const INITIAL_WELCOME_GIFT_PTS = 15.0;
     const INITIAL_REFERRAL_GIFT_PTS = 5.0;
@@ -2064,7 +2246,10 @@
       return Math.round((Number(val) || 0) * 100) / 100;
     }
 
-    const BackgroundVideoEngine = (() => {
+    // =========================================================
+    // BACKGROUND ANIMATION ENGINE
+    // =========================================================
+    (() => {
       const canvas = document.getElementById("bgCanvas");
       const ctx = canvas.getContext("2d");
       let width = 0;
@@ -2114,9 +2299,11 @@
       window.addEventListener("resize", resize);
       resize();
       requestAnimationFrame(renderFrame);
-      return {};
     })();
 
+    // =========================================================
+    // DIRECT TELEGRAM AUTO-LOGIN & GOOGLE EMAIL FALLBACK
+    // =========================================================
     let currentUser = JSON.parse(localStorage.getItem("mathPuzzAutoUserV1") || "null");
     let userProfile = JSON.parse(localStorage.getItem("mathPuzzProfileV1") || "null") || {
       contactName: "",
@@ -2179,20 +2366,28 @@
         };
       }
 
+      if (tgUser && tgUser.language_code && !localStorage.getItem("mathPuzzSelectedLang")) {
+        const langSel = document.getElementById("globalLanguageSelect");
+        if (langSel) {
+          langSel.value = tgUser.language_code;
+        }
+      }
+
       localStorage.setItem("mathPuzzAutoUserV1", JSON.stringify(currentUser));
       localStorage.setItem("mathPuzzProfileV1", JSON.stringify(userProfile));
       updateAuthAndHomeUI();
     }
 
     function loginWithGoogleEmail() {
-      const defaultMail = (currentUser && currentUser.email) || userProfile.email || "";
-      const entered = prompt("Enter your Google Email ID:", defaultMail);
+      const defaultMail = (currentUser && currentUser.email) || userProfile.email || window.SERVER_GOOGLE_EMAIL || "";
+      const entered = prompt("Enter your Google Email ID (used when Telegram ID is not available):", defaultMail);
       if (!entered) return;
       const cleanEmail = entered.trim().toLowerCase();
       if (!cleanEmail.includes("@") || !cleanEmail.includes(".")) {
         alert("Please enter a valid Google Email ID.");
         return;
       }
+
       currentUser = {
         authType: "google",
         telegramId: "",
@@ -2200,7 +2395,10 @@
         email: cleanEmail
       };
       userProfile.email = cleanEmail;
-      if (!userProfile.contactName) userProfile.contactName = cleanEmail.split("@")[0];
+      if (!userProfile.contactName) {
+        userProfile.contactName = cleanEmail.split("@")[0];
+      }
+
       localStorage.setItem("mathPuzzAutoUserV1", JSON.stringify(currentUser));
       localStorage.setItem("mathPuzzProfileV1", JSON.stringify(userProfile));
       updateAuthAndHomeUI();
@@ -2225,7 +2423,9 @@
       const summaryEl = document.getElementById("authIdentitySummary");
       const giftBadge = document.getElementById("giftSummaryBadge");
 
-      if (giftBadge) giftBadge.textContent = `🎁 +${INITIAL_TOTAL_GIFT.toFixed(2)} Gift Pts Included`;
+      if (giftBadge) {
+        giftBadge.textContent = `🎁 +${INITIAL_TOTAL_GIFT.toFixed(2)} Gift Pts Included`;
+      }
 
       if (currentUser && currentUser.authType === "google") {
         if (headingEl) headingEl.textContent = "📧 Google Email Login Active";
@@ -2268,6 +2468,9 @@
       updateLeaderboardRankBadge();
     }
 
+    // =========================================================
+    // PROFILE COMPLETION MODAL
+    // =========================================================
     function openProfileModal() {
       document.getElementById("profContactName").value = userProfile.contactName || "";
       document.getElementById("profContactPhone").value = userProfile.contactPhone || "";
@@ -2285,10 +2488,12 @@
       const contactPhone = document.getElementById("profContactPhone").value.trim();
       const email = document.getElementById("profEmail").value.trim();
       const nationality = document.getElementById("profNationality").value.trim();
+
       if (!contactName || !contactPhone || !email || !nationality) {
         alert("Please fill Contact Name, Contact Number, Email ID, and Nationality.");
         return;
       }
+
       userProfile = { contactName, contactPhone, email, nationality };
       localStorage.setItem("mathPuzzProfileV1", JSON.stringify(userProfile));
       if (currentUser) {
@@ -2300,6 +2505,9 @@
       showToast("✅ Profile saved successfully!");
     }
 
+    // =========================================================
+    // SPIN WHEEL (EXTRA POINTS, BOMB & LIFE DISCOUNT)
+    // =========================================================
     const SPIN_SEGMENTS = [
       { label: "+10 Pts", color: "#0284c7", type: "points", value: 10 },
       { label: "💣 BOMB -2", color: "#dc2626", type: "bomb", value: -2 },
@@ -2322,11 +2530,13 @@
       const cy = canvas.height / 2;
       const radius = cx - 4;
       const sliceAngle = (2 * Math.PI) / SPIN_SEGMENTS.length;
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       SPIN_SEGMENTS.forEach((seg, i) => {
         const startAngle = i * sliceAngle;
         const endAngle = startAngle + sliceAngle;
+
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, radius, startAngle, endAngle);
@@ -2381,9 +2591,10 @@
     function triggerSpinWheel() {
       if (isSpinningWheel) return;
       if ((walletState.spinsLeft || 0) <= 0) {
-        alert("No free spins left in this cycle!");
+        alert("No free spins left in this cycle! Earn points in quizzes to get more spins.");
         return;
       }
+
       isSpinningWheel = true;
       walletState.spinsLeft = Math.max(0, (walletState.spinsLeft || 0) - 1);
       refreshSpinWheelUI();
@@ -2395,7 +2606,9 @@
       wheelRotationDeg += 360 * 5 + targetAngle;
 
       const wheelCanvas = document.getElementById("spinWheelCanvas");
-      if (wheelCanvas) wheelCanvas.style.transform = `rotate(${wheelRotationDeg}deg)`;
+      if (wheelCanvas) {
+        wheelCanvas.style.transform = `rotate(${wheelRotationDeg}deg)`;
+      }
 
       setTimeout(() => {
         const resBanner = document.getElementById("spinResultBanner");
@@ -2430,166 +2643,52 @@
       }, 3450);
     }
 
-    const HUB_SUB_TABS = {
-      all_bank: [],
-      subjects: [
-        { label: "GK", field: "subject", value: "GK" },
-        { label: "Maths", field: "subject", value: "Maths" },
-        { label: "Physics", field: "subject", value: "Physics" },
-        { label: "Chemistry", field: "subject", value: "Chemistry" },
-        { label: "Biology", field: "subject", value: "Biology" },
-        { label: "UPSC Polity", field: "subject", value: "UPSC Polity" },
-        { label: "UPSC History", field: "subject", value: "UPSC History" },
-        { label: "UPSC Geography", field: "subject", value: "UPSC Geography" },
-        { label: "UPSC Economy", field: "subject", value: "UPSC Economy" }
-      ],
-      classes: [
-        { label: "Class 9", field: "classLevel", value: "Class 9" },
-        { label: "Class 10", field: "classLevel", value: "Class 10" },
-        { label: "Class 11", field: "classLevel", value: "Class 11" },
-        { label: "Class 12", field: "classLevel", value: "Class 12" }
-      ],
-      ssc_exam: [
-        { label: "SSC CGL", field: "examTag", value: "SSC CGL" },
-        { label: "SSC CHSL", field: "examTag", value: "SSC CHSL" },
-        { label: "SSC MTS", field: "examTag", value: "SSC MTS" }
-      ],
-      rrb_exam: [
-        { label: "RRB NTPC", field: "examTag", value: "RRB NTPC" },
-        { label: "RRB Group D", field: "examTag", value: "RRB Group D" }
-      ],
-      upsc_exam: [
-        { label: "All UPSC", field: "examTag", value: "UPSC" },
-        { label: "Polity", field: "subject", value: "UPSC Polity" },
-        { label: "History", field: "subject", value: "UPSC History" },
-        { label: "Geography", field: "subject", value: "UPSC Geography" },
-        { label: "Economy", field: "subject", value: "UPSC Economy" }
-      ],
-      current_affairs: [
-        { label: "Current Affairs", field: "subject", value: "Current Affairs" }
-      ],
-      ncert_tag: [
-        { label: "NCERT", field: "examTag", value: "NCERT" }
-      ]
+    // =========================================================
+    // HUB FILTERS (SECTIONS, SUB-FILTERS, DAYS, DIFFICULTY, MODES)
+    // =========================================================
+    const SECTION_LABELS = {
+      ALL: "All Sections",
+      SUBJECTS: "Subjects",
+      CLASSES: "Class 9–12",
+      SSC: "SSC Exams",
+      RRB: "RRB Exams",
+      UPSC: "UPSC & Polity",
+      CURRENT_AFFAIRS: "Current Affairs",
+      TECH_QUANT: "Coding & Engg."
     };
 
-    let firestoreQuestions = [];
-    let selectedCategory = "all_bank";
+    let selectedCategory = "ALL";
     let selectedSubFilter = null;
-    let selectedDayWindow = "ALL";
+    let selectedDays = "ALL";
     let selectedDifficulty = "easy";
     let selectedHomeMode = "solo";
     let selectedOpponentBoost = 2;
 
-    function getDocTimestampMs(q) {
-      if (q.createdAt?.toDate) return q.createdAt.toDate().getTime();
-      if (typeof q.createdAt === "number") return q.createdAt;
-      if (q.dateKey) {
-        const parsed = Date.parse(`${q.dateKey}T00:00:00Z`);
-        if (!Number.isNaN(parsed)) return parsed;
-      }
-      return 0;
-    }
-
-    function normalizeFirestoreDoc(doc) {
-      const d = doc.data() || {};
-      const options = Array.isArray(d.options) ? d.options : [];
-      const correctIdx = Number.isInteger(Number(d.correctIndex)) ? Number(d.correctIndex) : 0;
-      const answerVal = options[correctIdx] !== undefined ? options[correctIdx] : (d.answer || "");
-
-      const metaParts = [d.examTag, d.classLevel, d.subject].filter(Boolean);
-      const tag = metaParts.length ? metaParts.join(" • ") : (d.category || "General");
-
-      return {
-        id: doc.id,
-        category: d.category || d.subject || "General",
-        subject: d.subject || "",
-        classLevel: d.classLevel || "",
-        examTag: d.examTag || "",
-        dateKey: d.dateKey || "",
-        createdAt: d.createdAt || null,
-        tag,
-        html: d.question || "",
-        answer: answerVal,
-        options,
-        explanation: d.explanation || ""
-      };
-    }
-
-    async function loadFirestoreDataset() {
-      try {
-        const snap = await db.collection("questions").get();
-        firestoreQuestions = snap.docs
-          .map(normalizeFirestoreDoc)
-          .filter((q) => q.html && Array.isArray(q.options) && q.options.length === 4)
-          .sort((a, b) => getDocTimestampMs(b) - getDocTimestampMs(a));
-
-        const introCnt = document.getElementById("introDbCount");
-        if (introCnt) introCnt.textContent = String(firestoreQuestions.length);
-        updateMatchedPoolCount();
-      } catch (err) {
-        console.error("Error loading Firestore questions:", err);
-      }
-    }
-
-    function matchesDayFilter(q) {
-      if (selectedDayWindow === "ALL") return true;
-      const ts = getDocTimestampMs(q);
-      const qDate = q.dateKey || (ts ? new Date(ts).toISOString().split("T")[0] : "");
-
-      if (selectedDayWindow === "TODAY") {
-        const todayStr = new Date().toISOString().split("T")[0];
-        return qDate === todayStr;
-      }
-
-      const days = Number(selectedDayWindow);
-      if (!Number.isFinite(days) || days <= 0) return true;
-      const baseMs = ts || Date.now();
-      return Date.now() - baseMs <= days * 24 * 60 * 60 * 1000;
-    }
-
-    function matchesSubFilter(q) {
-      if (!selectedSubFilter) return true;
-      if (q[selectedSubFilter.field] === selectedSubFilter.value) return true;
-
-      const haystack = `${q.category || ""} ${q.subject || ""} ${q.classLevel || ""} ${q.examTag || ""}`.toLowerCase();
-      return haystack.includes(String(selectedSubFilter.value).toLowerCase());
-    }
-
-    function getFilteredFirestorePool() {
-      return firestoreQuestions.filter((q) => matchesDayFilter(q) && matchesSubFilter(q));
-    }
-
-    function updateMatchedPoolCount() {
-      const pool = getFilteredFirestorePool();
-      const el = document.getElementById("hubMatchedCountDisplay");
-      if (el) el.textContent = `${pool.length} Qs`;
-    }
-
     function getActiveTopicLabel() {
-      const catEl = document.querySelector(`#categorySelectorGrid .cat-tile[data-cat="${selectedCategory}"] strong`);
-      const baseLabel = catEl ? catEl.textContent : "All Bank";
-      return selectedSubFilter ? `${baseLabel} • ${selectedSubFilter.label}` : baseLabel;
+      const secName = SECTION_LABELS[selectedCategory] || selectedCategory;
+      if (selectedSubFilter && selectedSubFilter.label) {
+        return `${secName} • ${selectedSubFilter.label}`;
+      }
+      return secName;
     }
 
-    function renderSubFilterPills() {
-      const box = document.getElementById("dynamicTopicFilterBox");
+    function renderTopicPills() {
+      const items = SUB_TAB_MAP[selectedCategory] || [];
       const row = document.getElementById("dynamicTopicPillsRow");
       const title = document.getElementById("topicFilterTitle");
-      const items = HUB_SUB_TABS[selectedCategory] || [];
+      if (!row || !title) return;
 
       if (!items.length) {
-        box.classList.add("hidden");
-        row.innerHTML = "";
         selectedSubFilter = null;
-        updateMatchedPoolCount();
+        title.textContent = "Sub-Filter: All Matching Questions";
+        row.innerHTML = `<span class="sub-pill active">All Sections</span>`;
         updateStartButtonLabel();
         return;
       }
 
-      box.classList.remove("hidden");
-      title.textContent = `Select ${getActiveTopicLabel().split(" • ")[0]} Sub-Tab:`;
+      title.textContent = `Select ${SECTION_LABELS[selectedCategory]} Filter:`;
       row.innerHTML = "";
+      selectedSubFilter = items[0];
 
       items.forEach((item, idx) => {
         const btn = document.createElement("button");
@@ -2600,14 +2699,10 @@
           row.querySelectorAll(".sub-pill").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           selectedSubFilter = item;
-          updateMatchedPoolCount();
           updateStartButtonLabel();
         };
         row.appendChild(btn);
       });
-
-      selectedSubFilter = items[0];
-      updateMatchedPoolCount();
       updateStartButtonLabel();
     }
 
@@ -2615,14 +2710,13 @@
       selectedCategory = cat;
       document.querySelectorAll("#categorySelectorGrid .cat-tile").forEach((el) => el.classList.remove("selected"));
       if (tileEl) tileEl.classList.add("selected");
-      renderSubFilterPills();
+      renderTopicPills();
     }
 
-    function selectDayWindow(daysVal, btnEl) {
-      selectedDayWindow = daysVal;
+    function selectDayFilter(daysVal, pillEl) {
+      selectedDays = daysVal;
       document.querySelectorAll("#dayPillsRow .sub-pill").forEach((b) => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      updateMatchedPoolCount();
+      if (pillEl) pillEl.classList.add("active");
     }
 
     function selectDifficultyLevel(diff, tileEl) {
@@ -2649,14 +2743,210 @@
 
     function updateStartButtonLabel() {
       const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-      const startBtn = document.getElementById("mainStartBtn");
       const tagEl = document.getElementById("activeSectionTag");
-      if (tagEl) tagEl.textContent = getActiveTopicLabel();
+      const startBtn = document.getElementById("mainStartBtn");
+      if (tagEl) tagEl.textContent = SECTION_LABELS[selectedCategory] || selectedCategory;
       if (startBtn) {
         startBtn.textContent = `🚀 Start Fresh ${diffCfg.label} Quiz (${diffCfg.weight.toFixed(1)}x)`;
       }
     }
 
+    // =========================================================
+    // MATHJAX & SEEN STORAGE HELPERS (EXACT LOGIC FROM Game.html)
+    // =========================================================
+    function renderMath(elements = []) {
+      const runTypeset = () => {
+        if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+          return window.MathJax.typesetPromise(elements.length ? elements : undefined).catch(() => {});
+        }
+        return Promise.resolve();
+      };
+
+      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+        runTypeset();
+      } else {
+        const scriptEl = document.getElementById("MathJax-script");
+        if (scriptEl) {
+          scriptEl.addEventListener("load", runTypeset, { once: true });
+        }
+      }
+    }
+
+    function getSeenIds() {
+      try {
+        const raw = localStorage.getItem(SEEN_STORAGE_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function markQuestionSeen(id) {
+      if (!id) return;
+      try {
+        const seen = getSeenIds();
+        seen.add(id);
+        localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify([...seen]));
+      } catch {
+        // Ignore storage quota/privacy errors
+      }
+    }
+
+    function resetSeenHistory() {
+      try {
+        localStorage.removeItem(SEEN_STORAGE_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+      questionNumber = 0;
+      buildQueue();
+      nextQuestion();
+    }
+
+    function getQuestionTimestampMs(q) {
+      if (q.createdAt?.toDate) return q.createdAt.toDate().getTime();
+      if (typeof q.createdAt === "number") return q.createdAt;
+      if (q.dateKey) {
+        const parsed = Date.parse(`${q.dateKey}T00:00:00Z`);
+        if (!Number.isNaN(parsed)) return parsed;
+      }
+      return 0;
+    }
+
+    function matchesDayFilter(q) {
+      if (selectedDays === "ALL") return true;
+
+      const createdMs = getQuestionTimestampMs(q);
+      const qDateStr =
+        q.dateKey || (createdMs ? new Date(createdMs).toISOString().split("T")[0] : "");
+
+      if (selectedDays === "TODAY") {
+        const todayStr = new Date().toISOString().split("T")[0];
+        return qDateStr === todayStr;
+      }
+
+      const days = Number(selectedDays);
+      if (!Number.isFinite(days) || days <= 0) return true;
+      const baseMs = createdMs || Date.now();
+      return Date.now() - baseMs <= days * 24 * 60 * 60 * 1000;
+    }
+
+    function matchesSubFilter(q) {
+      if (!selectedSubFilter) return true;
+      if (q[selectedSubFilter.field] === selectedSubFilter.value) return true;
+
+      const cat = String(q.category || "").toLowerCase();
+      const target = String(selectedSubFilter.value || "").toLowerCase();
+      return Boolean(target && cat.includes(target));
+    }
+
+    function normalizeQuestion(doc) {
+      const data = doc.data() || {};
+      const options = Array.isArray(data.options)
+        ? data.options
+        : [data.optionA, data.optionB, data.optionC, data.optionD].filter(Boolean);
+
+      let correctIndex = -1;
+      if (typeof data.correctIndex === "number") {
+        correctIndex = data.correctIndex;
+      } else if (typeof data.answerIndex === "number") {
+        correctIndex = data.answerIndex;
+      } else if (typeof data.answer === "string") {
+        const trimmed = data.answer.trim();
+        const letterMap = { A: 0, B: 1, C: 2, D: 3 };
+        if (letterMap[trimmed.toUpperCase()] !== undefined) {
+          correctIndex = letterMap[trimmed.toUpperCase()];
+        } else {
+          correctIndex = options.findIndex(
+            (opt) => String(opt).trim().toLowerCase() === trimmed.toLowerCase()
+          );
+        }
+      }
+
+      return {
+        id: doc.id,
+        category: data.category || data.topic || data.subject || "General",
+        subject: data.subject || "",
+        classLevel: data.classLevel || "",
+        examTag: data.examTag || "",
+        dateKey: data.dateKey || "",
+        createdAt: data.createdAt || null,
+        question: data.question || data.prompt || data.text || "Question text missing",
+        options,
+        correctIndex,
+        explanation: data.explanation || data.solution || ""
+      };
+    }
+
+    const FALLBACK_QUESTIONS = [
+      {
+        id: "fb_polity_1",
+        category: "UPSC Polity",
+        subject: "UPSC Polity",
+        classLevel: "Class 12",
+        examTag: "UPSC",
+        dateKey: new Date().toISOString().split("T")[0],
+        createdAt: Date.now(),
+        question: "Which Article of the Indian Constitution is known as the Right to Constitutional Remedies?",
+        options: ["Article 19", "Article 21", "Article 32", "Article 44"],
+        correctIndex: 2,
+        explanation: "Article 32 empowers citizens to move the Supreme Court directly for enforcement of Fundamental Rights."
+      },
+      {
+        id: "fb_math_1",
+        category: "Maths",
+        subject: "Maths",
+        classLevel: "Class 10",
+        examTag: "SSC CGL",
+        dateKey: new Date().toISOString().split("T")[0],
+        createdAt: Date.now(),
+        question: "If $\\alpha + \\beta = 6$ and $\\alpha\\beta = 8$, find $\\alpha^2 + \\beta^2$.",
+        options: ["20", "36", "28", "44"],
+        correctIndex: 0,
+        explanation: "$\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 36 - 16 = 20$."
+      },
+      {
+        id: "fb_phy_1",
+        category: "Physics",
+        subject: "Physics",
+        classLevel: "Class 11",
+        examTag: "RRB NTPC",
+        dateKey: new Date().toISOString().split("T")[0],
+        createdAt: Date.now(),
+        question: "What is the SI unit of electric current?",
+        options: ["Volt", "Ampere", "Ohm", "Watt"],
+        correctIndex: 1,
+        explanation: "The SI base unit of electric current is the Ampere (A)."
+      }
+    ];
+
+    let allQuestions = [];
+    let queue = [];
+    let currentQuestion = null;
+    let selectedOptionIndex = null;
+    let questionNumber = 0;
+    let attemptedQuestionsLog = [];
+    let firestoreErrorMsg = "";
+
+    function buildQueue() {
+      let matching = allQuestions
+        .filter((q) => matchesDayFilter(q) && matchesSubFilter(q))
+        .sort((a, b) => getQuestionTimestampMs(b) - getQuestionTimestampMs(a));
+
+      if (!matching.length && allQuestions.length) {
+        matching = [...allQuestions].sort((a, b) => getQuestionTimestampMs(b) - getQuestionTimestampMs(a));
+      } else if (!matching.length) {
+        matching = [...FALLBACK_QUESTIONS];
+      }
+
+      const seen = getSeenIds();
+      const unseen = matching.filter((q) => !seen.has(q.id));
+      queue = (unseen.length > 0 ? unseen : [...matching]).sort(() => Math.random() - 0.5);
+    }
+
+    // =========================================================
+    // SOUND, GAMEPLAY & FRESH NEW SESSION AFTER LOSING LIVES
+    // =========================================================
     let soundEnabled = true;
     let audioCtx = null;
 
@@ -2735,12 +3025,6 @@
     let isPaused = false;
     let isBreatherPause = false;
     let isEvaluatingAnswer = false;
-    let currentAnswer = "";
-    let currentOptions = [];
-    let selectedOptionIndex = null;
-    let currentQuestionObj = null;
-    let questionQueue = [];
-    let attemptedQuestionsLog = [];
     let questionStartTime = 0;
     let speedStreak = 0;
     let maxSpeedStreak = 0;
@@ -2750,14 +3034,13 @@
     const quizHubPage = document.getElementById("quizHubPage");
     const gameScreen = document.getElementById("gameScreen");
     const gameOverScreen = document.getElementById("gameOverScreen");
-    const questionText = document.getElementById("questionText");
 
     function proceedToQuizHub() {
       introAuthPage.classList.add("hidden");
       gameScreen.classList.add("hidden");
       gameOverScreen.classList.add("hidden");
       quizHubPage.classList.remove("hidden");
-      renderSubFilterPills();
+      renderTopicPills();
       updateAuthAndHomeUI();
       updateStartButtonLabel();
     }
@@ -2782,60 +3065,13 @@
       proceedToQuizHub();
     }
 
-    function rebuildSessionQueue() {
-      let pool = getFilteredFirestorePool();
-      if (!pool.length) {
-        pool = [...firestoreQuestions];
-      }
-      questionQueue = [...pool].sort(() => Math.random() - 0.5);
-    }
-
-    function generateQuestion() {
-      if (!questionQueue.length) {
-        rebuildSessionQueue();
-      }
-      if (!questionQueue.length) {
-        questionText.textContent = "No questions found in Firestore 'questions' collection.";
-        return false;
-      }
-
-      const item = questionQueue.shift();
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-
-      currentQuestionObj = item;
-      currentAnswer = String(item.answer);
-      currentOptions = [...item.options];
-      selectedOptionIndex = null;
-      isEvaluatingAnswer = false;
-      questionStartTime = Date.now();
-
-      document.getElementById("qTopicChip").textContent = item.tag;
-      document.getElementById("qWeightBadge").textContent = diffCfg.badge;
-      questionText.textContent = item.html;
-
-      for (let i = 0; i < 4; i++) {
-        document.getElementById(`optVal${i}`).textContent = currentOptions[i] ?? "-";
-        document.getElementById(`optBtn${i}`).classList.remove("selected");
-      }
-      renderAnswerDisplay();
-      return true;
-    }
-
     function startFreshSession() {
       initAudio();
       clearInterval(timerInterval);
       clearInterval(breatherInterval);
 
-      if (!firestoreQuestions.length) {
-        loadFirestoreDataset().then(() => {
-          if (firestoreQuestions.length) startFreshSession();
-          else alert("Firestore 'questions' collection is currently empty.");
-        });
-        return;
-      }
-
-      rebuildSessionQueue();
       attemptedQuestionsLog = [];
+      questionNumber = 0;
       level = 1;
       runPointsEarned = 0;
       wrongTries = 0;
@@ -2852,8 +3088,12 @@
 
       document.getElementById("pauseBanner").classList.add("hidden");
       document.getElementById("levelBreatherBox").classList.add("hidden");
-      document.getElementById("questionCard").classList.remove("hidden");
-      document.getElementById("vsScoreboard").classList.add("hidden");
+      document.getElementById("vsScoreboard").classList.toggle("hidden", selectedHomeMode === "solo");
+      if (selectedHomeMode !== "solo") {
+        document.getElementById("vsRoundLabel").textContent = `⚔️ ${selectedHomeMode.toUpperCase()} (+${selectedOpponentBoost} Lvl)`;
+        document.getElementById("vsMyScore").textContent = "0.00";
+        document.getElementById("vsOppScore").textContent = "0.00";
+      }
 
       const pauseBtn = document.getElementById("pauseBtn");
       pauseBtn.textContent = "⏸️";
@@ -2866,10 +3106,11 @@
 
       const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
       document.getElementById("timerRateHint").textContent = `Auto-Adaptive (<35s = +${(0.2 * diffCfg.weight).toFixed(2)} Pts)`;
-      showToast(`🆕 Fresh Session: ${getActiveTopicLabel()}`);
+      showToast(`🆕 Fresh Session Started: ${getActiveTopicLabel()}`);
 
+      buildQueue();
       updateUI();
-      generateQuestion();
+      nextQuestion();
       startQuestionTimer();
     }
 
@@ -2903,7 +3144,13 @@
       else bar.style.background = "#dc2626";
     }
 
+    function getCorrectOptionText(q) {
+      if (!q || !Array.isArray(q.options) || q.correctIndex < 0) return "N/A";
+      return String(q.options[q.correctIndex] ?? "N/A");
+    }
+
     function handleTimeOut() {
+      if (!currentQuestion) return;
       logAttemptedQuestion("Time Out", false, "⏰ Time Out");
       playBuzzSound();
       speedStreak = 0;
@@ -2913,27 +3160,102 @@
       if (wrongTries >= maxWrongTries) {
         triggerGameOver("Time ran out and all lives were exhausted. Fresh session required.");
       } else {
-        showToast(`⏰ Time Up! Ans: ${currentAnswer}`);
+        showToast(`⏰ Time Up! Ans: ${getCorrectOptionText(currentQuestion)}`);
         startQuestionTimer();
-        generateQuestion();
+        nextQuestion();
       }
+    }
+
+    function nextQuestion() {
+      const quizArea = document.getElementById("quizArea");
+      if (!queue.length) {
+        buildQueue();
+        if (!queue.length) {
+          quizArea.innerHTML = `
+            <div class="status-msg">
+              No questions matched this filter yet. Try selecting <strong>All Days</strong> or another tab.
+            </div>
+          `;
+          return;
+        }
+      }
+
+      currentQuestion = queue.shift();
+      questionNumber += 1;
+      selectedOptionIndex = null;
+      isEvaluatingAnswer = false;
+      questionStartTime = Date.now();
+      markQuestionSeen(currentQuestion.id);
+
+      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
+      const extraTags = [
+        currentQuestion.subject,
+        currentQuestion.classLevel,
+        currentQuestion.examTag,
+        currentQuestion.dateKey
+      ]
+        .filter((v, i, arr) => v && v !== currentQuestion.category && arr.indexOf(v) === i)
+        .map((tag) => `<span class="badge secondary">${escapeHtml(tag)}</span>`)
+        .join("");
+
+      quizArea.innerHTML = `
+        <div class="meta-row">
+          <div class="badges-wrap">
+            <span class="badge">${escapeHtml(currentQuestion.category)}</span>
+            ${extraTags}
+            <span class="badge secondary">${escapeHtml(diffCfg.badge)}</span>
+          </div>
+          <span>Q ${questionNumber} (${queue.length} left)</span>
+        </div>
+        <div class="question-card" id="questionCard">
+          <div class="question-text" id="questionText">${escapeHtml(currentQuestion.question)}</div>
+          <div class="answer-slots" id="answerDisplay">
+            <div class="answer-value-box placeholder" id="answerValueBox"></div>
+            <button type="button" class="clear-choice-btn hidden" id="clearChoiceBtn" onclick="clearSelectedOption()">✕</button>
+            <button type="button" class="submit-ans-btn skip-mode" id="submitAnsBtn" onclick="submitAnswer()">⏭️ SKIP</button>
+          </div>
+        </div>
+        <div class="options-list" id="optionsContainer"></div>
+        <div class="explanation-box hidden" id="explanationBox"></div>
+        <div class="game-footer-actions">
+          <button class="icon-btn" id="resetHistoryBtn" type="button">🔄 Reset Seen</button>
+          <button class="icon-btn" id="nextBtn" type="button">Next Question ➔</button>
+        </div>
+      `;
+
+      const optionsContainer = document.getElementById("optionsContainer");
+      currentQuestion.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        const label = String.fromCharCode(65 + idx);
+        btn.innerHTML = `<span class="opt-tag">${label}</span> <span class="opt-val">${escapeHtml(String(optText))}</span>`;
+        btn.addEventListener("click", () => selectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        startQuestionTimer();
+        nextQuestion();
+      });
+      document.getElementById("resetHistoryBtn").addEventListener("click", resetSeenHistory);
+
+      renderAnswerDisplay();
+      renderMath([quizArea]);
     }
 
     function selectOption(idx) {
       if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
       selectedOptionIndex = idx;
-      for (let i = 0; i < 4; i++) {
-        document.getElementById(`optBtn${i}`).classList.toggle("selected", i === idx);
-      }
+      const optionButtons = [...document.querySelectorAll("#optionsContainer .option-btn")];
+      optionButtons.forEach((btn, i) => btn.classList.toggle("selected", i === idx));
       renderAnswerDisplay();
     }
 
     function clearSelectedOption() {
       if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
       selectedOptionIndex = null;
-      for (let i = 0; i < 4; i++) {
-        document.getElementById(`optBtn${i}`).classList.remove("selected");
-      }
+      document.querySelectorAll("#optionsContainer .option-btn").forEach((btn) => btn.classList.remove("selected"));
       renderAnswerDisplay();
     }
 
@@ -2942,6 +3264,7 @@
       const box = document.getElementById("answerValueBox");
       const clearBtn = document.getElementById("clearChoiceBtn");
       const submitBtn = document.getElementById("submitAnsBtn");
+      if (!box || !clearBtn || !submitBtn) return;
 
       if (selectedOptionIndex === null) {
         box.textContent = freeSkipsRemaining > 0
@@ -2952,7 +3275,7 @@
         submitBtn.textContent = "⏭️ SKIP";
         submitBtn.classList.add("skip-mode");
       } else {
-        box.textContent = `Option ${letters[selectedOptionIndex]}: ${currentOptions[selectedOptionIndex]}`;
+        box.textContent = `Option ${letters[selectedOptionIndex]}: ${currentQuestion.options[selectedOptionIndex]}`;
         box.classList.remove("placeholder");
         clearBtn.classList.remove("hidden");
         submitBtn.textContent = "✓ OK";
@@ -2961,95 +3284,37 @@
     }
 
     function logAttemptedQuestion(userAnswerStr, isCorrect, statusStr) {
-      if (!currentQuestionObj) return;
+      if (!currentQuestion) return;
       const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
       attemptedQuestionsLog.push({
         qNo: attemptedQuestionsLog.length + 1,
-        tag: currentQuestionObj.tag,
+        tag: currentQuestion.category || "Quiz",
         weight: `${diffCfg.label} (${diffCfg.weight.toFixed(1)}x)`,
-        question: currentQuestionObj.html,
+        question: String(currentQuestion.question || ""),
         userAnswer: userAnswerStr,
-        correctAnswer: String(currentAnswer),
-        explanation: currentQuestionObj.explanation || "",
+        correctAnswer: getCorrectOptionText(currentQuestion),
         isCorrect,
         status: statusStr
       });
     }
 
     function submitAnswer() {
-      if (isPaused || isBreatherPause || isEvaluatingAnswer) return;
+      if (isPaused || isBreatherPause || isEvaluatingAnswer || !currentQuestion) return;
       isEvaluatingAnswer = true;
 
-      setTimeout(() => {
-        if (selectedOptionIndex === null) {
-          if (freeSkipsRemaining > 0) {
-            logAttemptedQuestion("Skipped (Blank)", false, "⏭️ Skipped");
-            freeSkipsRemaining--;
-            speedStreak = 0;
-            updateUI();
-            showToast(`⏭️ Skipped (${freeSkipsRemaining} left)`);
-            startQuestionTimer();
-            generateQuestion();
-          } else {
-            logAttemptedQuestion("Blank (0 Skips)", false, "❌ Life Lost");
-            playBuzzSound();
-            speedStreak = 0;
-            wrongTries++;
-            flashCard("wrong-flash");
-            updateUI();
-            if (wrongTries >= maxWrongTries) {
-              triggerGameOver("All lives lost! Start a fresh new session to play again.");
-            } else {
-              startQuestionTimer();
-              generateQuestion();
-            }
-          }
-          return;
-        }
+      const optionButtons = [...document.querySelectorAll("#optionsContainer .option-btn")];
 
-        const chosen = currentOptions[selectedOptionIndex];
-        const isRight = String(chosen) === String(currentAnswer);
-        const expSnippet = currentQuestionObj?.explanation
-          ? ` — ${currentQuestionObj.explanation.slice(0, 90)}`
-          : "";
-        logAttemptedQuestion(String(chosen), isRight, isRight ? "✅ Correct" : "❌ Wrong");
-
-        if (isRight) {
-          const elapsed = (Date.now() - questionStartTime) / 1000;
-          const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
-          let base = SLOW_BASE_POINTS;
-          if (elapsed <= FAST_SOLVE_SEC) {
-            base = FAST_BASE_POINTS;
-            speedStreak++;
-            if (speedStreak > maxSpeedStreak) maxSpeedStreak = speedStreak;
-          } else if (elapsed <= MEDIUM_SOLVE_SEC) {
-            base = MEDIUM_BASE_POINTS;
-            speedStreak = 0;
-          } else {
-            speedStreak = 0;
-          }
-
-          const gain = roundPts(base * diffCfg.weight);
-          coins = roundPts(coins + gain);
-          runPointsEarned = roundPts(runPointsEarned + gain);
-          if (runPointsEarned >= 1.0 && level === 1) {
-            level = 2;
-            if (level > bestLevel) {
-              bestLevel = level;
-              localStorage.setItem("mathRushBestLevel", String(bestLevel));
-            }
-            playLevelUpTune();
-            triggerLevelUpBreather("Level 2 Unlocked!");
-            return;
-          }
-          saveWalletAndReferral();
-          playTingSound(speedStreak);
-          flashCard("correct-flash");
-          showToast(`✅ Correct! +${gain.toFixed(2)} Pts${expSnippet}`);
+      if (selectedOptionIndex === null) {
+        if (freeSkipsRemaining > 0) {
+          logAttemptedQuestion("Skipped (Blank)", false, "⏭️ Skipped");
+          freeSkipsRemaining--;
+          speedStreak = 0;
           updateUI();
+          showToast(`⏭️ Skipped (${freeSkipsRemaining} left)`);
           startQuestionTimer();
-          generateQuestion();
+          nextQuestion();
         } else {
+          logAttemptedQuestion("Blank (0 Skips)", false, "❌ Life Lost");
           playBuzzSound();
           speedStreak = 0;
           wrongTries++;
@@ -3058,12 +3323,95 @@
           if (wrongTries >= maxWrongTries) {
             triggerGameOver("All lives lost! Start a fresh new session to play again.");
           } else {
-            showToast(`❌ Wrong! Ans: ${currentAnswer}${expSnippet}`);
             startQuestionTimer();
-            generateQuestion();
+            nextQuestion();
           }
         }
-      }, 90);
+        return;
+      }
+
+      optionButtons.forEach((btn) => { btn.disabled = true; });
+      const clickedBtn = optionButtons[selectedOptionIndex];
+      const isRight = currentQuestion.correctIndex === selectedOptionIndex;
+      logAttemptedQuestion(String(currentQuestion.options[selectedOptionIndex]), isRight, isRight ? "✅ Correct" : "❌ Wrong");
+
+      const explanationBox = document.getElementById("explanationBox");
+      if (explanationBox) {
+        const statusPrefix = isRight ? "Correct!" : "Incorrect.";
+        const expText = currentQuestion.explanation ? ` ${escapeHtml(currentQuestion.explanation)}` : "";
+        explanationBox.innerHTML = `<strong>${statusPrefix}</strong>${expText}`;
+        explanationBox.classList.remove("hidden");
+        renderMath([explanationBox, ...optionButtons]);
+      }
+
+      if (isRight) {
+        if (clickedBtn) clickedBtn.classList.add("correct");
+        const elapsed = (Date.now() - questionStartTime) / 1000;
+        const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
+        let base = SLOW_BASE_POINTS;
+        if (elapsed <= FAST_SOLVE_SEC) {
+          base = FAST_BASE_POINTS;
+          speedStreak++;
+          if (speedStreak > maxSpeedStreak) maxSpeedStreak = speedStreak;
+        } else if (elapsed <= MEDIUM_SOLVE_SEC) {
+          base = MEDIUM_BASE_POINTS;
+          speedStreak = 0;
+        } else {
+          speedStreak = 0;
+        }
+
+        const gain = roundPts(base * diffCfg.weight);
+        coins = roundPts(coins + gain);
+        runPointsEarned = roundPts(runPointsEarned + gain);
+        if (selectedHomeMode !== "solo") {
+          document.getElementById("vsMyScore").textContent = runPointsEarned.toFixed(2);
+          document.getElementById("vsOppScore").textContent = (runPointsEarned * (1 + selectedOpponentBoost * 0.08)).toFixed(2);
+        }
+
+        if (runPointsEarned >= 1.0 && level === 1) {
+          level = 2;
+          if (level > bestLevel) {
+            bestLevel = level;
+            localStorage.setItem("mathRushBestLevel", String(bestLevel));
+          }
+          playLevelUpTune();
+          triggerLevelUpBreather("Level 2 Unlocked!");
+          return;
+        }
+
+        saveWalletAndReferral();
+        playTingSound(speedStreak);
+        flashCard("correct-flash");
+        showToast(`✅ Correct! +${gain.toFixed(2)} Pts`);
+        updateUI();
+        setTimeout(() => {
+          if (!isPaused && !isBreatherPause && !gameScreen.classList.contains("hidden")) {
+            startQuestionTimer();
+            nextQuestion();
+          }
+        }, 1100);
+      } else {
+        if (clickedBtn) clickedBtn.classList.add("wrong");
+        if (currentQuestion.correctIndex >= 0 && optionButtons[currentQuestion.correctIndex]) {
+          optionButtons[currentQuestion.correctIndex].classList.add("correct");
+        }
+        playBuzzSound();
+        speedStreak = 0;
+        wrongTries++;
+        flashCard("wrong-flash");
+        updateUI();
+        if (wrongTries >= maxWrongTries) {
+          setTimeout(() => triggerGameOver("All lives lost! Start a fresh new session to play again."), 750);
+        } else {
+          showToast(`❌ Wrong! Ans: ${getCorrectOptionText(currentQuestion)}`);
+          setTimeout(() => {
+            if (!isPaused && !isBreatherPause && !gameScreen.classList.contains("hidden")) {
+              startQuestionTimer();
+              nextQuestion();
+            }
+          }, 1300);
+        }
+      }
     }
 
     function triggerLevelUpBreather(msg) {
@@ -3071,7 +3419,7 @@
       isEvaluatingAnswer = false;
       document.getElementById("breatherTitle").textContent = `🎉 Level ${level} Unlocked!`;
       document.getElementById("breatherBonusText").textContent = msg;
-      document.getElementById("questionCard").classList.add("hidden");
+      document.getElementById("quizArea").classList.add("hidden");
       const box = document.getElementById("levelBreatherBox");
       box.classList.remove("hidden");
       let sec = LEVEL_UP_PAUSE_SEC;
@@ -3088,10 +3436,10 @@
       clearInterval(breatherInterval);
       isBreatherPause = false;
       document.getElementById("levelBreatherBox").classList.add("hidden");
-      document.getElementById("questionCard").classList.remove("hidden");
+      document.getElementById("quizArea").classList.remove("hidden");
       updateUI();
       startQuestionTimer();
-      generateQuestion();
+      nextQuestion();
     }
 
     function triggerGameOver(reasonMsg) {
@@ -3153,11 +3501,11 @@
       isEvaluatingAnswer = false;
       document.getElementById("pauseBtn").classList.remove("hidden");
       document.getElementById("levelBreatherBox").classList.add("hidden");
-      document.getElementById("questionCard").classList.remove("hidden");
+      document.getElementById("quizArea").classList.remove("hidden");
       gameOverScreen.classList.add("hidden");
       gameScreen.classList.remove("hidden");
       updateUI();
-      generateQuestion();
+      nextQuestion();
       startQuestionTimer();
       showToast(msg);
     }
@@ -3183,15 +3531,28 @@
 
     function flashCard(cls) {
       const card = document.getElementById("questionCard");
+      if (!card) return;
       card.classList.remove("correct-flash", "wrong-flash");
       void card.offsetWidth;
       card.classList.add(cls);
     }
 
     function showToast(msg) {
-      document.getElementById("toastMsg").textContent = msg;
+      const el = document.getElementById("toastMsg");
+      if (el) el.textContent = msg;
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================
+    // LEADERBOARD, INFO, REFERRALS, FEEDBACK & PRINT SHEET
+    // =========================================================
     const GLOBAL_MOCK_PLAYERS = [
       { name: "aarav_iit", country: "🇮🇳", points: 12450.5 },
       { name: "lucas_berlin", country: "🇩🇪", points: 11210.0 },
@@ -3225,7 +3586,7 @@
       const idx = sorted.findIndex((x) => x.isMe);
       const rank = idx >= 0 ? idx + 1 : sorted.length;
       const total = sorted.length;
-      ["introRankBadge", "gameGlobalRankDisplay"].forEach((id) => {
+      ["homeRankDisplay", "introRankBadge", "gameGlobalRankDisplay"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.textContent = `#${rank}`;
       });
@@ -3357,18 +3718,18 @@
       const rows = attemptedQuestionsLog.map((item) => `
         <tr>
           <td style="padding:7px;border:1px solid #cbd5e1;">${item.qNo}</td>
-          <td style="padding:7px;border:1px solid #cbd5e1;"><b>${item.tag}</b> (${item.weight})<br>${item.question}${item.explanation ? `<br><small><i>Exp: ${item.explanation}</i></small>` : ""}</td>
-          <td style="padding:7px;border:1px solid #cbd5e1;">${item.userAnswer}</td>
-          <td style="padding:7px;border:1px solid #cbd5e1;">${item.correctAnswer}</td>
-          <td style="padding:7px;border:1px solid #cbd5e1;">${item.status}</td>
+          <td style="padding:7px;border:1px solid #cbd5e1;"><b>${escapeHtml(item.tag)}</b> (${escapeHtml(item.weight)})<br>${escapeHtml(item.question)}</td>
+          <td style="padding:7px;border:1px solid #cbd5e1;">${escapeHtml(item.userAnswer)}</td>
+          <td style="padding:7px;border:1px solid #cbd5e1;">${escapeHtml(item.correctAnswer)}</td>
+          <td style="padding:7px;border:1px solid #cbd5e1;">${escapeHtml(item.status)}</td>
         </tr>
       `).join("");
 
       const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Math_PUzz Attempt Sheet</title></head><body style="font-family:sans-serif;padding:20px;">
         <h2>Math_PUzz — Attempted Questions Report</h2>
-        <p><b>Name:</b> ${userProfile.contactName || currentUser.username} | <b>Nationality:</b> ${userProfile.nationality || "N/A"} | <b>Points:</b> ${coins.toFixed(2)}</p>
+        <p><b>Name:</b> ${escapeHtml(userProfile.contactName || (currentUser && currentUser.username) || "Player")} | <b>Nationality:</b> ${escapeHtml(userProfile.nationality || "N/A")} | <b>Points:</b> ${coins.toFixed(2)}</p>
         <table style="width:100%;border-collapse:collapse;font-size:13px;">
-          <thead><tr><th style="padding:8px;border:1px solid #cbd5e1;">#</th><th style="padding:8px;border:1px solid #cbd5e1;">Question & Explanation</th><th style="padding:8px;border:1px solid #cbd5e1;">Your Answer</th><th style="padding:8px;border:1px solid #cbd5e1;">Correct</th><th style="padding:8px;border:1px solid #cbd5e1;">Status</th></tr></thead>
+          <thead><tr><th style="padding:8px;border:1px solid #cbd5e1;">#</th><th style="padding:8px;border:1px solid #cbd5e1;">Question</th><th style="padding:8px;border:1px solid #cbd5e1;">Your Answer</th><th style="padding:8px;border:1px solid #cbd5e1;">Correct</th><th style="padding:8px;border:1px solid #cbd5e1;">Status</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </body></html>`;
@@ -3381,12 +3742,42 @@
       }
     }
 
+    // =========================================================
+    // FIRESTORE INITIALIZER (db.collection("questions").get())
+    // =========================================================
+    async function initQuiz() {
+      const loadingBox = document.getElementById("loadingBox");
+      try {
+        const snapshot = await db.collection("questions").get();
+        allQuestions = snapshot.docs.map(normalizeQuestion).filter((q) => q.options.length > 0);
+
+        if (!allQuestions.length) {
+          if (loadingBox) {
+            loadingBox.innerHTML = `
+              No questions found in the <strong>questions</strong> collection yet. Run the GitHub workflow to generate questions first.
+            `;
+          }
+          return;
+        }
+
+        buildQueue();
+      } catch (err) {
+        firestoreErrorMsg = err.message || String(err);
+        if (loadingBox) {
+          loadingBox.classList.add("error-text");
+          loadingBox.innerHTML = `
+            <strong>Failed to load quiz:</strong> ${escapeHtml(firestoreErrorMsg)}
+          `;
+        }
+      }
+    }
+
     window.addEventListener("load", () => {
       initAutoTelegramLogin();
-      renderSubFilterPills();
+      renderTopicPills();
       updateStartButtonLabel();
       drawSpinWheel();
-      loadFirestoreDataset();
+      initQuiz();
     });
   </script>
 </body>
