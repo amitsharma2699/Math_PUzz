@@ -1,0 +1,102 @@
+[
+  {
+    "question": "If 80% of A = 50% of B and B = x% of A, then the value of x is? / यदि A का 80% = B का 50% है और B = A का x% है, तो x का मान ज्ञात करें।",
+    "options": ["400", "300", "160", "150"],
+    "correctIndex": 2,
+    "explanation": "80% of A = 50% of B => 8A = 5B => A = (5/8)B. Putting in B = (x/100)A gives x = 160.",
+    "category": "Percentage",
+    "subject": "Maths",
+    "examTag": "SSC CGL",
+    "difficulty": "hard"
+  },
+  {
+    "question": "If x is 80% of y, what percent of x is y? / यदि y का 80%, x है, तो x का कितना प्रतिशत y है?",
+    "options": ["75%", "80%", "100%", "125%"],
+    "correctIndex": 3,
+    "explanation": "x = 0.8y => y = (100/80)x = 125% of x.",
+    "category": "Percentage",
+    "subject": "Maths",
+    "examTag": "SSC CGL",
+    "difficulty": "hard"
+  },
+  {
+    "question": "If 8% of x is the same as 4% of y, then 20% of x is the same as: / यदि x का 8%, y के 4% के बराबर है, तो x का 20% किसके बराबर होगा?",
+    "options": ["10% of y", "16% of y", "80% of y", "50% of y"],
+    "correctIndex": 0,
+    "explanation": "8% of x = 4% of y => 2x = y => x = y/2. Thus 20% of x = 20% of (y/2) = 10% of y.",
+    "category": "Percentage",
+    "subject": "Maths",
+    "examTag": "SSC CGL",
+    "difficulty": "hard"
+  },
+  {
+    "question": "If 120 is 20% of a number, then 120% of that number will be: / किसी संख्या का 20% 120 है, तो उस संख्या का 120% कितना होगा?",
+    "options": ["20", "120", "480", "720"],
+    "correctIndex": 3,
+    "explanation": "20% of number = 120 => Number = 600. 120% of 600 = 720.",
+    "category": "Percentage",
+    "subject": "Maths",
+    "examTag": "SSC CGL",
+    "difficulty": "hard"
+  },
+  {
+    "question": "If x is less than y by 25%, then y exceeds x by: / यदि x, y से 25% छोटा है, तो y, x से कितना अधिक है?",
+    "options": ["33 1/3%", "25%", "75%", "66 2/3%"],
+    "correctIndex": 0,
+    "explanation": "Let y = 100, then x = 75. y exceeds x by 25, so percentage = (25/75) * 100 = 33 1/3%.",
+    "category": "Percentage",
+    "subject": "Maths",
+    "examTag": "SSC CGL",
+    "difficulty": "hard"
+  },
+  {
+    "question": "If P% of P is 36, then P is equal to: / यदि P का P%, 36 है, तो P किसके बराबर है?",
+    "options": ["3600", "600", "60", "15"],
+    "correctIndex": 2,
+    "explanation": "P * (P/100) = 36 => P^2 = 3600 => P = 60.",
+    "category": "Percentage",
+    "subject": "Maths",
+    "examTag": "SSC CGL",
+    "difficulty": "hard"
+  },
+  {
+    "question": "2 is what percent of 50? / 2, 50 का कितना प्रतिशत है?",
+    "options": ["2%", "2.5%", "4%", "5%"],
+    "correctIndex": 2,
+    "explanation": "Required % = (2/50) * 100 = 4%.",
+    "category": "Percentage",
+    "subject": "Maths",
+    "examTag": "SSC CGL",
+    "difficulty": "hard"
+  },
+  {
+    "question": "2/3 is what percent of 1/3? / 1/3 का कितना प्रतिशत 2/3 है?",
+    "options": ["50%", "33 1/3%", "150%", "200%"],
+    "correctIndex": 3,
+    "explanation": "Required % = ((2/3) / (1/3)) * 100 = 200%.",
+    "category": "Percentage",
+    "subject": "Maths",
+    "examTag": "SSC CGL",
+    "difficulty": "hard"
+  },
+  {
+    "question": "If 10% of m is the same as 20% of n, then m:n is equal to: / यदि m का 10%, n के 20% के बराबर है, तो m:n का मान क्या होगा?",
+    "options": ["2:1", "1:2", "1:10", "1:20"],
+    "correctIndex": 0,
+    "explanation": "10% of m = 20% of n => m/n = 20/10 = 2/1 => m:n = 2:1.",
+    "category": "Percentage",
+    "subject": "Maths",
+    "examTag": "SSC CGL",
+    "difficulty": "hard"
+  },
+  {
+    "question": "The ratio 5:4 expressed as a percent equals: / 5:4 के अनुपात को प्रतिशत में कितना लिखा जाएगा?",
+    "options": ["125%", "80%", "40%", "12.5%"],
+    "correctIndex": 0,
+    "explanation": "(5/4) * 100 = 125%.",
+    "category": "Percentage",
+    "subject": "Maths",
+    "examTag": "SSC CGL",
+    "difficulty": "hard"
+  }
+]
