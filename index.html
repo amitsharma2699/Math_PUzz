@@ -30,9 +30,6 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
   <style>
-    /* =========================================================
-       CSS VARIABLES FOR EYE-PROTECTION LIGHT & NIGHT MODES
-       ========================================================= */
     :root {
       --bg-body: #eef2ff;
       --bg-vignette: radial-gradient(circle at center, rgba(248, 250, 252, 0.25) 0%, rgba(203, 213, 225, 0.65) 100%);
@@ -317,9 +314,6 @@
       border-color: var(--accent-blue);
     }
 
-    /* =========================================================
-       PAGE 1: DIRECT TELEGRAM / GOOGLE ENTRY & GIFT POINTS
-       ========================================================= */
     .overlay { padding: 2px; }
 
     .welcome-hero {
@@ -412,9 +406,6 @@
       margin-top: 7px;
     }
 
-    /* =========================================================
-       PAGE 2: BOLD & ATTRACTIVE QUIZ SECTIONS HUB
-       ========================================================= */
     .user-nav-bar {
       display: flex;
       justify-content: space-between;
@@ -454,6 +445,33 @@
       color: var(--text-muted);
       text-transform: uppercase;
       font-weight: 800;
+    }
+
+    .rank-delta-pill {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .rank-delta-up {
+      background: var(--accent-green-bg);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+    }
+
+    .rank-delta-down {
+      background: rgba(220, 38, 38, 0.16);
+      color: var(--accent-red);
+      border: 1px solid var(--accent-red);
+    }
+
+    .rank-delta-same {
+      background: var(--surface-tile);
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
     }
 
     .section-block {
@@ -564,41 +582,6 @@
       background: var(--accent-purple);
       color: #ffffff;
       border-color: var(--accent-purple);
-    }
-
-    .diff-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .diff-tile {
-      background: var(--input-bg);
-      border: 2px solid var(--card-border);
-      border-radius: 10px;
-      padding: 7px 4px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.12s ease;
-    }
-
-    .diff-tile strong { display: block; font-size: 0.76rem; font-weight: 900; }
-    .diff-tile span { display: block; font-size: 0.62rem; color: var(--text-muted); font-weight: 800; }
-
-    .diff-tile[data-diff="easy"].selected {
-      border-color: #16a34a;
-      background: rgba(22, 163, 74, 0.16);
-      color: var(--accent-green);
-    }
-    .diff-tile[data-diff="medium"].selected {
-      border-color: #d97706;
-      background: rgba(245, 158, 11, 0.18);
-      color: var(--accent-amber);
-    }
-    .diff-tile[data-diff="hard"].selected {
-      border-color: #dc2626;
-      background: rgba(239, 68, 68, 0.18);
-      color: var(--accent-red);
     }
 
     .modes-grid {
@@ -773,9 +756,6 @@
       margin-bottom: 7px;
     }
 
-    /* =========================================================
-       GAMEPLAY SCREEN STYLES
-       ========================================================= */
     .vs-scoreboard {
       background: linear-gradient(135deg, rgba(244, 63, 94, 0.14), rgba(56, 189, 248, 0.16));
       border: 1.5px solid rgba(244, 63, 94, 0.45);
@@ -1134,7 +1114,6 @@
       z-index: 1;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1241,6 +1220,8 @@
       font-size: 0.8rem;
       font-weight: 900;
       color: var(--text-main);
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .lb-list {
@@ -1363,7 +1344,7 @@
     }
 
     .inline-input-row { display: flex; gap: 7px; }
-    .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 7px; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1374,7 +1355,6 @@
     window.SERVER_GOOGLE_EMAIL = "";
   </script>
 
-  <!-- Screenshot / Screen Capture Deterrent Shield -->
   <div id="screenshotShield" class="screenshot-shield hidden">
     <div style="font-size:2.2rem;">🛡️</div>
     <h2 style="font-size:1.15rem; font-weight:900;">Screenshots & Screen Capture Disabled</h2>
@@ -1386,7 +1366,6 @@
     </button>
   </div>
 
-  <!-- Hidden Google Translate Container -->
   <div id="google_translate_element" style="display:none;"></div>
 
   <div class="bg-video-layer">
@@ -1395,7 +1374,6 @@
   <div class="bg-vignette"></div>
 
   <div class="game-container">
-    <!-- TOP HEADER BAR -->
     <div class="top-header">
       <span class="app-title notranslate">⚡ Math_PUzz</span>
       <div class="header-actions">
@@ -1428,7 +1406,6 @@
       </div>
     </div>
 
-    <!-- INTERFACE SIZE / ORIENTATION BAR -->
     <div class="layout-bar">
       <span>📐 Screen Mode:</span>
       <div class="layout-pills">
@@ -1438,18 +1415,16 @@
       </div>
     </div>
 
-    <!-- =========================================================
-         PAGE 1: DIRECT TELEGRAM / GOOGLE ENTRY & GIFT POINTS
-         ========================================================= -->
+    <!-- PAGE 1: DIRECT TELEGRAM / GOOGLE ENTRY & GIFT POINTS -->
     <div id="introAuthPage" class="overlay">
       <div class="welcome-hero">
         <h1>⚡ Math_PUzz Global Arena</h1>
-        <p>Subjects, Class 9–12, SSC, RRB, UPSC, Current Affairs & Firestore Daily Quiz — with Adaptive Weightage & Welcome Gift Points!</p>
+        <p>Subjects, Class 9–12, SSC, RRB, UPSC, Current Affairs & Firestore Daily Quiz — Mixed Questions, Hard Weightage & Welcome Gift Points!</p>
         <div class="feature-pills">
           <span class="f-pill">🎁 +15 Welcome Gift Pts</span>
           <span class="f-pill">🤝 +5 Referral Gift Pts</span>
-          <span class="f-pill">🎡 Spin Wheel & Life Discount</span>
-          <span class="f-pill">📚 Firestore + Exam Bank</span>
+          <span class="f-pill">🔴 Hard Default (2.0x) • Mixed</span>
+          <span class="f-pill">🏆 Live Rank Delta</span>
         </div>
       </div>
 
@@ -1485,9 +1460,7 @@
       </div>
     </div>
 
-    <!-- =========================================================
-         PAGE 2: BOLD & ATTRACTIVE SUBJECTS, TOPICS & ARENA HUB
-         ========================================================= -->
+    <!-- PAGE 2: QUIZ HUB (SECTION 2 REMOVED -> HARD DEFAULT + MIXED QUESTIONS) -->
     <div id="quizHubPage" class="overlay hidden">
       <div class="user-nav-bar">
         <div style="text-align:left;">
@@ -1500,7 +1473,6 @@
         </div>
       </div>
 
-      <!-- POINTS & LIFE DISCOUNT SUMMARY -->
       <div class="wallet-summary-strip">
         <div onclick="openInfoModal('points')" style="cursor:pointer;">
           <span>Total Points</span>
@@ -1513,10 +1485,10 @@
         <div onclick="openLeaderboardModal()" style="cursor:pointer;">
           <span>Global Rank 🌍</span>
           <b style="color:var(--accent-blue); font-size:0.88rem;" id="homeRankDisplay">#16</b>
+          <span id="homeRankDelta" class="rank-delta-pill rank-delta-same">— New</span>
         </div>
       </div>
 
-      <!-- SECTION 1: ALL SUBJECTS & EXAM GROUPS (FIRESTORE + TOPICS) -->
       <div class="section-block">
         <div class="section-header-bold">
           <span>📚 SECTION 1: SECTION / SUBJECT & TOPIC</span>
@@ -1605,31 +1577,10 @@
         </div>
       </div>
 
-      <!-- SECTION 2: DIFFICULTY & ADAPTIVE WEIGHTAGE -->
-      <div class="section-block">
-        <div class="section-header-bold">
-          <span>⚡ SECTION 2: DIFFICULTY & AUTO-ADAPTIVE LEVEL</span>
-        </div>
-        <div class="diff-grid" id="difficultySelectorGrid">
-          <div class="diff-tile selected" data-diff="easy" onclick="selectDifficultyLevel('easy', this)">
-            <strong>🟢 Easy</strong>
-            <span>1.0x Weightage</span>
-          </div>
-          <div class="diff-tile" data-diff="medium" onclick="selectDifficultyLevel('medium', this)">
-            <strong>🟡 Medium</strong>
-            <span>1.5x Weightage</span>
-          </div>
-          <div class="diff-tile" data-diff="hard" onclick="selectDifficultyLevel('hard', this)">
-            <strong>🔴 Hard</strong>
-            <span>2.0x Weightage</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SECTION 3: ARENA MODE & SENIOR CHALLENGE -->
       <div class="section-block">
         <div class="section-header-bold">
           <span>⚔️ SECTION 3: ARENA MODE & CHALLENGE</span>
+          <span style="color:var(--accent-red); font-size:0.62rem;">🔴 Hard 2.0x • Mixed</span>
         </div>
 
         <div class="modes-grid" id="modeSelectorGrid">
@@ -1664,7 +1615,7 @@
       </div>
 
       <button class="primary-btn" id="mainStartBtn" onclick="startFreshSession()">
-        🚀 Start Fresh Quiz Session (1.0x)
+        🚀 Start Fresh 🔴 Hard Quiz (2.0x • Mixed)
       </button>
 
       <button class="spin-wheel-btn" onclick="openSpinWheelModal()">
@@ -1685,9 +1636,7 @@
       </div>
     </div>
 
-    <!-- =========================================================
-         ACTIVE GAMEPLAY SCREEN
-         ========================================================= -->
+    <!-- ACTIVE GAMEPLAY SCREEN -->
     <div id="gameScreen" class="hidden">
       <div id="vsScoreboard" class="vs-scoreboard hidden">
         <div class="vs-side">
@@ -1705,7 +1654,7 @@
         <div class="stat-box">
           <span class="stat-label">Level</span>
           <span class="level-val" id="levelDisplay">1</span>
-          <span class="tier-sub" id="tierDisplay">Easy 1.0x</span>
+          <span class="tier-sub" id="tierDisplay">🔴 Hard 2.0x</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">Points</span>
@@ -1727,7 +1676,7 @@
 
       <div class="timer-wrapper">
         <div class="timer-text">
-          <span id="timerRateHint">Auto-Adaptive Timer (&lt;35s = +0.2 × Weightage)</span>
+          <span id="timerRateHint">Auto-Adaptive Timer (&lt;35s = +0.40 Pts)</span>
           <span id="timeText">75s</span>
         </div>
         <div class="progress-track">
@@ -1762,17 +1711,18 @@
       <div class="toast" id="toastMsg"></div>
     </div>
 
-    <!-- =========================================================
-         GAME OVER / FRESH NEW SESSION SCREEN
-         ========================================================= -->
+    <!-- SESSION ENDED SCREEN -->
     <div id="gameOverScreen" class="overlay hidden">
       <h1 id="resultHeading" style="color: var(--accent-red);">Session Ended!</h1>
       <p id="gameOverSubtitle" style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">
-        Lives & attempts finished. Start a fresh new session or redeem points/ad for +1 life.
+        Lives & attempts finished. Start a fresh new session, check leaderboard, or return home.
       </p>
       <div class="rules-list" style="text-align: center;">
         <div id="vsMatchResultLine" class="hidden" style="font-weight:900; color:var(--accent-blue); margin-bottom:4px;"></div>
-        <div>Global Rank: <b id="finalGlobalRank" style="color:var(--accent-purple);">#16</b> 🌍</div>
+        <div>
+          Global Rank: <b id="finalGlobalRank" style="color:var(--accent-purple);">#16</b> 🌍
+          <span id="finalRankDelta" class="rank-delta-pill rank-delta-same">— New</span>
+        </div>
         <div>Reached Level: <b id="finalLevel" style="color:var(--accent-blue);">1</b></div>
         <div>Wallet Points: <b id="finalCoins" style="color:var(--accent-amber);">20.00 Pts</b></div>
         <div>Questions Attempted: <b id="finalAttemptCount" style="color:var(--accent-green);">0</b></div>
@@ -1791,6 +1741,10 @@
         🎡 Spin Wheel (Points / Bomb / Life Discount)
       </button>
 
+      <button class="leader-btn" style="padding:11px; margin-bottom:7px; font-size:0.86rem;" onclick="openLeaderboardModal()">
+        🏆 Check Leaderboard & Rank Change
+      </button>
+
       <button class="print-report-btn" onclick="printAttemptedQuestionsReport()">
         🖨️ Print / Download Attempted Questions & Answers
       </button>
@@ -1799,9 +1753,14 @@
         🔄 Start Fresh New Session
       </button>
 
-      <button class="icon-btn" style="width:100%; padding:9px;" onclick="goToQuizHub()">
-        🏠 Change Subject / Topic / Difficulty
-      </button>
+      <div class="two-col-grid" style="margin-bottom:0;">
+        <button type="button" class="profile-nav-btn" style="margin-bottom:0;" onclick="goToHomeScreen()">
+          🏠 Go to Home
+        </button>
+        <button type="button" class="icon-btn" style="width:100%; padding:9px;" onclick="goToQuizHub()">
+          📚 Subject / Topic
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1809,9 +1768,7 @@
     <span>Sponsored • Math_PUzz Arena • Firestore + MathJax Connected</span>
   </div>
 
-  <!-- =========================================================
-       PROFILE COMPLETION MODAL
-       ========================================================= -->
+  <!-- PROFILE MODAL -->
   <div id="profileModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1845,9 +1802,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       SPIN WHEEL MODAL
-       ========================================================= -->
+  <!-- SPIN WHEEL MODAL -->
   <div id="spinWheelModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <div class="modal-header">
@@ -1875,9 +1830,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       INFO MODAL
-       ========================================================= -->
+  <!-- INFO MODAL -->
   <div id="infoModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1887,7 +1840,7 @@
 
       <div class="auth-tabs">
         <button type="button" class="tab-btn active" id="infoTabBtn-points" onclick="switchInfoTab('points')">❤️ Points & Life</button>
-        <button type="button" class="tab-btn" id="infoTabBtn-rules" onclick="switchInfoTab('rules')">📜 Rules & Adaptive</button>
+        <button type="button" class="tab-btn" id="infoTabBtn-rules" onclick="switchInfoTab('rules')">📜 Rules & Mixed</button>
         <button type="button" class="tab-btn" id="infoTabBtn-refer" onclick="switchInfoTab('refer')">🎁 Referral Gift</button>
       </div>
 
@@ -1913,8 +1866,8 @@
 
         <div class="ref-split-info">
           • <b>Initial Gift Points:</b> Every new player starts with <b>+15.00 Welcome Gift Points</b> plus <b>+5.00 Referral Gift Points</b> (total <b>+20.00 Gift Points</b>).<br>
-          • <b>Extra Life & Spin Discount:</b> Standard cost for +1 Extra Life is <b>100 Points</b>, which can be discounted via the <b>Spin Wheel</b> (e.g., 25% or 50% off!).<br>
-          • <b>Fresh Session After Loss:</b> Losing all lives & attempts ends the run so you can begin a fresh new session.
+          • <b>Hard Default & Mixed Order:</b> Quiz runs on <b>🔴 Hard (2.0x)</b> by default with shuffled/mixed questions (no fixed Easy→Medium→Hard sequence).<br>
+          • <b>Extra Life & Spin Discount:</b> Standard cost for +1 Extra Life is <b>100 Points</b>, which can be discounted via the <b>Spin Wheel</b>.
         </div>
 
         <button type="button" class="life-points-btn" onclick="redeemPointsForExtraLife()">
@@ -1923,11 +1876,11 @@
       </div>
 
       <div id="tab-rules" class="tab-panel hidden">
-        <h3>Firestore Questions + Anti-Repeat Queue</h3>
+        <h3>Mixed Shuffle + Anti-Repeat + Rank Delta</h3>
         <ul>
-          <li><b>No Silent Repeat:</b> Seen questions are tracked in <code>math_puzz_seen_questions_v1</code>; unseen questions come first and never immediately repeat.</li>
-          <li><b>Pool Exhausted Prompt:</b> Jab selected filter ke saare unseen questions poore ho jaate hain, to <b>Reset Seen</b> ya filter change karne ka clear option aata hai.</li>
-          <li><b>Spin Wheel:</b> Offers Extra Points, Life Discount coupons, and occasional Bomb penalties (-2 / -3 Pts).</li>
+          <li><b>No Silent Repeat:</b> Seen questions are tracked in <code>math_puzz_seen_questions_v1</code> and current session; duplicate IDs and duplicate question text never repeat immediately.</li>
+          <li><b>Mixed Difficulty Order:</b> Questions are Fisher-Yates shuffled so difficulties mix naturally instead of following a fixed sequence.</li>
+          <li><b>Dynamic Rank Change:</b> Re-attempting and earning/losing points updates your rank and shows whether your rank improved (<code>▲</code>) or dropped (<code>▼</code>).</li>
         </ul>
       </div>
 
@@ -1958,9 +1911,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       GLOBAL LEADERBOARD MODAL
-       ========================================================= -->
+  <!-- GLOBAL LEADERBOARD MODAL -->
   <div id="leaderboardModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1968,19 +1919,17 @@
         <button class="close-modal" onclick="closeLeaderboardModal()">✕</button>
       </div>
       <div class="my-global-pos-banner">
-        <span>👤 Your Global Rank:</span>
-        <span style="color:var(--accent-green); font-size:0.9rem;" id="myGlobalPosText">#16 / 16</span>
+        <span>👤 Your Rank: <b style="color:var(--accent-green);" id="myGlobalPosText">#16 / 16</b></span>
+        <span id="modalRankDelta" class="rank-delta-pill rank-delta-same">— New</span>
       </div>
       <div class="lb-list" id="leaderboardList"></div>
       <button type="button" class="primary-btn" onclick="closeLeaderboardModal(); proceedToQuizHub(); startFreshSession();">
-        🚀 Start Fresh Session & Climb Rank
+        🚀 Re-Attempt & Improve Rank
       </button>
     </div>
   </div>
 
-  <!-- =========================================================
-       FEEDBACK MODAL
-       ========================================================= -->
+  <!-- FEEDBACK MODAL -->
   <div id="feedbackModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1990,7 +1939,7 @@
       <div class="form-group">
         <label>Category</label>
         <select id="fbType" class="form-control">
-          <option value="Subject / Topic Request">📚 Subject / Adaptive Topic Request</option>
+          <option value="Subject / Topic Request">📚 Subject / Topic Request</option>
           <option value="Bug / Problem">🐞 Bug / Display Issue</option>
           <option value="Spin / Points Query">🎡 Spin Wheel / Points Query</option>
           <option value="General Feedback">❤️ General Feedback</option>
@@ -2005,9 +1954,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       REWARDED AD MODAL
-       ========================================================= -->
+  <!-- REWARDED AD MODAL -->
   <div id="rewardAdModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <h2 style="color:var(--accent-amber); margin-bottom:10px;">🎬 Sponsored Ad (+1 Extra Life)</h2>
@@ -2020,7 +1967,6 @@
     </div>
   </div>
 
-  <!-- GOOGLE TRANSLATE SCRIPT -->
   <script type="text/javascript">
     function googleTranslateElementInit() {
       if (window.google && google.translate) {
@@ -2054,9 +2000,6 @@
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
   <script>
-    // =========================================================
-    // EXACT FIREBASE & STORAGE IDENTIFIERS FROM Game.html
-    // =========================================================
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDGoZF4JwkIvfZz7a2LaEeoR6gT8muljLc",
       authDomain: "math-puzz-arena.firebaseapp.com",
@@ -2071,6 +2014,7 @@
     const db = firebase.firestore();
 
     const SEEN_STORAGE_KEY = "math_puzz_seen_questions_v1";
+    const PREV_RANK_STORAGE_KEY = "math_puzz_prev_rank_v1";
 
     const SUB_TAB_MAP = {
       ALL: [],
@@ -2114,9 +2058,6 @@
       ]
     };
 
-    // =========================================================
-    // SCREENSHOT & SCREEN CAPTURE PREVENTION
-    // =========================================================
     function showScreenshotShield() {
       document.body.classList.add("screen-obscured");
       const shield = document.getElementById("screenshotShield");
@@ -2168,9 +2109,6 @@
       }
     });
 
-    // =========================================================
-    // THEME & INTERFACE LAYOUT MODES (PORTRAIT / LANDSCAPE / FIT)
-    // =========================================================
     let isNightMode = localStorage.getItem("mathPuzzEyeTheme") === "night";
     let currentLayoutMode = localStorage.getItem("mathPuzzLayoutMode") || "portrait";
     const tgWebApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -2216,9 +2154,6 @@
     applyEyeTheme();
     setInterfaceLayout(currentLayoutMode);
 
-    // =========================================================
-    // CONSTANTS & INITIAL GIFT POINTS (WELCOME + REFERRAL)
-    // =========================================================
     const OWNER_WHATSAPP_NUMBER = "918059379767";
     const TELEGRAM_BOT_USERNAME = "Math_PUzz_bot";
 
@@ -2237,18 +2172,21 @@
     const INITIAL_REFERRAL_GIFT_PTS = 5.0;
 
     const DIFFICULTY_CONFIG = {
-      easy: { label: "🟢 Easy", weight: 1.0, badge: "🟢 Easy • Weightage: 1.0x" },
-      medium: { label: "🟡 Medium", weight: 1.5, badge: "🟡 Medium • Weightage: 1.5x" },
-      hard: { label: "🔴 Hard", weight: 2.0, badge: "🔴 Hard • Weightage: 2.0x" }
+      easy: { label: "🟢 Easy", weight: 1.0, badge: "🟢 Easy • 1.0x" },
+      medium: { label: "🟡 Medium", weight: 1.5, badge: "🟡 Medium • 1.5x" },
+      hard: { label: "🔴 Hard", weight: 2.0, badge: "🔴 Hard • 2.0x" }
     };
+
+    function getEffectiveDiffKey(q) {
+      const raw = String((q && q.difficulty) || "").toLowerCase().trim();
+      if (DIFFICULTY_CONFIG[raw]) return raw;
+      return selectedDifficulty || "hard";
+    }
 
     function roundPts(val) {
       return Math.round((Number(val) || 0) * 100) / 100;
     }
 
-    // =========================================================
-    // BACKGROUND ANIMATION ENGINE
-    // =========================================================
     (() => {
       const canvas = document.getElementById("bgCanvas");
       const ctx = canvas.getContext("2d");
@@ -2301,9 +2239,6 @@
       requestAnimationFrame(renderFrame);
     })();
 
-    // =========================================================
-    // DIRECT TELEGRAM AUTO-LOGIN & GOOGLE EMAIL FALLBACK
-    // =========================================================
     let currentUser = JSON.parse(localStorage.getItem("mathPuzzAutoUserV1") || "null");
     let userProfile = JSON.parse(localStorage.getItem("mathPuzzProfileV1") || "null") || {
       contactName: "",
@@ -2468,9 +2403,6 @@
       updateLeaderboardRankBadge();
     }
 
-    // =========================================================
-    // PROFILE COMPLETION MODAL
-    // =========================================================
     function openProfileModal() {
       document.getElementById("profContactName").value = userProfile.contactName || "";
       document.getElementById("profContactPhone").value = userProfile.contactPhone || "";
@@ -2505,9 +2437,6 @@
       showToast("✅ Profile saved successfully!");
     }
 
-    // =========================================================
-    // SPIN WHEEL (EXTRA POINTS, BOMB & LIFE DISCOUNT)
-    // =========================================================
     const SPIN_SEGMENTS = [
       { label: "+10 Pts", color: "#0284c7", type: "points", value: 10 },
       { label: "💣 BOMB -2", color: "#dc2626", type: "bomb", value: -2 },
@@ -2643,9 +2572,6 @@
       }, 3450);
     }
 
-    // =========================================================
-    // HUB FILTERS (SECTIONS, SUB-FILTERS, DAYS, DIFFICULTY, MODES)
-    // =========================================================
     const SECTION_LABELS = {
       ALL: "All Sections",
       SUBJECTS: "Subjects",
@@ -2660,7 +2586,7 @@
     let selectedCategory = "ALL";
     let selectedSubFilter = null;
     let selectedDays = "ALL";
-    let selectedDifficulty = "easy";
+    let selectedDifficulty = "hard";
     let selectedHomeMode = "solo";
     let selectedOpponentBoost = 2;
 
@@ -2719,13 +2645,6 @@
       if (pillEl) pillEl.classList.add("active");
     }
 
-    function selectDifficultyLevel(diff, tileEl) {
-      selectedDifficulty = diff;
-      document.querySelectorAll("#difficultySelectorGrid .diff-tile").forEach((el) => el.classList.remove("selected"));
-      if (tileEl) tileEl.classList.add("selected");
-      updateStartButtonLabel();
-    }
-
     function selectGameMode(mode, tileEl) {
       selectedHomeMode = mode;
       document.querySelectorAll("#modeSelectorGrid .mode-tile").forEach((el) => el.classList.remove("selected"));
@@ -2742,20 +2661,35 @@
     }
 
     function updateStartButtonLabel() {
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
+      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.hard;
       const tagEl = document.getElementById("activeSectionTag");
       const startBtn = document.getElementById("mainStartBtn");
       if (tagEl) tagEl.textContent = SECTION_LABELS[selectedCategory] || selectedCategory;
       if (startBtn) {
-        startBtn.textContent = `🚀 Start Fresh ${diffCfg.label} Quiz (${diffCfg.weight.toFixed(1)}x)`;
+        startBtn.textContent = `🚀 Start Fresh ${diffCfg.label} Quiz (${diffCfg.weight.toFixed(1)}x • Mixed)`;
       }
     }
 
-    // =========================================================
-    // MATHJAX & ANTI-REPEAT SEEN STORAGE (SEEN_STORAGE_KEY)
-    // =========================================================
     let lastShownQuestionId = null;
     let poolExhaustedForCurrentFilter = false;
+    let sessionSeenIds = new Set();
+    let sessionSeenTexts = new Set();
+
+    function shuffleArray(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function normalizeQuestionText(text) {
+      return String(text || "")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
+    }
 
     function renderMath(elements = []) {
       const runTypeset = () => {
@@ -2784,23 +2718,26 @@
       }
     }
 
-    function markQuestionSeen(id) {
+    function markQuestionSeen(q) {
+      const id = typeof q === "string" ? q : (q && q.id);
+      const normText = typeof q === "string" ? "" : normalizeQuestionText(q && q.question);
+      if (id) sessionSeenIds.add(id);
+      if (normText) sessionSeenTexts.add(normText);
+
       if (!id) return;
       try {
         const seen = getSeenIds();
         seen.add(id);
         localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify([...seen]));
-      } catch {
-        // Ignore storage quota/privacy errors
-      }
+      } catch {}
     }
 
     function resetSeenHistory() {
       try {
         localStorage.removeItem(SEEN_STORAGE_KEY);
-      } catch {
-        // Ignore storage errors
-      }
+      } catch {}
+      sessionSeenIds.clear();
+      sessionSeenTexts.clear();
       lastShownQuestionId = null;
       poolExhaustedForCurrentFilter = false;
       questionNumber = 0;
@@ -2875,6 +2812,7 @@
         subject: data.subject || "",
         classLevel: data.classLevel || "",
         examTag: data.examTag || "",
+        difficulty: String(data.difficulty || "").toLowerCase(),
         dateKey: data.dateKey || "",
         createdAt: data.createdAt || null,
         question: data.question || data.prompt || data.text || "Question text missing",
@@ -2893,32 +2831,46 @@
     let firestoreErrorMsg = "";
 
     function buildQueue(allowReplaySeen = false) {
-      const matching = allQuestions
-        .filter((q) => matchesDayFilter(q) && matchesSubFilter(q))
-        .sort((a, b) => getQuestionTimestampMs(b) - getQuestionTimestampMs(a));
+      const matching = allQuestions.filter((q) => matchesDayFilter(q) && matchesSubFilter(q));
 
-      if (!matching.length) {
+      const uniqueMap = new Map();
+      shuffleArray(matching).forEach((q) => {
+        const normText = normalizeQuestionText(q.question);
+        const key = normText || q.id;
+        if (!uniqueMap.has(key)) {
+          uniqueMap.set(key, q);
+        }
+      });
+      const uniqueMatching = Array.from(uniqueMap.values());
+
+      if (!uniqueMatching.length) {
         queue = [];
         poolExhaustedForCurrentFilter = false;
         return;
       }
 
       const seen = getSeenIds();
-      const unseen = matching.filter((q) => !seen.has(q.id));
+      const unseen = uniqueMatching.filter((q) => {
+        const normText = normalizeQuestionText(q.question);
+        return !seen.has(q.id) && !sessionSeenIds.has(q.id) && (!normText || !sessionSeenTexts.has(normText));
+      });
 
       if (unseen.length > 0) {
         poolExhaustedForCurrentFilter = false;
-        queue = unseen.sort(() => Math.random() - 0.5);
+        queue = shuffleArray(unseen);
         if (queue.length > 1 && queue[0].id === lastShownQuestionId) {
           queue.push(queue.shift());
         }
         return;
       }
 
-      // All questions for this filter have already been seen
       if (allowReplaySeen) {
         poolExhaustedForCurrentFilter = false;
-        queue = [...matching].sort(() => Math.random() - 0.5);
+        const nonSessionSeen = uniqueMatching.filter((q) => {
+          const normText = normalizeQuestionText(q.question);
+          return !sessionSeenIds.has(q.id) && (!normText || !sessionSeenTexts.has(normText));
+        });
+        queue = shuffleArray(nonSessionSeen.length > 0 ? nonSessionSeen : uniqueMatching);
         if (queue.length > 1 && queue[0].id === lastShownQuestionId) {
           queue.push(queue.shift());
         }
@@ -2928,9 +2880,6 @@
       }
     }
 
-    // =========================================================
-    // SOUND, GAMEPLAY & FRESH NEW SESSION AFTER LOSING LIVES
-    // =========================================================
     let soundEnabled = true;
     let audioCtx = null;
 
@@ -3049,12 +2998,18 @@
       proceedToQuizHub();
     }
 
+    function goToHomeScreen() {
+      goToQuizHub();
+    }
+
     function startFreshSession() {
       initAudio();
       clearInterval(timerInterval);
       clearInterval(breatherInterval);
 
       attemptedQuestionsLog = [];
+      sessionSeenIds.clear();
+      sessionSeenTexts.clear();
       questionNumber = 0;
       level = 1;
       runPointsEarned = 0;
@@ -3088,9 +3043,9 @@
       gameOverScreen.classList.add("hidden");
       gameScreen.classList.remove("hidden");
 
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
+      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.hard;
       document.getElementById("timerRateHint").textContent = `Auto-Adaptive (<35s = +${(0.2 * diffCfg.weight).toFixed(2)} Pts)`;
-      showToast(`🆕 Fresh Session Started: ${getActiveTopicLabel()}`);
+      showToast(`🆕 Fresh ${diffCfg.label} Mixed Session: ${getActiveTopicLabel()}`);
 
       buildQueue(false);
       updateUI();
@@ -3161,11 +3116,11 @@
                <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
                  <button class="icon-btn" type="button" onclick="resetSeenHistory()">🔄 Reset Seen Pool</button>
                  <button class="icon-btn" type="button" onclick="buildQueue(true); startQuestionTimer(); nextQuestion();">🔁 Replay Seen</button>
-                 <button class="icon-btn" type="button" onclick="goToQuizHub()">🏠 Change Filter</button>
+                 <button class="icon-btn" type="button" onclick="goToHomeScreen()">🏠 Go to Home</button>
                </div>`
             : `No questions matched this filter yet. Try selecting <strong>All Days</strong> or another tab.
                <div style="margin-top:10px;">
-                 <button class="icon-btn" type="button" onclick="goToQuizHub()">🏠 Change Filter</button>
+                 <button class="icon-btn" type="button" onclick="goToHomeScreen()">🏠 Go to Home</button>
                </div>`;
           quizArea.innerHTML = `<div class="status-msg">${msgHtml}</div>`;
           return;
@@ -3178,9 +3133,10 @@
       selectedOptionIndex = null;
       isEvaluatingAnswer = false;
       questionStartTime = Date.now();
-      markQuestionSeen(currentQuestion.id);
+      markQuestionSeen(currentQuestion);
 
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
+      const qDiffKey = getEffectiveDiffKey(currentQuestion);
+      const diffCfg = DIFFICULTY_CONFIG[qDiffKey] || DIFFICULTY_CONFIG.hard;
       const extraTags = [
         currentQuestion.subject,
         currentQuestion.classLevel,
@@ -3212,6 +3168,7 @@
         <div class="explanation-box hidden" id="explanationBox"></div>
         <div class="game-footer-actions">
           <button class="icon-btn" id="resetHistoryBtn" type="button">🔄 Reset Seen</button>
+          <button class="icon-btn" type="button" onclick="goToHomeScreen()">🏠 Home</button>
           <button class="icon-btn" id="nextBtn" type="button">Next Question ➔</button>
         </div>
       `;
@@ -3278,7 +3235,8 @@
 
     function logAttemptedQuestion(userAnswerStr, isCorrect, statusStr) {
       if (!currentQuestion) return;
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
+      const qDiffKey = getEffectiveDiffKey(currentQuestion);
+      const diffCfg = DIFFICULTY_CONFIG[qDiffKey] || DIFFICULTY_CONFIG.hard;
       attemptedQuestionsLog.push({
         qNo: attemptedQuestionsLog.length + 1,
         tag: currentQuestion.category || "Quiz",
@@ -3340,7 +3298,8 @@
       if (isRight) {
         if (clickedBtn) clickedBtn.classList.add("correct");
         const elapsed = (Date.now() - questionStartTime) / 1000;
-        const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
+        const qDiffKey = getEffectiveDiffKey(currentQuestion);
+        const diffCfg = DIFFICULTY_CONFIG[qDiffKey] || DIFFICULTY_CONFIG.hard;
         let base = SLOW_BASE_POINTS;
         if (elapsed <= FAST_SOLVE_SEC) {
           base = FAST_BASE_POINTS;
@@ -3504,7 +3463,7 @@
     }
 
     function updateUI() {
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.easy;
+      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.hard;
       document.getElementById("levelDisplay").textContent = level;
       document.getElementById("tierDisplay").textContent = `${diffCfg.label} ${diffCfg.weight}x`;
       document.getElementById("coinsDisplay").textContent = coins.toFixed(2);
@@ -3543,9 +3502,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // =========================================================
-    // LEADERBOARD, INFO, REFERRALS, FEEDBACK & PRINT SHEET
-    // =========================================================
     const GLOBAL_MOCK_PLAYERS = [
       { name: "aarav_iit", country: "🇮🇳", points: 12450.5 },
       { name: "lucas_berlin", country: "🇩🇪", points: 11210.0 },
@@ -3574,15 +3530,62 @@
       return list;
     }
 
+    function computeRankDeltaInfo(currentRank) {
+      const uidKey = `${PREV_RANK_STORAGE_KEY}_${(currentUser && (currentUser.telegramId || currentUser.email)) || "guest"}`;
+      const prevRaw = localStorage.getItem(uidKey);
+      const prevRank = prevRaw ? parseInt(prevRaw, 10) : null;
+
+      if (prevRank !== null && !Number.isNaN(prevRank) && prevRank > 0) {
+        const diff = prevRank - currentRank;
+        if (diff > 0) {
+          return {
+            text: `▲ +${diff} Rank (from #${prevRank})`,
+            cls: "rank-delta-up"
+          };
+        }
+        if (diff < 0) {
+          return {
+            text: `▼ ${diff} Rank (from #${prevRank})`,
+            cls: "rank-delta-down"
+          };
+        }
+        return {
+          text: `— Same (#${currentRank})`,
+          cls: "rank-delta-same"
+        };
+      }
+
+      return {
+        text: `— Base #${currentRank}`,
+        cls: "rank-delta-same"
+      };
+    }
+
+    function recordCurrentRankSnapshot(currentRank) {
+      const uidKey = `${PREV_RANK_STORAGE_KEY}_${(currentUser && (currentUser.telegramId || currentUser.email)) || "guest"}`;
+      localStorage.setItem(uidKey, String(currentRank));
+    }
+
     function updateLeaderboardRankBadge() {
       const sorted = getSortedLeaderboard();
       const idx = sorted.findIndex((x) => x.isMe);
       const rank = idx >= 0 ? idx + 1 : sorted.length;
       const total = sorted.length;
+      const deltaInfo = computeRankDeltaInfo(rank);
+
       ["homeRankDisplay", "introRankBadge", "gameGlobalRankDisplay"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.textContent = `#${rank}`;
       });
+
+      ["homeRankDelta", "finalRankDelta", "modalRankDelta"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = deltaInfo.text;
+          el.className = `rank-delta-pill ${deltaInfo.cls}`;
+        }
+      });
+
       const finalRank = document.getElementById("finalGlobalRank");
       if (finalRank) finalRank.textContent = `#${rank} of ${total}`;
       const posText = document.getElementById("myGlobalPosText");
@@ -3591,6 +3594,10 @@
 
     function openLeaderboardModal() {
       const sorted = getSortedLeaderboard();
+      const myIdx = sorted.findIndex((x) => x.isMe);
+      const currentRank = myIdx >= 0 ? myIdx + 1 : sorted.length;
+      updateLeaderboardRankBadge();
+
       const listEl = document.getElementById("leaderboardList");
       listEl.innerHTML = "";
       sorted.forEach((p, i) => {
@@ -3600,7 +3607,8 @@
         row.innerHTML = `<span class="lb-rank">${medal}</span><span class="lb-name">${p.country} ${p.name}</span><span class="lb-pts">${p.points.toFixed(2)} Pts</span>`;
         listEl.appendChild(row);
       });
-      updateLeaderboardRankBadge();
+
+      recordCurrentRankSnapshot(currentRank);
       document.getElementById("leaderboardModal").classList.remove("hidden");
     }
 
@@ -3735,9 +3743,6 @@
       }
     }
 
-    // =========================================================
-    // FIRESTORE INITIALIZER (db.collection("questions").get())
-    // =========================================================
     async function initQuiz() {
       const loadingBox = document.getElementById("loadingBox");
       try {
@@ -3747,7 +3752,7 @@
         if (!allQuestions.length) {
           if (loadingBox) {
             loadingBox.innerHTML = `
-              No questions found in the <strong>questions</strong> collection yet. Run the GitHub workflow to generate questions first.
+              No questions found in the <strong>questions</strong> collection yet. Run the seeder script or GitHub workflow to generate questions first.
             `;
           }
           return;
@@ -3775,4 +3780,3 @@
   </script>
 </body>
 </html>
-```[cite: 1, 2]
