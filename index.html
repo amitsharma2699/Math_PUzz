@@ -8,7 +8,6 @@
   <meta name="theme-color" content="#f1f5f9" id="metaThemeColor" />
   <title>Math_PUzz — Global Arena & Daily Quiz</title>
 
-  <!-- MathJax v3 for Math & NCERT Formulas -->
   <script>
     window.MathJax = {
       tex: {
@@ -22,11 +21,8 @@
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
-  <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-  <!-- Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
   <style>
@@ -1415,7 +1411,6 @@
       </div>
     </div>
 
-    <!-- PAGE 1: DIRECT TELEGRAM / GOOGLE ENTRY & GIFT POINTS -->
     <div id="introAuthPage" class="overlay">
       <div class="welcome-hero">
         <h1>⚡ Math_PUzz Global Arena</h1>
@@ -1460,7 +1455,6 @@
       </div>
     </div>
 
-    <!-- PAGE 2: QUIZ HUB (SECTION 2 REMOVED -> HARD DEFAULT + MIXED QUESTIONS) -->
     <div id="quizHubPage" class="overlay hidden">
       <div class="user-nav-bar">
         <div style="text-align:left;">
@@ -1551,14 +1545,6 @@
               <span>Daily & Recent Updates</span>
             </div>
           </div>
-
-          <div class="cat-tile" data-cat="TECH_QUANT" onclick="selectQuizCategory('TECH_QUANT', this)">
-            <span class="cat-icon">💻</span>
-            <div class="cat-info">
-              <strong>Coding & Engg.</strong>
-              <span>Python, JS, DSA, Quantum</span>
-            </div>
-          </div>
         </div>
 
         <div class="sub-filter-box" id="dynamicTopicFilterBox">
@@ -1579,8 +1565,7 @@
 
       <div class="section-block">
         <div class="section-header-bold">
-          <span>⚔️ SECTION 3: ARENA MODE & CHALLENGE</span>
-          <span style="color:var(--accent-red); font-size:0.62rem;">🔴 Hard 2.0x • Mixed</span>
+          <span>⚔️ ARENA MODE</span>
         </div>
 
         <div class="modes-grid" id="modeSelectorGrid">
@@ -1604,7 +1589,7 @@
 
         <div id="higherLevelChallengeBox" class="hidden" style="margin-top:6px;">
           <div style="font-size:0.65rem; font-weight:800; color:var(--text-muted); margin-bottom:4px;">
-            🎯 Challenge Higher-Level Opponent:
+            🎯 Higher-Level Opponent:
           </div>
           <div class="higher-tier-row" id="tierSelectorRow">
             <div class="tier-chip active" data-boost="2" onclick="selectOpponentBoost(2, this)">⚡ +2 Lvls Senior</div>
@@ -1615,7 +1600,7 @@
       </div>
 
       <button class="primary-btn" id="mainStartBtn" onclick="startFreshSession()">
-        🚀 Start Fresh 🔴 Hard Quiz (2.0x • Mixed)
+        Start
       </button>
 
       <button class="spin-wheel-btn" onclick="openSpinWheelModal()">
@@ -1636,7 +1621,6 @@
       </div>
     </div>
 
-    <!-- ACTIVE GAMEPLAY SCREEN -->
     <div id="gameScreen" class="hidden">
       <div id="vsScoreboard" class="vs-scoreboard hidden">
         <div class="vs-side">
@@ -1711,7 +1695,6 @@
       <div class="toast" id="toastMsg"></div>
     </div>
 
-    <!-- SESSION ENDED SCREEN -->
     <div id="gameOverScreen" class="overlay hidden">
       <h1 id="resultHeading" style="color: var(--accent-red);">Session Ended!</h1>
       <p id="gameOverSubtitle" style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">
@@ -1768,82 +1751,68 @@
     <span>Sponsored • Math_PUzz Arena • Firestore + MathJax Connected</span>
   </div>
 
-  <!-- PROFILE MODAL -->
   <div id="profileModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
         <h2>👤 Complete Player Profile</h2>
         <button class="close-modal" onclick="closeProfileModal()">✕</button>
       </div>
-
       <div class="form-group">
         <label>Contact Name *</label>
         <input type="text" id="profContactName" class="form-control" placeholder="Enter your full contact name" />
       </div>
-
       <div class="form-group">
         <label>Contact Number *</label>
         <input type="tel" id="profContactPhone" class="form-control" placeholder="e.g. +91 9876543210" />
       </div>
-
       <div class="form-group">
         <label>Email ID *</label>
         <input type="email" id="profEmail" class="form-control" placeholder="e.g. name@example.com" />
       </div>
-
       <div class="form-group">
         <label>Nationality *</label>
         <input type="text" id="profNationality" class="form-control" placeholder="e.g. Indian" />
       </div>
-
       <button type="button" class="primary-btn" onclick="saveCompletedProfile()">
         💾 Save Complete Profile
       </button>
     </div>
   </div>
 
-  <!-- SPIN WHEEL MODAL -->
   <div id="spinWheelModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <div class="modal-header">
         <h2>🎡 Math_PUzz Lucky Spin Wheel</h2>
         <button class="close-modal" onclick="closeSpinWheelModal()">✕</button>
       </div>
-
       <div style="font-size:0.78rem; font-weight:800; color:var(--text-secondary); margin-bottom:6px;">
         Free Spins Left: <b style="color:var(--accent-purple);" id="spinCountDisplay">2</b> •
         Active Life Discount: <b style="color:var(--accent-green);" id="spinDiscountDisplay">0% (100 Pts)</b>
       </div>
-
       <div class="wheel-stage">
         <div class="wheel-pointer">🔻</div>
         <canvas id="spinWheelCanvas" width="220" height="220"></canvas>
       </div>
-
       <div id="spinResultBanner" style="min-height:24px; font-size:0.84rem; font-weight:900; color:var(--accent-amber); margin-bottom:10px;">
         Tap Spin to win Extra Points, Life Discount — or beware of Bomb!
       </div>
-
       <button type="button" class="spin-wheel-btn" id="spinActionBtn" onclick="triggerSpinWheel()">
         🎡 SPIN WHEEL NOW
       </button>
     </div>
   </div>
 
-  <!-- INFO MODAL -->
   <div id="infoModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
         <h2>ℹ️ Math_PUzz Points & Rules</h2>
         <button class="close-modal" onclick="closeInfoModal()">✕</button>
       </div>
-
       <div class="auth-tabs">
         <button type="button" class="tab-btn active" id="infoTabBtn-points" onclick="switchInfoTab('points')">❤️ Points & Life</button>
         <button type="button" class="tab-btn" id="infoTabBtn-rules" onclick="switchInfoTab('rules')">📜 Rules & Mixed</button>
         <button type="button" class="tab-btn" id="infoTabBtn-refer" onclick="switchInfoTab('refer')">🎁 Referral Gift</button>
       </div>
-
       <div id="tab-points" class="tab-panel">
         <div class="ref-stats-grid">
           <div class="ref-stat-card">
@@ -1863,27 +1832,23 @@
             <strong id="modalLivesRedeemed">0</strong>
           </div>
         </div>
-
         <div class="ref-split-info">
           • <b>Initial Gift Points:</b> Every new player starts with <b>+15.00 Welcome Gift Points</b> plus <b>+5.00 Referral Gift Points</b> (total <b>+20.00 Gift Points</b>).<br>
-          • <b>Hard Default & Mixed Order:</b> Quiz runs on <b>🔴 Hard (2.0x)</b> by default with shuffled/mixed questions (no fixed Easy→Medium→Hard sequence).<br>
+          • <b>Hard Default & Mixed Order:</b> Quiz runs on <b>🔴 Hard (2.0x)</b> by default with shuffled/mixed questions.<br>
           • <b>Extra Life & Spin Discount:</b> Standard cost for +1 Extra Life is <b>100 Points</b>, which can be discounted via the <b>Spin Wheel</b>.
         </div>
-
         <button type="button" class="life-points-btn" onclick="redeemPointsForExtraLife()">
           ❤️ Redeem Points for +1 Extra Life Now
         </button>
       </div>
-
       <div id="tab-rules" class="tab-panel hidden">
         <h3>Mixed Shuffle + Anti-Repeat + Rank Delta</h3>
         <ul>
-          <li><b>No Silent Repeat:</b> Seen questions are tracked in <code>math_puzz_seen_questions_v1</code> and current session; duplicate IDs and duplicate question text never repeat immediately.</li>
-          <li><b>Mixed Difficulty Order:</b> Questions are Fisher-Yates shuffled so difficulties mix naturally instead of following a fixed sequence.</li>
-          <li><b>Dynamic Rank Change:</b> Re-attempting and earning/losing points updates your rank and shows whether your rank improved (<code>▲</code>) or dropped (<code>▼</code>).</li>
+          <li><b>No Silent Repeat:</b> Seen questions are tracked in <code>math_puzz_seen_questions_v1</code> and current session.</li>
+          <li><b>Mixed Difficulty Order:</b> Questions are Fisher-Yates shuffled so difficulties mix naturally.</li>
+          <li><b>Dynamic Rank Change:</b> Re-attempting updates your rank and shows rank movement.</li>
         </ul>
       </div>
-
       <div id="tab-refer" class="tab-panel hidden">
         <h3>Referral Code & Gift Points</h3>
         <div class="ref-code-box">
@@ -1911,7 +1876,6 @@
     </div>
   </div>
 
-  <!-- GLOBAL LEADERBOARD MODAL -->
   <div id="leaderboardModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1929,7 +1893,6 @@
     </div>
   </div>
 
-  <!-- FEEDBACK MODAL -->
   <div id="feedbackModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1954,7 +1917,6 @@
     </div>
   </div>
 
-  <!-- REWARDED AD MODAL -->
   <div id="rewardAdModal" class="modal-backdrop hidden">
     <div class="modal-box" style="text-align:center;">
       <h2 style="color:var(--accent-amber); margin-bottom:10px;">🎬 Sponsored Ad (+1 Extra Life)</h2>
@@ -2049,13 +2011,17 @@
       ],
       CURRENT_AFFAIRS: [
         { label: "Current Affairs", field: "subject", value: "Current Affairs" }
-      ],
-      TECH_QUANT: [
-        { label: "Python", field: "subject", value: "Python" },
-        { label: "JavaScript", field: "subject", value: "JavaScript" },
-        { label: "DSA", field: "subject", value: "DSA" },
-        { label: "Quantum", field: "subject", value: "Quantum" }
       ]
+    };
+
+    const SECTION_LABELS = {
+      ALL: "All Sections",
+      SUBJECTS: "Subjects",
+      CLASSES: "Class 9–12",
+      SSC: "SSC Exams",
+      RRB: "RRB Exams",
+      UPSC: "UPSC & Polity",
+      CURRENT_AFFAIRS: "Current Affairs"
     };
 
     function showScreenshotShield() {
@@ -2572,17 +2538,6 @@
       }, 3450);
     }
 
-    const SECTION_LABELS = {
-      ALL: "All Sections",
-      SUBJECTS: "Subjects",
-      CLASSES: "Class 9–12",
-      SSC: "SSC Exams",
-      RRB: "RRB Exams",
-      UPSC: "UPSC & Polity",
-      CURRENT_AFFAIRS: "Current Affairs",
-      TECH_QUANT: "Coding & Engg."
-    };
-
     let selectedCategory = "ALL";
     let selectedSubFilter = null;
     let selectedDays = "ALL";
@@ -2661,13 +2616,10 @@
     }
 
     function updateStartButtonLabel() {
-      const diffCfg = DIFFICULTY_CONFIG[selectedDifficulty] || DIFFICULTY_CONFIG.hard;
       const tagEl = document.getElementById("activeSectionTag");
       const startBtn = document.getElementById("mainStartBtn");
       if (tagEl) tagEl.textContent = SECTION_LABELS[selectedCategory] || selectedCategory;
-      if (startBtn) {
-        startBtn.textContent = `🚀 Start Fresh ${diffCfg.label} Quiz (${diffCfg.weight.toFixed(1)}x • Mixed)`;
-      }
+      if (startBtn) startBtn.textContent = "Start";
     }
 
     let lastShownQuestionId = null;
@@ -3002,10 +2954,14 @@
       goToQuizHub();
     }
 
-    function startFreshSession() {
+    async function startFreshSession() {
       initAudio();
       clearInterval(timerInterval);
       clearInterval(breatherInterval);
+
+      if (!allQuestions.length) {
+        await initQuiz();
+      }
 
       attemptedQuestionsLog = [];
       sessionSeenIds.clear();
@@ -3758,6 +3714,10 @@
           return;
         }
 
+        if (loadingBox) {
+          loadingBox.innerHTML = `Loaded <strong>${allQuestions.length}</strong> questions from Firestore. Tap <strong>Start</strong> to begin.`;
+        }
+
         buildQueue(false);
       } catch (err) {
         firestoreErrorMsg = err.message || String(err);
@@ -3780,3 +3740,4 @@
   </script>
 </body>
 </html>
+```[cite: 60, 63, 70, 71]
