@@ -56,8 +56,6 @@ function loadPdfConceptQuestions(defaultDateKey) {
   }));
 }
 
-// Agar aapke purane generator mein questions banane ka code hai,
-// to usse yahan call karke array return karein taaki naye PDF questions ke saath merge ho sake.
 async function getOldGeneratedQuestions(dateKey) {
   return [];
 }
