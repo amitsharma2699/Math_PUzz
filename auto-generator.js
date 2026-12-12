@@ -56,6 +56,8 @@ function loadPdfConceptQuestions(defaultDateKey) {
   }));
 }
 
+// Agar aapke purane generator ka question-generation code hai,
+// to uska result yahan return karein taaki naye PDF questions ke saath merge ho sake.
 async function getOldGeneratedQuestions(dateKey) {
   return [];
 }
